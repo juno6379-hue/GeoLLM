@@ -24,8 +24,10 @@ def verify_s101_corpus(cursor, binding, contract, *, root=ROOT):
                'relation': binding.relation, 'absence_certified': False}
     try:
         kind = contract.get('kind')
-        targeted = kind == 's101_target_inventory_v2'
-        if (kind not in ('s101_exact_inventory_v1', 's101_target_inventory_v2')
+        cell_scoped = kind == 's101_cell_inventory_v3'
+        inventory_fields = FIELDS + ('feature_type_code',) if cell_scoped else FIELDS
+        targeted = kind in ('s101_target_inventory_v2', 's101_cell_inventory_v3')
+        if (kind not in ('s101_exact_inventory_v1', 's101_target_inventory_v2', 's101_cell_inventory_v3')
                 or binding.relation != RELATION or binding.geometry_column != 'geometry'
                 or binding.srid != 4326):
             raise ValueError('unsupported source binding')
@@ -47,7 +49,7 @@ def verify_s101_corpus(cursor, binding, contract, *, root=ROOT):
                 or scope.get('crs') != 'EPSG:4326'
                 or not scope.get('source_locator') or not scope.get('geometry_wkt')
                 or not isinstance(expected, list) or not expected
-                or any(set(row) != set(FIELDS) for row in expected)
+                or any(set(row) != set(inventory_fields) for row in expected)
                 or len({row['feature_instance_id'] for row in expected}) != len(expected)):
             raise ValueError('inventory declaration incomplete')
         expected = sorted(expected, key=lambda row: str(row['feature_instance_id']))
@@ -63,6 +65,14 @@ def verify_s101_corpus(cursor, binding, contract, *, root=ROOT):
             from shapely import wkt
             from services.orchestrator.s101_source_coverage import reconstruct_coverage
             proof = source['source_proof']
+            if cell_scoped:
+                dataset_ids = contract.get('source_dataset_ids')
+                if (not isinstance(dataset_ids, list) or len(dataset_ids) != 1
+                        or type(dataset_ids[0]) is not int or dataset_ids[0] <= 0
+                        or dataset_ids != source.get('source_dataset_ids')
+                        or dataset_ids != [proof['dataset_id']]
+                        or any(str(row['dataset_id']) != str(dataset_ids[0]) for row in expected)):
+                    raise ValueError('Source cell scope mismatch')
             raw_path = (base / proof['source_asset']).resolve()
             if not raw_path.is_relative_to((base / 'data/source_inventory').resolve()):
                 raise ValueError('Unregistered original source path')
@@ -92,10 +102,16 @@ def verify_s101_corpus(cursor, binding, contract, *, root=ROOT):
             COALESCE(ST_SRID(geometry)=4326 AND ST_IsValid(geometry)
                 AND NOT ST_IsEmpty(geometry), false) AS geometry_valid
             FROM projection.s101_feature_current'''
+        if cell_scoped:
+            sql = sql.replace('feature_type_name, attributes,', 'feature_type_name, attributes, feature_type_code,')
         if targeted:
             sql += ' WHERE feature_type_name=ANY(%s)'
+        if cell_scoped:
+            sql += ' AND dataset_id=ANY(%s)'
         sql += ' ORDER BY feature_instance_id::text'
-        if targeted:
+        if cell_scoped:
+            cursor.execute(sql, (sorted(target_features), dataset_ids))
+        elif targeted:
             cursor.execute(sql, (sorted(target_features),))
         else:
             cursor.execute(sql)
@@ -104,7 +120,7 @@ def verify_s101_corpus(cursor, binding, contract, *, root=ROOT):
                   for row in cursor.fetchall()]
         # Invalid/non-spatial rows must be explicitly represented in the source;
         # do not silently drop rows to manufacture a matching subset.
-        projected = [{key: row[key] for key in FIELDS} for row in actual]
+        projected = [{key: row[key] for key in inventory_fields} for row in actual]
         if projected != expected:
             raise ValueError('live source inventory changed')
         if not target_features or any(row['geometry_valid'] is not True for row in actual
@@ -119,6 +135,8 @@ def verify_s101_corpus(cursor, binding, contract, *, root=ROOT):
                        verification='full_target_inventory_and_original_DataCoverage' if targeted else 'full_pinned_inventory_live_membership_attributes_ewkb',
                        inventory_scope='ALL_ROWS_OF_REGISTERED_TARGET_TYPES' if targeted else 'ALL_PROJECTION_ROWS',
                        geographic_completeness=False)
+        if cell_scoped:
+            receipt.update(source_dataset_ids=dataset_ids, inventory_scope='ALL_TARGET_ROWS_IN_VERIFIED_SOURCE_CELL')
     except Exception as exc:
         receipt.update(reason='SOURCE_IDENTITY_UNVERIFIED', error_type=type(exc).__name__)
     return receipt

@@ -119,7 +119,7 @@ def assess_source_corpus(qec, layer_registry, verifier):
     """
     layers = (layer_registry or {}).get('layers') or {}
     default_inventory = bool(qec.data_bindings) and all(
-        ((layers.get(binding.dataset_id) or {}).get('corpus_contract') or {}).get('kind') in ('s101_exact_inventory_v1', 's101_target_inventory_v2', 'csv_exact_inventory_v1')
+        ((layers.get(binding.dataset_id) or {}).get('corpus_contract') or {}).get('kind') in ('s101_exact_inventory_v1', 's101_target_inventory_v2', 's101_cell_inventory_v3', 'csv_exact_inventory_v1')
         and ((layers.get(binding.dataset_id) or {}).get('corpus_contract') or {}).get('default_inventory_listing') is True
         for binding in qec.data_bindings)
     if not callable(verifier) or not requests_source_corpus(qec, registered_default=default_inventory):
@@ -146,7 +146,7 @@ def assess_source_corpus(qec, layer_registry, verifier):
                      and binding.relation == 'serving.marine_gazetteer_current'
                      and not qec.slots.target_features
                      and (set(qec.slots.target_layers) == {'marine_gazetteer'} or research_gazetteer))
-        s101 = (contract.get('kind') in ('s101_exact_inventory_v1', 's101_target_inventory_v2')
+        s101 = (contract.get('kind') in ('s101_exact_inventory_v1', 's101_target_inventory_v2', 's101_cell_inventory_v3')
                 and binding.relation == 'projection.s101_feature_current'
                 and bool(qec.slots.target_features)
                 and set(qec.slots.target_features) <= set(contract.get('target_features') or [])
@@ -176,6 +176,9 @@ def assess_source_corpus(qec, layer_registry, verifier):
                                    or binding.snapshot_version != contract.get('snapshot_version')):
             return None
         if s101:
+            if (contract.get('kind') == 's101_cell_inventory_v3'
+                    and observed.get('source_dataset_ids') != contract.get('source_dataset_ids')):
+                return None
             scope = observed.get('source_scope') or {}
             try:
                 geometry = wkt.loads(scope['geometry_wkt'])

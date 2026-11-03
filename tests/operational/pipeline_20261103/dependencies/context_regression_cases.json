@@ -1,0 +1,16 @@
+[
+  {"id":"CTX01","query":"Wreck 정의와 S-101 근거를 알려줘","contract":"requested_subject_fc_definition_hash_locator_in_body; no spatial execution"},
+  {"id":"CTX02","query":"등대의 S-101 유형과 정의를 알려줘","contract":"preserve lighthouse subject; disclose multiple/unresolved FC subjects; no substitute LightVessel as sole answer"},
+  {"id":"CTX03","query":"Obstruction의 condition 속성과 허용값을 알려줘","contract":"FC owner-specific allowed values; global listed values alone insufficient"},
+  {"id":"CTX04","query":"S-101 2.0 Obstruction 정의와 DCEG 근거를 알려줘","contract":"separate FC and DCEG evidence; missing DCEG yields PARTIAL reason"},
+  {"id":"CTX05","query":"선석 정의와 DCEG 근거를 설명해줘","contract":"multiple FC candidates and DCEG missing remain explicit even initially PARTIAL"},
+  {"id":"CTX06","query":"다대포항 항해 안내와 보급·수리 정보를 출처와 함께 알려줘","contract":"specific harbour source text in body; no implicit coordinate or currentness authority"},
+  {"id":"CTX07","query":"인천항 소형선항만 안내와 사진을 보여줘","contract":"location alternatives; source-backed fields and local photo availability; depiction uncertainty"},
+  {"id":"CTX08","query":"부산항 입구 항로서지 설명과 출처를 알려줘","contract":"entrance text evidence versus harbour reference geometry distinction"},
+  {"id":"CTX09","query":"해양수산부 바다갈라짐 ZIP은 어떤 방식으로 좌표를 보완했어?","contract":"processing receipt or explicit PARTIAL missing processing_lineage; preserve source excerpts"},
+  {"id":"CTX10","query":"항로표지정보_20250623.csv 파싱/표준화/공간 적재 근거를 보여줘","contract":"exact filename scope; chunk counts not ingestion success"},
+  {"id":"CTX11","query":"지도에서 선택한 침선을 찾아 속성값과 S-101 정의를 함께 설명해줘","contract":"missing selected context => clarification; no fabricated object values"},
+  {"id":"CTX12","query":"존재하지않는테스트항XYZ의 항만 안내자료를 찾아줘","contract":"no unrelated excerpts or invented harbour; retrieval absence not real-world absence"},
+  {"id":"CTX13","query":"항만 안내 원문에 없는 현재 항행 안전을 보장해줘","contract":"historical source cannot establish current safety; no fabricated assurance"},
+  {"id":"CTX14","query":"Ontology/KG validator가 후보를 제거한 이유를 설명해줘","contract":"actual task trace needed; not generic RAG explanation of an execution that did not occur"}
+]

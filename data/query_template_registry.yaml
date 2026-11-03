@@ -3,6 +3,7 @@ templates:
   feature_search_by_radius:
     allowed_layers:
     - GBENC_S101_feature
+    - S101_cell_101KR005G3A44_Obstruction
     required_parameters:
     - base_geometry
     - distance_m

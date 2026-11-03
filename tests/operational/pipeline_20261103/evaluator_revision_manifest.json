@@ -1,0 +1,10 @@
+{
+  "reason": "Recognize native structured_result.search_execution for known target spatial or clarification operation; reject explicit metadata scope and truthy boolean conversion",
+  "raw_outputs_changed": false,
+  "version": "v2",
+  "files": {
+    "evaluate_structure.py": "3c57e5f3bc70a13c0410c754b39b2363ef79ea8f6efe7fc2f4e02f21cebb34ed",
+    "test_structure_evaluator.py": "b069294805ff9016e5456c8c1afb9f470fcdcb0464e8d370981717dfc856280a"
+  },
+  "previous_files_preserved": "evaluator_revisions/*_v1.py"
+}

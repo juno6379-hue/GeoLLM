@@ -1,0 +1,73 @@
+{
+  "scope": "OPERATIONAL_CONTRACT_AND_MOCK_TESTS",
+  "copied_files": [
+    {
+      "source": "outputs/operational_pipeline_revalidation_20261103_v1/catalogue/all_cases.jsonl",
+      "target": "tests/operational/pipeline_20261103/all_cases.jsonl",
+      "sha256": "9bed7e71131966d05596389919e9f085851856fbe1b153babd2d827d4dc18167",
+      "byte_equal": true
+    },
+    {
+      "source": "outputs/operational_pipeline_revalidation_20261103_v1/catalogue/cases.jsonl",
+      "target": "tests/operational/pipeline_20261103/cases.jsonl",
+      "sha256": "6d69231242b7d38be1b926c23838ae6153481885f206cf19f543108c7ff8f20d",
+      "byte_equal": true
+    },
+    {
+      "source": "outputs/operational_pipeline_revalidation_20261103_v1/catalogue/initial_cases.jsonl",
+      "target": "tests/operational/pipeline_20261103/initial_cases.jsonl",
+      "sha256": "c95c92be8fda51f22261f7f5eb6fb8cc132a146fa10fb7eb01c76c17cff8f652",
+      "byte_equal": true
+    },
+    {
+      "source": "outputs/operational_pipeline_revalidation_20261103_v1/catalogue/followups.jsonl",
+      "target": "tests/operational/pipeline_20261103/followups.jsonl",
+      "sha256": "0a001659396628296d51ffd278c041ef38b7b0da8321cccfef31fbb9835222ac",
+      "byte_equal": true
+    },
+    {
+      "source": "outputs/operational_pipeline_revalidation_20261103_v1/catalogue/supplement_cases.jsonl",
+      "target": "tests/operational/pipeline_20261103/supplement_cases.jsonl",
+      "sha256": "6a23cb1715aa42fb6eefd9a1ffba89e6a1dee1551dee87348582ee01e875cc55",
+      "byte_equal": true
+    },
+    {
+      "source": "outputs/operational_pipeline_revalidation_20261103_v1/catalogue/check_contract.json",
+      "target": "tests/operational/pipeline_20261103/check_contract.json",
+      "sha256": "16f33981a84413f7f78c6e279c38dfde3677b6f04081fe36aa8a20e9c503645e",
+      "byte_equal": true
+    },
+    {
+      "source": "outputs/operational_pipeline_revalidation_20261103_v1/catalogue/manifest.json",
+      "target": "tests/operational/pipeline_20261103/manifest.json",
+      "sha256": "1fc614ee9bff5a9b028aeebd5c7bc66c6a9e03bbbf4096f79cf52638b4a03434",
+      "byte_equal": true
+    },
+    {
+      "source": "outputs/operational_pipeline_revalidation_20261103_v1/catalogue/evaluate_structure.py",
+      "target": "tests/operational/pipeline_20261103/evaluate_structure.py",
+      "sha256": "e3ce97b7e178233a8c6764fb05be1133be22062c3ad0b28aee781a2f20799cfb",
+      "byte_equal": true
+    },
+    {
+      "source": "outputs/operational_pipeline_revalidation_20261103_v1/catalogue/test_structure_evaluator.py",
+      "target": "tests/operational/pipeline_20261103/test_structure_evaluator.py",
+      "sha256": "44274148d3f283a979f47c9faa7c1d18de452e5a93d05ecb438e15310005e4ac",
+      "byte_equal": true
+    },
+    {
+      "source": "outputs/operational_pipeline_revalidation_20261103_v1/context_audit/context_regression_cases.json",
+      "target": "tests/operational/pipeline_20261103/dependencies/context_regression_cases.json",
+      "sha256": "92e7c128c9cc2b92217d10c50414f859387929e77f1d9cd2c67f11bbd2f97fed",
+      "byte_equal": true
+    }
+  ],
+  "not_bundled": [
+    "Runtime raw responses and model records",
+    "Original Dataset files and source/DB verification receipt",
+    "Paper benchmark and holdout",
+    "Machine-specific output catalogue builder scripts"
+  ],
+  "api_or_model_calls": 0,
+  "research_or_holdout_used": false
+}

@@ -411,7 +411,13 @@ def prepare_radius_request(state):
         raise RadiusProblem("NEEDS_USER_INPUT", "INVALID_GEOMETRY", "유효한 경도·위도 기준점을 지정해 주세요.") from exc
     targets, exclusions = select_targets(query, spatial, profile)
     layer_id, template_id = profile.get("layer"), profile.get("query_template")
-    layer = (_registry("spatial_layer_registry.yaml").get("layers") or {}).get(layer_id) or {}
+    layers = _registry("spatial_layer_registry.yaml").get("layers") or {}
+    from services.orchestrator.s101_source_selection import select_registered_radius_source
+    selected_source = select_registered_radius_source(layers, box(*conservative_envelope(point, distance)), targets)
+    if selected_source:
+        layer_id, selected_layer = selected_source
+        template_id = selected_layer['radius_query_template']
+    layer = layers.get(layer_id) or {}
     template = (_registry("query_template_registry.yaml").get("templates") or {}).get(template_id) or {}
     if layer.get("execution_status") != "executable":
         raise RadiusProblem("BLOCKED_DATA", "LAYER_NOT_EXECUTABLE", "공간 데이터가 실행 가능한 상태가 아닙니다.")
@@ -539,12 +545,24 @@ def prepare_bounds_request(state):
     return qec, layer, params
 
 
-def _statement(layer, template):
+def _scoped_relation(layer):
     relation = str(layer.get("physical_table") or "").split(".")
     if len(relation) != 2 or not all(relation):
         raise RadiusProblem("BLOCKED_CONFIG", "INVALID_RELATION", "공간 데이터 연결 설정이 올바르지 않습니다.")
+    scoped = sql.Identifier(*relation)
+    contract = layer.get('corpus_contract') or {}
+    if contract.get('kind') == 's101_cell_inventory_v3':
+        dataset_ids = contract.get('source_dataset_ids')
+        if not isinstance(dataset_ids, list) or len(dataset_ids) != 1 or type(dataset_ids[0]) is not int or dataset_ids[0] <= 0:
+            raise RadiusProblem('BLOCKED_CONFIG', 'INVALID_SOURCE_CELL', '원천 셀 연결을 확인해야 합니다.')
+        # Server-owned cell identity only. Every count/page/distance uses this scope.
+        scoped = sql.SQL('(SELECT * FROM {} WHERE dataset_id = {})').format(scoped, sql.Literal(dataset_ids[0]))
+    return scoped
+
+
+def _statement(layer, template):
     names = {name: sql.Identifier(layer[name]) for name in ("id_column", "code_column", "name_column", "geometry_column", "attributes_column")}
-    names["relation"] = sql.Identifier(*relation)
+    names["relation"] = _scoped_relation(layer)
     return sql.SQL(template["sql"]["execute"]).format(**names)
 
 
@@ -591,6 +609,8 @@ def _fetch_result(qec, layer, template, params):
             raise RadiusProblem("BLOCKED_CONFIG", "REGISTRY_CHANGED", "데이터 연결 설정이 변경되었습니다. 다시 조회해 주세요.")
         if adapter.template_registry.get("templates", {}).get(qec.route_plan["radius_template_id"]) != template:
             raise RadiusProblem("BLOCKED_CONFIG", "REGISTRY_CHANGED", "검색 템플릿이 변경되었습니다. 다시 조회해 주세요.")
+        if adapter.layer_registry.get('layers', {}).get(qec.route_plan['radius_layer_id']) != layer:
+            raise RadiusProblem('BLOCKED_CONFIG', 'REGISTRY_CHANGED', '원천 셀 연결이 변경되었습니다. 다시 조회해 주세요.')
         apply_execution_decision(qec, validated)
         info = validated.provenance["schema_binding"]["inspected_relations"].get(layer["physical_table"], {})
         columns = {column["name"] for column in info.get("columns", [])}
@@ -600,18 +620,18 @@ def _fetch_result(qec, layer, template, params):
         with connection.cursor() as cursor:
             cursor.execute("SELECT set_config('statement_timeout', '30000', true)")
             cursor.execute("SELECT set_config('lock_timeout', '1000', true)")
-            code_query = sql.SQL("SELECT DISTINCT {name}, {code} FROM {relation} WHERE {name} = ANY(%s) AND {code} = ANY(%s)").format(
+            code_query = sql.SQL("SELECT DISTINCT {name}, {code} FROM {relation} AS source_features WHERE {name} = ANY(%s)").format(
                 name=sql.Identifier(layer["name_column"]), code=sql.Identifier(layer["code_column"]),
-                relation=sql.Identifier(*layer["physical_table"].split(".")),
+                relation=_scoped_relation(layer),
             )
-            _execute_stage(cursor, qec, "feature_code_verification", code_query, (params["target_features"], params["feature_codes"]))
+            _execute_stage(cursor, qec, "feature_code_verification", code_query, (params["target_features"],))
             expected = {
                 (feature, int(code))
                 for feature, codes in params.get("feature_code_map", {}).items()
                 for code in codes
             }
             observed = {(str(name), int(code)) for name, code in cursor.fetchall()}
-            if observed - expected:
+            if observed - expected or {name for name, _ in observed} != set(params['target_features']):
                 raise RadiusProblem("BLOCKED_CONFIG", "FEATURE_CODE_CONFLICT", "데이터셋의 객체 코드가 실행 정책과 일치하지 않습니다.")
             _execute_stage(cursor, qec, "spatial_select", _statement(layer, template), params)
             total, counts, rows, search_geometry = cursor.fetchone()
@@ -684,19 +704,19 @@ def _fetch_bounds_result(qec, layer, params):
         with connection.cursor() as cursor:
             cursor.execute("SELECT set_config('statement_timeout', '30000', true)")
             cursor.execute("SELECT set_config('lock_timeout', '1000', true)")
-            code_query = sql.SQL("SELECT DISTINCT {name}, {code} FROM {relation} WHERE {name} = ANY(%s) AND {code} = ANY(%s)").format(
+            code_query = sql.SQL("SELECT DISTINCT {name}, {code} FROM {relation} AS source_features WHERE {name} = ANY(%s)").format(
                 name=sql.Identifier(layer["name_column"]),
                 code=sql.Identifier(layer["code_column"]),
-                relation=sql.Identifier(*relation),
+                relation=_scoped_relation(layer),
             )
-            _execute_stage(cursor, qec, "feature_code_verification", code_query, (params["target_features"], params["feature_codes"]))
+            _execute_stage(cursor, qec, "feature_code_verification", code_query, (params["target_features"],))
             expected = {
                 (feature, int(code))
                 for feature, codes in params.get("feature_code_map", {}).items()
                 for code in codes
             }
             observed = {(str(name), int(code)) for name, code in cursor.fetchall()}
-            if observed - expected:
+            if observed - expected or {name for name, _ in observed} != set(params['target_features']):
                 raise RadiusProblem("BLOCKED_CONFIG", "FEATURE_CODE_CONFLICT", "데이터셋의 객체 코드가 실행 정책과 일치하지 않습니다.")
             statement = sql.SQL(
                 """
@@ -749,7 +769,7 @@ def _fetch_bounds_result(qec, layer, params):
                 GROUP BY totals.total, counts.by_type
                 """
             ).format(
-                relation=sql.Identifier(*relation),
+                relation=_scoped_relation(layer),
                 id_column=sql.Identifier(layer["id_column"]),
                 code_column=sql.Identifier(layer["code_column"]),
                 name_column=sql.Identifier(layer["name_column"]),
@@ -835,12 +855,20 @@ def _qualify_source_inventory(result, qec):
     if not _has_verified_source_inventory(qec):
         return result
     note = '이 결과는 검증된 원천 목록에 수록된 객체만을 뜻하며, 실제 해역의 전체 객체나 부재를 보증하지 않습니다.'
+    verified_sources = [{'dataset_id': source.get('dataset_id'),
+                         'source_dataset_ids': source.get('source_dataset_ids'),
+                         'source_asset': source.get('source_asset'),
+                         'source_sha256': source.get('source_sha256'),
+                         'source_locator': (source.get('source_scope') or {}).get('source_locator')}
+                        for source in (qec.provenance.get('coverage_validation') or {}).get('sources', [])]
+    locators = [source['source_locator'] for source in verified_sources if source.get('source_locator')]
+    source_note = (' 원천: ' + '; '.join(locators) + '.') if locators else ''
     text = result.get('summary') or result.get('answer_text') or ''
     if note not in text:
-        text = '검증된 S-101 원천 목록에서 조회했습니다. ' + text + ' ' + note
+        text = '검증된 S-101 원천 목록에서 조회했습니다. ' + text + source_note + ' ' + note
     result.update(summary=text, answer_text=text)
     scope = dict(query_scope='SOURCE_CORPUS', count_scope='SOURCE_CORPUS_MATCHED_ROWS',
-                 geographic_coverage='UNKNOWN', absence_confirmed=False)
+                 geographic_coverage='UNKNOWN', absence_confirmed=False, verified_sources=verified_sources)
     for target in (result.setdefault('structured_result', {}),
                    result.setdefault('spatial_result_summary', {})):
         target.update(scope)

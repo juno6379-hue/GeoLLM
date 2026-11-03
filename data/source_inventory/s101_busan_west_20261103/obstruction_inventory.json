@@ -1,0 +1,1222 @@
+{
+  "schema_version": "s101_cell_inventory_v3",
+  "dataset_id": "S101_cell_101KR005G3A44_Obstruction",
+  "relation": "projection.s101_feature_current",
+  "source_dataset_ids": [
+    286
+  ],
+  "target_features": [
+    "Obstruction"
+  ],
+  "snapshot_version": "sha256:310fe821422cec2787830e669efa145c64c8a36aebf3693e431314c08f5d9125",
+  "rows": [
+    {
+      "feature_instance_id": "920632",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "6",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "5",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e61000009a2496943b1f604002b9c49107854140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "920633",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "7.2",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "5",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000e449d235531f6040f08ae07f2b854140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "920634",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "11",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e610000085b18520871f60401631ec3026854140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "920635",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "7.7",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "5",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000fa69920e451b6040f5d555815a854140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "920636",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "6.2",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e610000095c84ff44a1a6040b9043b59c5804140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "920637",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "4.8",
+        "surroundingDepth": "2",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "5",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e61000003f9c76e73f1b6040fc1de5bbef854140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "920638",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "16.8",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "5",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e61000008ec4701a071b6040efb32506dc804140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "920639",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "10.4",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "5",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e610000063ca2ce7371a6040e36da5d766814140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "920941",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "7.3",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0103000020e61000000100000005000000a4085f4e7f1e6040ae0be47e2c8d414048217f1f841e6040b56feeaf1e8d41407cac2a457c1e604022dedf45048d4140b4194c68771e60408a5759db148d4140a4085f4e7f1e6040ae0be47e2c8d4140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "920945",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "6.2",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0103000020e61000000100000005000000ec055559ca186040089dc6accd874140a425451acb186040db087a5ee087414081994a9ada18604045decdaed6874140e1760d9fd91860405afc016ac5874140ec055559ca186040089dc6accd874140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "921502",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "16",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0103000020e61000000100000005000000dbbc16992518604024b891b245874140fef8a6442d1860408b9823754c8741404b4a8b4432186040f39f7fcc188741405805c5ea2a186040ebf5381d12874140dbbc16992518604024b891b245874140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "921503",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "13.3",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0103000020e6100000010000000500000007ae974b0f1860409588a6a267874140343b41510f1860401b32795e85874140508f6d19301860400f03024290874140508f6d19301860409588a6a26787414007ae974b0f1860409588a6a267874140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "921692",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "11.5",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0103000020e610000001000000050000000000000000206040661cd94b098a4140ebb2f391ef1f60404b3b35971b8a414073ecea9ff11f6040d4449f8f328a414000000000002060408890a971258a41400000000000206040661cd94b098a4140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "921784",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "7.1",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0103000020e610000001000000050000007b4963b4ce196040a28f430e5b8341407b4963b4ce19604076d2b139bd834140c110830ad819604076d2b139bd834140c110830ad8196040a28f430e5b8341407b4963b4ce196040a28f430e5b834140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "921830",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "8.6",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0103000020e61000000100000005000000637891ae7e1b6040dba2714d26844140ad2292d7791b6040273dc21f34844140e19b0189811b604096f2b5c24f844140412ac58e861b604075875e903e844140637891ae7e1b6040dba2714d26844140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "921956",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "23.5",
+        "surroundingDepth": "20",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "5",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000190280630f1f6040ae9b525e2b834140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923631",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "15.8",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000833c71ef90196040ccc28d4aa0884140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923632",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "14.6",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000e8ba95ca00186040630d17b9a7874140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923633",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "10",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000d4981073891b60408e5bcccf0d844140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923634",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "7.4",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000c7968a32c01b6040128e0f690a854140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923635",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "10.7",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e61000004ef04dd3e71f60407cd45fafb0894140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923636",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "17.5",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000f68887e6301960400fd3beb9bf894140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923637",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "4.3",
+        "surroundingDepth": "2",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000378eb34402196040fad6e2aeb98a4140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923638",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "6.9",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e610000046b3b27dc81f60402063ee5a428a4140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923639",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "8.1",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e610000096404aecda1f6040bb9c1210938a4140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923640",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "4.9",
+        "surroundingDepth": "2",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e61000000366193dd21d6040d9d0cdfe408d4140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923641",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "4.9",
+        "surroundingDepth": "2",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000c466dbc4a41d6040eaab504942874140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923642",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "5.3",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e610000012482ea4681c60407259e08673854140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923643",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "17.3",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "5",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e61000000bb43ba4d81e60409a232bbf0c834140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923644",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "4.8",
+        "surroundingDepth": "2",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000521674317c1b604027bc04a73e864140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923645",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "3",
+        "surroundingDepth": "2",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e61000006b37b00b351e6040ea8a636e08854140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923646",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "text": "계측기",
+        "language": "kor",
+        "information": "",
+        "valueOfSounding": "",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0101000020e6100000dd312bcadb1860405f6e4100ba874140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923647",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "6.3",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000de9f41f9f11c6040deb3098be5834140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923648",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "17.8",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e61000004af48d43581a60409e4b27c8be894140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923649",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "text": "계측기",
+        "language": "kor",
+        "information": "",
+        "valueOfSounding": "",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0101000020e6100000017965cd3e1960404f290a4f43864140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923664",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "9.8",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "expositionOfSounding": "2",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000ca428534341c6040c36169e047844140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923665",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "9.8",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "expositionOfSounding": "2",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e61000001ecb715d671c6040744012f6ed834140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923666",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "4.9",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "expositionOfSounding": "2",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e610000019ef7d60fd186040916456ef708a4140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923667",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "-0.1",
+        "surroundingDepth": "0",
+        "waterLevelEffect": "4",
+        "expositionOfSounding": "2",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000815d4d9ef21a6040f0749dfccc894140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923668",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "-0.2",
+        "surroundingDepth": "0",
+        "waterLevelEffect": "4",
+        "expositionOfSounding": "2",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e61000007300b331251b6040cb660e492d894140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923669",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "9.4",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "expositionOfSounding": "2",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000e60709acb71c60401a83f34eaa834140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923670",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "-0.6",
+        "surroundingDepth": "0",
+        "waterLevelEffect": "4",
+        "expositionOfSounding": "2",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e610000073bed87b311b604062f14009d8894140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923671",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "5",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "expositionOfSounding": "2",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e610000012143fc65c1e60408db5bfb33d8c4140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923672",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "9.9",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "expositionOfSounding": "2",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000a6f33c13b51b6040964451fb08844140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923894",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "9.6",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e61000006468869e1e1b6040f751b241cb834140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923895",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "8.3",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e61000005ea340fa011b6040a41af67b62834140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923896",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "16",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry_identity": "\\x0101000020e6100000d099b4a9fa1a6040d75130bec3804140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923972",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "20",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e610000001000000090000000000000000186040e90ab6114f824140c87e7104041860408d2ecac7498241408f84228216186040051c9d4e0d8241408f8422821618604051f4650eee8141405d75d31c0f186040b4c70be9f08141407e8571dc0e186040fe21a23d038241407521567f04186040a3f84212078241400000000000186040f6b75f99128241400000000000186040e90ab6114f824140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923974",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e610000001000000c50000009d499baa3b1b604085ce6bec12854140f047f6ad3b1b6040cd66c4bb1285414079e6e5b03b1b6040a9bef38b128541401dd59fb33b1b6040f1564c5b128541400593d1b73b1b6040ebc726f9118541408e31c1ba3b1b604050792a9611854140d30039bc3b1b6040b62a2e3311854140b8b06ebc3b1b6040d443d90011854140b8b06ebc3b1b604074df7bc910854140ed5003bc3b1b6040157b1e921085414059912cbb3b1b6040b616c15a10854140f971eab93b1b6040ec713a2410854140d0f23cb83b1b60408d0dddec0f854140db1324b63b1b604057282db70f8541401dd59fb33b1b60408d83a6800f854140af867ab03b1b6040579ef64a0f8541409128b4ac3b1b604022b946150f854140a96a82a83b1b604081936de00e854140566c27a53b1b604058e6adba0e8541403500659d3b1b60402e0bdc700e8541404d4233993b1b60402eddc94c0e854140e706f98f3b1b6040c3407c050e8541405039268b3b1b604058d240e20d854140563e15813b1b6040ac74779d0d854140f310d77b3b1b6040d5c5127b0d85414032c456753b1b6040581af8510d854140e5caea673b1b6040884270010d854140736ec9603b1b6040351603da0c8541401d6272593b1b604077a96cb30c854140a6e9584a3b1b6040234fed670c854140b501333a3b1b60408f33f21e0c854140ca3505323b1b604024c5b6fb0b854140d03af4273b1b6040125ac5d10b854140f18fad1d3b1b60402a6e81a90b8541404785fb123b1b604042823d810b8541409d7a49083b1b60408315a75a0b85414029102cfd3a1b6040ee27be350b854140b5a50ef23a1b6040eef9ab110b85414077db85e63a1b6040838b70ee0a8541405361c7da3a1b6040429ce2cc0a8541404a37d3ce3a1b6040956c2bac0a85414077ad73c23a1b604012bc218d0a8541401b8524b33a1b6040a74de6690a854140f4fc69a33a1b6040fb1d2f490a854140e8c479933a1b6040a1ecd22b0a854140f7dc53833a1b6040723a24100a8541402145f8723a1b604001c7f9f6098541404aad9c623a1b6040b9d27cdf0985414009be0e413a1b60407ee8ddb30985414068c647303a1b6040f532e59e098541409217e30d3a1b60407887ca750985414042107bfc391b60408491a8610985414027a9a7ea391b6040255b5d4e09854140f1f109d9391b6040efa3bf3c09854140d78a36c7391b60404facf82b09854140bc2363b5391b6040d833df1c09854140a1bc8fa3391b60408a3a730f09854140a1a58691391b604067c0b40309854140bcde477f391b604001857afa08854140d717096d391b6040c6c8edf2088541402aff5a5e391b6040de0abcee088541409836774f391b60408a0c61eb08854140ec1dc940391b6040cccddce8088541403f051b32391b6040370e06e808854140ad3c3723391b6040370e06e80885414001248914391b6040618db3e908854140c242f7f6381b604072ca92ef08854140152a49e8381b6040f0479bf40885414069119bd9381b6040964451fb08854140adc909c9381b604067c0b40309854140d731aeb8381b604061bbc50d09854140e64988a8381b6040ef75ad180985414010b22c98381b6040a8af4225098541401fca0688381b6040f5a8ae320985414013921678381b604001e19e4209854140075a2668381b604037983c5409854140fb213658381b604096ce876709854140d4997b48381b60401f84807c0985414093c1f638381b6040d1b8269309854140b108b42a381b604084edcca9098541408156050f381b6040d1144bdb098541404fad6301381b60406c0723f60985414001b4f7f3371b60403079a8120a854140996ac1e6371b60408aaa04300a85414031218bd9371b6040789b374e0a854140ae878acc371b6040900b186e0a85414058642ab3371b604012ea33b10a854140f211e797371b60408fc360fe0a8541408ac8b08a371b604077afa4260b854140227f7a7d371b6040891a96500b8541408495af70371b60409b85877a0b854140b10b5064371b60406b2ffda60b854140c3312658371b6040d09849d40b8541409fb7674c371b60405f8143030c854140469d1441371b6040aca8c1340c854140d232f735371b60408e8f16670c854140ffa89729371b6040ff3053a40c854140f67ea31d371b60409a513de30c8541409c645012371b6040ca31fe220d854140f3599e07371b604023916c640d854140f95e8dfd361b604011b0b1a60d854140942353f4361b6040bd0d7beb0d854140f94784eb361b6040ff2a1b310e854140d8dbc1e3361b60406ac768780e85414082cf6adc361b604093a23ac20e854140a53220d6361b6040523de30c0f85414028b517d1361b6040d41bff4f0f85414040f7e5cc361b6040ecb9f1930f85414022991fc9361b60400458e4d70f8541409afa2fc6361b6040b0b5ad1c10854140c06be1c3361b6040c853a0601085414097ec33c2361b6040097140a6108541401d7d27c1361b6040b6ce09eb10854140521dbcc0361b6040f7eba930118541401d7d27c1361b604039094a7611854140b13cfec1361b60400fe6c0bc11854140a51b17c4361b604086bafe1312854140146a3cc7361b604068cf656a12854140fc276ecb361b6040b524f6bf1285414079a576d0361b6040d8fad813138541405542c1d6361b6040d2510e6613854140e1eeacdd361b604037e96cb713854140e70aa5e5361b604008c1f4071485414082e673ee361b6040ae19cf561485414096314ff8361b6040c0b2d2a4148541405b8ccb02371b60403d8cfff11485414005977d0d371b6040136976381585414079019b18371b60402b07697c15854140822b8f24371b60401926aebe1585414055b5ee30371b604048066ffe15854140bdfe243e371b60404e67823c16854140f0a7c64b371b60409589117816854140b7103f5a371b60401e6d1cb11685414049d92269371b60407dd179e816854140a5017278371b6040b3b6291e1785414096e99788371b60402a5d555117854140e7f0ff99371b6040a103818417854140e60709ac371b6040596b28b517854140ccce47be371b604029159ee11785414060a527d1371b6040a6c0b80a18854140da2b3de4371b6040652d4f31188541401f12bef7371b6040d09b8a541885414049a8740b381b60407ccb4175188541403d9e961f381b60406abc7493188541401644ee33381b60409a6e23af18854140ba49b148381b60400be24dc818854140481ba265381b60408e9257e718854140f5335074381b6040db8bc3f418854140bc9cc882381b6040ff0582001985414069b57691381b60408ec0690b19854140fb7d5aa0381b6040f3fba31419854140a79608af381b60402fb8301c19854140395fecbd381b604041f50f2219854140b0d705cd381b6040be7218271985414042a0e9db381b60401171732a19854140307a13e8381b60403bf0202c19854140277e3100391b60401171732a1985414015585b0c391b60405232ef27198541401e824f18391b6040ff3394241985414015b47f54391b6040767e9b0f198541401202a898391b6040174850fc188541407d59daa9391b6040050b71f6188541400301d7ba391b6040ca4ee4ee18854140a4f89dcb391b6040f9d280e6188541402aa09adc391b6040ffd76fdc18854140cb9761ed391b6040b2de03cf188541406b8f28fe391b6040a6a613bf188541402ae5b5123a1b60405fb296a7188541401edbd7263a1b6040597f958d188541402d21c43a3a1b6040940d1071188541407107454e3a1b60407c9d2f5118854140d03d90613a1b6040a6eeca2e18854140651470743a1b60401101e20918854140153b1a873a1b604053944be317854140c461c4993a1b6040d6e830ba17854140a92803ac3a1b60402fbe688f17854140a93f0cbe3a1b60405f14f362178541408f064bd03a1b604065ebcf3417854140a96d1ee23a1b60404243ff0417854140df24bcf33a1b6040f41b81d3168541402f2c24053b1b604012352ca116854140d023eb153b1b6040720f536c16854140a6bb46263b1b604012abf53416854140cd4301363b1b6040f50714fb1585414044bc1a453b1b60401926aebe158541400b2593533b1b60405486167e15854140591eff603b1b6040a8284d391585414088b9a46a3b1b6040dd83c60215854140edf4de733b1b604013df3fcc14854140a320787c3b1b60408afb3493148541408eeca5843b1b604001182a5a14854140af58688c3b1b6040e4744820148541403b0554933b1b60409d52b9e413854140e2010a9a3b1b6040c07053a813854140d9ee1ea03b1b6040bb0f406a1385414020cc92a53b1b6040b5ae2c2c138541409d499baa3b1b604085ce6bec12854140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923975",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "2",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e610000001000000ac0000007d87eccd391b6040bfdf1e3af38541407d87eccd391b604024ed461ff3854140ce774bcd391b60405415bfcef28541406e5809cc391b6040843d377ef28541405f2926ca391b60404925862ef2854140e5b919c9391b60409cf5ce0df285414051fa42c8391b60405b0641ecf1854140d78a36c7391b6040aed689cbf1854140184cb2c4391b6040c0b74489f1854140aafd8cc1391b60406758d647f1854140a7ef90bd391b6040a2b83e07f1854140ce6042bb391b60408b485ee7f0854140f4d1f3b8391b6040c6d6d8caf08541407754ebb3391b60403df3cd91f0854140d46531b1391b60400e411f76f08541404bc741ae391b6040de8e705af08541406e2af7a7391b604014eae923f0854140e37d0ba1391b6040df043aeeef854140aacf7a9d391b6040d9d138d4ef854140dd611399391b6040ebe005b6ef8541402a447694391b6040266f8099ef854140adc66d8f391b604062fdfa7cef8541403049658a391b6040324b4c61ef8541406ceee87f391b604068a6c52aef854140f783cb74391b604032c115f5ee8541402aff5a5e391b60404474be8eee854140bfa7284d391b604086d91544ee854140dae0e93a391b604045bc75feed8541405747e92d391b604009d2d6d2ed85414033cd2a22391b6040332372b0ed85414045f30016391b6040b0726891ed8541408cb96b09391b6040ec00e374ed854140efcfa0fc381b6040510e0b5aed8541406c36a0ef381b6040755ab741ed85414004ed69e2381b60402d663a2aed854140e66091ba381b604016c847e6ec85414063c790ad381b60403914f4cdec8541407bc44373381b6040fecd305aec854140512e8d5f381b6040281fcc37ec85414072834655381b6040b1a6b228ec85414093d8ff4a381b604063ad461bec85414042d19739381b60400477fb07ec854140f2c92f28381b6040f83e0bf8eb854140bd129216381b6040ab459feaeb8541406c0b2a05381b6040b14a8ee0eb85414037548cf3371b60400a4ed8d9eb8541401cedb8e1371b60402290a6d5eb854140e6351bd0371b60408dd0cfd4eb854140ccce47be371b6040b74f7dd6eb854140ccb73eac371b60400a4ed8d9eb854140b1506b9a371b6040b14a8ee0eb854140dec60b8e371b6040c3876de6eb85414037b34c75371b6040f83e0bf8eb85414049d92269371b604087f9f202ec85414040af2e5d371b6040ab73b10eec85414049ab1045371b604046668929ec85414013dd6921371b6040abcfd556ec8541402eff21fd361b604063377d87ec8541402ee818eb361b6040696a7ea1ec854140148145d9361b6040991c2dbdec854140dec9a7c7361b6040f24d89daec8541408ec23fb6361b60400abe69faec854140081b43a5361b6040e06cce1ced85414067237c94361b6040755ab741ed854140763b5684361b6040f205d26aed8541406a036674361b6040c2af4797ed854140261de560361b60409e91add3ed854140db317557361b6040b6018ef3ed8541405ba6704e361b6040ce716e13ee854140db1a6c45361b60400f61fc34ee85414026efd23c361b6040e50f6157ee85414070c33934361b6040e53d737bee8541406aa7412c361b60407a2b5ca0ee8541404a3b7f24361b6040a4d81bc6ee8541400e7ff21c361b6040f70489edee85414067823c16361b604020b24813ef8541408be5f10f361b6040df1edf39ef85414094f8dc09361b6040324b4c61ef854140676b3304361b60401a379089ef854140053ef5fe351b60400223d4b1ef854140f0f219f5351b60409139e004f08541402385b2f0351b60403864a82ff08541400219f0e8351b6040af38e686f0854140ff0af4e4351b604026df11baf0854140081edfde351b6040142c6920f18541402f8f90dc351b60401f926b54f1854140f6e0ffd8351b6040375e70bcf18541407c71f3d7351b604043c472f0f1854140e7b11cd7351b6040e3e94b25f285414038a27bd6351b6040840f255af285414053f245d6351b60402535fe8ef285414038a27bd6351b6040014576eff2854140b21188d7351b60404895174ff38541408ba0d6d9351b60408fe5b8aef3854140b51f84db351b6040b38d89def3854140a9fe9cdd351b60404276830df4854140d68b46e3351b60405f47776bf48541401d69bae8351b60403524eeb1f4854140deb53aef351b60404dc2e0f5f485414050125cf6351b60403be12538f58541403bde89fe351b6040ff80bd78f5854140d5b95807361b60409aa1a7b7f585414020a5c810361b60400b43e4f4f58541401aa0d91a361b604052657330f6854140c4aa8b25361b604005c82b6bf68541401dc5de30361b60408eab36a4f6854140413f9d3c361b604082cf6adcf6854140059a1947361b6040a5773b0cf785414094540152361b60409fa05e3af785414008bf1e5d361b6040040aab67f78541404689a768361b6040ab347392f78541406a036674361b6040bd9f64bcf785414058dd8f80361b604010ccd1e3f78541401117258d361b60403a799109f885414094b0259a361b60403aa7a32df8854140e1a991a7361b60407b96314ff8854140deb29eb5361b6040fe463b6ef8854140645a9bc6361b6040ab76f28ef8854140cfb1cdd7361b60406fe877abf88541401fb935e9361b6040b6dcf4c2f88541405570d3fa361b60403f92edd7f88541405587dc0c371b6040e089b4e8f8854140559ee51e371b6040c242f7f6f885414055b5ee30371b60407b7c8c03f98541401f2c6343371b60400a37740ef9854140cf691668371b6040d4ade820f98541404f0c2483371b6040f827a72cf9854140cfae319e371b60405d63e135f9854140340175b9371b60404521133af985414081fae0c6371b60404521133af9854140b4a382d4371b60401ba26538f9854140e64c24e2371b6040c8a30a35f985414019f6c5ef371b60404b260230f985414016ffd2fd371b60400f6a7528f98541402e58aa0b381b60403fee1120f985414046b18119381b6040b0332a15f98541405d0a5927381b6040f8f99408f9854140ddac6642381b60409ec838ebf8854140789f3e5d381b6040c819d4c8f8854140e0e8746a381b6040fea25fb6f88541404832ab77381b60400aad3da2f88541403007e68d381b604075bf547df88541404e7cb5a3381b604063546353f8854140f88667ae381b604045df933df88541404b9ccbc3381b6040e0754710f88541407e5c76e3381b60409f58a7caf78541409edf41fd381b60406a73f794f7854140a4124317391b60405e0df560f785414027ac4324391b60402e5b4645f7854140e0e5d830391b60406ae9c028f7854140b36f383d391b604010b8640bf7854140a1496249391b60406488adeaf6854140c5c32055391b6040f91972c7f6854140392e3e60391b60403aaddba0f6854140c8e8256b391b60402942ea76f68541408c43a275391b60405898744af6854140a18e7d7f391b6040f32e281df6854140eb79ed88391b604064462eeef58541408655bc91391b6040419e5dbef585414057d11f9a391b6040f376df8cf5854140773de2a1391b6040e810dd58f5854140e89903a9391b604047eb0324f58541408f96b9af391b6040120654eef48541408683ceb5391b60401ee21fb6f4854140bf315fb9391b604089f43691f4854140807edfbf391b60405f196547f4854140091dcfc2391b6040366ca521f4854140c85b53c5391b60400cbfe5fbf3854140a1eaa1c7391b60404e524fd5f3854140da9832cb391b6040d1782288f38541401e68aacc391b6040120c8c61f38541407d87eccd391b6040bfdf1e3af3854140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923976",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "2",
+        "waterLevelEffect": "",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e610000001000000a60000005ae55311381b6040e39a4c26b886414037829e17381b60404f7f51ddb7864140da70581a381b6040ba9168b8b786414057ee601f381b604090b6966eb78641404bcd7921381b6040fcc8ad49b7864140847b0a25381b6040a86e2efeb6864140c84a8226381b60407fc16ed8b6864140286ac427381b6040c054d8b1b6864140a2d9d028381b604002e8418bb6864140cb587e2a381b6040850e153eb686414096b8e92a381b6040c7a17e17b68641407b681f2b381b60404ac851cab586414096b8e92a381b60408b5bbba3b5864140e6a8482a381b6040cdee247db58641406c393c29381b60400e828e56b5864140286ac427381b60405015f82fb5864140feea1626381b604050e7e50bb58641400a0cfe23381b604050b9d3e7b48641408d8ef51e381b60407adc5ca1b486414004f0051c381b6040a42df87eb486414043a38515381b6040f7cf2e3ab48641409998d30a381b60409e42aed4b386414051bb5f05381b6040511b30a3b3864140252eb6ff371b604098b38872b386414013f1d6f9371b6040750bb842b386414037548cf3371b60405163e712b386414075070ced371b6040c27aede3b286414078fefede371b6040f8a75489b28641403d4272d7371b604028fede5cb28641401cd6afcf371b6040ec134031b28641404c5a4cc7371b604046e97706b2864140dbfd2ac0371b60406f3a13e4b18641409f419eb8371b60402e4b85c2b1864140648511b1371b6040811bcea1b186414043194fa9371b6040fe6ac482b186414081b5c590371b60409fd85427b18641406132fa76371b60405283c4d1b0864140d277126c371b60407cd45fafb0864140cf520d56371b60402375f16db08641407638ba4a371b6040a0c4e74eb0864140376e313f371b6040b2d3b430b086414013f47233371b604059a25813b0864140f079b427371b604029f0a9f7af864140e74fc01b371b60408efdd1dcaf864140f975960f371b604088cad0c2af86414025ec3603371b60401757a6a9af8641406aa4a5f2361b604094a69c8aaf864140c9acdee1361b60403b75406daf8641404305e2d0361b60400cc39151af864140bd5de5bf361b60409a4f6738af8641405206b3ae361b6040535bea20af86414002ff4a9d361b6040caa5f10baf864140cc47ad8b361b6040002f7df9ae864140b2e0d979361b60405f37b6e8ae86414097790668361b6040123e4adbae864140b2b2c755361b6040eec38bcfae86414070da4246361b6040b207ffc7ae86414014b2f336361b6040a1ca1fc2ae864140d2d96e27361b60404dccc4beae86414076b11f18361b6040244d17bdae86414035d99a08361b6040244d17bdae864140f30016f9351b60404dccc4beae86414097d8c6e9351b60400c0b49c1ae864140f9d7f2ca351b6040dc86acc9ae864140b8ff6dbb351b6040eec38bcfae864140df5916a7351b604053ffc5d8ae86414005b4be92351b6040777984e4ae86414011be9c7e351b60405932c7f2ae8641400278b06a351b6040fa298e03af864140f431c456351b6040c4a00216af864140e5ebd742351b6040b896242aaf86414091bf6a1b351b60405fc1ec54af8641404dabd7e3341b6040b8205b96af864140926346d3341b6040eed7f8a7af8641401bd423b2341b604082c5e1ccaf864140443cc8a1341b6040e2fb2ce0af8641405354a291341b60406ab125f5af864140471cb281341b60404765790db08641402194f771341b6040e1575128b0864140dfbb7262341b604064085b47b08641404df38e53341b6040cf76966ab0864140775b3343341b6040a0200c97b086414050d37833341b60402e0906c6b0864140bf0a9524341b604011f05af8b0864140dc515216341b6040b115342db18641408f58e608341b6040107a9164b1864140f16e1bfc331b60402e1d739eb18641400395f1ef331b60409fbeafdbb1864140aa7a9ee4331b60403adf991ab28641401bc0b6d9331b6040933e085cb286414021c5a5cf331b6040abdcfa9fb2864140ad5a88c4331b604039f306f3b28641407dbfe2ba331b6040f288c047b3864140ad437fb2331b60403fde509db38641403ce75dab331b6040b6b28ef4b38641402aaa7ea5331b6040c246a34cb486414092dcaba0331b6040f75965a6b48641405a2e1b9d331b6040c12cfe00b5864140809fcc9a331b6040b57e445db58641403cd05499331b6040a9d08ab9b586414057201f99331b6040c7a17e17b68641400630c099331b6040d83a8265b68641404bff379b331b60405514afb2b6864140248e869d331b6040a86e2efeb6864140ad2c76a0331b60409088844ab7864140b03a72a4331b60404f232d95b786414063580fa9331b604078fefedeb7864140c5854dae331b6040a2d9d028b8864140bc7262b4331b604036f5cb71b8864140481f4ebb331b60403651f0b9b886414083dbdac2331b6040a1ed3d01b986414080e4e7d0331b60409b728577b9864140c2bc6ce0331b6040ad399be9b986414062b433f1331b6040adc3d155ba8641402d2ba803341b60409b1029bcba8641402121ca17341b60400be0771dbb8641403f96992d341b6040d6b21078bb864140868a1645341b6040f988f3cbbb864140f7fd405e341b604076622019bc8641405c508479341b60404c3f975fbc864140b581e096341b6040e75f819ebc86414074d76dab341b60407c4d6ac3bc864140fd8c66c0341b60406a3e9de1bc8641406bf294d5341b604046f2f0f9bc864140be07f9ea341b60403ae8120ebd864140121d5d00351b60404620031ebd8641402f922c16351b60406a9ac129bd86414032b7312c351b60406495d233bd86414038013c58351b6040b18e3e41bd8641403b26416e351b60402e0c4746bd8641406bd8ef89351b6040ab894f4bbd8641409a8a9ea5351b6040d508fd4cbd864140b2e375b3351b60404049264cbd864140e19524cf351b6040588bf447bd8641402c989dea351b6040f34fba3ebd86414044f174f8351b6040e112db38bd86414029b8b30a361b6040e717ca2ebd86414029cfbc1c361b6040c39d0b23bd8641404436902e361b6040e1e4c814bd8641405e9d6340361b6040d5acd804bd86414094540152361b60409ff53af3bc864140c90b9f63361b604040bfefdfbc864140ffc23c75361b6040b709f7cabc8641404fcaa486361b6040999427b5bc864140a0d10c98361b604052a0aa9dbc8641400b293fa9361b604076ec5685bc864140289e0ebf361b60405e7c7665bc8641406163a8d4361b6040b24cbf44bc864140b4780cea361b6040db9d5a22bc86414022de3aff361b6040db6f48febb864140ab933314371b60401d03b2d7bb8641406ae9c028371b6040a05797aebb864140438f183d371b6040656df882bb8641406d25cf50371b604041c52753bb864140cc5b1a64371b60405fded220bb8641406132fa76371b6040007a75e9ba8641401059a489371b6040b857e6adba8641402bc0779b371b6040b2f6d26fba8641409617aaac371b6040ee563b2fba864140525f3bbd371b60406b781fecb986414078e7f5cc371b60402a5b7fa6b9864140ef5f0fdc371b60402aff5a5eb9864140d21852ea371b604001248914b9864140e97129f8371b6040844a5cc7b8864140875bf404381b60404832ab77b88641405ae55311381b6040e39a4c26b8864140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923977",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e6100000010000000d000000a4857071f918604042c06be1c38a4140c93d5dddf1186040065acbaec58a4140ae8a2606f7186040325706d5068b4140a4e7717305196040644d767d308b4140e3022be20f196040c709b88c408b41401a468b7d1319604010012c97328b41400858ab760d196040545b45da218b4140e871ce3e05196040342db1321a8b4140e871ce3e051960407e4402fc098b414042542b5d0b196040fde4deb2f98a4140a8dd5449091960405c40c3f6ee8a4140d2037a3c0819604038054367e38a4140a4857071f918604042c06be1c38a4140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923978",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e6100000010000000b000000ce273cb2c31a60408e48caccbb81414047ee44a4c11a6040d6d52eb7c58141408fbd8344bf1a604032c115f5ee8141404a93f716bb1a6040d7b49c95fe81414033d6a315c41a60400809ac77138241406596f37bd11a604089efc4ac1782414087f7c19edb1a604089efc4ac17824140c9192f82eb1a60407b4e7adff8814140ea29cd41eb1a60405aeac5f594814140bb213251e91a60409b406c448b814140ce273cb2c31a60408e48caccbb814140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923979",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "2",
+        "waterLevelEffect": "",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e610000001000000ad00000067ecf07c2b1b6040ab73b10eec864140e777f5852b1b6040db9b29beeb8641403d844c8d2b1b6040e144f46beb8641406a11f6922b1b6040bd6e1118eb86414043a044952b1b6040174449edea86414052cf27972b1b6040701981c2ea8641407c4ed5982b1b6040352fe296ea864140f6bde1992b1b6040f944436bea864140a5cd829a2b1b6040175eee38ea8641408a7db89a2b1b604035779906ea864140db6d179a2b1b6040e84f1bd5e986414061fe0a992b1b60409a289da3e98641401c2f93972b1b6040e2c0f572e986414028507a952b1b604095997741e98641404fc12b932b1b6040dc31d010e9864140abd271902b1b604024ca28e0e8864140b4e55c8a2b1b604048bab07fe8864140cc272b862b1b60406bd84a43e8864140190a8e812b1b60408ff6e406e8864140b7dc4f7c2b1b6040dd932ccce7864140a59f70762b1b6040bff04a92e786414052a115732b1b6040fb7ec575e786414019f3846f2b1b6040360d4059e786414016e5886b2b1b6040dddbe33be78641402e2757672b1b6040196a5e1fe78641407c09ba622b1b604054f8d802e7864140c9eb1c5e2b1b6040b90501e8e6864140311e4a592b1b60408a5352cce6864140b4a041542b1b6040842051b2e6864140f045c5492b1b60400d7a257fe6864140c3b81b442b1b60409c06fb65e68641400b7f86372b1b6040fbe02131e68641405e66d8282b1b6040c6fb71fbe58641401d8e53192b1b604079d4f3c9e5864140115663092b1b60407fabd09be586414040daff002b1b604061360186e5864140a0e238f02a1b60404fcb0f5ce586414046c8e5e42a1b6040de57e542e5864140edad92d92a1b60402b233f2ce5864140c933d4cd2a1b6040a36d4617e5864140c009e0c12a1b60404337fb03e5864140d201a4912a1b60406d5a84bde4864140cad7af852a1b6040a3e30fabe4864140a65df1792a1b604044adc497e486414026d2ec702a1b60403875d487e4864140eae74d452a1b60402ce1bf2fe4864140ead044332a1b6040a930b610e486414085950a2a2a1b60405c374a03e48641403baa9a202a1b604038bd8bf7e38641409dc0cf132a1b60401443cdebe3864140ffd604072a1b6040af0793e2e38641407c3d04fa291b60409dcab3dce3864140f9a303ed291b60404acc58d9e38641405cba38e0291b6040204dabd7e3864140d92038d3291b60408b8dd4d6e3864140568737c6291b6040204dabd7e38641407192e68f291b6040c74961dee3864140b8414871291b604044c769e3e386414000f1a952291b6040a902a4ece386414089789043291b604050ff59f3e386414012007734291b6040b53a94fce38641409b875d25291b604044f57b07e4864140240f4416291b6040fc2e1114e486414092466007291b604008670124e4864140cadde7f8281b60403e1e9f35e486414003756fea281b60403214c149e4864140066c62dc281b6040bbc9b95ee4864140ee128bce281b604002be3676e4864140d6b9b3c0281b60407331618fe486414089c047b3281b60400e2439aae4864140217711a6281b6040d295bec6e4864140b92ddb98281b6040c086f1e4e48641401b44108c281b6040d8f6d104e58641407d5a457f281b60401ae65f26e586414065016e71281b6040d852f64ce586414018080264281b604055fe1076e5864140b0becb56281b6040676902a0e5864140f784364a281b6040371378cce586414009ab0c3e281b60409c7cc4f9e586414000811832281b6040c0249529e6864140a766c526281b6040788c3c5ae686414033fca71b281b60405a73918ce686414089f1f510281b6040fb986ac1e6864140aa46af06281b6040317e1af7e6864140e0cf3af4271b60401ecb715de786414045f46beb271b604095719d90e78641408fc8d2e2271b6040369776c5e786414089acdada271b60406c7c26fbe786414033a083d3271b6040cbe08332e8864140725303cd271b6040bf04b86ae886414045c659c7271b6040716770a5e886414092a8bcc2271b60404d49d6e1e88641403faa61bf271b6040e869c020e98641404bcb48bd271b60402f8c4f5ce9864140b60b72bc271b6040e2ee0797e98641409bbba7bc271b60409451c0d1e9864140307b7ebd271b604047b4780cea8641403faa61bf271b604064575a46ea8641401839b0c1271b604082fa3b80ea8641400f26c5c7271b6040298128f3ea8641408082e6ce271b60403a483e65eb8641400921d6d1271b60400af2b391eb864140e6bd20d8271b60401686c8e9eb8641401e6cb1db271b604052706715ec8641403fd873e3271b60409fc5f76aec8641400c46dbe7271b604045f0bf95ec864140a413aeec271b6040575bb1bfec8641402191b6f1271b6040d406cce8ec864140696e2af7271b6040bcf20f11ed8641401e9ac3ff271b604045d61a4aed8641409e25c808281b60400f7ba180ed864140b370a312281b60401be1a3b4ed864140921bea1c281b6040fdc7f8e6ed86414021d6d127281b6040b62fa017ee8641407af02433281b604045189a46ee8641409e6ae33e281b6040aa81e673ee8641408c440d4b281b6040e56b859fee864140457ea257281b60408c964dcaee864140e2676d64281b6040094268f3ee8641401b2d077a281b604062a1d634ef864140aae7ee84281b6040e551e053ef8641401e520c90281b6040d3421372ef864140776c5f9b281b604097b4988eef8641409be61da7281b604032a770a9ef864140bf60dcb2281b6040a31a9bc2ef864140ad3a06bf281b6040564f41d9ef86414065749bcb281b60404a4563edef864140e80d9cd8281b60407ffc00ffef864140b38410eb281b6040de324c12f086414018c04af4281b6040852f0219f086414062abbafd281b6040976ce11ef0864140f7819a10291b604067e84427f08641409dc36b4d291b6040855d143df0864140c13d2a59291b6040d85b6f40f08641403ed23b70291b604055d97745f08641407d9cc47b291b60407f582547f0864140a0168387291b60401418fc47f0864140035bca9e291b60401418fc47f0864140df0e1eb7291b604055d97745f08641401ae2b3d0291b6040449c983ff086414056b549ea291b6040de605e36f0864140acd8a9032a1b6040bbe69f2af086414002fc091d2a1b6040afaeaf1af0864140175eee382a1b604026f9b605f0864140593673482a1b60406dbf21f9ef864140b55ec2572a1b604020c6b5ebef8641402cd7db662a1b60403e0d73ddef864140a34ff5752a1b604032d582cdef8641401ac80e852a1b6040fc1de5bbef864140c6e0bc932a1b60409de799a8ef86414073f96aa22a1b60407f72ca92ef8641403b62e3b02a1b6040a3be767aef8641401d1b26bf2a1b6040740cc85eef8641400bf54fcb2a1b60406ed9c644ef864140141f44d72a1b6040d3e6ee29ef86414052e9cce22a1b6040a334400eef864140ac0320ee2a1b6040b5430df0ee864140051e73f92a1b6040329303d1ee864140ae2825042b1b604086634cb0ee8641405833d70e2b1b6040b0b4e78dee86414037de1d192b1b60404546ac6aee8641404c29f9222b1b60401b99ec44ee8641407cc49e2c2b1b6040c86c7f1dee864140401f1b372b1b6040398485eeed8641403a1a2c412b1b604015dcb4beed86414085059c4a2b1b60405d740d8eed8641401fe16a532b1b6040e6cde15aed864140f05cce5b2b1b6040da67df26ed86414010c990632b1b6040394206f2ec8641408225b26a2b1b6040dadda8baec864140282268712b1b60407b794b83ec8641401f0f7d772b1b60405dd66949ec86414067ecf07c2b1b6040ab73b10eec864140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923980",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "0",
+        "waterLevelEffect": "",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e6100000010000009a0000008498f0f0431b6040f908466f028841401045dcf7431b6040c323963902884140d1915cfe431b6040f97e0f0302884140c87e7104441b60402fda88cc01884140105ce509441b6040d0752b95018841408dd9ed0e441b6040dc51f75c018841403ff78a13441b6040536eec230188414028b5bc17441b604035cb0aea0088414060634d1b441b6040172829b000884140ceb1721e441b604065c570750088414072a02c21441b60401ea3e1390088414075ae2825441b6040e25c1ec6ff874140d4cd6a26441b6040c5b93c8cff874140698d4127441b6040a7165b52ff87414033edac27441b604089737918ff8741404e3d7727441b60406cd097defe8741409f2dd626441b60404e2db6a4fe8741403f0e9425441b6040308ad46afe87414030dfb023441b604013e7f230fe87414072a02c21441b6040f54311f7fd874140ceb1721e441b6040135dbcc4fd8741404513831b441b6040c6353e93fd8741400d65f217441b6040780ec061fd8741402299c40f441b604031be1e02fd8741408acbf10a441b60400e164ed2fc8741400d4ee905441b604014ed2aa4fc874140c5707500441b60401ac40776fc874140b43396fa431b6040b55abb48fc874140d7964bf4431b60404ff16e1bfc874140c5596cee431b6040fcc401f4fb874140e9bc21e8431b60403e586bcdfb87414042c06be1431b604014ababa7fb8741409cc3b5da431b6040147d9983fb8741402b6794d3431b6040144f875ffb874140d45a3dcc431b6040a9e04b3cfb874140999eb0c4431b60403e721019fb8741403d7661b5431b604026d41dd5fa874140f88fe0a1431b604003fe3a81fa8741400ab6b695431b6040b6d6bc4ffa87414049522d7d431b60406e861bf0f9874140ab686270431b6040091dcfc2f9874140431f2c63431b6040ce323097f987414010768a55431b6040bcc73e6df9874140136d7d47431b6040699bd145f98741406754cf38431b6040d4ade820f9874140efdbb529431b6040fefe83fef88741407555a016431b604069119bd9f8874140316f1f03431b6040bce1e3b8f887414007d968ef421b604022ef0b9ef887414013e346db421b6040dafa8e86f88741403a3defc6421b604010841a74f8874140619797b2421b6040044c2a64f8874140a2410a9e421b60404b129557f8874140ff3b4789421b6040bc57ad4cf887414076864e74421b6040ecdb4944f8874140edd0555f421b604045df933df887414002ee1e45421b604034a2b437f8874140170be82a421b60409fe2dd36f887414011d8e610421b60405d216239f88741400ba5e5f6411b604099ddee40f8874140cfd14fdd411b60402898d64bf8874140af4e84c3411b60409f10f05af8874140582b24aa411b6040fe463b6ef88741400208c490411b6040b07be184f8874140ace46377411b60404b6eb99ff88741403b71395e411b6040395fecbdf8874140c1ea234b411b6040aad216d7f887414047640e38411b604045c5eef1f8874140b28d2e25411b604075779d0df9874140e816ba12411b6040f827a72cf987414002507b00411b60400f98874cf9874140033972ee401b60407a06c36ff9874140cd81d4dc401b6040a4b38295f98741407d7a6ccb401b60408c9fc6bdf9874140dc82a5ba401b60405c493ceaf9874140203b14aa401b6040eb313619fa8741409a931799401b6040f797384dfa874140fa9b5088401b604098bd1182fa87414009b42a78401b6040626298b8fa874140e22b7068401b60405686ccf0fa87414050638c59401b60409da85b2cfb874140535a7f4b401b6040a3096f6afb874140b570b43e401b60409128b4acfb87414092f6f532401b604067052bf3fb874140b34baf28401b6040ba5faa3efc8741401870e01f401b60408b37328ffc8741408cc3f418401b604043cdebe3fc874140d9a55714401b6040fb62a538fd8741401b67d311401b6040b4f85e8dfd874140a1f7c610401b60406c8e18e2fd8741406b573211401b60402524d236fe87414095d6df12401b60407279628cfe87414053156415401b60402a0f1ce1fe874140c1638918401b6040e3a4d535ff874140fa111a1c401b60409b3a8f8aff8741401b7edc23401b604047228f3b00884140e8eb4328401b6040a6b4fe960088414080b9162d401b6040718797f100884140ad46c032401b6040a69a594b018841406e934039401b604047ee44a4018841408fff0241401b60402903acfa01884140f43a3d4a401b6040e198654f028841409e45ef54401b6040dbef9aa102884140567f8461401b6040814875f00288414003983270401b60406a62cb3c038841405cb2857b401b60404c49206f038841404a8caf87401b6040da311a9e0388414003c64494401b6040161cb9c9038841406b0f7ba1401b6040fe07fdf103884140b808e7ae401b6040bc74931804884140b511f4bc401b6040bca2a53c0488414097ca36cb401b604093510a5f048841405f33afd9401b60403f81c17f048841400b4c5de8401b604057f1a19f048841409d1441f7401b6040daa1abbe048841401aa9520e411b60403f0bf8eb04884140629dcf25411b6040bcb612150588414073f1b73d411b604051a4fb39058841408545a055411b6040fdd3b25a0588414062f9f36d411b6040c245387705884140080db386411b60409ef98b8f05884140af20729f411b604092efada30588414020949cb8411b6040c7a64bb50588414076b7fcd1411b604015a0b7c205884140b28a92eb411b60400f9bc8cc0588414061b13cfe411b60408c18d1d105884140f6871c11421b6040df162cd505884140a6aec623421b60400996d9d60588414055d57036421b604074d602d60588414005fc1a49421b6040b6977ed305884140b422c55b421b6040391a76ce0588414064496f6e421b6040921dc0c7058841402ec0e380421b60402de285be05884140dee68d93421b60409e279eb305884140a85d02a6421b6040502e32a605884140cfe5bcb5421b604098f49c990588414010be41c5421b60404bfb308c05884140aebe15e4421b6040c84a276d0588414025372ff3421b60409293895b058841409caf4802431b60409e9d6747058841402e782c11431b604015e86e3205884140c0401020431b6040cef3f11a0588414087a9882e431b6040c8c0f000058841404f12013d431b6040980e42e50488414087d79a52431b6040092648b6048841402bdd5d67431b6040273ff383048841403a234a7b431b6040f259434e048841409959958e431b6040d4b66114048841407e20d4a0431b6040631525d703884140b4d771b2431b60409f758d960388414054cf38c3431b604087d79a520388414045b75ed3431b6040877b760a03884140bd2f78e2431b60403421f7be028841408498f0f0431b6040f908466f02884140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923981",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "0",
+        "waterLevelEffect": "",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e610000002000000a800000007239b502d1b604099d36531b18441406642dd512d1b604005e67c0cb18441405a21f6532d1b6040db0aabc2b084414018607a562d1b604088821953b08441405d2ff2572d1b6040a03ab1e2af8441400d3f93582d1b60408ea1ad94af84414087ae9f592d1b60409bf342f0ae844140a1fe69592d1b6040b207ffc7ae8441405d2ff2572d1b6040b9b0c975ae84414018607a562d1b6040d0c4854dae844140248161542d1b604054196b24ae8441403cc32f502d1b60404eb857e6ad84414098d4754d2d1b6040cb074ec7ad8441406c47cc472d1b604083e5be8bad844140aafa4b412d1b6040d1820651ad84414001f099362d1b6040ef6d9ffaac844140847291312d1b6040310109d4ac8441403c951d2c2d1b6040075449aeac844140feca94202d1b6040dd787764ac84414007de7f1a2d1b6040dd4a6540ac8441402a4135142d1b604072dc291dac844140c2f7fe062d1b6040c67e60d8ab8441401cfb48002d1b6040848fd2b6ab844140aa9e27f92c1b604043a04495ab844140280527ec2c1b604025fd625bab844140da0bbbde2c1b604031d92e23ab844140dd02aed02c1b60406734a8ecaa84414031eaffc12c1b6040f08d7cb9aa844140ef117bb22c1b6040cce5ab89aa8441406f8676a92c1b60405b728170aa8441400a4b3ca02c1b60407fbe2d58aa844140c05fcc962c1b6040cd898741aa84414090c4268d2c1b6040af14b82baa8441404bdea5792c1b6040c7287403aa8441402248ef652c1b60409d7bb4dda98441402e52cd512c1b60409d4da2b9a9844140a59cd43c2c1b60400860b994a98441403737a6272c1b60400932a770a98441408d2cf41c2c1b6040683ae05fa984414055675a072c1b60407a49ad41a9844140e1fc3cfc2b1b60402c504134a98441406c921ff12b1b60407416ac27a9844140f82702e62b1b6040e55bc41ca9844140758e01d92b1b604056a1dc11a98441400d45cbcb2b1b6040f165a208a9844140226294b12b1b6040382c0dfca8844140ba185ea42b1b6040506edbf7a884414005d6bb892b1b604068b0a9f3a88441409c8c857c2b1b604068b0a9f3a884414034434f6f2b1b6040922f57f5a8844140e749e3612b1b6040506edbf7a88441405581ff522b1b6040382c0dfca8844140a86851442b1b6040df28c302a98441404f37f5262b1b60403e5f0e16a984414088ce7c182b1b604062d9cc21a9844140f9fc8bfb2a1b6040928b7b3da9844140348b06df2a1b6040a9fb5b5da98441401d1b26bf2a1b6040fd27c984a9844140cc13bead2a1b6040af5c6f9ba98441402c05ee8a2a1b6040fc83edcca9844140a65df1792a1b60409776c5e7a984414005662a692a1b6040f0a72105aa8441402fcece582a1b604008180225aa8441403ee6a8482a1b604073863d48aa84414032aeb8382a1b604032f3d36eaa844140d68569292a1b6040445ec598aa8441401730dc142a1b604049bfd8d6aa84414002e5000b2a1b6040f6ee8ff7aa8441406e0e21f8291b6040a24c593cab844140ee821cef291b6040a27a6b60ab84414053a74de6291b6040cc272b86ab844140822beadd291b60408a94c1acab8441407c0ff2d5291b6040dec02ed4ab8441405ca32fce291b6040ef2b20feab844140dc172bc5291b6040bad0a634ac8441400b9cc7bc291b6040aef4da6cac844140d0df3ab5291b604037d8e5a5ac84414044334fae291b6040547bc7dfac844140689604a8291b60409c9d561bad84414020b990a2291b6040787fbc57ad844140be8b529d291b6040e920f994ad844140f11deb98291b6040ef810cd3ad8441400860b994291b6040f4e21f11ae8441401173a48e291b60400caf2479ae8441401d948b8c291b6040f49a68a1ae844140a3247f8b291b6040a1f831e6ae8441405f55078a291b604006627e13af8441407aa5d189291b6040ee4dc23baf844140ca953089291b6040d6390664af8441405f55078a291b604059ea0f83af8441405f55078a291b6040ac167daaaf844140be74498b291b6040d0be4ddaaf8441406571ff91291b60405ed5592db084414023b08394291b6040ca439550b084414026be7f98291b6040582c8f7fb08441407abcda9b291b6040ed1978a4b0844140d0c831a3291b6040823573edb0844140f442f0ae291b604082bfa959b18441409731aab1291b604064a6fe8bb18441404a4f47b6291b6040fec6e8cab184414023de95b8291b60400428fc08b2844140af8a81bf291b6040f84b3041b284414020e7a2c6291b604057b08d78b2844140415365ce291b6040225514afb2844140476f5dd6291b6040c27aede3b2844140fc9af6de291b604063a0c618b38441407c26fbe7291b6040da46f24bb3844140acc1a0f1291b6040276e707db384414005dcf3fc291b604086d2cdb4b38441402956b2082a1b604027f8a6e9b38441403280a6142a1b6040335ea91db4844140050a06212a1b60401545fe4fb4844140a3f3d02d2a1b604038edce7fb4844140f0ec3c3b2a1b60409e561badb4844140edf549492a1b6040afc10cd7b48441409a0ef8572a1b604003ee79feb4844140f63647672a1b6040031c8c22b5844140e71e6d772a1b6040af4b4343b5844140f04861832a1b6040a3416557b5844140de228b8f2a1b6040d9f80269b5844140b2acea9b2a1b604050711c78b584414085364aa82a1b60409d6a8885b584414058c0a9b42a1b60402c257090b5844140f6a974c12a1b60402620819ab58441404ccdd4da2a1b6040c71748abb58441405525db0a2b1b60408b89cdc7b5844140ae3f2e162b1b60409dc6accdb584414022aa4b212b1b60401a44b5d2b58441406174d42c2b1b60400202e7d6b584414014a97a432b1b6040a9fe9cddb5844140c6dd205a2b1b6040673d21e0b5844140f381d3712b1b6040a9fe9cddb5844140c60b337e2b1b6040560042dab5844140bd0f51962b1b60405c0531d0b5844140abe97aa22b1b6040b5087bc9b5844140b4136fae2b1b6040794ceec1b5844140ab178dc62b1b6040449550b0b5844140bd6b75de2b1b6040509f2e9cb5844140524255f12b1b6040afa7678bb58441409c2dc5fa2b1b60404a6c2d82b5844140b18fa9162c1b60405c7bfa63b584414060b653292c1b6040a946544db5844140467d923b2c1b604038d32934b5844140f8b138522c1b6040f7e39b12b584414051cc8b5d2c1b6040c12cfe00b58441403aa1c6732c1b60402c3f15dcb4844140571696892c1b6040af93fab2b4844140012148942c1b6040fd5e549cb4844140c57bc49e2c1b6040b66ad784b48441408ad640a92c1b604044f7ac6bb4844140bc7fe2b62c1b60406e484849b48441400a794ec42c1b60406e1a3625b48441408d124fd12c1b6040456d76ffb3844140454ce4dd2c1b60408600e0d8b384414019d643ea2c1b60400955c5afb38441403c5002f62c1b6040632afd84b38441407b1a8b012d1b604092808758b38441400ad5720c2d1b604004988d29b3844140e97fb9162d1b604021b138f7b2844140191b5f202d1b6040164b36c3b2844140f5b7a9262d1b6040ec9d769db2844140eca4be2c2d1b6040c2f0b677b2844140193268322d1b604004842051b2844140f8dcae3c2d1b60405d2b4602b2844140aafa4b412d1b6040753f02dab18441407868b3452d1b6040f893e7b0b18441407b76af492d1b6040e728f686b184414007239b502d1b604099d36531b1844140160000007f315bb22a1b604064a6fe8bb1844140c625d8c92a1b604064a6fe8bb1844140172d40db2a1b6040221395b2b1844140705e9cf82a1b604040b676ecb1844140705e9cf82a1b60405d595826b28441405e21bdf22a1b6040bd8fa339b2844140296a1fe12a1b60401cc6ee4cb2844140172d40db2a1b60404573ae72b284414005f060d52a1b6040631690acb2844140b5e8f8c32a1b604081b971e6b2844140a3ab19be2a1b60409e5c5320b3844140a3ab19be2a1b6040bcff345ab3844140916e3ab82a1b6040e6acf47fb38441406df47bac2a1b604045e33f93b3844140c4bbb77d2a1b604045e33f93b384414085f12e722a1b6040e6acf47fb3844140617770662a1b6040fe929e33b3844140617770662a1b6040228326d3b284414073b44f6c2a1b60404573ae72b2844140d5f896832a1b6040fe220d13b28441402f2af3a02a1b6040c3dc499fb18441407f315bb22a1b604064a6fe8bb1844140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923982",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "2",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e610000001000000a8000000068200193a1b60401e087f750b864140922eec1f3a1b6040d1b2ee1f0b8641401bcddb223a1b60402a8826f50a864140bfbb95253a1b6040ef9d87c90a8641408c29fd293a1b604078c949720a8641409b58e02b3a1b6040a71fd4450a864140df27582d3a1b60406c35351a0a8641403f479a2e3a1b604007cce8ec09864140d306712f3a1b6040372273c0098641403326b3303a1b6040e9cce26a09864140fd851e313a1b60409c7752150986414068c647303a1b6040e4e198c008864140ee563b2f3a1b6040d276a79608864140c4d78d2d3a1b60402b4cdf6b08864140b6a8aa2b3a1b60401ae1ed410886414012baf0283a1b60400876fc1708864140d90b60253a1b60400e4dd9e9078641400c9ef8203a1b60403ea363bd078641408f20f01b3a1b604097789b920786414047437c163a1b6040850daa680786414036069d103a1b60409d216640078641405969520a3a1b6040b535221807864140981cd2033a1b60406209b5f006864140f4160fef391b604026c3f17c0686414083baede7391b604068565b5606864140125ecce0391b6040d3687231068641409be5b2d1391b60403e4d77e80586414095c9bac9391b60403f1f65c405864140bf315fb9391b604027817280058641400906c6b0391b60407a51bb5f058641406e2af7a7391b6040f7a0b1400586414009efbc9e391b604074f0a7210586414051b52792391b6040b68311fb04864140ce1b2785391b6040b655ffd6048641408022bb77391b6040092648b6048641404e79196a391b604087753e97048641403620425c391b6040c203b97a048641405467ff4d391b604093510a5f048641408ff57931391b60401cabde2b0486414048eaf307391b60401c4fbae3038641408fb05efb381b60409399c1ce038641401e3d34e2381b6040abad7da603864140815369d5381b60404c7732930386414060d09dbb381b6040e008f76f0386414075ed66a1381b604087d79a520386414028f4fa93381b6040cf9d054603864140699e6d7f381b6040c36515360386414090f8156b381b6040756ca92803864140d1a28856381b604010316f1f03864140134dfb41381b60406a34b9180386414054f76d2d381b6040817687140386414096a1e018381b60408176871403864140f29b1d04381b6040abf5341603864140344690ef371b604028733d1b0386414075f002db371b6040cf6ff32103864140d2ea3fc6371b6040c96a042c0386414046274bad371b604040e31d3b03864140729deba0371b6040a51e58440386414084c3c194371b60409f19694e03864140b1396288371b60402ed4505903864140c35f387c371b6040524e0f6503864140cc5b1a64371b60408100be8003864140ba07324c371b604004b1c79f03864140f695ac2f371b6040161cb9c903864140f98c9f21371b6040c8505fe003864140e133c813371b6040a504b3f803864140ae8a2606371b60401678dd11048641407ce184f8361b6040452a8c2d0486414014984eeb361b60400a9c114a0486414091fe4dde361b60408d4c1b6904864140f31483d1361b6040ce3ba98a04864140208b23c5361b604039aae4ad048641405822abb6361b604009545ada048641405b199ea8361b6040983c5409058641400e20329b361b604051a4fb39058641407036678e361b6040338b506c058641409dac0782361b6040d3b029a1058641405ee27e76361b60409e55b0d705864140ea77616b361b60402739bb1006864140261de560361b60406e5b4a4c06864140f6813f57361b604074bc5d8a0686414076f63a4e361b6040a39c1eca0686414070da4246361b60403ebd080907864140ff7d213f361b60406d9dc948078641403e31a138361b6040323d61890786414011a4f732361b6040205ca6cb0786414079d6242e361b60400e7beb0d088641409118f329361b604091590751088641403e1a9826361b6040a8f7f994088641409a2bde23361b60405555c3d90886414070ac3022361b60409672631f09864140f63c2421361b60406c4fda6509864140118dee20361b6040ae6c7aab09864140c19c8f21361b60405aca43f009864140056c0723361b6040726836340a864140defa5525361b60408a0629780a86414067994528361b60400ce544bb0a86414085f70b2c361b6040fa038afd0a86414052657330361b6040e822cf3f0b864140cfe27b35361b604042823d810b864140fc6f253b361b60400622d5c10b864140d80c7041361b6040cac16c020c8641409a59f047361b604012e4fb3d0c8641402606dc4e361b6040c446b4780c8641407c123356361b60404d2abfb10c864140822e2b5e361b6040414ef3e90c86414052aa8e66361b60400bf379200d864140ed855d6f361b604041d829560d8641403771cd78361b60404c3e2c8a0d864140326cde82361b6040c3e457bd0d864140f6c65a8d361b6040110cd6ee0d86414085814298361b604034b4a61e0e864140de9b95a3361b60402eddc94c0e8641401d661eaf361b6040ff863f790e864140259012bb361b604010f230a30e864140f91972c7361b6040f8dd74cb0e864140b15307d4361b6040b74a0bf20e86414034ed07e1361b6040b7781d160f86414082e673ee361b60408d2782380f864140993f4bfc361b60403a5739590f8641409648580a371b604028486c770f8641405eb1d018371b6040ecb9f1930f86414019f96129371b6040b12b77b00f864140baf0283a371b60408ddfcac80f86414025485b4b371b60401695c3dd0f864140909f8d5c371b6040e00b38f00f864140e1a6f56d371b6040578451ff0f86414031ae5d7f371b604010bee60b108641409c1c99a2371b60406ff4311f10864140b7836cb4371b60403f70952710864140d2ea3fc6371b6040e66c4b2e108641401fe4abd3371b6040ce2a7d3210864140528d4de1371b60402129d835108641409f86b9ee371b6040e0675c38108641401f29c709381b60400ae7093a108641406c223317381b604075273339108641409fcbd424381b60404ba8853710864140ecc44032381b60408d690135108641406c674e4d381b6040e66c4b2e10864140c2a1b778381b604004b4082010864140fb66518e381b60403338a517108641404e7cb5a3381b6040393d940d10864140a19119b9381b6040ec43280010864140f5a67dce381b6040e00b38f00f8641407e5c76e3381b604081d5ecdc0f86414007126ff8381b6040a52199c40f864140c567fc0c391b6040e0af13a80f8641409e0d5421391b60409fc085860f864140c5950e31391b6040b1cf52680f864140066e9340391b604004a09b470f8641407de6ac4f391b60402ef136250f8641402aff5a5e391b604099034e000f8641400cb89d6c391b604046d7e0d80e86414009c1aa7a391b60405eeb9cb00e8641403c6a4c88391b60402201fe840e864140a4b38295391b6040525788580e864140429d4da2391b60402eafb7280e864140fad6e2ae391b6040764710f80d86414048d04ebc391b6040ed6305bf0d864140cb694fc9391b6040cfc023850d864140b94379d5391b6040f3debd480d864140f70d02e1391b6040823d810b0d86414086c8e9eb391b6040535dc0cb0c864140657330f6391b60408ebd288b0c864140950ed6ff391b60400cdf0c480c864140159ada083a1b60405f8143030c864140e5153e113a1b60401e64a3bd0b864140068200193a1b60401e087f750b864140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923983",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "-1.9",
+        "waterLevelEffect": "4",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e610000001000000930000005d56bcecf21e6040a4a1eb67568541409f1738eaf21e6040fda4356156854140279f1edbf21e60409236fa3d56854140cb76cfcbf21e6040bc87951b56854140a5ee14bcf21e6040a417b5fb5585414099b624acf21e6040b62682dd55854140a8cefe9bf21e6040f2b4fcc055854140ec866d8bf21e6040ec81fba655854140fb9e477bf21e6040a58d7e8f558541400ab7216bf21e60401cd8857a55854140341fc65af21e6040bca13a67558541405d876a4af21e604087ea9c5555854140a23fd939f21e60401072834655854140e6f74729f21e60405738ee395585414046008118f21e604034be2f2e55854140a508ba07f21e60406342cc25558541401f61bdf6f11e604028863f1e5585414099b9c0e5f11e6040ab0837195585414052c543cef11e6040c34a051555854140ef80fcb6f11e6040c34a0515558541408d3cb59ff11e6040164960185585414010a8a388f11e60405105ed1f5585414093139271f11e6040e0bfd42a55854140e1deeb5af11e60405738ee39558541402eaa4544f11e604022af624c558541407c759f2df11e604069a3df635585414094a06417f11e604099558e7f55854140abcb2901f11e6040b0c56e9f55854140ed759cecf01e6040f2b4fcc055854140f97f7ad8f01e604087a2e5e555854140b499f9c4f01e6040dace520d5685414020c319b2f01e604081f91a3856854140709c6f9ff01e60407a223e66568541407085668df01e6040338ae59656854140207efe7bf01e6040d4afbecb568541409ad6016bf01e604033141c0357854140c43ea65af01e6040e576d43d57854140b806b64af01e6040ebd7e77b57854140afdcc13ef01e604038ff65ad5785414070123933f01e60401ae6badf5785414017f8e527f01e6040918ce61258854140883dfe1cf01e604032b2bf4758854140a992b712f01e604068976f7d5885414079f71109f01e60405cbba3b558854140f96b0d00f01e6040e49eaeee588541400ea0dff7ef1e6040c180142b59854140b89388f0ef1e6040c6e1276959854140f64608eaef1e60408b81bfa95985414035fa87e3ef1e6040f0181efb59854140b87c7fdeef1e604055b07c4c5a854140657e24dbef1e6040ba47db9d5a8541408befd5d8ef1e60401fdf39ef5a854140f62fffd7ef1e604019366f415b854140c18f6ad8ef1e60407ecdcd925b854140055fe2d9ef1e6040782403e55b854140c49d66dcef1e6040727b38375c854140fc4bf7dfef1e60406bd26d895c854140af6994e4ef1e60406529a3db5c854140b27790e8ef1e6040410b09185d8541407fe5f7ecef1e6040892d98535d854140fc6200f2ef1e60403b90508e5d85414029f0a9f7ef1e6040593332c85d85414020ddbefdef1e60404d5766005e854140c7d97404f01e6040acbbc3375e8541401de6cb0bf01e604076604a6e5e8541402302c413f01e6040178623a35e854140d92d5d1cf01e604023ec25d75e8541403e699725f01e60409a92510a5f85414053b4722ff01e6040e7b9cf3b5f854140325fb939f01e6040e1e2f2695f854140db696b44f01e6040464c3f975f8541403584be4ff01e604058b730c15f854140734e475bf01e6040d5624bea5f8541407c783b67f01e604093cfe110608541404f029b73f01e604028bdca3560854140edeb6580f01e604028ebdc59608541407085668df01e604069da6a7b60854140bd7ed29af01e6040160a229c6085414034f7eba9f01e6040ecb886be6085414076cf70b9f01e6040daa9b9dc608541409d572bc9f01e60409f1b3ff960854140a88f1bd9f01e6040108f6912618541409a7741e9f01e60405783e62961854140700f9df9f01e6040e038df3e618541402b572e0af11e60403f6f2a5261854140e79ebf1af11e60407526c863618541408896862bf11e6040815eb87361854140e1c7e248f11e60405d120c8c61854140b4514255f11e60402d8e6f94618541405b65016ef11e60401047b2a261854140e728f686f11e60409e019aad61854140589c20a0f11e604045fe4fb461854140c90f4bb9f11e6040043dd4b6618541401609b7c6f11e6040043dd4b66185414096abc4e1f11e6040b03e79b361854140e3a430eff11e60405d401eb0618541407e97080af21e6040ce8536a561854140e6e03e17f21e60402789809e6185414034daaa24f21e6040570d1d96618541409c23e131f21e6040f2d1e28c61854140046d173ff21e60406317fb81618541406cb64d4cf21e6040aadd6575618541403d49ba66f21e60407b2bb75961854140427cbb80f21e6040cefbff3861854140e065868df21e604004858b2661854140999f1b9af21e6040a54e40136185414051d9b0a6f21e60401c9947fe60854140256310b3f21e60406964a1e760854140f8ec6fbff21e6040227024d060854140104647cdf21e60405dfe9eb36085414042efe8daf21e604004cd42966085414090e854e8f21e604016dc0f7860854140f8318bf5f21e6040fe6b2f5860854140961b5602f31e6040bd7ca136608541404e55eb0ef31e6040520e66136085414021df4a1bf31e60402861a6ed5f85414045590927f31e60406af40fc75f85414069d3c732f31e6040ed48f59d5f854140dd3de53df31e6040b15e56725f85414051a80249f31e6040b73533445f854140fbb2b453f31e6040948d62145f854140da5dfb5df31e6040db25bbe35e854140efa8d667f31e6040f93e66b15e85414054e41071f31e6040edd8637d5e8541400910aa79f31e60404db38a485e8541400f2ca281f31e6040820e04125e8541406638f988f31e6040fa2af9d85d8541402785798ff31e604047c8409e5d85414039c25895f31e60406be6da615d854140f700dd97f31e6040e835d1425d854140d18f2b9af31e6040d0c5f0225d854140c56e449cf31e60404d15e7035d854140d49d279ef31e604036a506e45c854140186d9f9ff31e604089754fc35c85414042ec4ca1f31e604071056fa35c854140604a13a5f31e604095f5f6425c854140b3486ea8f31e6040956bc0d65b854140f717e6a9f31e60404211418b5b8541408cd7bcaaf31e6040847698405b854140573728abf31e6040311c19f55a8541408cd7bcaaf31e6040dec199a95a854140f717e6a9f31e60401f27f15e5a85414098f8a3a8f31e6040cccc71135a85414089c9c0a6f31e6040fcf4e9c259854140b00c6080f31e6040eaffc12c598541406fd8b628f31e6040af496d98578541405d56bcecf21e6040a4a1eb6756854140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923984",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e61000000100000008000000fa7145732e1960405173a895f8864140e23900873519604014ed2aa4fc8641401193cbda4119604021cd58349d8641403d9578e55f19604021cd58349d8641403d9578e55f196040f76cc2627986414008bb72073b196040f76cc26279864140fa7145732e1960402838abf4c9864140fa7145732e1960405173a895f8864140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923985",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e61000000100000090000000de7b139eeb1e60408d333cac2684414067310cb3eb1e60407bf65ca6268441400a37cfc7eb1e604081fb4b9c26844140e4dc26dceb1e60403402e08e26844140bd827ef0eb1e6040930a197e26844140ccc86a04ec1e60400a55206926844140f55e2118ec1e60402ea1cc502684414055956c2bec1e6040feee1d3526844140b4cbb73eec1e6040e77e3d152684414049a29751ec1e60407b1002f225844140f8c84164ec1e6040bda36bcb25844140b71ecf78ec1e604099fb9a9b25844140e0b4858cec1e604022556f6825844140758b659fec1e6040ed6fbf322584414075a26eb1ec1e60403a0d07f824844140c5a9d6c2ec1e6040c96bcaba248441409c4132d3ec1e604005cc327a24844140c2c9ece2ec1e6040596e6935248441405492d0f1ec1e6040eed11bee23844140519bddffec1e60409a779ca223844140b9e4130ded1e6040f41ec25323844140721ea919ed1e6040fac78c0123844140cb38fc24ed1e60406bb180ae228441409093782fed1e6040b31bc75922844140f5ceb238ed1e6040d106600322844140e09ae040ed1e6040c5724bab2184414087979647ed1e6040251f605221844140b324404ded1e6040c58cf0f620844140b6323c51ed1e60403d7bd399208441405a21f653ed1e60408aea083b20844140b9403855ed1e6040aeda90da1f844140d4900255ed1e6040a2467c821f8441405a21f653ed1e6040c031152c1f8441408192a751ed1e6040de1caed51e8441402d944c4eed1e6040bb46cb811e8441407b76af49ed1e60409770e82d1e8441406939d043ed1e60409d19b3db1d844140dd8ce43ced1e6040cd412b8b1d8441400d118134ed1e604092297a3b1d844140dd75db2aed1e6040809076ed1c844140690bbe1fed1e6040987620a11c844140f292a410ed1e60408ce20b491c844140364b1300ed1e6040bc0a84f81b84414036340aeeec1e604027ef88af1b844140bcadf4daec1e604039d0436d1b844140e3079dc6ec1e6040c82e07301b84414075a26eb1ec1e6040404bfcf61a844140572d9f9bec1e60409f2523c21a844140a5f8f884ec1e604052fea4901a8441400d141d6eec1e6040c315ab611a844140abcfd556ec1e6040c9ec87331a844140dd4a6540ec1e6040b78196091a8441402b16bf29ec1e60408ed4d6e319844140ae81ad12ec1e6040b72572c11984414031ed9bfbeb1e6040c9343fa319844140eaf81ee4eb1e60402e42678819844140bd546ccceb1e60407c0dc17119844140ab0084b4eb1e6040b2964c5f19844140cf4c309ceb1e60403a1e335019844140f398dc83eb1e604017a47444198441404c851d6beb1e604070a7be3d19844140a5715e52eb1e60401da9633a19844140ff5d9f39eb1e6040b2683a3b1984414022aa4b21eb1e60402fe64240198441406146c208eb1e604094217d49198441406a42a4f0ea1e60404c5b12561984414058eebbd8ea1e6040ed52d96619844140469ad3c0ea1e60407608d27b198441401af620a9ea1e6040e77bfc9419844140d201a491ea1e6040abed81b1198441408b0d277aea1e6040eddc0fd319844140cdb79965ea1e6040054df0f219844140d8c17751ea1e6040dbfb54151a844140af2bc13dea1e6040db2967391a8441406a45402aea1e60402e56d4601a844140d66e6017ea1e604040c1c58a1a8441400bf8eb04ea1e6040a52a12b81a844140f09018f3e91e6040f25190e91a844140a089b0e1e91e60409377691e1b844140e5411fd1e91e60401c5b74571b844140d9092fc1e91e604022bc87951b8441407de1dfb1e91e604010dbccd71b8441409a289da3e91e60402779bf1b1c84414032df6696e91e604069965f611c8441405f55078ae91e6040fdb15aaa1c844140063bb47ee91e6040bc4c03f51c84414026906d74e91e6040382630421d844140a604696be91e6040df7e0a911d844140bb383b63e91e6040d9d53fe31d8441404adc195ce91e6040fcab22371e844140389f3a56e91e60407380608e1e84414035913e52e91e60405b9ab6da1e844140c742194fe91e6040aff435261f844140d363004de91e6040970e8c721f84414059f4f34be91e6040ea680bbe1f8441407444be4be91e6040d282610a2084414023545f4ce91e6040ba9cb756208441406823d74de91e60400df736a2208441405c02f04fe91e6040f5108dee20844140e5a0df52e91e6040486b0c3a21844140389f3a56e91e604030856286218441408c9d9559e91e60401ea4a7c821844140a9fb5b5de91e60407803160a22844140ac095861e91e60403ca3ad4a228441405f27f565e91e60400043458b22844140c154336be91e60409b632fca22844140d3911271e91e6040a1c442082384414094de9277e91e604012667f4523844140d09a1f7fe91e604059880e812384414086c6b887e91e6040772bf0ba23844140d0b12891e91e6040ff0efbf323844140caac399be91e60400b75fd272484414074b7eba5e91e60402f1dce5724844140b28174b1e91e604094861a8524844140d6fb32bde91e60403bb1e2af248441408e35c8c9e91e6040239d26d8248441402c1f93d6e91e60404c4ae6fd24844140afb893e3e91e6040e137cf2225844140fcb1fff0e91e6040e165e14625844140795d1a1aea1e604064720fae25844140591f6a36ea1e60409352d0ed258441402088e244ea1e6040ed832c0b26844140cda09053ea1e60401c36db262684414079b93e62ea1e60402269dc4026844140f0315871ea1e604093dc065a26844140a982f68fea1e60403a07cf8426844140cf0ab19fea1e6040047e439726844140b2c3f3adea1e60407bf65ca626844140763579caea1e604057aab0be268441403d9ef1d8ea1e604051a5c1c826844140205734e7ea1e6040222125d126844140e7bfacf5ea1e6040c81ddbd72684414094d85a04eb1e6040459be3dc268441405b41d312eb1e604099993ee026844140085a8121eb1e6040c218ece1268441406790cc34eb1e6040c218ece1268441404c570b47eb1e60406f1a91de2684414019c5724beb1e6040459be3dc26844140cce20f50eb1e6040b1db0cdc26844140c0d83164eb1e6040751f80d42684414043723271eb1e6040ce22cacd26844140a2a87d84eb1e604016e934c12684414002dfc897eb1e60409f701bb226844140de7b139eeb1e60408d333cac26844140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923986",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "0",
+        "waterLevelEffect": "",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e610000001000000ae000000da3faabc781b6040565f025c3588414066ec95c3781b60400e6b8544358841409eb12fd9781b6040929158f7348841400d175eee781b60405679a7a73488414095cc5603791b60401b61f6573488414039d21918791b6040b6c9970634884140f827a72c791b6040bc7262b433884140a74e513f791b60402757676b3388414021d56652791b6040bcba1924338841404b822678791b6040bc02d193328841403049658a791b60409327ff49328841406600039c791b6040ab0da9fd3188414006f8c9ac791b604070f5f7ad3188414048d04ebc791b6040e1deeb5a3188414045d95bca791b6040408b000231884140fd12f1d6791b604023ba0ca430884140d19c50e3791b6040bef49b2e30884140e5e72bed791b60409af0a6b62f88414056444df4791b604077ecb13e2f884140d3c155f9791b60402a690fc52e88414027c0b0fc791b60404826964a2e88414036ef93fe791b6040d12346cf2d884140e5fe34ff791b60405a21f6532d884140004ffffe791b60404e5fcfd72c884140503f5efe791b6040aeddd15a2c884140bc7f87fd791b6040a21babde2b88414077b00ffc791b60401aae69392b884140ee1120f9791b6040bbbfd5952a884140eb0324f5791b6040f09018f329884140bf767aef791b604050e1085229884140686a23e8791b6040d9b0a6b228884140032fe9de791b60408cfff11428884140aa1496d3791b604069cdea78278841405c1b2ac6791b60406f1a91de2688414051e339b6791b604034a6bb4626884140a1bc8fa3791b6040b7706ab125884140f7b1dd98791b6040a5d76663258841409e978a8d791b6040bdbd1017258841407a1dcc81791b6040ff2268cc24884140a7936c75791b60406a076d832488414009aaa168791b60406aab483b24884140bcb0355b791b6040298ea8f523884140a4575e4d791b60407d30dfb023884140f83eb03e791b6040fa51c36d2388414081c6962f791b604035b22b2d238841405a3edc1f791b60409b9141ee228841400729780a791b60401eb814a12288414039a407f4781b6040b31bc75922884140f2af8adc781b60405abc581822884140e05ba2c4781b6040e91a1cdb218841401ff818ac781b6040603711a22188414093342493781b604001d3b36a218841403fdaa447781b60406023a4c9208841400adeebff771b6040eaf2412a208841407bf5f1d0771b6040252598c51f8841403dfd56a1771b6040491520651f88414034a55071771b60402c442c071f884140469d1441771b6040617193ac1e88414073e5a210771b6040c11da8531e884140d5cdc5df761b60404a496afc1d88414037b6e8ae761b604092b3b0a71d884140b4eed57d761b60406eddcd531d884140672618ce751b604086af0a2f1c8841401df68c8e751b60409862b3c81b884140ee15cc4e751b6040d49409641b884140d985d50e751b6040f88491031b884140fa9573ce741b604099f221a81a8841406b96708d741b60404c9d91521a8841402d87cc4b741b60401085e0021a8841403f688709741b6040a5e892bb19884140a139a1c6731b6040a0877f7d198841400339cda7731b60400595a762198841406638f988731b6040402322461988414045871b4b731b60400b3e721019884140c2d6112c731b60402f8a1ef8188841403f26080d731b604011154fe218884140d7c5c8ed721b6040db5db1d0188841408ab553ce721b604023241cc41888414057f5a8ae721b6040e7678fbc188841403f85c88e721b6040e7678fbc1888414060ac6f60721b6040b8e3f2c4188841404c338232721b6040ed9a90d618884140cc796b05721b60405e0ebbef18884140fbcff5d8711b604035bd1f1219884140db3521ad711b604070a7be3d198841406aabed81711b6040a68c6e73198841408de09057711b6040d56c2fb3198841406125d52d711b6040ff4701fd19884140c929f004711b6040b7ddba511a884140c6ede1dc701b604093ed32b21a884140b499f9c4701b60402e0e1df11a8841403705e8ad701b60401c2d62331b88414085d04197701b6040c88a2b781b884140675b7281701b6040332779bf1b884140f9f5436c701b6040f2c1210a1c8841402050ec57701b6040035b25581c884140db696b44701b604068f283a91c8841402c43c131701b6040b64714ff1c88414011dced1f701b6040569bff571d88414070e4260f701b6040dfac1cb51d8841402cfea5fb6f1b604014eef0321e88414070b614eb6f1b60409d2d20b41e88414073ad07dd6f1b6040796baa381f8841406b8313d16f1b6040a8a78fc01f884140a62897c66f1b60409622f94a2088414041ed5cbd6f1b6040195d39d6208841407171f9b46f1b6040c5162763218841409ad99da46f1b604089ca2b7c228841404ad235936f1b604095449b88238841405f06088b6f1b60401d84ca09248841403e9a45836f1b60401104238a24884140e88dee7b6f1b60402f03290c258841405ce102756f1b6040b742588d258841409a94826e6f1b6040d5415e0f26884140a3a76d686f1b604087003b9226884140d63906646f1b6040224f37f5268841406ab125f56f1b604016a17d5127884140be22ae52701b6040d40d14782788414091c31671701b60402163a4cd27884140551e937b701b60407a9400eb27884140c99fb998701b6040daca4bfe278841406405bf0d711b6040d40d147827884140d2c6116b711b60405734e72a278841405bef37da711b604099c7500427884140ec2a4943721b6040f8fd9b1727884140cb1aab83721b604033445f8b27884140e9d495cf721b60401b5eb5d727884140fb1175d5721b60407a9400eb2788414081d07af8721b6040d37da59828884140da01d715731b6040d93add1e29884140ec3eb61b731b6040f7ddbe582988414018cc5f21731b60405cd141f229884140843a9b44731b60401a3ed8182a884140e67ee25b731b60401a3ed8182a8841405a000979731b6040dff714a529884140a1f48590731b60407a04920b29884140d1eb4fe2731b60401b5eb5d72788414000e31934741b604016a17d5127884140cd959c6e741b604075d7c8642788414065918197741b6040927aaa9e27884140324404d2741b6040b6dac35e2888414050feee1d751b60405c61b0d1288841404a3e1b5e751b60401bce46f8288841406eb8d969751b604038712832298841405c7bfa63751b60409d64abcb29884140a36f777b751b60401a3ed8182a884140292e7d9e751b6040d9aa6e3f2a884140e4a320d3751b6040a321e3512a884140f0202c19761b60401a3ed8182a8841400edb1665761b6040d9aa6e3f2a884140114537b1761b60405b41d3122b884140d5cdc5df761b6040c6f18d322c884140f94784eb761b6040e3946f6c2c8841400b8563f1761b6040bfa4e7cc2c884140d5cdc5df761b604007f5882c2d88414085c65dce761b6040a17197b32d884140e70aa5e5761b6040e8c138132e8841401cc242f7761b604048f883262e88414090436914771b604006651a4d2e884140c6fa0626771b6040659b65602e884140d837e62b771b60402408fc862e884140d837e62b771b6040adeb06c02e8841407f068a0e771b604029c5330d2f884140403c0103771b604006d5ab6d2f884140403c0103771b60408eb8b6a62f884140c6fa0626771b6040cafe791a30884140283f4e3d771b604052e2845330884140196c8f83771b604034af343a318841409f2a95a6771b6040d4e87a47328841401616dc0f781b604092c5a28e33884140450da661781b6040155c07623488414096140e73781b60401b193fe8348841402d10f39b781b6040565f025c35884140da3faabc781b6040565f025c35884140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923987",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "0",
+        "waterLevelEffect": "",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e6100000010000005a0000000512b985531b604046915acddf88414091bea48c531b604093b8d8fedf8841400837be9b531b60404649a35de08841407ca1dba6531b60407529649de0884140ba6b64b2531b6040e6caa0dae0884140c39558be531b60402eed2f16e18841407ccfedca531b6040b6d03a4fe1884140c9c859d8531b604016359886e1884140e12131e6531b6040219b9abae18841408e3adff4531b60400382efece1884140cf126404541b6040926ae91be2884140406f850b541b6040f1a0342fe2884140c0fa8914541b6040ce548847e28841409384e920541b6040bc45bb65e2884140316eb42d541b604057389380e2884140cf577f3a541b604033ece698e288414037a1b547541b6040e5208dafe2884140849a2155541b60406ed685c4e2884140d2938d62541b6040cd0cd1d7e2884140043d2f70541b6040988345eae28841402b0a05b6541b6040cd960744e3884140badbf5d2541b6040a3456c66e388414066f4a3e1541b6040af7d5c76e3884140c02500ff541b6040df2f0b92e388414052eee30d551b60406eeaf29ce3884140c966fd1c551b6040d3252da6e388414040df162c551b60407a22e3ace3884140f213bd42551b6040201f99b3e38841404b2e104e551b60404a9e46b5e3884140fe62b664551b6040df5d1db6e3884140cbe7267b551b60408c5fc2b2e38841407e1ccd91551b6040e5620cace3884140d736209d551b604068e503a7e3884140f5abefb2551b6040446b459be388414048c153c8551b60403833558be38841409cd6b7dd551b6040d9fc0978e38841400a3ce6f2551b6040bb873a62e3884140b34698fd551b6040980d7c56e388414009810129561b6040f7e7a221e3884140f54c2f31561b6040682dbb16e3884140e6345541561b60408c7967fee2884140ec504d49561b60403e80fbf0e28841402d29d258561b6040e54e9fd3e2884140d12e956d561b604080e552a6e2884140b0d9db77561b6040a431ff8de2884140c524b781561b604033bed474e2884140f4bf5c8b561b604098cbfc59e28841405afb9694561b6040d459773de2884140da869b9d561b6040e668441fe2884140aa02ffa5561b604039398dfee188414095ce2cae561b6040638a28dce1884140d18ab9b5561b604039dd68b6e1884140ad2704bc561b6040ce6e2d93e1884140dab4adc1561b60403981446ee1884140718280c6561b604010d48448e188414024a01dcb561b60405167ee21e188414027ae19cf561b604093fa57fbe08841407dba70d6561b6040c322d0aae08841405a57bbdc561b60405e8b7159e088414086e464e2561b60402273c009e088414003626de7561b6040a59993bcdf884140067069eb561b604028c0666fdf88414074be8eee561b604082678c20df884140097e65ef561b6040bef50604df8841409e3d3cf0561b6040db0eb2d1de884140689da7f0561b6040f3226ea9de884140689da7f0561b6040b233e087de8841409e3d3cf0561b6040dc847b65de88414074be8eee561b6040ee653623de8841409b2f40ec561b60406b871ae0dd884140f74086e9561b60407d68d59ddd88414003626de7561b6040fa89b95add8841405144d0e2561b604012e62ca2dc884140bf4ddaaf561b6040714a8ad9dc884140dd216a47561b6040cad70a3fdd8841400717e1dc551b6040a9f92af9d88841409cc24a05551b6040430070ecd9884140badbf5d2541b604067a8401cda884140badbf5d2541b60402515d742da8841402e2f0acc541b60402515d742da884140a5a723db541b60404314ddc4da884140641af274531b60408978ebfcdb88414094b5977e531b604077c54263dc8841405b1e108d531b6040f4fa93f8dc884140e1c50c9e531b60402f9d7bb4dd884140c675429e531b6040a08037eede8841400529c297531b60405ea516a5df8841400529c297531b6040e75a0fbadf8841400e3cad91531b604046915acddf8841400512b985531b604046915acddf884140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923988",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e6100000010000009d0000007066aa16c7186040c4e85ecc3b814140d085ec17c7186040d0c42a943b8141407f958d18c71860407160cd5c3b8141404af5f818c718604011fc6f253b8141406545c318c71860401dd83bed3a814140d085ec17c7186040be73deb53a8141407066aa16c7186040f4ce577f3a81414047e7fc14c7186040956afa473a8141405308e412c718604036069d103a814140af192a10c71860406b6116da3981414041cb040dc7186040a1bc8fa339814140236d3e09c71860404258326c398141403baf0c05c718604078b3ab353981414088916f00c7186040d78dd200398141400b1467fbc61860403668f9cb38814140df86bdf5c61860402a02f79738814140e899a8efc6186040b45bcb6438814140264d28e9c618604066344d33388141409aa03ce2c6186040190dcf01388141404494e5dac618604060a527d137814140232823d3c61860403dfd56a137814140a39c1ecac6186040c6562b6e37814140740179c0c6186040792fad3c378141405fb69db6c61860405587dc0c378141409a5b21acc6186040f01d90df36814140f1506fa1c618604020741ab3368141407de65196c618604079495288368141403e1cc98ac6186040fc9d375f3681414035f2d47ec6186040a971ca373681414062687572c6186040ea04341136814140a92ee065c618604056174bec35814140eee64e55c6186040856dd5bf35814140683f5244c618604008c2ba9635814140fde71f33c6186040df14fb7035814140c7308221c61860409d256d4f35814140c719790fc618604086b58c2f35814140e2523afdc5186040c14307133581414018dcc5eac5186040bb1006f9348141408305e6d7c5186040741c89e134814140097fd0c4c518604056a7b9cb348141408ff8bab1c518604062b197b734814140dfd1109fc5186040c1b9d0a6348141404bfb308cc5186040df008e9834814140b6245179c5186040bb86cf8c34814140214e7166c5186040eb0a6c84348141408c779153c5186040440eb67d3481414012f17b40c5186040c790ad7834814140986a662dc518604009522976348141401ee4501ac51860407492527534814140a45d3b07c518604074925275348141402ad725f4c41860409e110077348141407bb07be1c41860405c50847934814140e6c292bcc4186040c18bbe82348141401b4c1eaac4186040688874893481414051d5a997c41860403804d891348141406c0e6b85c4186040c7bebf9c3481414087472c73c418604080f854a93481414087302361c4186040f7706eb83481414087191a4fc41860402c280cca348141408702113dc4186040201e2ede34814140a23bd22ac41860406812abf534814140a224c918c4186040d985d50e3581414087bdf506c41860400938842a3581414037b68df5c3186040f728b74835814140cb5e5be4c31860400e9997683581414045b75ed3c3186040e547fc8a358141408a6fcdc2c3186040e5750eaf35814140b4d771b2c318604038a27bd635814140c3ef4ba2c31860404a0d6d00368141409c679192c318604085f70b2c3681414028fd7387c31860403227c34c36814140d5e70f72c318604049c5b59036814140108d9367c3186040b433f1b3368141401692825dc31860404921dad8368141400147a753c318604073ce99fe36814140d2ab014ac3186040313b30253781414087c09140c31860401927744d3781414007358d37c318604096d28e76378141405209f42ec31860403dfd56a137814140226e4e25c31860401fe4abd337814140d882de1bc3186040968ad7063881414058f7d912c3186040a2f0d93a38814140877b760ac31860404216b36f38814140815f7e02c318604078fb62a5388141402b5327fbc2186040d75fc0dc38814140845671f4c21860406043cb1539814140731992eec21860407de6ac4f3981414010ec53e9c21860405ac8128c39814140282e22e5c21860405f2926ca39814140d52fc7e1c2186040fa4910093a814140e150aedfc21860402a2ad1483a8141409c8136dec2186040c44abb873a814140d221cbddc21860405f6ba5c63a814140b7d100dec2186040fa8b8f053b81414031410ddfc218604094ac79443b8141405bc0bae0c21860402fcd63833b8141404f9fd3e2c2186040caed4dc23b8141400dde57e5c2186040640e38013c814140967c47e8c2186040ff2e22403c8141402e4a1aedc21860400bc336983c8141404087f9f2c2186040edd79dee3c814140e783aff9c2186040a56d57433d81414022403c01c31860409fc48c953d814140bd1b0b0ac3186040045cebe63d814140edb6b013c3186040abb4c5353e8141407b71981ec318604093ce1b823e8141409feb562ac3186040e6289bcd3e81414022855737c31860407b4496163f8141401f8e6445c318604051210d5d3f8141402ed45059c31860405cb521b53f81414081e9b46ec3186040030efc034081414069beef84c3186040036a204c40814140b1b26c9cc3186040c709b88c408141408d66c0b4c31860407a6c70c740814140e38920cec318604085d272fb40814140040dece7c3186040a97a432b418141409fffc302c4186040bbe53455418141400452071ec41860400e12a27c418141403304b639c41860407980dd9f418141409648fd50c41860407fb3deb941814140dd3c7a68c418604032e884d0418141400ae12c80c4186040fc5ef9e2418141403685df97c4186040de173cf141814140632992afc4186040d8124dfb418141408fcd44c7c41860407f0f030242814140a1212ddfc4186040d20d5e054281414098254bf7c4186040d20d5e05428141408f29690fc5186040ea4f2c0142814140862d8727c5186040af939ff9418141401e12633ec518604020d9b7ee41814140d1460955c5186040d2df4be141814140b91b446bc51860409d28aecf41814140a1f07e81c51860401473b5ba41814140bf654e97c5186040cd7e38a341814140dcda1dadc5186040328c60884181414015a0b7c2c5186040d95a046b418141408305e6d7c518604056aafa4b41814140d61a4aedc51860407ffb95294181414059f96530c6186040aff5fbb440814140f1dd4147c61860409d8a0a8b40814140a312e85dc618604062a06b5f40814140c187b773c61860403ef89a2f40814140149d1b89c6186040339298fb3f814140ee42739dc6186040aaae8dc23f81414068c988b0c6186040e50ef6813f81414068e091c2c6186040e6b2d1393f814140232823d3c618604015db49e93e814140f7b182dfc6186040167f25a13e81414050ccd5eac6186040eca353573e8141406517b1f4c61860409949d40b3e8141401a434afdc6186040b12f7ebf3d814140714fa104c71860400ad7a3703d814140683cb60ac71860403aff1b203d814140e5b9be0fc7186040abe80fcd3c8141401d684f13c718604088122d793c814140f6f69d15c71860403bbd9c233c8141407066aa16c7186040c4e85ecc3b814140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923989",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e6100000010000008c000000f19991e6f41f6040fdf675e09c854140a9d326f3f41f6040f1ec97f49c85414000f7860cf51f6040f11aaa189d85414083908719f51f6040921271299d854140207a5226f51f6040098b8a389d854140a3135333f51f6040eb43cd469d8541400b5d8940f51f6040383d39549d8541408ef6894df51f60405cb7f75f9d854140dceff55af51f6040eb71df6a9d85414044392c68f51f6040e56cf0749d854140a9746671f51f6040f7a9cf7a9d85414074ebda83f51f6040f1a4e0849d854140d926158df51f6040d96212899d854140884dbf9ff51f6040805fc88f9d85414047d15ed8f51f6040f7d7e19e9d854140a607aaebf51f6040df9513a39d8541402fd4ab12f61f60405c131ca89d854140d2f07739f61f6040f1d2f2a89d85414017d7f84cf61f6040c75345a79d8541405bbd7960f61f60407455eaa39d854140baf3c473f61f60408c97b89f9d854140a3df089cf61f6040d35d23939d854140eaea8ec5f61f6040afe364879d8541408ef051daf61f60407427d87f9d8541404c46dfeef61f60400fec9d769d85414025ec3603f71f6040c1f231699d854140ff918e17f71f6040b5ba41599d854140f387b02bf71f6040984572439d8541401c1e673ff71f6040fd529a289d8541406104e852f71f604027a435069d8541407358d06af71f6040b0fd09d39c8541405b2d0b81f71f6040925a28999c854140fe32ce95f71f6040637a67599c8541405e6919a9f71f6040b61c9e149c8541405e8022bbf71f60408d41ccca9b854140e3271fccf71f6040e6e8f17b9b854140d50f45dcf71f60408151932a9b8541404c885eebf71f604034fc02d59a8541402e41a1f9f71f604093a8177c9a854140469a7807f81f6040c9d57e219a8541400d03f115f81f6040b1097ab999854140909cf122f81f6040057e9e5099854140ce667a2ef81f60402f7315e698854140c8618b38f81f60402fe9de799885414099ddee40f81f604006e0fa0b98854140258ada47f81f6040b257699c97854140a207e34cf81f604036502a2b97854140f5053e50f81f6040fa0967b7968541401f85eb51f81f60409544f6419685414054258051f81f60400700d8ca95854140f5053e50f81f60408a26ab7d95854140cb86904ef81f60400d4d7e30958541400d480c4cf81f6040253328e4948541409ff9e648f81f6040d2d8a89894854140b73bb544f81f6040133e004e948541401f6ee23ff81f6040ea622e0494854140f2e0383af81f6040554733bb938541404be48233f81f604055eb0e73938541402b78c02bf81f6040ea4ec12b93854140754c2723f81f6040a93121e692854140da70581af81f60400e1137a7928541409085e810f81f60409d6ffa6992854140b1daa106f81f6040eb0c422f9285414007d0effbf71f6040f7e80df791854140aeb59cf0f71f60402c4487c091854140a58ba8e4f71f60408c1eae8b91854140d20149d8f71f6040aa3759599185414069b812cbf71f6040f1cfb12891854140370f71bdf71f604062e7b7f9908541403a0664aff71f6040923d42cd908541403aef5a9df71f60401b97169a908541408ac8b08af71f6040216ef36b9085414010429b77f71f60403982af4390854140cc5b1a64f71f6040a494c61e90854140bd152e50f71f6040f8640ffe8f854140e46fd63bf71f60409f33b3e08f854140251a4927f71f60400441dbc58f85414082148612f71f604093cdb0ac8f854140f95e8dfdf61f60404bd933958f8541408bf95ee8f61f60402e64647f8f85414037e4fad2f61f6040a5ae6b6a8f854140ff1e61bdf61f6040467820578f854140ab09fda7f61f6040a58059468f85414073446392f61f60402e0840378f85414055cf937cf61f60400a8e812b8f854140385ac466f61f60403a121e238f8541401ae5f450f61f604028d53e1d8f854140fc6f253bf61f6040fe55911b8f854140f94a2025f61f604028d53e1d8f8541401176e50ef61f60403a121e238f854140e7df2efbf51f60400a8e812b8f854140be4978e7f51f60402e0840378f8541405f132dd4f51f604010c182458f854140ffdce1c0f51f6040b1b849568f8541408556ccadf51f604010ef94698f854140f07fec9af51f60402e64647f8f85414041594288f51f60400a18b8978f85414077e2cd75f51f6040a50a90b28f854140ac6b5963f51f6040fe3beccf8f854140c7a41a51f51f604081ecf5ee8f854140593fec3bf51f6040d418631690854140b5392927f51f604051c47d3f90854140c1430713f51f6040216ef36b90854140b2fd1afff41f6040b056ed9a9085414053c7cfebf41f6040fd7d6bcc90854140bef0efd8f41f60409ea3440191854140d929b1c6f41f604092c7783991854140a47213b5f41f6040442a317491854140381be1a3f41f6040df4a1bb3918541407dd34f93f41f6040cd6960f591854140f72b5382f41f604062855b3e928541402194f771f41f60408b602d8892854140dfbb7262f41f6040dfbaacd39285414033a3c453f41f6040851387229385414000fa2246f41f604055eb0e73938541402d70c339f41f6040e4011bc693854140d355702ef41f6040c616821c94854140a4baca24f41f6040fb29447694854140b9ee9c1cf41f604019fb37d494854140dc515216f41f60401f8a5d3695854140f4932012f41f6040e95cf690958541401b05d20ff41f6040b32f8feb95854140a195c50ef41f6040e9425145968541406bf5300ff41f604089963c9e968541407a241411f41f60402aea27f79685414003c30314f41f6040ca3d13509785414006d1ff17f41f6040d6d127a8978541409e9ed21cf41f6040e2653c0098854140cb2b7c22f41f6040593a7a57988541408c78fc28f41f6040d00eb8ae9885414000e31934f41f6040ed0dbe30998541409ecce440f41f6040f9cfe4ac9985414065355d4ff41f60401cd4d9249a8541403ccdb85ff41f6040c35ac6979a8541403be4c171f41f6040ec63aa059b8541404a2aae85f41f604099ef856e9b85414083ef479bf41f6040c8fd58d29b854140e5338fb2f41f60407b8e23319c85414056a7b9cbf41f60404561bc8b9c854140f19991e6f41f6040fdf675e09c854140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923990",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "0",
+        "waterLevelEffect": "",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e6100000010000008e000000dbb232d0eb1e604082c245933085414081c6f1e8eb1e6040a009038530854140432a7b01ec1e6040d5928e7230854140557e6319ec1e6040f9de3a5a30854140b7c2aa30ec1e6040356db53d308541403457bc47ec1e6040883dfe1c3085414001dc2c5eec1e60405f903ef72f854140e9b06774ec1e6040b86576cc2f8541402276018aec1e6040297d7c9d2f854140ab2bfa9eec1e60401d177a692f8541404e31bdb3ec1e604095336f302f85414075b977c3ec1e6040718b9e002f854140ec3191d2ec1e6040246420cf2e854140b39a09e1ec1e604018fe1d9b2e854140cbf3e0eeec1e60404d5997642e854140333d17fcec1e60405935632c2e854140d126e208ed1e60403c9281f22d854140a4b04115ed1e604060b01bb62d854140e37aca20ed1e60405a4f08782d8541403c951d2ced1e604096af70372d854140e69fcf36ed1e60403c5002f62c85414033993b44ed1e6040c57bc49e2c8541401036864aed1e6040601278712c85414021736550ed1e6040fba82b442c85414084a0a355ed1e60406cc031152c854140b02d4d5bed1e604090decbd82b854140634bea5fed1e60401f3d8f9b2b854140572a0362ed1e60409c8c857c2b854140d4a70b67ed1e60407fbb911e2b85414018778368ed1e6040fc0a88ff2a85414036d5496ced1e60408b3b399e2a8541402ab4626eed1e604032dcca5c2a8541406f83da6fed1e6040d97c5c1b2a8541400443b170ed1e60407f1deed929854140e9f2e670ed1e6040bb7d5699298541401e937b70ed1e6040621ee85729854140a4236f6fed1e604009bf791629854140b044566ded1e6040441fe2d52885414027a6666aed1e6040ebbf7394288541400a48a066ed1e60402720dc5328854140b6494563ed1e60402df7b8252885414095dd825bed1e60408ca3cdcc27854140e3bfe556ed1e604051b92ea1278541404bf21252ed1e6040aa8e667627854140e9c4d44ced1e60409923754c2785414090aa8141ed1e60400a0d69f92685414098bd6c3bed1e60408d614ed026854140bc202235ed1e6040a5750aa826854140d154f42ced1e6040574e8c76268541401c295b24ed1e60409fe6e44526854140814d8c1bed1e604010feea162685414036621c12ed1e6040ab949ee92585414007c77608ed1e6040dbea28bd25854140f27b9bfeec1e60409f008a91258541402d211ff4ec1e60408e9598672585414069c6a2e9ec1e6040a6a9543f25854140da0bbbdeec1e6040bdbd10172585414081f167d3ec1e6040ff507af02485414039fdeabbec1e6040d575a8a62485414042f9cca3ec1e6040bed7b56224854140b735d88aec1e6040e2f54f26248541407b624271ec1e60408291f2ee23854140abcfd556ec1e60405fe921bf2385414010ddfd3bec1e6040b8be599423854140e02a4f20ec1e60408f119a6e23854140e7183504ec1e60400c61904f238541403df779e7eb1e6040716eb83423854140c97553caeb1e604053f9e81e238541407e73daaeeb1e6040dc80cf0f2385414034716193eb1e60407745950623854140ea6ee877eb1e60408f876302238541406accda5ceb1e6040b906110423854140057a9741eb1e60405f03c70a2385414085d78926eb1e6040eebdae1523854140eae4b10beb1e6040faf59e25238541406a42a4f0ea1e604083ab973a23854140cf4fccd5ea1e60405f5feb52238541401a0d2abbea1e604023d1706f238541404c88b9a4ea1e6040bec3488a2385414064b37e8eea1e6040ee75f7a523854140618e7978ea1e6040712601c52385414029c9df62ea1e60401d56b8e523854140d6b37b4dea1e6040b243a10a2485414032aeb838ea1e60409a2fe532248541403eb89624ea1e60406ad95a5f248541401422e010ea1e604023410290248541409a9bcafde91e6040ede588c624854140d02456ebe91e6040c9c7ee022585414020feabd8e91e60407625b84725854140eb460ec7e91e60407681dc8f2585414014afb2b6e91e6040341c85da258541409d3699a7e91e604046b5882826854140a02d8c99e91e6040ab4ce77926854140e8f3f68ce91e6040ce22cacd26854140a9296e81e91e6040dab6de252785414094de9277e91e6040a489778027854140fa02c46ee91e6040571a42df2785414089a6a267e91e60405da96741288541400c299a62e91e6040aafef79628854140091b9e5ee91e60408c135fed28854140807cae5be91e6040d968ef422985414056fd005ae91e604026be7f9829854140a6ed5f59e91e6040731310ee298541403bad365ae91e6040c168a0432a8541402f8c4f5ce91e60400ebe30992a854140838aaa5fe91e60405b13c1ee2a8541401a587d64e91e604014a97a432b854140f7f4c76ae91e604061fe0a992b85414091d09673e91e60407ecffef62b8541403bdb487ee91e60408a63134f2c85414029b5728ae91e6040ae39f6a22c85414077aede97e91e6040e951a7f22c85414023c78ca6e91e60403cac263e2d8541402fff7cb6e91e60403c084b862d854140d0f643c7e91e6040e96514cb2d85414005aee1d8e91e60406b44300e2e854140eb7420ebe91e604030e4c74e2e8541407f4b00fee91e6040ca04b28d2e8541407f620910ea1e6040be28e6c52e8541402f89b322ea1e60405f4ebffa2e854140c45f9335ea1e604017b6662b2f85414008461449ea1e604011df89592f854140178c005dea1e6040234a7b832f854140f0315871ea1e60407676e8aa2f854140af87e585ea1e604076a4face2f854140383dde9aea1e6040b89388f02f8541408b5242b0ea1e60403b44920f30854140a3c222d0ea1e6040e16e5a3a308541402c781be5ea1e60402963d75130854140b42d14faea1e604046d8a667308541402393420feb1e6040114f1b7a30854140cc9df419eb1e6040e1ca7e82308541401fb3582feb1e60402fc4ea8f30854140119b7e3feb1e6040ff3f4e98308541401cd36e4feb1e6040117d2d9e308541400ebb945feb1e60408efa35a330854140ffa2ba6feb1e6040e1f890a6308541400adbaa7feb1e604076b867a730854140edaaf69feb1e6040b779e3a430854140de921cb0eb1e6040cfbbb1a030854140eaca0cc0eb1e6040bd7ed29a30854140dbb232d0eb1e604082c2459330854140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923991",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "2",
+        "waterLevelEffect": "",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e6100000020000000f000000eaf1d654311f6040638b93b1908441403128d368321f60406ef195e590844140e9e802a8331f60400f31146690844140834e081d341f604058a192848e84414012adcbdf331f6040b36ecd678a84414099e436d0321f6040317903cc7c8441403c8ed59c321f6040d9f1bad97a8441400dc8b9a8311f6040da11989878844140de8e705a301f604027953a127984414044b63d8b2f1f6040eb8abe277b84414062fdfa7c2f1f6040be4f55a18184414035e61a0b2f1f60403d1059a489844140709f0bd92f1f6040404b57b08d844140fcd52d4c301f6040bdc227428f844140eaf1d654311f6040638b93b190844140430000002e066a8c311f604017c9682e81844140c6014fb5311f6040530f2ca2818441401f33abd2311f60403b2982ee8184414031708ad8311f60409a5fcd01828441405efd33de311f6040b702af3b828441405efd33de311f60405e899bae828441401f33abd2311f60407c2c7de88284414040434992311f6040fec2e1bb838441401cc98a86311f60407b9c0e098484414075fae6a3311f6040fda204fd85844140b4c46faf311f604003603c83868441400df6cbcc311f6040fc12961d87844140f5f81807321f6040c03c64ca87844140b16ebc3b321f6040c6f99b50888441406ce45f70321f60406633e25d89844140e065868d321f604001b0f0e4898441403997e2aa321f6040e9c946318a844140d192c7d3321f604066a3737e8a844140219a2fe5321f6040834655b88a844140219a2fe5321f6040658396bf8c844140e3cfa6d9321f6040ed66a1f88c844140ad1809c8321f6040acd3371f8d84414078616bb6321f60400b0a83328d844140161d249f321f60400b0a83328d844140486aa164321f6040ed66a1f88c844140c3ab9b41321f6040c4b9e1d28c8441409f31dd35321f6040658396bf8c8441404f2a7524321f6040c4b9e1d28c8441402bb0b618321f604023f02ce68c844140f5f81807321f60404d9dec0b8d844140f03be180311f6040acd3371f8d844140104c7f40311f60400b0a83328d844140315c1d00311f6040e719fb928d8441409a6038d7301f604064f327e08d84414026df11ba301f60402e6a9cf28d844140c39acaa2301f604064f327e08d8441408ee32c91301f604029ad646c8d8441408ee32c91301f6040658396bf8c8441404959d0c5301f60406513059f8b844140ab9d17dd301f6040487023658b844140f39194f4301f6040e839d8518b844140ff0ea03a311f60406513059f8b844140b4c46faf311f6040e839d8518b844140ea7b0dc1311f60402acd412b8b844140fbb8ecc6311f604042b3ebde8a844140fbb8ecc6311f604001b0f0e489844140c6014fb5311f604084d6c39789844140ccc12275311f604025a078848984414046031d52311f60406633e25d89844140104c7f40311f6040c0acf5ea88844140ff0ea03a311f60402530e76388844140db94e12e311f60402073afdd87844140f39194f4301f60405c49e130878441408ee32c91301f60407f3969d0868441405eec623f301f60407a7c314a868441403b72a433301f6040bb0f9b23868441402935c52d301f60403f366ed685844140582c8f7f301f6040b6e2d17c84844140a0200c97301f60405df92ccf83844140a0200c97301f60403b2982ee81844140c39acaa2301f6040f3d8e08e8184414014a232b4301f604076ffb341818441409a6038d7301f6040fa2587f480844140f39194f4301f604071427cbb80844140104c7f40311f6040120c31a880844140a8476469311f60403bb9f0cd808441402e066a8c311f604017c9682e81844140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923992",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "10",
+        "waterLevelEffect": "",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e61000000100000010000000eaf7b30ebd1f60400d068d4fb7854140e6875b4fbe1f6040789ca223b9854140eb8612d2bf1f604007fb65e6b8854140c1bc1127c11f604061945632b6854140d030105fc11f60402fdbf3a1b0854140ee1ba908c11f60401fdece19ac8541409563b2b8bf1f604057659588a68541409064fb35be1f6040b2fe85d4a3854140a84d4123bd1f604012972da3a2854140f0ff3e3ebc1f6040c5138b29a28541406279a1caba1f6040dcc5ea45a3854140361da622ba1f6040ce058948a88541400c5641b1ba1f6040c444decdae8541401ac7a3afbb1f6040cf424cd3b18541406d7d4743bc1f60402dcf83bbb3854140eaf7b30ebd1f60400d068d4fb7854140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923993",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "5",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e610000001000000050000004f4d93633c1b6040b5e8f8c32a8641404f4d93633c1b60409a50d20d5e8641402dffc643441b60409a50d20d5e8641402dffc643441b6040b5e8f8c32a8641404f4d93633c1b6040b5e8f8c32a864140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923994",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "20",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e61000000100000007000000312a04cd8219604059ebd511d182414013e3eb2190196040bf982d5915834140e9f989b99a196040b2d6506a2f8341402af004b1a2196040241928df22834140730e43509a1960402db9e57ee2824140fbe5385c90196040c9607b1cbc824140312a04cd8219604059ebd511d1824140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923995",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "20",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e61000000100000011000000d7112cb3ed196040be2ec37fba824140ff9e0e1af01960403a13e4b1b08241405b37ef49f1196040d1d5b1a5a28241409bcd3eeaca1960405e4c8e965e824140f370a719b71960403175fcbc4e824140b66d73beb3196040c8f951c36d824140361fd786ca1960407db1f7e28b824140e1044b1ac8196040dc589aa5ae824140457cccacca19604085c31c4eaa82414012071a7dd6196040034a9e46b5824140fa19283adc19604005ecb47faf8241402abe4637e71960406c98fcaab78241406fe9e280e7196040649291b3b0824140c7cfebf4e81960407b16dfabb1824140a926d247ea1960405de38e92b282414063ad461bec196040dec9a7c7b6824140d7112cb3ed196040be2ec37fba824140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923996",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "20",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e6100000010000000e000000acc77dabb519604002278007ab824140475bf0fda8196040cfb5d4e6a48241405d3d8276a219604084d558c2da82414051700c5cb9196040de639fb6fc8241407abb6fc6ba19604097f6178bf0824140b6e0a018b4196040b29defa7c6824140d4168d6bb21960400824bc98c1824140288815c9b21960408e8a49c9bc82414021c84109b3196040429d4da2b982414021527875b31960402726b90db4824140002bd1a3b31960409f909db7b1824140d41055f8b3196040eff7d566ad824140fa505898b419604048e7b287ac824140acc77dabb519604002278007ab824140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "923997",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e61000000100000008000000d1347227e21960406c3d433866844140d1347227e21960402c222f10a9844140201219b1ea1960402c222f10a9844140201219b1ea196040b91ad995968441406c36a0eff8196040b91ad995968441406c36a0eff8196040dee7f86871844140a4062eeaee1960406c3d433866844140d1347227e21960406c3d433866844140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "924023",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "2",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e6100000010000006900000053d55f0aea1a604043e8fb04ab80414076662728ea1a6040eab69fe7aa804140c168a043ea1a60403d87e8c6aa8041405b5b785eea1a604014da28a1aa8041402ceee478ea1a6040026f3777aa8041404c71b092ea1a604073863d48aa804140884446acea1a6040fcdf1115aa8041402f5805c5ea1a604008bcdddca9804140f0bb8eddea1a60402cda77a0a9804140021077f5ea1a6040d37a095fa9804140cc86eb07eb1a60407416ac27a9804140e7edbe19eb1a60405673caeda88041405245f12aeb1a60407a9164b1a88041400e8d823beb1a6040df707a72a8804140ff74a84beb1a60401bd1e231a8804140404d2d5beb1a604098f2c6eea7804140d215116aeb1a6040ec94fda9a78041407f2ebf78eb1a6040aa775d64a780414061e70187eb1a6040ab1b391ca7804140f0b8f2a3eb1a60402ee6e786a6804140581932c3eb1a60401cf1bff0a5804140b44181d2eb1a604034d769a4a580414096fac3e0eb1a6040223e6656a58041401994c4edeb1a6040bda60705a5804140a84eacf8eb1a604005114eb0a48041405e7a4501ec1a6040a67ede54a48041408a07ef06ec1a6040ca6e66f4a380414064963d09ec1a60401de38a8ba38041407ee60709ec1a60403bfc3559a38041401fc7c507ec1a60405915e126a3804140f5471806ec1a60400cee62f5a280414037099403ec1a6040e84592c5a2804140c9ba6e00ec1a604030deea94a280414072ae17f9eb1a60407d4d2036a28041408af0e5f4eb1a6040ef642607a2804140c3876de6eb1a60401f317a6ea1804140cc9a58e0eb1a6040018e9834a18041400a4ed8d9eb1a6040e3eab6faa08041407ea1ecd2eb1a60405a07acc1a08041400d45cbcbeb1a6040fba24e8aa08041400729d3c3eb1a604031fec753a080414037ad6fbbeb1a604090d8ee1ea0804140b7216bb2eb1a60408572ecea9f804140a2d68fa8eb1a6040374b6eb99f804140de7b139eeb1a60407fe3c6889f8041407c37cc86eb1a6040734fb2309f804140f073d76deb1a6040de33b7e79e8041400591a053eb1a6040971128ac9e804140ba8e2738eb1a6040dfa9807b9e804140dbccd71beb1a6040f6bd3c539e804140674bb1feea1a6040b5ceae319e8041400e1a55e1ea1a6040c7dd7b139e804140cf38c3c3ea1a6040036cf6f69d804140760767a6ea1a6040a93a9ad99d80414002864089ea1a6040fd0ae3b89d804140ac4bd75dea1a6040f1a4e0849d8041408ed60748ea1a60408031b66b9d8041408bb10232ea1a6040a47d62539d8041406d3c331cea1a60408608933d9d8041408567f805ea1a6040921271299d8041408242f3efe91a6040c79bfc169d804140b5bd82d9e91a60405023e3079d8041400289dcc2e91a6040c268fbfc9c804140505436ace91a6040f1ec97f49c8041403e004e94e91a6040092f66f09c8041402cac657ce91a60409eee3cf19c8041400008b364e91a604086ac6ef59c804140d363004de91a6040c268fbfc9c804140a6bf4d35e91a6040bc630c079d8041405fcbd01de91a6040749da1139d80414032271e06e91a6040c1960d219d804140a43e24d7e81a6040b087403f9d8041405c4aa7bfe81a60409240834d9d8041403cb0d293e81a60406ef4d6659d8041403666c867e81a604021297d7c9d80414018f1f851e81a60406e22e9899d804140fa7b293ce81a60407a5ad9999d804140c2b68f26e81a6040d99024ad9d8041406ea12b11e81a60408cc5cac39d804140003cfdfbe71a6040bb7779df9d8041405d363ae7e71a604068a730009e804140b93077d2e71a60409154f0259e80414092d6cee6e71a60408bd9379c9e804140b090b932e81a60404ee3288aa1804140b090b932e81a60402af3a0eaa18041409e53da2ce81a60407143424aa28041400658f503e81a60400cc050d1a2804140c88d6cf8e71a6040e8cfc831a3804140daca4bfee71a6040d0e91e7ea380414060895121e81a60406b662d05a480414059c97d61e81a604029d3c32ba48041406b1d6679e81a6040658f5033a4804140277c009ce81a604088090f3fa48041405c339eade81a604011ed1978a480414089c047b3e81a6040cf59b09ea48041409bfd26b9e81a60404c33ddeba4804140be77e5c4e81a60402843554ca5804140f42e83d6e81a6040105dab98a580414068b0a9f3e81a60404ca36e0ca68041407797d585e91a60406f7319eda78041405f9a22c0e91a60406ee3aa0da98041409451c0d1e91a6040d3d62da7a98041401a10c6f4e91a6040ea2c697baa8041403e8a8400ea1a6040731074b4aa80414053d55f0aea1a604043e8fb04ab804140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "924031",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "0",
+        "waterLevelEffect": "",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e6100000010000001a00000000000000002060408b4f01309e8541402da74e51ff1f6040c190d5ad9e854140ddd0949dfe1f6040c60556c49f8541402b436678fd1f60405a773de2a1854140d847a7aefc1f6040599f1793a3854140a9ddaf02fc1f6040229a8a9ea58541407f02deb8fb1f60405dc6a8c6a6854140625ffc7efb1f6040e0e64306a8854140be423058fb1f6040d37a095fa9854140ca4c0e44fb1f60403782f9d0aa85414050dd0143fb1f6040783d3d5bac85414035a44055fb1f6040bffd6fdbad85414079a1ca7afb1f6040c4ce143aaf8541400285d5b3fb1f60405e317e75b0854140b5fe9600fc1f60408d25ac8db185414070a24c59fc1f6040abaee87bb2854140f6a56db2fc1f60403f541a31b38541407ca98e0bfd1f60404b1641adb38541401cfd7964fd1f604062b433f1b385414043e158bcfd1f6040986bd102b48541405af2785afe1f6040cec64accb385414081bf4ea0fe1f6040f7e9d385b38541406bcdfba4ff1f6040db4c2abfb1854140000000000020604052b1d6f5b08541400000000000206040ababa7fba585414000000000002060408b4f01309e854140",
+      "feature_type_code": 102
+    },
+    {
+      "feature_instance_id": "924032",
+      "dataset_id": "286",
+      "dataset_version_id": "286",
+      "feature_type_name": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "defaultClearanceDepth": "0.1",
+        "qualityOfVerticalMeasurement": "2"
+      },
+      "geometry_identity": "\\x0103000020e61000000100000009000000000000000020604076ff58880e87414055698b6bfc1f604076ff58880e87414055698b6bfc1f60402133614557874140000000000020604021336145578741400000000000206040b7859d184887414000000000002060406935c9343f8741400000000000206040454b79083e87414000000000002060405c3e92921e874140000000000020604076ff58880e874140",
+      "feature_type_code": 102
+    }
+  ],
+  "source_proof": {
+    "source_sha256": "2769732a1ba1b0c89a16bd65caa9e48dc7d3c0466c50520238e989e0da220305",
+    "feature_record_name": 100,
+    "feature_record_id": 29,
+    "surface_record_id": 1490,
+    "ring_record_id": 1472,
+    "coordinate_count": 277,
+    "coordinate_multiplier": [
+      10000000,
+      10000000
+    ],
+    "coordinate_offset": [
+      0.0,
+      0.0
+    ],
+    "feature_type": "DataCoverage",
+    "horizontal_crs": "EPSG:4326",
+    "horizontal_crs_source": "CSID/CRSH WGS84 authority code 4326",
+    "horizontal_crs_raw_hex": "01010157475338341f343332361f021f",
+    "method": "ISO8211_FRID_SPAS_RIAS_CUCO_PTAS_C2IL_C2IT_no_repair",
+    "dataset_id": 286,
+    "dataset_name": "101KR005G3A44.000",
+    "coverage_feature_instance_id": 920628,
+    "source_asset": "data/source_inventory/s101_busan_west_20261103/101KR005G3A44.000"
+  },
+  "source_scope": {
+    "kind": "SOURCE_DECLARED_DATA_COVERAGE",
+    "crs": "EPSG:4326",
+    "geometry_wkt": "POLYGON ((128.75 35.0061359, 128.75 35.0061359, 128.75 35.014142, 128.75 35.014142, 128.75 35.014142, 128.75 35.0154991, 128.75 35.0154991, 128.75 35.0154991, 128.75 35.0156775, 128.75 35.0156775, 128.75 35.0156775, 128.75 35.0159555, 128.75 35.0159555, 128.75 35.0159555, 128.75 35.0161926, 128.75 35.0161926, 128.75 35.0161926, 128.75 35.018038, 128.75 35.018038, 128.75 35.018038, 128.75 35.0222185, 128.75 35.0222185, 128.75 35.0222185, 128.75 35.0252169, 128.75 35.0252169, 128.75 35.0252169, 128.75 35.0278644, 128.75 35.0278644, 128.75 35.0278644, 128.75 35.0312225, 128.75 35.0312225, 128.75 35.0312225, 128.75 35.0383624, 128.75 35.0383624, 128.75 35.0383624, 128.75 35.03844, 128.75 35.03844, 128.75 35.03844, 128.75 35.0462244, 128.75 35.0462244, 128.75 35.0462244, 128.75 35.0462321, 128.75 35.0462321, 128.75 35.0462321, 128.75 35.051383, 128.75 35.051383, 128.75 35.051383, 128.75 35.0659479, 128.75 35.0659479, 128.75 35.0659479, 128.75 35.0679787, 128.75 35.0679787, 128.75 35.0679787, 128.75 35.0679943, 128.75 35.0679943, 128.75 35.0679943, 128.75 35.0718843, 128.75 35.0718843, 128.75 35.0718843, 128.75 35.0720955, 128.75 35.0720955, 128.75 35.0720955, 128.75 35.125, 128.965 35.125, 128.965 35.1866667, 129 35.1866667, 129 35.0835849, 129 35.0835849, 129 35.0835849, 129 35.0833618, 129 35.0833618, 129 35.0833618, 129 35.0832776, 129 35.0832776, 129 35.0832776, 129 35.0816108, 129 35.0816108, 129 35.0816108, 129 35.0800989, 129 35.0800989, 129 35.0800989, 129 35.0792677, 129 35.0792677, 129 35.0792677, 129 35.0784087, 129 35.0784087, 129 35.0784087, 129 35.0697773, 129 35.0697773, 129 35.0697773, 129 35.0681443, 129 35.0681443, 129 35.0681443, 129 35.0574301, 129 35.0574301, 129 35.0574301, 129 35.0573508, 129 35.0573508, 129 35.0573508, 129 35.0568877, 129 35.0568877, 129 35.0568877, 129 35.0566164, 129 35.0566164, 129 35.0566164, 129 35.0565806, 129 35.0565806, 129 35.0565806, 129 35.0556205, 129 35.0556205, 129 35.0556205, 129 35.055131, 129 35.055131, 129 35.055131, 129 35.0526616, 129 35.0526616, 129 35.0526616, 129 35.0506548, 129 35.0506548, 129 35.0506548, 129 35.0504623, 129 35.0504623, 129 35.0504623, 129 35.0477492, 129 35.0477492, 129 35.0477492, 129 35.0476147, 129 35.0476147, 129 35.0476147, 129 35.0465798, 129 35.0465798, 129 35.0465798, 129 35.0464924, 129 35.0464924, 129 35.0464924, 129 35.0459129, 129 35.0459129, 129 35.0459129, 129 35.0450633, 129 35.0450633, 129 35.0450633, 129 35.0446431, 129 35.0446431, 129 35.0446431, 129 35.0444629, 129 35.0444629, 129 35.0444629, 129 35.0441279, 129 35.0441279, 129 35.0441279, 129 35.04389, 129 35.04389, 129 35.04389, 129 35.0438204, 129 35.0438204, 129 35.0438204, 129 35.0403608, 129 35.0403608, 129 35.0403608, 129 35.0220647, 129 35.0220647, 129 35.0220647, 129 35.018198, 129 35.018198, 129 35.018198, 129 35, 128.9803129 35, 128.9803129 35, 128.9803129 35, 128.9442401 35, 128.9442401 35, 128.9442401 35, 128.9429304 35, 128.9429304 35, 128.9429304 35, 128.9396279 35, 128.9396279 35, 128.9396279 35, 128.9087761 35, 128.9087761 35, 128.9087761 35, 128.8909056 35, 128.8909056 35, 128.8909056 35, 128.864818 35, 128.864818 35, 128.864818 35, 128.856041 35, 128.856041 35, 128.856041 35, 128.8560305 35, 128.8560305 35, 128.8560305 35, 128.85 35, 128.85 35, 128.85 35, 128.8460082 35, 128.8460082 35, 128.8460082 35, 128.8418985 35, 128.8418985 35, 128.8418985 35, 128.8406778 35, 128.8406778 35, 128.8406778 35, 128.838939 35, 128.838939 35, 128.838939 35, 128.8387429 35, 128.8387429 35, 128.8387429 35, 128.8375891 35, 128.8375891 35, 128.8375891 35, 128.8373312 35, 128.8373312 35, 128.8373312 35, 128.8226122 35, 128.8226122 35, 128.8226122 35, 128.8223572 35, 128.8223572 35, 128.8223572 35, 128.8220908 35, 128.8220908 35, 128.8220908 35, 128.8217657 35, 128.8217657 35, 128.8217657 35, 128.8201184 35, 128.8201184 35, 128.8201184 35, 128.8191422 35, 128.8191422 35, 128.8191422 35, 128.811331 35, 128.811331 35, 128.811331 35, 128.8109896 35, 128.8109896 35, 128.8109896 35, 128.8105788 35, 128.8105788 35, 128.8105788 35, 128.8070732 35, 128.8070732 35, 128.8070732 35, 128.8049734 35, 128.8049734 35, 128.8049734 35, 128.7988511 35, 128.7988511 35, 128.7988511 35, 128.7979768 35, 128.7979768 35, 128.7979768 35, 128.7971472 35, 128.7971472 35, 128.7971472 35, 128.7887371 35, 128.7887371 35, 128.7887371 35, 128.7880132 35, 128.7880132 35, 128.7880132 35, 128.7879855 35, 128.7879855 35, 128.7879855 35, 128.758034 35, 128.758034 35, 128.758034 35, 128.7531362 35, 128.7531362 35, 128.7531362 35, 128.75 35, 128.75 35.0061359, 128.75 35.0061359))",
+    "source_locator": "101KR005G3A44.000 FRID(100,29) DataCoverage",
+    "geographic_completeness": false
+  },
+  "verification": {
+    "original_obstruction_record_ids_match": 75,
+    "original_geometry_topological_match": 75,
+    "attributes": "Live inventory pinned; not independent full raw ATTR decoding",
+    "real_world_completeness": "UNKNOWN"
+  }
+}

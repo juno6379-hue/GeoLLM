@@ -1,0 +1,107 @@
+{
+  "created_at": "2026-11-03T15:55:53.406147+09:00",
+  "scope": "OPERATIONAL_UI_AND_USER_REGRESSION",
+  "current_ui_presets": 100,
+  "previous_ui_presets": 100,
+  "ui_query_text_and_order_unchanged": true,
+  "ui_added": [],
+  "ui_removed": [],
+  "unique_initial_queries": 116,
+  "followup_context_cases": 1,
+  "total_cases": 117,
+  "minimum_api_requests": 117,
+  "prior_outputs_reused_as_new_observations": false,
+  "api_or_model_calls": 0,
+  "research_or_holdout_used": false,
+  "condition_counts": {
+    "hazard_radius": 14,
+    "place_navigation": 9,
+    "gazetteer_search": 7,
+    "ambiguous_spatial": 7,
+    "exhaustive_or_nearest": 2,
+    "standard_definition": 7,
+    "source_or_ingestion_audit": 14,
+    "spatial_layer_search": 21,
+    "composite_work": 6,
+    "traffic_analysis": 4,
+    "usage_explanation": 2,
+    "accident_search": 9,
+    "selected_object_context": 1,
+    "sea_parting": 5,
+    "supplemental_source": 2,
+    "routing_diagnostics": 4,
+    "forecast_or_tide": 2,
+    "candidate_selection_followup": 1
+  },
+  "input_hashes": {
+    "services/orchestrator/static/index.html": "9458d2842995fef8a16820faa6218911ac796a857bfee7fbbb5a9d10f8dd5ca4",
+    "outputs/dashboard_presets_20261103/cases.jsonl": "44564c4f210ceb99d3178f4795fd5908fb67319af395afa1cca05e8e9015c23e",
+    "outputs/dashboard_presets_20261103/combined_cases.jsonl": "925667c22be008ad8e80bd5089c4ad1e669eab0f1d66446c7085eaf33f01895b",
+    "outputs/obstruction_source_20261103_v1/verification.json": "af43d253fca8667e3f340ed22288ad7e413a86740c7f64897799431b437e549b",
+    "outputs/operational_pipeline_revalidation_20261103_v1/context_audit/context_regression_cases.json": "92e7c128c9cc2b92217d10c50414f859387929e77f1d9cd2c67f11bbd2f97fed"
+  },
+  "output_hashes": {
+    "cases.jsonl": "6d69231242b7d38be1b926c23838ae6153481885f206cf19f543108c7ff8f20d",
+    "initial_cases.jsonl": "c95c92be8fda51f22261f7f5eb6fb8cc132a146fa10fb7eb01c76c17cff8f652",
+    "followups.jsonl": "0a001659396628296d51ffd278c041ef38b7b0da8321cccfef31fbb9835222ac",
+    "check_contract.json": "16f33981a84413f7f78c6e279c38dfde3677b6f04081fe36aa8a20e9c503645e",
+    "supplement_cases.jsonl": "6a23cb1715aa42fb6eefd9a1ffba89e6a1dee1551dee87348582ee01e875cc55",
+    "all_cases.jsonl": "9bed7e71131966d05596389919e9f085851856fbe1b153babd2d827d4dc18167"
+  },
+  "supplement": {
+    "source": "outputs/operational_pipeline_revalidation_20261103_v1/context_audit/context_regression_cases.json",
+    "input_count": 14,
+    "added_count": 9,
+    "duplicate_queries": [
+      {
+        "context_id": "CTX01",
+        "existing_case_id": "OP0061",
+        "query": "Wreck 정의와 S-101 근거를 알려줘"
+      },
+      {
+        "context_id": "CTX04",
+        "existing_case_id": "OP0060",
+        "query": "S-101 2.0 Obstruction 정의와 DCEG 근거를 알려줘"
+      },
+      {
+        "context_id": "CTX09",
+        "existing_case_id": "OP0093",
+        "query": "해양수산부 바다갈라짐 ZIP은 어떤 방식으로 좌표를 보완했어?"
+      },
+      {
+        "context_id": "CTX10",
+        "existing_case_id": "OP0036",
+        "query": "항로표지정보_20250623.csv 파싱/표준화/공간 적재 근거를 보여줘"
+      },
+      {
+        "context_id": "CTX14",
+        "existing_case_id": "OP0099",
+        "query": "Ontology/KG validator가 후보를 제거한 이유를 설명해줘"
+      }
+    ],
+    "original_cases_unchanged": true,
+    "all_case_count": 126,
+    "all_minimum_api_requests": 126,
+    "all_unique_initial_queries": 125,
+    "condition_counts": {
+      "hazard_radius": 14,
+      "place_navigation": 9,
+      "gazetteer_search": 7,
+      "ambiguous_spatial": 7,
+      "exhaustive_or_nearest": 2,
+      "standard_definition": 10,
+      "source_or_ingestion_audit": 14,
+      "spatial_layer_search": 21,
+      "composite_work": 6,
+      "traffic_analysis": 4,
+      "usage_explanation": 2,
+      "accident_search": 9,
+      "selected_object_context": 2,
+      "sea_parting": 5,
+      "supplemental_source": 7,
+      "routing_diagnostics": 4,
+      "forecast_or_tide": 2,
+      "candidate_selection_followup": 1
+    }
+  }
+}

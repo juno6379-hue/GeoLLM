@@ -46,7 +46,7 @@ def explain_coverage_failure(qec, code, *, root=ROOT):
             return ((x - point.x) * east_scale, (y - point.y) * north_scale)
         for binding in qec.data_bindings:
             contract = (layers.get(binding.dataset_id) or {}).get('corpus_contract') or {}
-            if contract.get('kind') != 's101_target_inventory_v2':
+            if contract.get('kind') not in ('s101_target_inventory_v2', 's101_cell_inventory_v3'):
                 continue
             path = (root / contract['source_asset']).resolve()
             if not path.is_relative_to(inventory_root):

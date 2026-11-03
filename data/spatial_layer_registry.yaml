@@ -1,5 +1,35 @@
 version: '2.0'
 layers:
+  S101_cell_101KR005G3A44_Obstruction:
+    corpus_contract:
+      kind: s101_cell_inventory_v3
+      source_asset: data/source_inventory/s101_busan_west_20261103/obstruction_inventory.json
+      source_sha256: b4a08d959e14af480857a2df7e3e09a3f47e858ba6713260491ef5ef865aae21
+      snapshot_version: sha256:310fe821422cec2787830e669efa145c64c8a36aebf3693e431314c08f5d9125
+      source_dataset_ids:
+      - 286
+      target_features:
+      - Obstruction
+      default_inventory_listing: true
+      allowed_operations:
+      - feature_search_by_radius
+      - feature_dwithin
+    zone: serving
+    layer_type: s101_feature
+    execution_status: executable
+    physical_table: projection.s101_feature_current
+    geometry_column: geometry
+    id_column: feature_instance_id
+    code_column: feature_type_code
+    name_column: feature_type_name
+    attributes_column: attributes
+    srid: 4326
+    database: S100_dev_postgis
+    supported_operations:
+    - dwithin
+    - intersects
+    - nearest
+    radius_query_template: feature_search_by_radius
   GBENC_S101_feature:
     corpus_contract:
       kind: s101_target_inventory_v2
