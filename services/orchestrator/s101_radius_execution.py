@@ -1395,6 +1395,11 @@ def execute_radius_request(state):
     if qec.slots.distance_m is None and distance_hint is not None:
         qec.slots.distance_m = distance_hint
         qec.route_plan['slots'] = qec.slots.model_dump()
+    failure_text = str(problem)
+    coverage_diagnostic = None
+    if problem.code in {'DATA_COVERAGE_UNVERIFIED', 'DATA_OUT_OF_SCOPE'}:
+        from services.orchestrator.coverage_explanation import explain_coverage_failure
+        failure_text, coverage_diagnostic = explain_coverage_failure(qec, problem.code)
     surface = {
         "total_hazard_count": None,
         "nearest_returned_count": None,
@@ -1413,10 +1418,11 @@ def execute_radius_request(state):
     return {
         "task_id": state["task_id"], "request_id": state["task_id"], "status": status,
         "agent_name": "Spatial Analysis Agent", "contract_version": qec.contract_version,
-        "error_code": problem.code, "summary": str(problem), "answer_text": str(problem),
+        "error_code": problem.code, "summary": failure_text, "answer_text": failure_text,
         "clarification_questions": [str(problem)] if status == "NEEDS_CLARIFICATION" else [],
         "clarification_options": problem.candidates,
         "structured_result": {"analysis_type": OPERATION, "status": status, "count": None, "returned_count": None,
+                              "coverage_diagnostic": coverage_diagnostic,
                               "count_scope": "NOT_EXECUTED_OR_FAILED", "displayed_count": 0,
                               "blockers": list(qec.blockers),
                               "nearest_returned_count": None, "feature_type_breakdown": {},

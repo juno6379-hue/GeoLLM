@@ -301,6 +301,10 @@ def execution_gate_failure(state, qec):
         elif "BLOCKED_DATA: DATA_COVERAGE_UNVERIFIED" in qec.blockers:
             error_code = "DATA_COVERAGE_UNVERIFIED"
             summary = "현재 연결된 데이터의 공간 범위가 검증되지 않아 공간 검색을 실행하지 않았습니다. 검색 결과가 0건이라는 뜻은 아닙니다."
+    coverage_diagnostic = None
+    if error_code in {"DATA_OUT_OF_SCOPE", "DATA_COVERAGE_UNVERIFIED"}:
+        from services.orchestrator.coverage_explanation import explain_coverage_failure
+        summary, coverage_diagnostic = explain_coverage_failure(qec, error_code)
     if status == "NEEDS_CLARIFICATION" and "NEEDS_USER_INPUT: accident filters are required" in qec.blockers:
         error_code = "ACCIDENT_FILTERS_REQUIRED"
         summary = "조회할 사고의 해역·관할 또는 사고 유형과 기간을 알려주세요. '최근'만으로 임의 기간을 적용하지 않습니다. 사고 검색은 아직 실행하지 않았습니다."
@@ -311,7 +315,8 @@ def execution_gate_failure(state, qec):
              "summary": summary, "answer_text": summary,
              "clarification_questions": [summary] if status == "NEEDS_CLARIFICATION" else [],
              "structured_result": {"original_query": state.get("query"), "analysis_type": qec.route_plan.get("analysis_type"),
-                                   "search_execution": {"status": "NOT_RUN", "reason": error_code}, "count": None},
+                                   "search_execution": {"status": "NOT_RUN", "reason": error_code}, "count": None,
+                                   "coverage_diagnostic": coverage_diagnostic},
              "orchestrator_v2": {"route_plan": qec.route_plan, "query_execution_context": qec.model_dump(mode="json")}}
     return {"status": status, "final_dict": final, "task_plan": qec.route_plan,
             "query_execution_context": qec.model_dump(mode="json")}
