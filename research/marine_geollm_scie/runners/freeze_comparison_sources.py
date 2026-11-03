@@ -5,6 +5,7 @@ The parent source set must still match. Additional current execution sources
 are explicitly captured for the new whole-benchmark run.
 """
 import argparse
+import ast
 from copy import deepcopy
 from datetime import datetime, timezone
 import json
@@ -62,12 +63,62 @@ def runtime_assets(root):
             raise ValueError('Incomplete runtime receipt manifest')
         for name, expected in manifest['files'].items():
             add(manifest_path.parent / name, expected, receipt_root)
+    # The operational revision mention adapter reads one immutable receipt.
+    # Parse literal identity declarations only; importing the consumer during
+    # freeze must not initialize runtime services or query an operational DB.
+    consumer = root / 'services/orchestrator/revision_mentions.py'
+    if consumer.is_file():
+        identity = {}
+        for node in ast.parse(consumer.read_text(encoding='utf-8')).body:
+            if isinstance(node, ast.Assign) and isinstance(node.value, ast.Constant):
+                for target in node.targets:
+                    if isinstance(target, ast.Name) and target.id in {'RECEIPT_RELATIVE', 'RECEIPT_SHA256'}:
+                        if target.id in identity:
+                            raise ValueError('Duplicate revision mention receipt identity')
+                        identity[target.id] = node.value.value
+        relative = identity.get('RECEIPT_RELATIVE')
+        if not isinstance(relative, str) or not relative:
+            raise ValueError('Missing revision mention receipt path')
+        add(relative, identity.get('RECEIPT_SHA256'), (root/'data/source_verification').resolve())
     return assets
 
 
 def execution_files(root=ROOT):
+    root = root.resolve()
     files = set()
     files.update(runtime_assets(root))
+    # These runtime JSON inputs are consumed outside the YAML registries. A
+    # Python source hash alone does not pin the fallback mapping it reads.
+    # Pin bytes only: this does not approve legacy NFTC values or change gates.
+    catalogue_consumers = (
+        ('services/orchestrator/feature_resolver.py', 'data/s101_catalogue.json'),
+        ('services/orchestrator/public_catalogue_attribute.py',
+         'data/s101_feature_catalogue_v2_parsed.json'),
+        ('services/orchestrator/catalogue_document.py',
+         'data/s101_feature_catalogue_v2_parsed.json'),
+    )
+    for consumer, relative in catalogue_consumers:
+        if (root / consumer).is_file():
+            asset = (root / relative).resolve()
+            if not asset.is_relative_to(root) or not asset.is_file():
+                raise ValueError('Missing execution catalogue asset: ' + relative)
+            files.add(asset)
+            if relative == 'data/s101_feature_catalogue_v2_parsed.json':
+                # Bounded one-hop dependency used by catalogue_document. Do not
+                # scan output trees or traverse arbitrary JSON references.
+                document = json.loads(asset.read_text(encoding='utf-8'))
+                metadata = document.get('metadata') if isinstance(document, dict) else None
+                if not isinstance(metadata, dict):
+                    raise ValueError('Missing parsed catalogue source metadata')
+                source, expected = metadata.get('source'), metadata.get('sha256')
+                if not isinstance(source, str) or not source or not isinstance(expected, str) or not re.fullmatch(r'[0-9a-f]{64}', expected):
+                    raise ValueError('Invalid parsed catalogue source identity')
+                original = (root / source).resolve()
+                if not original.is_relative_to(root) or not original.is_file():
+                    raise ValueError('Missing or external catalogue source asset')
+                if digest(original) != expected:
+                    raise ValueError('Catalogue source differs from parsed metadata digest')
+                files.add(original)
     for folder in ('services', 'shared', 'research/marine_geollm_scie/baselines',
                    'research/marine_geollm_scie/evaluation', 'research/marine_geollm_scie/runners',
                    'research/marine_geollm_scie/reliability'):
@@ -79,6 +130,7 @@ def execution_files(root=ROOT):
                  'eight_execution_contract_v5.json',
                  'development_k1_rq_contract_20261103.json',
                  'development_k1_execution_20261103_KR.md',
+                 'development_k1_resume_20261103_KR.md',
                  'rq1_prediction_review_contract_20261103_KR.md',
                  'rq2_rq4_expanded_20261103_KR.md',
                  'rq3_execution_faults_20261103_KR.md',

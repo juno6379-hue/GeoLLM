@@ -102,7 +102,9 @@ class ResultsAdapter:
         return count
 
     def _runs(self, index: str):
-        ids = list(dict.fromkeys(re.findall(r'runs/(\d{8}_gold_v2_eight_k\d+_v\d+)', index)))
+        # Development K1 collection is visible as progress only; it must not
+        # replace a verified, selected comparison before final annotation gates.
+        ids = list(dict.fromkeys(re.findall(r'runs/(\d{8}_(?:gold_v2_eight_k\d+|development_k1_rq)_v\d+)', index)))
         selected = None
         for line in index.splitlines():
             if '최신 완료' in line:
@@ -112,12 +114,13 @@ class ResultsAdapter:
                     break
         runs = []
         for rid in ids:
+            development = '_development_k1_rq_' in rid
             prefix = 'runs/' + rid
             status = self.load(prefix + '/status.json', {})
             manifest = self.load(prefix + '/comparison/manifest.json', {})
             comparison = self.load(prefix + '/comparison/observations.jsonl', [])
             graph_count = self.graph_count(prefix + '/graph/production_rows.jsonl')
-            faults = self.load(prefix + '/faults/rows.jsonl', [])
+            faults = self.load(prefix + ('/expanded_faults/rows.jsonl' if development else '/faults/rows.jsonl'), [])
             summary = self.load(prefix + '/report_with_faults/summary.json', {})
             gate = summary.get('completion_gate', {})
             index_line = next((line for line in index.splitlines() if rid in line), '')
@@ -132,7 +135,7 @@ class ResultsAdapter:
                              comparison_rows=len(comparison) if comparison else None,
                              graph_rows=graph_count,
                              observed_rows=total if comparison or graph_count is not None else None,
-                             expected_rows=status.get('expected_comparison_rows'),
+                             expected_rows=status.get('expected_base_rows') if development else status.get('expected_comparison_rows'),
                              fault_rows=len(faults) if faults else None,
                              can_be_cited=index_validated and gate.get('observation_comparison_complete') is True and status.get('status') == 'COMPLETED_OBSERVATIONS',
                              index_validated=index_validated,
