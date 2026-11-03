@@ -121,11 +121,15 @@ def retrieve(query, limit=5, semantic=False, scope='coastal', include_spatial=Tr
             edge = json.loads(line)
             if edge['subject_id'] in ids:
                 links.append(edge)
+    from services.orchestrator.revision_mentions import links_for_documents
+    revision_mentions=links_for_documents(docs)
+    links.extend(revision_mentions['links'])
     if scope == 'dataset':
         links.extend({'subject_id':d['chunk_id'],'predicate':'derivedFromSource','object_id':'dataset:'+d['source_sha256'],
                       'provenance':{'source_sha256':d['source_sha256'],'section':d['section'],'page_no':d['page_no']},
                       'authority':'retrieval_only'} for d in docs)
     return {'status':'PARTIAL' if spatial_error else 'COMPLETED','query':query,'search_terms':terms,'documents':docs,'knowledge_links':links,
+            'revision_mention_verification':{k:v for k,v in revision_mentions.items() if k!='links'},
             'excluded_audit_documents':excluded_documents,
             'document_lookup_status':'COMPLETED','spatial_lookup_status':('UNAVAILABLE' if spatial_error else 'COMPLETED') if include_spatial else 'NOT_REQUESTED',
             'spatial_lookup_error':spatial_error,

@@ -718,9 +718,11 @@ def _merge_plan_slots(req: AgentRequest, state: OrchestratorState, ctx_res) -> d
         slots["context"] = _context_value(ctx_res, "selected_context")
     if _context_value(ctx_res, "analysis_type") and not slots.get("analysis_type"):
         slots["analysis_type"] = _context_value(ctx_res, "analysis_type")
-    resolved_codes = req.previous_agent_outputs.get("resolved_nftc_codes") or resolved_metadata.get("nftc_codes")
-    if resolved_codes and not slots.get("nftc_codes"):
-        slots["nftc_codes"] = resolved_codes
+    # Resolver metadata describes FC concepts, not a dataset's numeric namespace.
+    # A source-bound executor/validator supplies physical codes independently.
+    features = [r.get('feature_name') for r in resolved_metadata.get('resolved_features', []) if r.get('feature_name')]
+    if features and not slots.get('target_features') and not resolved_metadata.get('needs_clarification'):
+        slots['target_features'] = features
     return slots
 
 def _looks_like_time_series_query(query: str) -> bool:
@@ -2724,7 +2726,9 @@ async def parse_intent_node(state: OrchestratorState) -> OrchestratorState:
         execution_plan = "1. Check dataset ingestion report. 2. Return source files, serving tables, row counts, and evidence candidates."
     elif fast_standard_rag or fast_legal_or_no_evidence_rag:
         intent_type = "KNOWLEDGE_SEARCH"
-        target_objects = [term for term in ["S-100", "S-101", "Wreck", "Obstruction", "Feature Catalogue", "DCEG"] if term.lower() in query.lower()]
+        from services.orchestrator.catalogue_document import document_targets
+        document_subjects = document_targets(original_query, norm_result.get('canonical_terms', []))
+        target_objects = list(dict.fromkeys(document_subjects['subjects'] + document_subjects['feature_codes'] + document_subjects['products']))
         if not target_objects:
             target_objects = [query]
         output_format = "SUMMARY"
@@ -3045,6 +3049,10 @@ async def parse_intent_node(state: OrchestratorState) -> OrchestratorState:
     elif intent_type in ("SPATIAL_SEARCH", "spatial_proximity_search", "marine_hazard_feature_search"):
         extracted_payload = await asyncio.to_thread(slot_extractor.extract, query, "spatial_proximity_search")
     extracted_payload = _enrich_extracted_slots(extracted_payload, norm_result)
+    if 'document_subjects' in locals():
+        if document_subjects['subjects']:
+            extracted_payload['target_term'] = document_subjects['subjects'][0]
+        extracted_payload['target_features'] = document_subjects['feature_codes']
     # Parser/model numbers must match source quantities or explicit request context.
     from services.orchestrator.slot_evidence import ground_distance_payload
     extracted_payload = ground_distance_payload(original_query, extracted_payload, req_spatial_ctx)
@@ -5426,7 +5434,8 @@ async def resolve_context_node(state: OrchestratorState) -> OrchestratorState:
         clarification_questions = []
         
         for obj_kr in req.parsed_intent.target_objects:
-            resolved_result = feature_resolver.resolve(obj_kr)
+            document_intent = req.parsed_intent.intent_type in {'KNOWLEDGE_SEARCH', 'DEFINITION', 'STANDARD_RAG', 'STANDARD_ATTRIBUTE_LOOKUP'}
+            resolved_result = feature_resolver.resolve(obj_kr, purpose='document' if document_intent else 'execution')
             
             # 모호성 발생 시
             if resolved_result.get("needs_clarification"):

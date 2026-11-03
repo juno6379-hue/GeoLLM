@@ -62,6 +62,7 @@ services:
       - ../services:/app/services
       - ../shared:/app/shared
       - ../data:/app/data
+      - ../Dataset:/app/Dataset:ro
       - ../outputs:/app/outputs
       - ../scripts:/app/scripts
       - ../tests:/app/tests:ro

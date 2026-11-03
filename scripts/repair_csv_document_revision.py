@@ -40,17 +40,8 @@ def read(path):
 
 
 def connect(readonly=True):
-    import psycopg2
-    connection = psycopg2.connect(os.environ['S101_DB_URL'], connect_timeout=5)
-    connection.set_session(readonly=readonly, isolation_level='SERIALIZABLE')
-    with connection.cursor() as cur:
-        cur.execute('SELECT current_database()')
-        if cur.fetchone()[0] != 'gbhd_s101':
-            connection.close()
-            raise ValueError('Operational database identity mismatch; research DB forbidden')
-        cur.execute("SELECT set_config('statement_timeout','15000',true)")
-        cur.execute("SELECT set_config('lock_timeout','3000',true)")
-    return connection
+    from scripts.operational_source_connection import connect_operational_source
+    return connect_operational_source(readonly=readonly)
 
 
 def fetch_rows(cur, ids, lock=False):

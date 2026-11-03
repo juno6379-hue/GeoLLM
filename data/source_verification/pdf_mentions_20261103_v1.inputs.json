@@ -1,0 +1,8 @@
+{
+  "source_audit_sha256": "85fe81a63911d858d6ddcbec0a60fc8816015f34b939ff2d4ba76b7fff947ae1",
+  "observed_rows_sha256": "4bb752993c8a302b93c3c1c05c2a208fa738acd3203fb2c35a84643973b50df4",
+  "source_edges_sha256": "d76ad04747f563fc44da28e02947d231a4ee92dd699eb614e37bd2cd098fcf25",
+  "source_nodes_sha256": "65db99ff3805f40105c415cfe67c1c2a9600ade0f7e1083fdb554b2ba0478777",
+  "name_catalogue_sha256": "63f8d025feeffbb7b913bed5b9e530652901d36d10e5246b1a84a6f81eace4bd",
+  "receipt_sha256": "fcae5f84876d72548a672c53ffdcdf8b0c06f387e6d69a32cc599f89bae69706"
+}

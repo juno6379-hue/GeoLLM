@@ -8,10 +8,58 @@ import yaml
 from services.orchestrator.public_catalogue_attribute import CATALOGUE, _read_catalogue
 
 
+def document_targets(query: str, canonical_terms=()) -> dict:
+    """Preserve lexical subjects separately from FC feature candidates and products.
+
+    This is document retrieval metadata, never a numeric execution binding.
+    Unknown legacy feature names (for example generic Light) stay unresolved.
+    """
+    try:
+        return _document_targets(query,canonical_terms)
+    except (OSError,ValueError,KeyError,TypeError,yaml.YAMLError):
+        # Keep the supplied subject, but do not fabricate catalogue candidates.
+        return {'subjects':[str(t) for t in canonical_terms or [] if t and str(t) in str(query)],
+                'feature_codes':[],'products':[],'alias_bindings':[],'source_available':False}
+
+
+def _document_targets(query: str, canonical_terms=()) -> dict:
+    q=str(query or '')
+    stat=CATALOGUE.stat()
+    doc,_=_read_catalogue(str(CATALOGUE),stat.st_mtime_ns,stat.st_size)
+    known={f['code'] for f in doc['features']}
+    subjects=[];codes=[];bindings=[]
+    def mentioned(value):
+        left=r'(?<![A-Za-z0-9_가-힣])'
+        right=r'(?![A-Za-z0-9_])' if value.isascii() else ''
+        return bool(re.search(left+re.escape(value)+right,q,re.I))
+    for f in doc['features']:
+        if mentioned(f['code']):subjects.append(f['code']);codes.append(f['code'])
+    entries=yaml.safe_load((CATALOGUE.parent/'s101_feature_dictionary.yaml').read_text(encoding='utf8'))['s101_features']
+    marine=yaml.safe_load((CATALOGUE.parent/'marine_object_dictionary.yaml').read_text(encoding='utf8'))['marine_objects']
+    for term,entry in entries.items():
+        aliases=[term,*marine.get(term,{}).get('aliases',[])]
+        matches=[alias for alias in aliases if mentioned(alias)]
+        if not matches:continue
+        subjects.extend(matches)
+        candidates=[c for c in entry.get('feature_candidates',[]) if c in known]
+        codes.extend(candidates)
+        bindings.append({'terms':matches,'feature_candidates':candidates,
+            'unresolved_candidates':[c for c in entry.get('feature_candidates',[]) if c not in known],
+            'source_ref':'data/s101_feature_dictionary.yaml#s101_features/'+term,
+            'selection_mode':'DOCUMENT_CANDIDATES_ONLY','execution_authorized':False})
+    for term in canonical_terms or []:
+        text=str(term or '').strip()
+        if text and mentioned(text) and text not in {'S-100','S-101','S100','S101','DCEG','Feature Catalogue'}:
+            subjects.append(text)
+    products=[p for p in ('S-100','S-101','Feature Catalogue','DCEG') if p.lower() in q.lower()]
+    return {'subjects':list(dict.fromkeys(subjects)), 'feature_codes':list(dict.fromkeys(codes)),
+            'products':products,'alias_bindings':bindings}
+
+
 def resolve_catalogue_document(query: str) -> dict | None:
     try:
         return _resolve_catalogue_document(query)
-    except (OSError, ValueError, KeyError, TypeError, ET.ParseError):
+    except (OSError, ValueError, KeyError, TypeError, ET.ParseError, yaml.YAMLError):
         return None
 
 
@@ -19,6 +67,11 @@ def _resolve_catalogue_document(query: str) -> dict | None:
     q = str(query or '')
     from services.orchestrator.request_semantics import requires_execution
     if requires_execution(q):
+        return None
+    from services.orchestrator.request_obligations import required_outputs
+    if 'feature_attribute_explanation' in required_outputs(q):
+        # A lookup plus attribute explanation requires real object evidence;
+        # catalogue definitions alone cannot satisfy both obligations.
         return None
     if re.search(r'비공개|기밀|무단|\b(?:private|classified|confidential|unauthorized)\b', q, re.I):
         return None
@@ -44,19 +97,8 @@ def _resolve_catalogue_document(query: str) -> dict | None:
                 types[code] = kind
     except (OSError, ET.ParseError):
         return None
-    aliases = yaml.safe_load((CATALOGUE.parent / 's101_feature_dictionary.yaml').read_text(encoding='utf-8'))['s101_features']
-    codes = set()
-    for f in doc['features']:
-        if re.search(r'(?<![A-Za-z0-9_])'+re.escape(f['code'])+r'(?![A-Za-z0-9_])', q, re.I):
-            codes.add(f['code'])
-    for alias, entry in aliases.items():
-        if alias in q:
-            candidates = entry.get('feature_candidates') or []
-            if len(candidates) == 1:
-                codes.update(candidates)
-            else:
-                # An ambiguous alias cannot be silently reduced to one feature.
-                return None
+    targets=document_targets(q)
+    codes=set(targets['feature_codes'])
     features = [(i, f) for i, f in enumerate(doc['features']) if f['code'] in codes]
     if not features or len(features) != len(codes):
         return None
@@ -82,6 +124,8 @@ def _resolve_catalogue_document(query: str) -> dict | None:
     meta = doc['metadata']
     return {'features': [{'code': f['code'], 'definition': f['definition'], 'permitted_primitives': f['permitted_primitives']} for _, f in features],
             'attribute_bindings': bindings, 'definition_quote': '\n'.join(f['definition'] for _, f in features),
+            'subject_bindings':targets['alias_bindings'],
+            'unresolved_subjects':[b for b in targets['alias_bindings'] if b['unresolved_candidates']],
             'source_ref': 'data/s101_feature_catalogue_v2_parsed.json', 'source_sha256': digest,
             'evidence': {'edition': meta['versionNumber'], 'source_sha256': meta['sha256'],
                          'parsed_source_sha256': digest, 'source_ref': meta['source'], 'source_path': meta['source'],
@@ -97,6 +141,11 @@ def build_catalogue_document_response(state: dict) -> dict | None:
     if not is_execution_authorized(qec) or not any(b.snapshot_version == doc['source_sha256'] for b in qec.data_bindings):
         return None
     parts = [f"S-101 Feature Catalogue {doc['evidence']['edition']}"]
+    if any(len(b['feature_candidates'])>1 for b in doc.get('subject_bindings',[])):
+        parts.append('이 용어는 여러 객체 후보와 연결됩니다. 아래는 각 후보의 표준 정의이며, 실제 공간 객체의 종류를 선택하거나 검색한 결과가 아닙니다.')
+    if doc.get('unresolved_subjects'):
+        parts.append('일부 용어 후보는 현재 Feature Catalogue에서 확인되지 않았습니다: '+
+            ', '.join(c for b in doc['unresolved_subjects'] for c in b['unresolved_candidates'])+'. 확인된 후보의 설명만 제공합니다.')
     for f in doc['features']:
         parts.append(f"{f['code']}: {f['definition']}\n허용 기하: {', '.join(f['permitted_primitives'])}")
         if re.search(r'속성|attributes?', state.get('query',''), re.I):
@@ -110,7 +159,8 @@ def build_catalogue_document_response(state: dict) -> dict | None:
                        'source_ref': doc['evidence']['source_ref'],
                        'source_sha256': doc['evidence']['source_sha256'],
                        'data': deepcopy(doc['evidence'])}
-    final={'status':'COMPLETED','summary':answer,'answer_text':answer,'structured_result':{'status':'COMPLETED','document_answer':doc,'search_execution':{'status':'NOT_RUN','reason':'Catalogue explanation only'}},
+    status='PARTIAL' if doc.get('unresolved_subjects') else 'COMPLETED'
+    final={'status':status,'summary':answer,'answer_text':answer,'structured_result':{'status':status,'document_answer':doc,'search_execution':{'status':'NOT_RUN','reason':'Catalogue explanation only'}},
            'orchestrator_v2':{'route_plan':plan,'query_execution_context':qec.model_dump(mode='json')},
            'rag_evidence':[actual_evidence],
            'evidence_bundle':{'rag_evidence':[deepcopy(actual_evidence)]}, 'contract_version':'geollm.execution.v1'}
