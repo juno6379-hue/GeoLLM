@@ -1,5 +1,16 @@
 # GeoLLM 현재 상태와 다음 작업
 
+## 2026-11-03 명시적 재개 승인 — K1·임베딩 수리 후 새 동결 v2 실행
+
+- 사용자가 **작업 재개, 여러 에이전트로 K1·임베딩 오류 점검/수정, 새 동결 K1 전체 실행**을 승인했다. 아래 과거 중단 기록보다 이 재개 지시가 우선한다. 운영과 연구를 분리하고 홀드아웃은 열람/실행하지 않는다. [현재 상세](development_k1_resume_20261103.md), [새 실행계약](../../research/marine_geollm_scie/protocol/development_k1_resume_20261103_KR.md).
+- 원본 v1 raw35/SHA·CSV6·GOLD 불변 확인. 당시 source337 검증 후 수정 소스는 새 lineage로만 사용한다. v1은 P1 raw4/18과 SQL진단8의 중단 원본이며 재사용/append하지 않는다. 연구DB는 기존 컨테이너 재기동, 운영 PDF 교체 자료는 연구DB에 적재하지 않았다.
+- 운영 수정: 문서 subject 소실/legacy numeric code 권위 혼용을 보완. 등대 Light를 임의 LightAllAround로 대체하지 않음. 실제 API9건 transport오류0, Q4 11건 정상/4실행flags true, missingarea 네flags false. 명시 POINT Wreck1km는 정상0건이며 독립SQL 최근접1081.288m와 일치. 등대 정확FC·DCEG 근거는 여전히 PARTIAL로 남을 수 있다.
+- 운영 PDF43/2215 span 재추출 불일치0, 신규2215 ACTIVE/1024차원/고정digest/receipt일치. 새397청크의 지명언급826개를 검증연결,1293개는 이름목록/본문미일치로보류. 좌표/실세계객체 권위검증이 아니다. host5433 인증오류의 UnicodeDecodeError 안내를 수정했고 정상운영컨테이너경로를검증했다. Dataset ro마운트 누락을 실제live에서찾아보완, 수정후부산항입구 새PDF3/언급3 VERIFIED. [상세](embedding_resume_20261103.md).
+- 연구 freeze JSON/XML/신규receipt 명시pin·경로/SHA검증 보완. 부모최종741tests통과(167.21초), 연구UI 진행경로17tests통과; 개별640/128/85/31/24검사는중복합산금지. 운영 source/oldKG/연구corpus 분리독립검증. 새PDF397 IDs와 연구23215 IDs교집합0.
+- **새 K1 v2 실행 중:** 2026-11-03 14:55 KST 시작, 실제supervisor9832/launcher17688. run `research/marine_geollm_scie/runs/20261103_development_k1_rq_v2`, snapshot `outputs/scie_development_k1_rq_20261103_v2`. 운영커밋ca75a90/연구ba335c9, 실제6관계 재수출 SHA 일치/342source 동결 LOADED_VERIFIED, profiles·새RQ3계약·실제SQL진단8 exit0. P1→기본144/확장207 수집은 진행 중/미완료다. `status.json`/실제PID/단계log/`outputs/development_k1_rq_20261103_v2.stderr.log`를대조한다.
+- 배포후대표3질의도 Q4 11/영역누락비실행/FC정의완료·transport0·source변경0. 추가운영API/model호출종료확인 후 시작했다. 구lock은 `outputs/k1_resume_audit_20261103_v1/paused_lock_before_v2.json`으로해시보존, restart_gate/launch_v2.json 기록. 자동후속 `geollm-rq1-rq5-k1`은새PID/경로로ACTIVE. **실행중동결소스·모델·입력·예산변경/추가Ollama·운영API/중복worker금지**. 비정상lock은실제자식·연구worker/proxy부재확인전삭제금지.
+- 다음: 현재worker의 P1→기본144/확장207 수집을검증하며이어감→새B1/B2 raw36 AI주석→frozen finalizer. SQL8은별도진단으로합산금지. 기존인간판정/AI주석재사용금지. K5/ablation/새답변독립인간평가/최종holdout은후속. 무관UI/PDFworker/feedbackdirty보존. 이번재개에새push요청없으므로push하지않는다.
+
 ## 2026-11-03 사용자 요청 중단·커밋/푸시 — 다음 접속 최우선 인계
 
 - 사용자 요청: **현재 작업까지 GitHub 커밋·푸시, K1과 임베딩 오류는 다음 작업에 남김**. 아래 실행 중/자동후속 기록보다 이 중단 지시가 우선한다. 명시적인 재개 요청 전에는 실행하지 않는다.

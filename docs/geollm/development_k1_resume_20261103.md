@@ -33,6 +33,6 @@
 
 ## 새 실행과 남은 단계
 
-[새 동결 실행계약](../../research/marine_geollm_scie/protocol/development_k1_resume_20261103_KR.md)을 따른다. 운영 검증 종료·소스 확정 이후 새 `20261103_development_k1_rq_v2`와 새 snapshot을 생성한다. v1에 이어 쓰지 않는다. 실제 연구 DB6관계 재추출, 새 source hash·고정 모델·입력·예산 검증 후 기본144·확장207·SQL진단8을 실행한다.
+[새 동결 실행계약](../../research/marine_geollm_scie/protocol/development_k1_resume_20261103_KR.md)을 따른다. 운영 ca75a90·연구 ba335c9를 별도 커밋한 뒤 2026-11-03 14:55 KST에 새 `20261103_development_k1_rq_v2`를 시작했다(실제 supervisor9832, launcher17688). snapshot `outputs/scie_development_k1_rq_20261103_v2`에서 실제 연구 DB6관계 재추출·SHA 일치와 342개 소스 동결을 확인했다. profiles·RQ3계약·실제 SQL진단8도 exit0이다. 현재 P1부터 기본144·확장207을 새로 수집하며 전체 비교는 미완료다. v1에 이어 쓰지 않는다. `status.json`과 실제 PID·단계 로그를 대조한다.
 
 수집 뒤 새 B1/B2 답변36개를 AI 주석하고 frozen finalizer를 통과해야 K1 완료다. 이전 raw·AI 주석·인간 채점을 재사용하지 않는다. K5, ablation, 새 답변의 독립 인간 의미 정확도, 최종 untouched holdout은 별도 후속이다. 운영 등대의 generic FC 연결·DCEG의 정확한 객체/속성 근거는 충분하지 않으면 PARTIAL로 남기며 이를 성공으로 바꾸지 않는다.

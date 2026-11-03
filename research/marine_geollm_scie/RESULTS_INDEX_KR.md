@@ -1,6 +1,12 @@
 # 논문 실험 결과 위치
 
-## 2026-11-03 최신 Development K1 — 사용자 요청으로 중단
+## 2026-11-03 새 Development K1 v2 — 수리·검증 후 실행 중
+
+- [실행 상태](runs/20261103_development_k1_rq_v2/status.json), [새 실행 폴더](runs/20261103_development_k1_rq_v2), [동결 계약](protocol/development_k1_resume_20261103_KR.md), [운영·연구 분리와 검증](../../docs/geollm/development_k1_resume_20261103.md).
+- 운영 ca75a90·연구 ba335c9, 부모741 tests 통과. 2026-11-03 14:55 KST 실제 supervisor9832/launcher17688 시작. 실제6관계 SHA/342source 새 동결, SQL진단8 완료. 기본144·확장207·새36답변 RQ1 주석·최종 gate는 진행 중/미완료다.
+- 기존 v1 raw4행은 보존하며 재사용하지 않는다. 최신 운영 PDF 교체 자료는 기존 연구 corpus에 넣지 않았다. 홀드아웃은 사용하지 않는다. 새 결과가 검증되기 전까지 완료 인용 대상은 아래 v6다.
+
+## 2026-11-03 이전 Development K1 v1 — 사용자 요청으로 중단한 원본
 
 - [실행 상태](runs/20261103_development_k1_rq_v1/status.json), [새 실행 폴더](runs/20261103_development_k1_rq_v1), [동결 실행계약](protocol/development_k1_execution_20261103_KR.md).
 - 연구625 tests 통과, source a5f7147, 실제6관계/337source 재동결. SQL진단8·P1 raw4건을 보존했으며 기본144/fault207 비교는 미완료다. worker와 자동 후속 점검은 중단했다. [중단 영수증](operational/20261103_k1_user_pause/pause_receipt.json).
