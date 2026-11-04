@@ -23,15 +23,42 @@ def query_terms(query):
     excluded = {'입구','출구','근처','주변','부근','인근','정보','관련','항로지','항로서지',
                 '소형선항만','안내정보','안내','내용','설명','항해','자료','알려줘','찾아줘','보여줘','이동','해줘','주세요',
                 '항만','항구','비교','설명해줘','항해정보','검색','검색해줘',
-                '관한','대한','대해','대해서','관해서','관하여','알려주세요','설명해주세요'}
+                '관한','대한','대해','대해서','관해서','관하여','알려주세요','설명해주세요',
+                '출처','본문','문서','함께'}
     terms = []
     for word in words:
+        # Remove particles on request scaffolding only. Do not strip arbitrary
+        # place/topic names ending in 과/와 (e.g. 사과 or 천사대교).
+        scaffold = re.fullmatch(r'(정보|관련|안내정보|안내|내용|설명|항해|자료|출처|본문|문서|항로서지|항로지|소형선항만)(?:와|과|도|까지)?', word)
+        if scaffold:
+            continue
         stripped = re.sub(r'(으로|에서|까지|관련|입구|출구|주변|근처|로|을|를|의|은|는|에)$', '', word)
         if len(stripped) >= 2 and not word.endswith(('항로','수로','도로')):
             word = stripped
         if len(word) >= 2 and word not in excluded:
             terms.append(word)
     return list(dict.fromkeys(terms))[:8]
+
+
+def document_constraints(query):
+    """Preserve named document families and entrance/exit text requirements."""
+    text_query = str(query or '')
+    families = []
+    if re.search(r'항로서지|항로지', text_query):
+        families.append('coastal_pilot')
+    if re.search(r'소형선항만', text_query):
+        families.append('small_harbour_guide')
+    # These are text constraints, never a resolved entrance coordinate.
+    relative = [term for term in ('입구', '출구') if term in text_query] if families else []
+    return {'document_types': families, 'relative_text_terms': relative}
+
+
+def matches_document_constraints(query, document):
+    constraints = document_constraints(query)
+    if constraints['document_types'] and document.get('document_type') not in constraints['document_types']:
+        return False
+    body = str(document.get('title') or '') + ' ' + str(document.get('content') or '')
+    return all(term in body for term in constraints['relative_text_terms'])
 
 
 @lru_cache(maxsize=1)
@@ -50,6 +77,16 @@ def retrieve(query, limit=5, semantic=False, scope='coastal', include_spatial=Tr
         return {'status':'NEEDS_QUERY','documents':[], 'execution_validation':receipt}
     params = {f't{i}':'%' + term.replace('%','').replace('_','') + '%' for i,term in enumerate(terms)}
     matches = ' AND '.join(f'(content ILIKE :t{i} OR title ILIKE :t{i})' for i in range(len(terms)))
+    constraints = document_constraints(query)
+    if constraints['document_types']:
+        names = []
+        for i, family in enumerate(constraints['document_types']):
+            params[f'document_family{i}'] = family
+            names.append(f':document_family{i}')
+        matches += ' AND document_type IN (' + ', '.join(names) + ')'
+    for i, relative_term in enumerate(constraints['relative_text_terms']):
+        params[f'document_relative{i}'] = '%' + relative_term + '%'
+        matches += f' AND (content ILIKE :document_relative{i} OR title ILIKE :document_relative{i})'
     score = ' + '.join(f'(CASE WHEN content ILIKE :t{i} THEN 1 ELSE 0 END)' for i in range(len(terms)))
     for i, term in enumerate(terms):
         params[f'name{i}'] = term
@@ -128,7 +165,7 @@ def retrieve(query, limit=5, semantic=False, scope='coastal', include_spatial=Tr
         links.extend({'subject_id':d['chunk_id'],'predicate':'derivedFromSource','object_id':'dataset:'+d['source_sha256'],
                       'provenance':{'source_sha256':d['source_sha256'],'section':d['section'],'page_no':d['page_no']},
                       'authority':'retrieval_only'} for d in docs)
-    return {'status':'PARTIAL' if spatial_error else 'COMPLETED','query':query,'search_terms':terms,'documents':docs,'knowledge_links':links,
+    return {'status':'PARTIAL' if spatial_error else 'COMPLETED','query':query,'search_terms':terms,'document_constraints':constraints,'documents':docs,'knowledge_links':links,
             'revision_mention_verification':{k:v for k,v in revision_mentions.items() if k!='links'},
             'excluded_audit_documents':excluded_documents,
             'document_lookup_status':'COMPLETED','spatial_lookup_status':('UNAVAILABLE' if spatial_error else 'COMPLETED') if include_spatial else 'NOT_REQUESTED',

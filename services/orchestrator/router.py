@@ -688,6 +688,10 @@ async def _coastal_evidence_for_query(query):
 
 def _terminal_result_for_stream(state_vals: dict) -> dict:
     final_result = _to_jsonable(state_vals.get("final_dict") or state_vals.get("agent_result"))
+    if isinstance(final_result, dict) and not final_result.get("task_id") and state_vals.get("task_id"):
+        # Catalogue/document fast paths may omit this envelope field. Reuse the
+        # actual workflow identity; never manufacture an ID or replace a conflict.
+        final_result["task_id"] = str(state_vals["task_id"])
     candidate_trace = _to_jsonable(state_vals.get("candidate_trace")) or {}
     if isinstance(final_result, dict) and candidate_trace:
         final_result.setdefault("orchestrator_v2", {})
@@ -938,7 +942,7 @@ async def stream_task(req: TaskCreateRequest):
                     error_message=None,
                 )
                 yield f"data: {json.dumps({'event': 'node_finished', 'node': 'instant_place_lookup', 'status': status}, default=str)}\n\n"
-                yield f"data: {json.dumps({'event': 'completed', 'status': status, 'final_result': _compact_final_result_for_stream(final_result)}, default=str)}\n\n"
+                yield f"data: {json.dumps({'event': 'completed', 'status': status, 'debug_trace': final_result.get('debug_trace') or build_debug_trace(snapshot), 'final_result': _compact_final_result_for_stream(final_result)}, default=str)}\n\n"
                 return
             except Exception as e:
                 TASK_STORE.update(task_id, status=AgentStatus.FAILED, error_message=str(e))
@@ -1035,6 +1039,50 @@ async def stream_task(req: TaskCreateRequest):
             
     return StreamingResponse(event_generator(), media_type="text/event-stream")
 
+def _debug_requirement(plan, qec, kind):
+    plural, binding, identity = ('tools', 'tool_bindings', 'tool_id') if kind == 'tools' else ('data', 'data_bindings', 'dataset_id')
+    planned = plan.get(plural) or plan.get('required_' + plural) or []
+    bound = [row.get(identity) for row in (qec.get(binding) or []) if isinstance(row, dict) and row.get(identity)]
+    if bound:
+        return {'items': planned or bound, 'status': 'BOUND', 'display': ', '.join(map(str, planned or bound)), 'binding_ids': bound}
+    if planned:
+        return {'items': planned, 'status': 'PLANNED_UNBOUND', 'display': ', '.join(map(str, planned)) + ' (계획 후보 · 실행 바인딩 미확정)', 'binding_ids': []}
+    if plan.get('required_' + plural + '_status') == 'NOT_APPLICABLE':
+        return {'items': [], 'status': 'NOT_APPLICABLE', 'display': '해당 없음 (계획에 명시)', 'binding_ids': []}
+    pending = qec.get('readiness') in {'NEEDS_USER_INPUT', 'BLOCKED_DATA', 'BLOCKED'} or bool(qec.get('blockers'))
+    return {'items': [], 'status': 'PENDING_BINDING' if pending else 'NOT_RECORDED',
+            'display': '미확정 (실행 조건 확인 후 바인딩)' if pending else '요구 사항 기록 없음', 'binding_ids': []}
+
+
+def _debug_reference_point(qec, location_text):
+    # Project only an explicitly recorded EPSG:4326 point. Never turn a missing
+    # coordinate into zero, promote parsed candidates, or invent a centroid.
+    import re
+    slots = qec.get('slots') or {}
+    geometry = slots.get('reference_geometry')
+    result = {'location_text': location_text, 'lon': None, 'lat': None, 'status': 'UNCONFIRMED'}
+    if not geometry or str(slots.get('resolution_status') or '').upper() == 'UNRESOLVED':
+        return result
+    if str(slots.get('crs') or '').upper() not in {'EPSG:4326', '4326'}:
+        result['status'] = 'COORDINATE_PROJECTION_NOT_RECORDED'
+        return result
+    coords = None
+    if isinstance(geometry, dict) and geometry.get('type') == 'Point':
+        coords = geometry.get('coordinates')
+    elif isinstance(geometry, str):
+        match = re.fullmatch(r'\s*POINT\s*\(\s*([-+0-9.eE]+)\s+([-+0-9.eE]+)\s*\)\s*', geometry, re.I)
+        if match:
+            try:
+                coords = [float(match[1]), float(match[2])]
+            except ValueError:
+                pass
+    if isinstance(coords, (list, tuple)) and len(coords) >= 2 and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in coords[:2]) and -180 <= coords[0] <= 180 and -90 <= coords[1] <= 90:
+        result.update(lon=coords[0], lat=coords[1], status='RECORDED_REFERENCE_POINT')
+    else:
+        result['status'] = 'NON_POINT_OR_UNSUPPORTED_REFERENCE'
+    return result
+
+
 def build_debug_trace(state_vals: dict) -> dict:
     def _as_dict(value):
         return value.model_dump(mode="json") if hasattr(value, "model_dump") else (value if isinstance(value, dict) else {})
@@ -1119,15 +1167,31 @@ def build_debug_trace(state_vals: dict) -> dict:
         authorized_execution = is_execution_authorized(QueryExecutionContext.model_validate(qec_dict))
     except (ValueError, TypeError):
         authorized_execution = False
+    analysis_type = tp.get("analysis_type") or ctx_dict.get("analysis_type") or qec_slots.get("analysis_type")
+    recorded_intent = tp.get("intent") or ctx_dict.get("intent")
+    recorded_context = tp.get("context") or ctx_dict.get("selected_context")
+    recorded_intent = None if recorded_intent in ('None', 'UNKNOWN') else recorded_intent
+    recorded_context = None if recorded_context in ('None', 'UNKNOWN') else recorded_context
+    unresolved_label = '미확정' + (f' (기록된 처리 유형: {analysis_type})' if analysis_type else '')
+    tools_record = _debug_requirement(tp, qec_dict, 'tools')
+    data_record = _debug_requirement(tp, qec_dict, 'data')
+    slot_check = ctx_dict.get("debug_scores", {}).get("slot_check_result") or {
+        'status': 'PENDING_INPUT' if qec_slots.get('unresolved_slots') else 'CHECK_RESULT_NOT_RECORDED',
+        'unresolved_slots': qec_slots.get('unresolved_slots') or [],
+        'blockers': qec_dict.get('blockers') or [], 'source': 'query_execution_context'}
     intent_dict = {
-        "Intent": tp.get("intent", ctx_dict.get("intent", "None")),
-        "Context": tp.get("context", ctx_dict.get("selected_context", "None")),
-        "Analysis Type": tp.get("analysis_type", ctx_dict.get("analysis_type", "None")),
+        "Intent": recorded_intent or unresolved_label,
+        "Intent Status": 'RECORDED' if recorded_intent else 'UNCONFIRMED',
+        "Context": recorded_context or '미확정 (문맥 분류 기록 없음)',
+        "Context Status": 'RECORDED' if recorded_context else 'UNCONFIRMED',
+        "Analysis Type": analysis_type or '기록 없음',
         "Derived Concept": verified_derived,
-        "Slot Check": ctx_dict.get("debug_scores", {}).get("slot_check_result", {}),
+        "Slot Check": slot_check,
         "Target Agent": tp.get("primary_agent", "None"),
-        "Required Tools": tp.get("tools", tp.get("required_tools", [])),
-        "Required Data": tp.get("data", tp.get("required_data", [])),
+        "Required Tools": tools_record["items"],
+        "Required Tools State": tools_record,
+        "Required Data": data_record["items"],
+        "Required Data State": data_record,
         "Execution Ready": authorized_execution,
         "Route Plan Status": tp.get("route_plan_status", "UNKNOWN")
     }
@@ -1209,11 +1273,7 @@ def build_debug_trace(state_vals: dict) -> dict:
         "도구 호출": [tc.model_dump() if hasattr(tc, "model_dump") else tc for tc in agent_result.tool_calls] if agent_result and hasattr(agent_result, "tool_calls") and agent_result.tool_calls else [],
         "쿼리 결과값": query_result_summary,
         "warnings": agent_result.warnings if agent_result and hasattr(agent_result, "warnings") else [],
-        "reference_point": {
-            "location_text": loc,
-            "lon": pi_dict.get("spatial_conditions")[0].get("lon", 0) if pi_dict.get("spatial_conditions") and isinstance(pi_dict.get("spatial_conditions")[0], dict) else 0,
-            "lat": pi_dict.get("spatial_conditions")[0].get("lat", 0) if pi_dict.get("spatial_conditions") and isinstance(pi_dict.get("spatial_conditions")[0], dict) else 0,
-        },
+        "reference_point": _debug_reference_point(qec_dict, loc),
         "query_template": agent_result.provenance.get("query_template", "") if agent_result and hasattr(agent_result, "provenance") and agent_result.provenance else "",
         "geometry_types": pi_dict.get("spatial_conditions")[0].get("geometry_types", []) if pi_dict.get("spatial_conditions") and isinstance(pi_dict.get("spatial_conditions")[0], dict) else [],
         "executed_query": agent_result.provenance.get("executed_query", "") if agent_result and hasattr(agent_result, "provenance") and agent_result.provenance else ""

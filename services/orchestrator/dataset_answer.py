@@ -5,10 +5,10 @@ It does not infer coordinates, current conditions, or semantic completeness.
 """
 import re
 
-from services.orchestrator.coastal_knowledge import query_terms, retrieve
+from services.orchestrator.coastal_knowledge import query_terms, retrieve, matches_document_constraints
 from services.orchestrator.execution_validator import is_execution_authorized, project_execution_decision
 from services.orchestrator.request_semantics import requires_execution
-from services.orchestrator.dataset_verification import load_receipts, verify_document
+from services.orchestrator.dataset_verification import load_receipts, verify_document, source_text_quality
 from shared.schemas.agent import QueryExecutionContext
 
 
@@ -37,7 +37,9 @@ def _source_passages(query, evidence):
     result, seen = [], set()
     for doc in evidence.get('documents') or []:
         if ((doc.get('metadata') or {}).get('retrieval_status') == 'SUPERSEDED'
-                or (doc.get('source_text_verification') or {}).get('status') in ('AUDIT_SNAPSHOT_MISMATCH', 'CURRENT_CHUNK_SUPERSEDED', 'SOURCE_EXTRACTION_UNVERIFIED')):
+                or (doc.get('source_text_verification') or {}).get('status') in ('AUDIT_SNAPSHOT_MISMATCH', 'CURRENT_CHUNK_SUPERSEDED', 'SOURCE_EXTRACTION_UNVERIFIED')
+                or source_text_quality(doc)['status'] == 'SOURCE_TEXT_DAMAGED'
+                or not matches_document_constraints(query, doc)):
             continue
         content = str(doc.get('content') or '')
         title = str(doc.get('title') or '')
@@ -100,6 +102,8 @@ def build_dataset_answer(state):
                            for d in diagnostic_documents)
     extraction_unverified_count = sum((d.get('source_text_verification') or {}).get('status') == 'SOURCE_EXTRACTION_UNVERIFIED'
                                      for d in diagnostic_documents)
+    damaged_count = sum((d.get('source_text_quality') or source_text_quality(d)).get('status') == 'SOURCE_TEXT_DAMAGED'
+                        for d in diagnostic_documents)
     if passages:
         # Retrieval can support a useful attributed answer without proving that
         # every requested informational aspect has been explained.
@@ -119,6 +123,8 @@ def build_dataset_answer(state):
             parts.append(f'감사 원문과 불일치한 청크 {mismatch_count}건은 답변 발췌에서 제외했습니다.')
         if extraction_unverified_count:
             parts.append(f'워크시트 셀 본문과의 연결이 미검증인 청크 {extraction_unverified_count}건은 답변 발췌에서 제외했습니다. 원문 자료가 없다는 뜻은 아닙니다.')
+        if damaged_count:
+            parts.append(f'인코딩 손상 또는 원천 필드 손상이 확인된 청크 {damaged_count}건은 답변 발췌에서 제외했습니다.')
         if any(p['source_text_verification'].get('coordinate_literal_issues') for p in passages):
             parts.append('원문 좌표 표기에 검토가 필요한 항목이 있어 위치 기준으로 사용하지 않았습니다.')
         linked_objects = {link['source_id'] for p in passages
@@ -141,6 +147,9 @@ def build_dataset_answer(state):
         elif extraction_unverified_count:
             error = 'DATASET_SOURCE_EXTRACTION_UNVERIFIED'
             answer = f'조회된 청크 중 {extraction_unverified_count}건은 워크시트 셀 본문과의 연결을 검증하지 못해 답변 근거에서 제외했습니다. 원문 대조가 필요하며, 검색 결과가 0건이거나 자료가 없다는 뜻은 아닙니다.'
+        elif damaged_count:
+            error = 'DATASET_SOURCE_TEXT_DAMAGED'
+            answer = f'조회된 청크 중 {damaged_count}건에 원문 인코딩 또는 필드 손상이 있어 답변 근거에서 제외했습니다. 원문 일치 기록이 있어도 손상 없는 설명으로 사용할 수 없으며, 자료가 없다는 뜻은 아닙니다.'
         elif superseded_count:
             error = 'DATASET_SUPERSEDED_EVIDENCE_EXCLUDED'
             answer = f'현재 대체된 자료로 표시된 청크 {superseded_count}건은 답변 근거에서 제외했습니다. 활성 자료에서 사용할 수 있는 발췌를 확인하지 못했습니다.'
@@ -162,6 +171,7 @@ def build_dataset_answer(state):
                                       'excluded_mismatch_chunks':mismatch_count,
                                       'excluded_superseded_chunks':superseded_count,
                                       'excluded_extraction_unverified_chunks':extraction_unverified_count,
+                                      'excluded_damaged_chunks':damaged_count,
                                       'scope':'AUDIT_SNAPSHOT_ONLY', 'semantic_correctness_verified':False},
                                   'coverage_complete':False, 'coordinate_authority':False,
                                   'search_execution':{'status':'NOT_RUN','reason':'Document information request; no spatial operation'},

@@ -1,0 +1,15 @@
+{
+  "scope": "TARGETED_OPERATIONAL_REVALIDATION_NOT_FULL_126_REEXECUTION",
+  "cases": 31,
+  "original_cases": 21,
+  "spatial_context_cases": 9,
+  "additional_accident_zero_case": 1,
+  "source_inventory_sha256": "b4a08d959e14af480857a2df7e3e09a3f47e858ba6713260491ef5ef865aae21",
+  "original_inputs_sha256": "9bed7e71131966d05596389919e9f085851856fbe1b153babd2d827d4dc18167",
+  "new_input_sha256": "de134d6a926b3e105f34f5805f791cb74667f21b4cb4f0021264d467cdb9c05f",
+  "notes": [
+    "Unchanged old inputs and old responses are preserved.",
+    "SCM01/02 oracle conditional on live source identity verification.",
+    "No new spatial or semantic human GOLD; holdout not used."
+  ]
+}

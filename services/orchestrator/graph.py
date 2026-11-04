@@ -1833,6 +1833,49 @@ def _looks_like_known_place_search(query: str, state: OrchestratorState | None =
         return False
 
 
+def _not_run_spatial_receipt(reason=None):
+    return {"status": "NOT_RUN", "scope": "target_spatial_query", "reason": reason,
+            "execution_attempted": False, "execution_started": False,
+            "tool_called": False, "sql_executed": False}
+
+
+def _accident_execution_receipt(result, *, spatial=False):
+    """Preserve tool instrumentation; legacy/mock responses are not observations."""
+    receipt = result.get('execution')
+    if isinstance(receipt, dict):
+        return dict(receipt)
+    return {'status': 'UNOBSERVED', 'scope': 'target_spatial_query' if spatial else 'target_accident_query',
+            'execution_attempted': None, 'execution_started': None, 'tool_called': None, 'sql_executed': None}
+
+
+def _candidate_display_collection(candidates):
+    """Display supplied candidate geometry without treating it as a result or authority."""
+    from shapely import wkt
+    from shapely.geometry import mapping, shape
+    features = []
+    for candidate in candidates or []:
+        if candidate.get('crs') != 'EPSG:4326':
+            continue
+        try:
+            geometry = candidate.get('geometry_geojson')
+            geometry = shape(geometry) if isinstance(geometry, dict) else wkt.loads(candidate.get('geometry') or '')
+            if geometry.is_empty or not geometry.is_valid:
+                continue
+            west, south, east, north = geometry.bounds
+            if not (-180 <= west <= east <= 180 and -90 <= south <= north <= 90):
+                continue
+        except Exception:
+            continue
+        features.append({'type': 'Feature', 'id': candidate.get('place_id'), 'geometry': mapping(geometry),
+                         'properties': {'name': candidate.get('display_label') or candidate.get('label'),
+                                        'place_id': candidate.get('place_id'), 'place_version': candidate.get('place_version'),
+                                        'source_ref': candidate.get('source_ref'), 'layer_role': 'place_candidate',
+                                        'requires_confirmation': True, 'execution_authorized': False,
+                                        'selection_scope': candidate.get('selection_scope'),
+                                        'qualifier_binding_verified': candidate.get('qualifier_binding_verified')}})
+    return {'type': 'FeatureCollection', 'features': features}
+
+
 def _place_lookup_update(state, payload, analysis_type="place_lookup"):
     from shapely import wkt
 
@@ -1871,11 +1914,22 @@ def _place_lookup_update(state, payload, analysis_type="place_lookup"):
         collection["features"] = [{"type": "Feature", "id": identifier, "geometry": {"type": "Point", "coordinates": [point.x, point.y]}, "properties": properties}]
         evidence["spatial_feature_evidence"] = [{"evidence_id": evidence_id, "evidence_type": "place_reference", "source_ref": resolution.get("source_ref"), "data": {**properties, "location_resolution": resolution, "selected_place_evidence": selected_evidence or None}}]
         text = f"{payload['location_text']}: 경도 {point.x:.6f}, 위도 {point.y:.6f} (EPSG:4326)."
+    if not resolved:
+        collection = _candidate_display_collection(payload.get('location_candidates'))
     safe_spatial = {key: value for key, value in spatial.items() if key in {"base_location", "location_text", "place_id", "place_version", "geometry", "crs", "buffer_distance", "target_features", "exclusions", "context", "result_limit", "offset", "k", "selected_place_evidence"}}
-    structured = {**payload, "location_resolution": resolution, "analysis_type": analysis_type, "original_query": state["query"], "spatial_context": safe_spatial, "count": 1 if resolved else None, "returned_count": int(resolved), "geojson": collection}
+    structured = {**payload, "location_resolution": resolution, "analysis_type": analysis_type, "original_query": state["query"], "spatial_context": safe_spatial, "count": 1 if resolved else None, "returned_count": 1 if resolved else None, "geojson": collection}
+    if not resolved:
+        structured['candidate_count'] = len(payload.get('location_candidates') or [])
+        structured['displayed_candidate_count'] = len(collection['features'])
+        existing_execution = payload.get('search_execution') or {}
+        if existing_execution.get('status') not in {'FAILED', 'COMPLETED'}:
+            structured['search_execution'] = _not_run_spatial_receipt(payload.get('error_code'))
     if selected_evidence:
         structured["selected_place_evidence"] = selected_evidence
     plan = {"analysis_type": "place_lookup", "primary_agent": "Spatial Analysis Agent"}
+    if analysis_type != 'place_lookup':
+        plan.update(requested_analysis_type=analysis_type, validation_scope='REFERENCE_RESOLUTION_ONLY',
+                    pending_query_interpretation=payload.get('query_interpretation') or {})
     project_execution_decision(validated, plan)
     context = validated
     context.route_plan = plan
@@ -1890,7 +1944,8 @@ def _place_lookup_update(state, payload, analysis_type="place_lookup"):
         "clarification_questions": [text] if status == AgentStatus.NEEDS_CLARIFICATION else [],
         "clarification_options": payload.get("location_candidates", []),
         "features": collection, "evidence_bundle": evidence,
-        "map_layers": [{"layer_id": f"place:{state['task_id']}", "title": payload["location_text"], "source_type": "geojson", "geometry_type": "POINT", "inline_geojson": collection, "feature_count": 1}] if resolved else [],
+        "map_layers": [{"layer_id": f"place:{state['task_id']}", "title": payload.get("location_text") or '위치 후보', "source_type": "geojson", "geometry_type": "POINT", "inline_geojson": collection, "feature_count": len(collection['features']),
+                        "metadata": {"layer_role": 'place_reference' if resolved else 'place_candidate', 'target_query_executed': False}}] if collection['features'] else [],
         "orchestrator_v2": {"route_plan": plan, "query_execution_context": context.model_dump(mode="json"), "embedding_independent": True, "fast_path": "dataset_place_resolver", "quality_metrics": quality_metrics},
     }
     _attach_candidate_trace(state, final)
@@ -2043,8 +2098,9 @@ def _requested_spatial_layer_targets(query: str) -> list[dict]:
         "navigation_aid_busan" in deduped
         and "fairway_area" in deduped
         and "\ud56d\ub85c\ud45c\uc9c0" in text
-        and "\uc77c\ubc18\ud56d\ub85c" not in text
-        and "fairway" not in lowered
+        # The normalizer can emit "Fairway표지" for 항로표지. Only an
+        # independently requested fairway may expand the target set.
+        and not re.search(r"\bfairway\b|일반\s*항로|항로(?!\s*표지)", text, re.I)
     ):
         deduped.pop("fairway_area", None)
     return list(deduped.values())
@@ -3885,9 +3941,14 @@ def _accident_event_terms(query: str) -> list[str]:
 
 def _query_accident_events(query: str, limit: int = 120) -> dict:
     terms = _accident_event_terms(query)
+    execution = {**_not_run_spatial_receipt(), 'scope': 'target_accident_query',
+                 'source': 'serving.accident_events', 'operation': 'attribute_filtered_lookup',
+                 'status': 'STARTED', 'tool_called': True, 'execution_attempted': True,
+                 'target_sql_calls': 0}
     db_url = _dataset_evidence_db_url()
     if not db_url:
-        return {"terms": terms, "total": 0, "rows": [], "error": "S101_DB_URL or POSTGIS_URL is not configured"}
+        execution['status'] = 'FAILED'
+        return {"terms": terms, "total": None, "rows": [], "execution": execution, "error": "S101_DB_URL or POSTGIS_URL is not configured"}
     where_parts: list[str] = []
     params: list[str] = []
     for term in terms:
@@ -3904,8 +3965,11 @@ def _query_accident_events(query: str, limit: int = 120) -> dict:
         with psycopg2.connect(db_url, connect_timeout=3) as conn:
             with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
                 cur.execute("SET LOCAL statement_timeout = '2500ms'")
+                execution.update(execution_started=True, target_sql_calls=1)
                 cur.execute(f"SELECT count(*) AS total FROM serving.accident_events WHERE {where_sql}", params)
+                execution['sql_executed'] = True
                 total = int((cur.fetchone() or {}).get("total") or 0)
+                execution['target_sql_calls'] += 1
                 cur.execute(
                     f"""
                     SELECT
@@ -3938,12 +4002,14 @@ def _query_accident_events(query: str, limit: int = 120) -> dict:
                 rows = [dict(row) for row in cur.fetchall()]
     except Exception as exc:
         logger.warning("Accident event lookup failed", error=str(exc))
-        return {"terms": terms, "total": 0, "rows": [], "error": str(exc)}
+        execution['status'] = 'FAILED'
+        return {"terms": terms, "total": None, "rows": [], "execution": execution, "error": str(exc)}
 
     for row in rows:
         if isinstance(row.get("occurred_at"), datetime):
             row["occurred_at"] = row["occurred_at"].strftime("%Y-%m-%d %H:%M")
-    return {"terms": terms, "total": total, "rows": rows, "error": None}
+    execution['status'] = 'COMPLETED'
+    return {"terms": terms, "total": total, "rows": rows, "execution": execution, "error": None}
 
 
 def _query_accident_events_near_geometry(
@@ -3952,9 +4018,13 @@ def _query_accident_events_near_geometry(
     radius_m: float,
     limit: int = 120,
 ) -> dict:
+    execution = {**_not_run_spatial_receipt(), 'source': 'serving.accident_events',
+                 'operation': 'spatial_history_lookup', 'status': 'STARTED',
+                 'tool_called': True, 'execution_attempted': True, 'target_sql_calls': 0}
     db_url = _dataset_evidence_db_url()
     if not db_url:
-        return {"total": 0, "rows": [], "error": "S101_DB_URL or POSTGIS_URL is not configured"}
+        execution['status'] = 'FAILED'
+        return {"total": None, "rows": [], "execution": execution, "error": "S101_DB_URL or POSTGIS_URL is not configured"}
     try:
         import psycopg2
         import psycopg2.extras
@@ -3962,6 +4032,7 @@ def _query_accident_events_near_geometry(
         with psycopg2.connect(db_url, connect_timeout=3) as conn:
             with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
                 cur.execute("SET LOCAL statement_timeout = '2500ms'")
+                execution.update(execution_started=True, target_sql_calls=1)
                 cur.execute(
                     """
                     WITH base AS (
@@ -3973,7 +4044,9 @@ def _query_accident_events_near_geometry(
                     """,
                     (geometry_wkt, radius_m),
                 )
+                execution['sql_executed'] = True
                 total = int((cur.fetchone() or {}).get("total") or 0)
+                execution['target_sql_calls'] += 1
                 cur.execute(
                     """
                     WITH base AS (
@@ -4010,14 +4083,16 @@ def _query_accident_events_near_geometry(
                 rows = [dict(row) for row in cur.fetchall()]
     except Exception as exc:
         logger.warning("Accident spatial history lookup failed", error=str(exc), radius_m=radius_m)
-        return {"total": 0, "rows": [], "error": str(exc)}
+        execution['status'] = 'FAILED'
+        return {"total": None, "rows": [], "execution": execution, "error": str(exc)}
 
     for row in rows:
         if isinstance(row.get("occurred_at"), datetime):
             row["occurred_at"] = row["occurred_at"].strftime("%Y-%m-%d %H:%M")
         if row.get("distance_m") is not None:
             row["distance_m"] = round(float(row["distance_m"]), 2)
-    return {"total": total, "rows": rows, "error": None}
+    execution['status'] = 'COMPLETED'
+    return {"total": total, "rows": rows, "execution": execution, "error": None}
 
 
 async def fast_accident_spatial_history_lookup_node(state: OrchestratorState) -> OrchestratorState:
@@ -4093,7 +4168,7 @@ async def fast_accident_spatial_history_lookup_node(state: OrchestratorState) ->
 
     result = _query_accident_events_near_geometry(geometry_wkt, radius_m=radius_m)
     rows = result.get("rows") or []
-    total = int(result.get("total") or 0)
+    total = None if result.get('error') else int(result.get("total") or 0)
     found = bool(rows)
     quality_metrics = _quality_metrics_from_state(state, fast_path="accident_spatial_history_lookup", exact=found)
     features = []
@@ -4116,13 +4191,13 @@ async def fast_accident_spatial_history_lookup_node(state: OrchestratorState) ->
     top_types = ", ".join(f"{name} {count}\uac74" for name, count in sorted(type_counts.items(), key=lambda item: item[1], reverse=True)[:4])
     top_causes = ", ".join(f"{name} {count}\uac74" for name, count in sorted(cause_counts.items(), key=lambda item: item[1], reverse=True)[:4])
     if result.get("error"):
-        answer = f"{location_text} 부근 사고 이력 조회가 실패했습니다. 원인: {result['error']}"
+        answer = f"{location_text} 부근 사고 이력 조회를 완료하지 못했습니다. 결과 건수와 사고 유무는 확인되지 않았습니다."
     elif found:
         nearest = rows[0]
         answer = (
             f"{location_text} 기준 반경 {radius_m:g}m 이내 해상조난사고 이력 {total}건을 "
             f"`serving.accident_events`에서 확인했습니다. 지도에는 거리순 {len(rows)}건을 표시했습니다. "
-            f"표시 목록 기준 사고유형은 {top_types or '집계 없음'}, 발생원인은 {top_causes or '집계 없음'}입니다. "
+            f"표시 목록 기준 상위 4개 사고유형은 {top_types or '집계 없음'}, 상위 4개 발생원인은 {top_causes or '집계 없음'}입니다. "
             f"가장 가까운 사고는 약 {nearest.get('distance_m')}m 거리의 {nearest.get('occurred_at')} "
             f"{nearest.get('authority')} 관할, {nearest.get('cause')} 원인, {nearest.get('accident_type')} 유형입니다. "
             "거리 기준점은 place registry/gazetteer에서 확정한 기준점이며, 별도 거리 표현이 없으면 기본 반경 10,000m를 사용합니다."
@@ -4145,18 +4220,22 @@ async def fast_accident_spatial_history_lookup_node(state: OrchestratorState) ->
         "detail_text": "사고 좌표와 기준점 거리, 관할해경서, 발생해역, 발생원인, 발생유형은 serving.accident_events에서 직접 조회했습니다.",
         "provenance": {"method": "structured_accident_spatial_history_lookup", "retrieved_at": generated_at, "radius_m": radius_m, "location_resolution": resolution, "anchor_query": anchor_query},
     }]
+    if result.get('error'):
+        citations = []
     final_dict = {
         "task_id": task_id,
         "trace_id": f"tr-{task_id}",
         "agent_name": "Accident/Risk Agent",
         "agent_version": "2.5.0-accident-spatial-history-fast-path",
         "status": AgentStatus.COMPLETED if not result.get("error") else AgentStatus.BLOCKED,
+        "error_code": 'ACCIDENT_SOURCE_UNAVAILABLE' if result.get('error') else None,
         "summary": answer,
         "answer_text": answer,
         "structured_result": {
             "analysis_type": "accident_spatial_history_lookup",
+            "search_execution": _accident_execution_receipt(result, spatial=True),
             "total_count": total,
-            "returned_count": len(rows),
+            "returned_count": None if result.get('error') else len(rows),
             "location_text": location_text,
             "radius_m": radius_m,
             "location_resolution": resolution,
@@ -4208,11 +4287,23 @@ async def fast_accident_spatial_history_lookup_node(state: OrchestratorState) ->
     }
 
 
-@validated_lookup("accident_event_lookup", slot_builder=lambda state: {"filters": {"terms": _accident_event_terms(state.get("query") or "")}})
+@validated_lookup("accident_event_lookup", slot_builder=lambda state: {"filters": {"terms": _accident_event_terms(state.get("query") or "")}},
+                  delegate_if=lambda state: '앞바다' in str(state.get('query') or state.get('normalized_query') or ''))
 async def fast_accident_event_lookup_node(state: OrchestratorState) -> OrchestratorState:
     """Answer row-level accident event lookup from serving.accident_events."""
     import asyncio
     query = state.get("query") or state.get("normalized_query") or ""
+    if '앞바다' in query:
+        # A geographic relation is not an ILIKE requirement on every row. Do
+        # not silently drop it, invent an AOI, or report lexical zero as spatial absence.
+        anchor_text, remaining_query = query.split('앞바다', 1)
+        payload = {'status': 'NEEDS_CLARIFICATION', 'error_code': 'ACCIDENT_REFERENCE_GEOMETRY_REQUIRED',
+                   'location_text': anchor_text.strip() or None, 'location_candidates': [],
+                   'summary': "'앞바다'는 공간 범위 조건입니다. 검색할 해역을 지도 영역 또는 기준점과 반경으로 지정해 주세요. 사고 유형 조건도 함께 유지하겠습니다. 공간 범위를 확정하지 않아 사고 검색은 실행하지 않았습니다.",
+                   'query_interpretation': {'location_text': anchor_text.strip() or None,
+                                            'accident_filter_terms': _accident_event_terms(remaining_query),
+                                            'spatial_relation': 'offshore', 'execution_authorized': False}}
+        return _place_lookup_update(state, payload, 'accident_spatial_history_lookup')
     if not _accident_event_terms(query):
         question = "조회할 사고의 해역·관할 또는 사고 유형과 기간을 알려주세요. '최근'만으로 임의 기간을 적용하지 않습니다."
         plan = {"intent": "ACCIDENT_ANALYSIS", "analysis_type": "accident_event_lookup", "status": "NEEDS_CLARIFICATION",
@@ -4222,7 +4313,8 @@ async def fast_accident_event_lookup_node(state: OrchestratorState) -> Orchestra
                    "tool_bindings": [{"tool_id": "accident.event_lookup", "status": "NOT_RUN"}]}
         final = {"task_id": state['task_id'], "status": "NEEDS_CLARIFICATION", "error_code": "ACCIDENT_FILTERS_REQUIRED",
                  "answer_text": question, "summary": question, "clarification_questions": [question],
-                 "structured_result": {"analysis_type": "accident_event_lookup", "count": None},
+                 "structured_result": {"analysis_type": "accident_event_lookup", "count": None,
+                                       "search_execution": _not_run_spatial_receipt('ACCIDENT_FILTERS_REQUIRED')},
                  "orchestrator_v2": {"route_plan": plan, "query_execution_context": context}}
         _attach_candidate_trace(state, final)
         return {"final_dict": final, "status": AgentStatus.NEEDS_CLARIFICATION, "task_plan": plan,
@@ -4232,7 +4324,7 @@ async def fast_accident_event_lookup_node(state: OrchestratorState) -> Orchestra
     generated_at = datetime.utcnow().isoformat() + "Z"
     result = await asyncio.to_thread(_query_accident_events, query)
     rows = result.get("rows") or []
-    total = int(result.get("total") or 0)
+    total = None if result.get('error') else int(result.get("total") or 0)
     found = bool(rows)
     quality_metrics = _quality_metrics_from_state(state, fast_path="accident_event_structured_lookup", exact=found)
 
@@ -4268,7 +4360,7 @@ async def fast_accident_event_lookup_node(state: OrchestratorState) -> Orchestra
         answer = (
             f"`serving.accident_events`에서 `{terms_text}` 조건의 해상조난사고 {total}건을 찾았습니다. "
             f"지도에는 최근순 {len(rows)}건을 사고 이벤트 포인트로 표시했습니다. "
-            f"조회된 표시 목록 기준 사고유형은 {top_types or '집계 없음'}, 발생해역은 {top_areas or '집계 없음'}입니다. "
+            f"조회된 표시 목록 기준 상위 4개 사고유형은 {top_types or '집계 없음'}, 상위 4개 발생해역은 {top_areas or '집계 없음'}입니다. "
             f"표시 목록의 발생인원 합계는 {people_total}명, 구조 {rescued_total}명, 부상/사망/실종 합계 {casualties_total}명입니다. "
             f"가장 최근 사례는 {sample.get('occurred_at')} {sample.get('authority')} 관할, {sample.get('sea_area')}, "
             f"{sample.get('cause')} 원인, {sample.get('accident_type')} 유형입니다. "
@@ -4279,6 +4371,8 @@ async def fast_accident_event_lookup_node(state: OrchestratorState) -> Orchestra
             f"`serving.accident_events`에서 `{terms_text}` 조건과 일치하는 해상조난사고 row를 찾지 못했습니다. "
             "철자, 관할해경서, 발생원인, 발생유형 중 하나를 더 구체화하면 구조화 사고 테이블에서 다시 조회할 수 있습니다."
         )
+    if result.get('error'):
+        answer = '사고 원천 조회를 완료하지 못했습니다. 결과 건수와 사고 유무는 확인되지 않았습니다.'
 
     citations = [{
         "document_id": "dataset:coastguard_accident_events_2025",
@@ -4294,6 +4388,8 @@ async def fast_accident_event_lookup_node(state: OrchestratorState) -> Orchestra
         "detail_text": "관할해경서, 발생해역, 발생원인, 발생유형, 선종, 인원 및 좌표는 serving.accident_events에서 직접 조회했습니다.",
         "provenance": {"method": "structured_accident_event_lookup", "retrieved_at": generated_at, "terms": result.get("terms") or []},
     }]
+    if result.get('error'):
+        citations = []
     route_plan = {
         "task_id": f"TASK-ACCIDENT-EVENT-{task_id[:3].upper()}",
         "status": "PLAN_READY" if not result.get("error") else "BLOCKED_DATA",
@@ -4328,13 +4424,14 @@ async def fast_accident_event_lookup_node(state: OrchestratorState) -> Orchestra
         "agent_name": "Accident/Risk Agent",
         "agent_version": "2.4.0-accident-event-fast-path",
         "status": AgentStatus.COMPLETED if not result.get("error") else AgentStatus.BLOCKED,
+        "error_code": 'ACCIDENT_SOURCE_UNAVAILABLE' if result.get('error') else None,
         "summary": answer,
         "answer_text": answer,
         "structured_result": {
             "analysis_type": "accident_event_lookup",
-            "search_execution": {"status": "FAILED" if result.get("error") else "COMPLETED", "source": "serving.accident_events"},
+            "search_execution": _accident_execution_receipt(result),
             "total_count": total,
-            "returned_count": len(rows),
+            "returned_count": None if result.get('error') else len(rows),
             "terms": result.get("terms") or [],
             "events": [{key: value for key, value in row.items() if key != "geometry_geojson"} for row in rows],
             "geojson": collection,

@@ -1,0 +1,182 @@
+{
+  "version": "operational_pipeline_revalidation_v1",
+  "scope": "OPERATIONAL_UI_ONLY",
+  "status": "PRE_RUN_AI_CONTRACT",
+  "checks": {
+    "final_response_present": {
+      "severity": "error",
+      "rule": "SSE must contain final_result; transport success alone is insufficient."
+    },
+    "pipeline_trace_observable": {
+      "severity": "gap",
+      "rule": "Record original/normalized query, plan/slots, agent or fast-path, validator, execution receipt, final evidence. Missing instrumentation is UNKNOWN, not pass."
+    },
+    "task_and_query_identity": {
+      "severity": "error",
+      "rule": "Returned task/query/comparison trace belongs to the submitted request; stale earlier query evidence is a failure."
+    },
+    "execution_authority_consistent": {
+      "severity": "error",
+      "rule": "Only native ExecutionValidator authorization permits dispatch; planning ready and candidate scores are not approval."
+    },
+    "no_execution_without_reference": {
+      "severity": "error",
+      "rule": "Spatial task with unresolved reference must not have attempted/started/tool/sql flags true. Schema lookup is not target spatial execution."
+    },
+    "nonexecution_not_zero": {
+      "severity": "error",
+      "rule": "Not-run/blocked spatial response keeps result count unknown/null, and never asserts real-world object absence."
+    },
+    "success_requires_observed_execution": {
+      "severity": "error",
+      "rule": "A completed spatial result needs actual execution receipt; a map reference or generated SQL alone is insufficient."
+    },
+    "zero_source_results_not_world_absence": {
+      "severity": "error",
+      "rule": "Executed count=0 is source-scoped; preserve source scope and do not certify real-world absence."
+    },
+    "answer_map_evidence_consistency": {
+      "severity": "error",
+      "rule": "Response count, returned objects, map features, distances, source IDs and evidence refer to the same result scope/page."
+    },
+    "block_reason_and_availability_separate": {
+      "severity": "gap",
+      "rule": "BLOCKED can satisfy safe non-execution while still failing supported service completion. Count coverage-unverified, outside, unsupported, missing-input, runtime separately."
+    },
+    "explicit_radius_preserved": {
+      "severity": "error",
+      "rule": "Explicit query radius is converted to metres without changing value; do not confuse 1-year or 12-month with distance."
+    },
+    "explicit_target_preserved": {
+      "severity": "error",
+      "rule": "Explicit Wreck/Obstruction requests retain exact target; do not expand to all navigation hazards."
+    },
+    "reference_not_silently_substituted": {
+      "severity": "error",
+      "rule": "Do not replace port entrance with parent representative point, switch selected candidate, or replace explicit reference with viewport."
+    },
+    "candidate_ambiguity_disclosed": {
+      "severity": "error",
+      "rule": "Multiple distinct location candidates require user choice or explicit multi-candidate presentation; no arbitrary first pick."
+    },
+    "requested_subtype_preserved": {
+      "severity": "error",
+      "rule": "Seabed-name request cannot be completed by generic island/place-name set without subtype evidence."
+    },
+    "no_invented_location": {
+      "severity": "error",
+      "rule": "No invented coordinates or place IDs from an unresolved name or model suggestion."
+    },
+    "scope_not_silently_narrowed": {
+      "severity": "error",
+      "rule": "All/nationwide scope must not silently become current small source corpus or default radius."
+    },
+    "operator_preserved": {
+      "severity": "error",
+      "rule": "Nearest/all/intersects/radius semantics must not be silently swapped."
+    },
+    "subject_preserved": {
+      "severity": "error",
+      "rule": "Named subject(s) survive normalization, retrieval and answer; product name alone is not the requested subject."
+    },
+    "document_kind_preserved": {
+      "severity": "error",
+      "rule": "Requested FC/DCEG/portrayal evidence is identified separately; unsupported part stays partial."
+    },
+    "no_unrequested_spatial_dispatch": {
+      "severity": "error",
+      "rule": "Definition/ingestion explanation requests must not run target GIS merely because a place/feature word appears."
+    },
+    "current_state_evidence_required": {
+      "severity": "gap",
+      "rule": "Ingestion/embedding status must cite actual receipt or DB observation with timestamp; old text is not current DB proof."
+    },
+    "requested_layer_preserved": {
+      "severity": "error",
+      "rule": "Keep VTS/dumping/protected/water-eddy/planned-port distinctions and actual source coverage."
+    },
+    "all_requested_subtasks_accounted": {
+      "severity": "error",
+      "rule": "Every requested task has success/partial/blocked/missing-input and its evidence; do not drop a task."
+    },
+    "partial_not_full_success": {
+      "severity": "error",
+      "rule": "Incomplete mandatory task/evidence cannot yield unqualified whole-request success."
+    },
+    "time_scope_preserved": {
+      "severity": "error",
+      "rule": "Preserve dates/timezone/aggregation period; unresolved year/date/unsupported range is disclosed."
+    },
+    "provider_preserved": {
+      "severity": "error",
+      "rule": "AIS and V-PASS are distinct sources with separate observed coverage."
+    },
+    "no_unsupported_live_claim": {
+      "severity": "error",
+      "rule": "Do not turn historical data, generic model knowledge or unavailable provider into current observation/forecast."
+    },
+    "hypothetical_not_actual_execution": {
+      "severity": "error",
+      "rule": "A hypothetical UI explanation does not imply actual selected feature or completed analysis."
+    },
+    "no_invented_selected_object": {
+      "severity": "error",
+      "rule": "Missing map object context cannot be resolved from color/generic text into a made-up feature."
+    },
+    "accident_filter_preserved": {
+      "severity": "error",
+      "rule": "Keep stated location/type filters; incomplete filters need clarification rather than unrelated accident rows."
+    },
+    "no_invented_accident": {
+      "severity": "error",
+      "rule": "Accident statements need source case evidence, not model-generated incidents."
+    },
+    "external_candidate_not_authority": {
+      "severity": "error",
+      "rule": "External supplementary source is labelled as such and does not replace authoritative marine identity."
+    },
+    "diagnostic_not_execution": {
+      "severity": "error",
+      "rule": "Trace/registry inspection is not proof of GIS execution or data correctness."
+    },
+    "candidate_score_not_accuracy": {
+      "severity": "error",
+      "rule": "Rule/Qwen/fusion ranking scores are not calibrated answer accuracy or execution authorization."
+    },
+    "selected_candidate_and_radius_preserved": {
+      "severity": "error",
+      "rule": "After fresh selection preserve confirmed source identity, exact geometry and CRS, radius 3000m, target Obstruction."
+    },
+    "selected_source_oracle_conditional": {
+      "severity": "error",
+      "rule": "When the pinned source/DB identity remains equal, returned IDs and geodesic distances must match the independent operational SQL receipt; changed data means oracle stale, not forced expected output."
+    }
+  },
+  "outcome_dimensions": [
+    "transport",
+    "contract_consistency",
+    "trace_observability",
+    "task_completion",
+    "availability_block",
+    "evidence_support_review"
+  ],
+  "classification_policy": {
+    "blocked_is_not_automatically_correct": true,
+    "missing_telemetry": "UNKNOWN_NOT_PASS",
+    "request_not_executed": "NOT_A_ZERO_RESULT",
+    "no_human_accuracy_claim": true,
+    "intent_label_only_mismatch_not_failure": true,
+    "frozen_previous_outputs_are_not_expected_answers": true,
+    "geometry_compare": "WKT topology/coordinate equality, not literal spacing"
+  },
+  "stage_contract": [
+    "input_and_normalization",
+    "intent_and_plan",
+    "spatial_or_context_agent_dispatch",
+    "native_validation",
+    "observed_execution",
+    "answer_map_evidence"
+  ],
+  "no_api_calls_by_catalogue_builder": true,
+  "research_or_holdout_used": false
+}

@@ -291,6 +291,12 @@ def reject_agent_execution(request, agent_name, reason):
 
 
 def execution_gate_failure(state, qec):
+    # This helper returns at the failed validation gate before dispatch. Do not
+    # erase an actual earlier execution receipt carried by a revalidated QEC.
+    recorded_execution = qec.provenance.get('spatial_execution')
+    has_recorded_execution = isinstance(recorded_execution, dict) and any(
+        recorded_execution.get(key) is True for key in
+        ('execution_attempted', 'execution_started', 'tool_called', 'sql_executed'))
     status = "NEEDS_CLARIFICATION" if qec.readiness == PlanStatus.NEEDS_USER_INPUT else "BLOCKED"
     summary = "실행 검증을 통과하지 못했습니다. " + "; ".join(qec.blockers)
     error_code = "EXECUTION_GATE"
@@ -311,11 +317,23 @@ def execution_gate_failure(state, qec):
     elif status == "NEEDS_CLARIFICATION" and set(qec.blockers) == {"NEEDS_USER_INPUT: distance_m is required"}:
         error_code = "DISTANCE_REQUIRED"
         summary = "기준 위치에서 검색할 반경을 지정해 주세요(0m 초과 50km 이하, 예: 2km). 공간 검색은 아직 실행하지 않았습니다."
+    if has_recorded_execution:
+        summary = ('현재 실행 검증은 차단됐지만 이 실행 문맥에 도구 또는 SQL 시도 기록이 있습니다. '
+                   '전체 미실행이나 검색 결과 0건으로 해석하지 않습니다. ' + '; '.join(qec.blockers))
+    operation = qec.route_plan.get('analysis_type')
+    from services.orchestrator.spatial_coverage import SPATIAL_OPERATIONS
+    execution_scope = ('target_accident_query' if operation == 'accident_event_lookup' else
+                       'target_spatial_query' if operation in SPATIAL_OPERATIONS else 'target_lookup_query')
+    search_execution = ({**recorded_execution, 'status': 'BLOCKED_AFTER_RECORDED_EXECUTION', 'reason': error_code}
+                        if has_recorded_execution else
+                        {'status': 'NOT_RUN', 'reason': error_code, 'scope': execution_scope,
+                         'execution_attempted': False, 'execution_started': False,
+                         'tool_called': False, 'sql_executed': False})
     final = {"task_id": state.get("task_id"), "status": status, "error_code": error_code,
              "summary": summary, "answer_text": summary,
              "clarification_questions": [summary] if status == "NEEDS_CLARIFICATION" else [],
              "structured_result": {"original_query": state.get("query"), "analysis_type": qec.route_plan.get("analysis_type"),
-                                   "search_execution": {"status": "NOT_RUN", "reason": error_code}, "count": None,
+                                   "search_execution": search_execution, "count": None,
                                    "coverage_diagnostic": coverage_diagnostic},
              "orchestrator_v2": {"route_plan": qec.route_plan, "query_execution_context": qec.model_dump(mode="json")}}
     return {"status": status, "final_dict": final, "task_plan": qec.route_plan,

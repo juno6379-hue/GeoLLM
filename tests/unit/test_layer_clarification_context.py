@@ -19,7 +19,10 @@ def test_missing_anchor_keeps_understood_location_and_not_run(monkeypatch, query
     structured = result['structured_result']
     assert structured['query_interpretation']['location_text'] == '울릉도'
     assert structured['search_execution']['status'] == 'NOT_RUN'
-    assert ('검색 반경도' in result['answer_text']) == ('5km' not in query)
+    # Marine gazetteer queries already have a 10km default radius; only the
+    # unresolved anchor needs clarification, not a redundant radius request.
+    assert '검색 반경도' not in result['answer_text']
+    assert structured['query_interpretation']['distance_m'] == (5000 if '5km' in query else 10000)
     assert result['orchestrator_v2']['route_plan']['execution_ready'] is False
     assert result['orchestrator_v2']['query_execution_context']['slots']['location_text'] == '울릉도'
 
@@ -30,7 +33,7 @@ def test_missing_radius_retains_verified_location_without_granting_execution(mon
         'crs': 'EPSG:4326', 'location_resolution': {'source_ref': 'fixture.place'}, 'summary': 'resolved'})
     monkeypatch.setattr(graph, '_record_query_quality_issues', lambda *args: None)
     result = asyncio.run(graph.fast_requested_spatial_layer_execute_node(
-        {'query': '확인된 위치 주변 지명을 찾아줘', 'task_id': 'test'}))['final_dict']
+        {'query': '확인된 위치 주변 항로표지를 찾아줘', 'task_id': 'test'}))['final_dict']
     assert result['error_code'] == 'DISTANCE_REQUIRED'
     assert '기준 위치는 확인했습니다' in result['answer_text']
     assert result['structured_result']['location_resolution']['source_ref'] == 'fixture.place'

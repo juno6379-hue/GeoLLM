@@ -177,6 +177,67 @@ def _has_dceg_source_evidence(final: dict) -> bool:
         return False
 
 
+def _accident_evidence_status(final: dict) -> str:
+    """A planned accident route is not evidence that events were retrieved."""
+    from services.orchestrator.execution_validator import is_execution_authorized
+    from shared.schemas.agent import QueryExecutionContext
+    structured = final.get('structured_result') or {}
+    if structured.get('analysis_type') not in {'accident_event_lookup', 'accident_spatial_history_lookup'}:
+        return 'UNMET'
+    execution = structured.get('search_execution') or {}
+    if execution.get('status') not in {'COMPLETED', 'SUCCESS', 'SUCCESS_EMPTY'}:
+        return 'UNMET'
+    # Preserve legacy executed receipts, but never accept an explicit negative
+    # or non-boolean execution flag when a producer supplies one.
+    for key in ('execution_attempted', 'execution_started', 'tool_called', 'sql_executed'):
+        if key in execution and execution[key] is not True:
+            return 'UNMET'
+    try:
+        qec = QueryExecutionContext.model_validate((final.get('orchestrator_v2') or {}).get('query_execution_context') or {})
+        if not is_execution_authorized(qec):
+            return 'UNMET'
+        if not any(binding.operation in {'accident_event_lookup', 'structured_accident_spatial_history_lookup'}
+                   for binding in qec.tool_bindings):
+            return 'UNMET'
+    except (TypeError, ValueError):
+        return 'UNMET'
+    events = structured.get('events')
+    total = structured.get('total_count')
+    if (not isinstance(events, list) or type(total) is not int or total < len(events)
+            or (total > 0 and not events)
+            or any(not isinstance(row, dict) or not row.get('event_id') for row in events)):
+        return 'UNMET'
+    identifiers = [str(row['event_id']) for row in events]
+    if len(identifiers) != len(set(identifiers)):
+        return 'UNMET'
+    # Require the event source bound by the native validator, and a result
+    # citation to that same relation. A generic RAG mention cannot satisfy it.
+    sources = {binding.relation for binding in qec.data_bindings if binding.relation}
+    source = execution.get('source')
+    if not source or source not in sources:
+        return 'UNMET'
+    native_sql_receipt = (execution.get('scope') in {'target_accident_query', 'target_spatial_query', 'SPATIAL_EXECUTION_ONLY'}
+                          and all(execution.get(key) is True for key in
+                                  ('execution_attempted', 'execution_started', 'tool_called', 'sql_executed')))
+    citations = (final.get('evidence_bundle') or {}).get('accident_relation_evidence') or []
+    bound_citation = any(isinstance(citation, dict) and citation.get('source_id') == source
+               # Native DB row citations need a bound, observed SQL receipt;
+               # they need not invent a document file or file hash.
+               and (citation.get('source_file') or citation.get('source_sha256') or native_sql_receipt)
+               and (citation.get('provenance') or {}).get('method') in {
+                   'structured_accident_event_lookup', 'structured_accident_spatial_history_lookup'}
+               for citation in citations)
+    if not bound_citation:
+        return 'UNMET'
+    if total == 0:
+        return 'SOURCE_QUERY_EMPTY' if native_sql_receipt else 'UNMET'
+    return 'EVIDENCE_PRESENT_REVIEW_REQUIRED'
+
+
+def _has_accident_result_evidence(final: dict) -> bool:
+    return _accident_evidence_status(final) == 'EVIDENCE_PRESENT_REVIEW_REQUIRED'
+
+
 def audit_outputs(query: str, final: dict) -> dict:
     """Explain incomplete terminal answers; preserve failed/clarification states."""
     obligations = required_outputs(query)
@@ -192,6 +253,13 @@ def audit_outputs(query: str, final: dict) -> dict:
                         if isinstance(row, dict) and row.get('status') in {'SUCCESS', 'SUCCESS_EMPTY'}
                         and row.get('execution_receipt') and row.get('source_ref')}
     missing_groups = [name for name, candidates in groups.items() if not candidates.intersection(executed_targets)]
+    accident_status = _accident_evidence_status(final) if 'accident_evidence' in obligations else 'UNMET'
+    if accident_status == 'SOURCE_QUERY_EMPTY':
+        final.setdefault('structured_result', {})['accident_query_result'] = 'SOURCE_QUERY_EMPTY'
+        # A source-bound empty lookup answers a list/history query. It cannot
+        # provide actual accident causes, attributes, or an analysis of events.
+        if re.search(r'분석|설명|속성|규명|\b(?:analys\w*|explain|attribute\w*)\b', query, re.I):
+            accident_status = 'UNMET'
     checks = {
         'dceg_source_evidence': _has_dceg_source_evidence(final) if 'dceg_source_evidence' in obligations else False,
         'grounded_term_explanation': _has_grounded_term_explanation(query, final) if 'grounded_term_explanation' in obligations else False,
@@ -206,15 +274,15 @@ def audit_outputs(query: str, final: dict) -> dict:
         'data_processing_provenance': bool(evidence('processing_lineage').get('source_hash') and
                                            evidence('processing_lineage').get('steps')),
         'traffic_aggregation': bool(structured.get('monthly_breakdown') or structured.get('traffic_analysis')),
-        'accident_evidence': bool(structured.get('analysis_type') in {'accident_event_lookup','accident_spatial_history_lookup'} or
-                                   (final.get('evidence_bundle') or {}).get('accident_evidence')),
+        'accident_evidence': accident_status != 'UNMET',
         'feature_attribute_explanation': bool(
             evidence('feature_attribute_explanation').get('source_ref') and
             evidence('feature_attribute_explanation').get('feature_type') and
             evidence('feature_attribute_explanation').get('attributes') and
             evidence('feature_attribute_explanation').get('explanation')),
     }
-    report = [{'output': name, 'status': 'EVIDENCE_PRESENT_REVIEW_REQUIRED' if checks[name] else 'UNMET'} for name in obligations]
+    report = [{'output': name, 'status': accident_status if name == 'accident_evidence' else
+               'EVIDENCE_PRESENT_REVIEW_REQUIRED' if checks[name] else 'UNMET'} for name in obligations]
     final.setdefault('orchestrator_v2', {})['output_obligations'] = report
     missing = [r['output'] for r in report if r['status'] == 'UNMET']
     if missing and final.get('status') in {'COMPLETED', 'PARTIAL'}:

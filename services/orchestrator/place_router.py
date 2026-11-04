@@ -95,11 +95,30 @@ def external_place_fallback(query: str) -> dict[str, Any] | None:
         fetch_osm=bool(os.getenv("GEOLLM_OSM_USER_AGENT")),
         ask_ollama=bool(os.getenv("GEOLLM_PLACE_FALLBACK_OLLAMA")),
     )
-    raw_candidates = [
+    offered_candidates = [
         candidate
         for candidate in report.get("candidates") or []
         if candidate.get("authority_level") in {"public_authoritative", "supplemental"}
     ]
+    # Gap-fill rules describe where to search; they are not fetched places.
+    # Keep genuine public document candidates (which may still need geometry
+    # review), but never turn an unfetched OSM tag recipe into a location option.
+    raw_candidates = [candidate for candidate in offered_candidates
+                      if not _external_search_hint(candidate)]
+    if offered_candidates and not raw_candidates:
+        return {
+            'status': 'NEEDS_CLARIFICATION',
+            'error_code': 'EXTERNAL_PLACE_NOT_CONFIRMED',
+            'summary': ('외부 지명 검색에 사용할 규칙은 있지만 실제 위치 객체를 확인하지 못했습니다. '
+                        '확인된 위치 후보가 없으므로 지도에서 기준점을 지정하거나 경도·위도를 입력해 주세요.'),
+            'location_candidates': [],
+            'external_evidence_report': {
+                'domain_id': report.get('domain_id'),
+                'candidate_counts': {'confirmed_place_candidates': 0,
+                                     'unresolved_search_hints': len(offered_candidates)},
+                'osm_fetch_diagnostics': report.get('osm_fetch_diagnostics'),
+            },
+        }
     with_geometry = [
         candidate for candidate in raw_candidates
         if ((candidate.get("geometry") or {}).get("coordinates"))
@@ -110,8 +129,8 @@ def external_place_fallback(query: str) -> dict[str, Any] | None:
     ]
     if not candidates:
         return None
-    has_public = any(candidate.get("authority_level") == "public_authoritative" for candidate in raw_candidates)
     first = candidates[0]
+    has_public = first.get("authority_level") == "public_authoritative"
     evidence_text = first.get("evidence_summary") or first.get("category") or first.get("source_ref")
     source_text = first.get("source_ref")
     return {
@@ -134,6 +153,15 @@ def external_place_fallback(query: str) -> dict[str, Any] | None:
             "primary_source": source_text,
         },
     }
+
+
+def _external_search_hint(candidate: dict[str, Any]) -> bool:
+    geometry = candidate.get('geometry') or {}
+    evidence = candidate.get('evidence') or {}
+    if geometry.get('status') == 'needs_external_fetch':
+        return True
+    return (candidate.get('source_tier') == 'osm_supplemental'
+            and not evidence.get('osm_id'))
 
 
 def allow_display_navigation(query, payload, spatial_context=None):

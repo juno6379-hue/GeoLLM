@@ -135,8 +135,20 @@ def verify_document(document, receipts=None):
     return result
 
 
+def source_text_quality(document):
+    """Encoding damage is independent of a historical exact-text match."""
+    metadata = document.get('metadata') or {}
+    reasons = []
+    if '\ufffd' in str(document.get('content') or '') or '\ufffd' in str(document.get('title') or ''):
+        reasons.append('UNICODE_REPLACEMENT_CHARACTER')
+    if isinstance(metadata, dict) and metadata.get('damaged_field') is True:
+        reasons.append('SOURCE_FIELD_MARKED_DAMAGED')
+    return {'status': 'SOURCE_TEXT_DAMAGED' if reasons else 'NO_DETECTED_ENCODING_DAMAGE',
+            'reasons': reasons, 'semantic_correctness_verified': False}
+
+
 def filter_answer_documents(documents, receipts=None):
-    """Filter exact snapshot mismatches, preserving diagnostic identities only."""
+    """Exclude unusable text; retain identities and independent audit facts."""
     receipts = load_receipts() if receipts is None else receipts
     accepted, excluded = [], []
     for document in documents:
@@ -144,9 +156,12 @@ def filter_answer_documents(documents, receipts=None):
         identity = {**item, 'chunk_id': item.get('chunk_id') or item.get('doc_id')}
         verification = verify_document(identity, receipts)
         item['source_text_verification'] = verification
-        if verification['status'] in ('AUDIT_SNAPSHOT_MISMATCH', 'CURRENT_CHUNK_SUPERSEDED', 'SOURCE_EXTRACTION_UNVERIFIED'):
+        quality = source_text_quality(identity)
+        item['source_text_quality'] = quality
+        if (verification['status'] in ('AUDIT_SNAPSHOT_MISMATCH', 'CURRENT_CHUNK_SUPERSEDED', 'SOURCE_EXTRACTION_UNVERIFIED')
+                or quality['status'] == 'SOURCE_TEXT_DAMAGED'):
             excluded.append({'chunk_id': identity['chunk_id'], 'source_id': item.get('source_id'),
-                             'source_text_verification': verification})
+                             'source_text_verification': verification, 'source_text_quality': quality})
         else:
             accepted.append(item)
     return accepted, excluded

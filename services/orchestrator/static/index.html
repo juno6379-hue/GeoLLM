@@ -1160,10 +1160,10 @@
                         document.getElementById('col3-agents').textContent = intent["Target Agent"] || "N/A";
                         
                         let toolReq = intent["Required Tools"] || [];
-                        document.getElementById('col3-tools').textContent = (toolReq.length > 0) ? toolReq.join(', ') : "N/A";
+                        document.getElementById('col3-tools').textContent = (intent["Required Tools State"] || {}).display || ((toolReq.length > 0) ? toolReq.join(', ') : "기록 없음");
                         
                         let dataReq = intent["Required Data"] || [];
-                        document.getElementById('col3-data').textContent = (dataReq.length > 0) ? dataReq.join(', ') : "N/A";
+                        document.getElementById('col3-data').textContent = (intent["Required Data State"] || {}).display || ((dataReq.length > 0) ? dataReq.join(', ') : "기록 없음");
                         
                         document.getElementById('col3-ready').textContent = intent["Execution Ready"] !== undefined ? intent["Execution Ready"].toString() : "N/A";
                         document.getElementById('col3-status').textContent = intent["Route Plan Status"] || "N/A";

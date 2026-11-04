@@ -1,5 +1,17 @@
 # GeoLLM 현재 상태와 다음 작업
 
+## 2026-11-04 운영126 감사·수정·실제 재검증 — 연구 중단 유지
+
+- 기존126 응답 수집은 완료됐다: COMPLETED18/PARTIAL18/NEEDS_CLARIFICATION68/BLOCKED22. 이 상태수는 정확도가 아니다. 세 에이전트가 trace/공간/근거를 분담했고 원본745파일 해시는 모두 보존했다.
+- 수정: 미확정 좌표0,0 표시·빈 intent/slot/binding/즉시trace/taskID, 일반 후보지도 누락, 항로표지의 불필요한 fairway 확대, 사고 NOT_RUN의 거짓 근거 충족, 사고 SQL 실행 기록/실패를0으로 표시, 앞바다 문자열AND, 손상문헌 노출·요청불용어 검색, 미조회OSM규칙의 가짜 후보를 보완했다.
+- 실제 운영 재검증: outputs/operational_pipeline_repair_20261104_v1/live_v1 31/31수집·shadow완료·source불변. 최종추가검사에서 미실행returned_count=0 5건을 발견해 graph1줄 보정, v1원본159파일 보존 후 live_v2 영향7건 재검증 완료. 전체126 또는31개를 최종코드로 재실행했다고 표현하지 않는다.
+- 최종 소스 격리통합19파일 310passed/1skipped(kiwipiepy부재)/19warnings. 이전308·agent부분100과 중복합산금지. API v2에서 미실행5건count/returned_count=null·4false, 정상3km객체3/1km0은실제SQL4true 유지. trace와공간 에이전트가 각각7건을 독립검토했다.
+- 실제 항만선택3km는 Obstruction923647/923669/923645(1674.26068529/2302.25155253/2319.06735574m). 검증원천75행은 실행전후 동일hash VERIFIED. 범위밖/부분포함/CRS/버전·좌표변조/입구부모점은 미실행. 정상사고59행/정상빈조회0행/NOT_RUN을 각각구분했다.
+- 상세 결과·원인·재현: [운영126 수정 검증](operational_pipeline_repair_20261104.md). 새실행/FINAL_VERIFICATION.json과trace/evidence/spatial 최종보고서는 outputs/operational_pipeline_repair_20261104_v1에 있다. 재현 입력은 tests/operational/pipeline_20261104_repair(31) 및 returned_count_v2(7).
+- 남은 P0: OP0121 DBF SUPPLY_REP 손상원문 재추출(구체hash/row는 evidence/OP0121_SOURCE_REPAIR_POINT_KR.md), OP0122 안내·사진의 이동라우팅/OP0124 선택객체속성, OP0123 발췌직접성, SCM04 범위부분포함의 정확한 사유전달. 안전차단과 원인정확도를 혼동하지 않는다.
+- 다음 P1: S101전용후보지도/검색의이동문구/Fairway표지정규화/사고scope명명, Qwen의미오류, 다중셀·복합완결성. 모든질의·전세계자료·브라우저렌더링을완성검증했다고주장하지 않는다.
+- 논문K1 PAUSED_BY_USER/자동후속PAUSED 유지, 홀드아웃열람·개발·실행없음. 운영수정은기존논문결과에섞지않는다. 연구재개시새동결필요. 무관UI/PDFworker/feedback/기존dirty수정은보존, 사용자새push요청없으므로원격push하지않는다.
+
 ## 2026-11-03 운영 전 과정 126질의 재검증 시작 — 연구 중단 유지
 
 - 새 사용자 요청은 운영 질의→오케스트레이터→공간/문맥 에이전트 전체 검증이다. K1 및 자동후속 PAUSED를 유지하고 홀드아웃을 사용하지 않는다. 아래 중단 뒤 운영 재개 범위는 이 절이 최신이다.

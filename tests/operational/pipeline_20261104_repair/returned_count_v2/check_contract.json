@@ -1,0 +1,17 @@
+{
+  "scope": "OPERATIONAL_RETURNED_COUNT_REPAIR_7_ONLY",
+  "parent_run": "outputs\\operational_pipeline_repair_20261104_v1\\live_v1",
+  "expected_cases": 7,
+  "original_31_preserved_files": 159,
+  "holdout_used": false,
+  "checks": {
+    "OP0039": "NOT_RUN; count/returned_count null; 3 confirmed-source candidates mapped",
+    "OP0042": "NOT_RUN; count/returned_count null; 6 candidates mapped",
+    "OP0056": "NOT_RUN; count/returned_count null; offshore clarification",
+    "OP0084": "NOT_RUN; count/returned_count null; no fabricated external candidates",
+    "OP0107": "NOT_RUN; count/returned_count null; 6 candidates mapped",
+    "SCM01": "actual SQL; 3 expected source objects and distances; returned_count 3",
+    "SCM02": "actual SQL; source-bound empty; returned_count 0"
+  },
+  "source_inventory_sha256": "b4a08d959e14af480857a2df7e3e09a3f47e858ba6713260491ef5ef865aae21"
+}
