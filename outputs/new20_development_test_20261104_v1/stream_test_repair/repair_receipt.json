@@ -1,0 +1,22 @@
+{
+  "scope": "TEST_ONLY_EXPECTATION_REPAIR",
+  "source_changed": false,
+  "test_file": "tests\\unit\\test_radius_stream_contract.py",
+  "before_sha256": "3cc6b0858380573a28a63d4129c885fa33b4443fe403faba856a615d21ac42ef",
+  "after_sha256": "dce3a8e680bdace1c3cd2598da326285de522d4d0e948efe7648da2f99d7cdb2",
+  "reason": "Final serializer adds missing-native-observation receipt; old exact structured dictionary omitted this deliberate metadata. Assert receipt identity mismatch, null flags/counts/no execution proof and preserve every original field.",
+  "offline": {
+    "exit_code": 0,
+    "files": [
+      "tests/unit/test_radius_stream_contract.py"
+    ],
+    "elapsed_s": 9.743448972702026,
+    "blocked_calls": {
+      "requests": 0,
+      "httpx": 0,
+      "httpx_async": 0,
+      "db": 0
+    },
+    "external_calls_from_runner": 0
+  }
+}

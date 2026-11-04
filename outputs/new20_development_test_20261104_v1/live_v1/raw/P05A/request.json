@@ -1,0 +1,4 @@
+{
+  "query": "선택한 다각형이 완전히 덮는 Obstruction만 찾아줘",
+  "spatial_context": null
+}

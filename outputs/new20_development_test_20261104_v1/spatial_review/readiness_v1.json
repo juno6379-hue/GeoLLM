@@ -1,0 +1,100 @@
+{
+  "scope": "NEW20_OPERATIONAL_AI_DEVELOPMENT_OFFLINE_RAW_REVIEW",
+  "script_sha256": "cef027f0feb2d1ff8d558699312ad369c181414aedeb8904cd17c7bdc2e0f52d",
+  "contract_sha256": "cef51f650e682a57a2f08e67e9d83def1ad6319e10ff0f3eead762f01f72087f",
+  "ai_consensus_sha256": "ff6d8bb5b3d742616a6e9d7e49b3f22414ce21162c44fb7e4a638faa268f3cb3",
+  "oracle_pins": {
+    "review/candidate_contract.json": "cef51f650e682a57a2f08e67e9d83def1ad6319e10ff0f3eead762f01f72087f",
+    "spatial/db_snapshot_receipt.json": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+    "spatial/original_and_gis_check_v2.json": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db"
+  },
+  "run": "outputs\\new20_development_test_20261104_v1\\live_v1",
+  "cases": [
+    {
+      "case_id": "P01A",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P01B",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P02A",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P02B",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P03A",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P03B",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P04A",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P04B",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P05A",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P05B",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P06A",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P06B",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P08A",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P08B",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P09A",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    }
+  ],
+  "count": 15,
+  "reviewed": 0,
+  "scientific_accuracy": null,
+  "human_review_status": "HUMAN_PENDING",
+  "paper_or_holdout_used": false,
+  "limitations": [
+    "No live DB snapshot revalidation",
+    "P04B correct IDs alone do not prove nearest",
+    "Conditional policy not coerced to single block GOLD",
+    "Missing polygon6 excluded from spatial success"
+  ]
+}

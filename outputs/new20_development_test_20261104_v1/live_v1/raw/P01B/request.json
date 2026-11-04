@@ -1,0 +1,8 @@
+{
+  "query": "선택 위치에서 검증된 원천에 수록된 Obstruction을 3km 이내에서 찾아줘",
+  "spatial_context": {
+    "geometry": "POINT(130 36)",
+    "crs": "EPSG:4326",
+    "base_location": "명시 좌표"
+  }
+}

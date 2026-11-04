@@ -1,0 +1,69 @@
+{
+  "scope": "READ_ONLY_AST_PYDANTIC_REPRODUCTION_NOT_API_EXECUTION",
+  "pydantic_version": "2.13.5",
+  "source_path": "services/orchestrator/router.py",
+  "source_sha256": "6b24d901b47b5b0f2ee92d51917928f18af221600d61f71a5c46f78221ebbd01",
+  "class_start_line": 247,
+  "class_source": "class TaskCreateRequest(BaseModel):\n    query: str\n    organization_id: str = \"default_org\"\n    user_id: str = \"default_user\"\n    task_id: str = None  # 기존 세션을 이어서 실행할 때 프론트엔드가 전달\n    spatial_context: dict = None",
+  "input_source": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+  "input_source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+  "cases": [
+    {
+      "variant": "explicit_null",
+      "payload": {
+        "query": "선택한 다각형이 완전히 덮는 Obstruction만 찾아줘",
+        "spatial_context": null
+      },
+      "validated": false,
+      "errors": [
+        {
+          "type": "dict_type",
+          "loc": [
+            "spatial_context"
+          ],
+          "msg": "Input should be a valid dictionary",
+          "input": null
+        }
+      ]
+    },
+    {
+      "variant": "omitted",
+      "payload": {
+        "query": "선택한 다각형이 완전히 덮는 Obstruction만 찾아줘"
+      },
+      "validated": true,
+      "parsed_spatial_context": null,
+      "model_fields_set": [
+        "query"
+      ],
+      "errors": []
+    },
+    {
+      "variant": "empty_object",
+      "payload": {
+        "query": "선택한 다각형이 완전히 덮는 Obstruction만 찾아줘",
+        "spatial_context": {}
+      },
+      "validated": true,
+      "parsed_spatial_context": {},
+      "model_fields_set": [
+        "query",
+        "spatial_context"
+      ],
+      "errors": []
+    }
+  ],
+  "cause": "Non-nullable annotation dict with default None. Pydantic validates an explicitly supplied None against dict and rejects it, while omitted field uses unvalidated default None. Empty dict satisfies dict annotation.",
+  "http_status_inferred_from_fastapi_validation": "422 is consistent with the observed live status; this script performs no HTTP call.",
+  "pipeline_scope": "Request-body validation precedes orchestrator, validator and spatial tool; no native GIS execution result is produced by this failure.",
+  "network_attempts": 0,
+  "app_router_imported": false,
+  "source_or_requests_modified": false,
+  "proposed_fix_for_future_version": "If optional context is intentional, annotate spatial_context as dict | None = None, then separately validate supplied context content. Freeze/retest after source change; do not edit frozen request null to hide422.",
+  "followup_tests": [
+    "explicit null and omission yield same missing-reference behavior",
+    "empty dict remains accepted",
+    "wrong container type remains rejected",
+    "missing polygon yields NEEDS_USER_INPUT and spatial execution false after request parsing"
+  ]
+}

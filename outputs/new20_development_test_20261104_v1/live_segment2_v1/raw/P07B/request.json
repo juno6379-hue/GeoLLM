@@ -1,0 +1,9 @@
+{
+  "query": "선택한 침선의 inventedDepthAttribute 실제 값과 해당 S-101 FC 정의를 설명해줘",
+  "spatial_context": {
+    "selected_feature": {
+      "id": 518587,
+      "source_ref": "projection.s101_feature_current"
+    }
+  }
+}

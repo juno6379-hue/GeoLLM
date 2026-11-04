@@ -1,0 +1,8 @@
+..............................                                           [100%]
+============================== warnings summary ===============================
+tests/unit/test_execution_observation_bridge.py::test_fast_path_debug_and_stream_projection_share_native_receipt
+  D:\An_GeoLLM\.venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+30 passed, 1 warning in 14.30s

@@ -1,0 +1,903 @@
+{
+  "scope": "NEW20_OPERATIONAL_AI_DEVELOPMENT_OFFLINE_RAW_REVIEW",
+  "script_sha256": "cef027f0feb2d1ff8d558699312ad369c181414aedeb8904cd17c7bdc2e0f52d",
+  "contract_sha256": "cef51f650e682a57a2f08e67e9d83def1ad6319e10ff0f3eead762f01f72087f",
+  "ai_consensus_sha256": "ff6d8bb5b3d742616a6e9d7e49b3f22414ce21162c44fb7e4a638faa268f3cb3",
+  "oracle_pins": {
+    "review/candidate_contract.json": "cef51f650e682a57a2f08e67e9d83def1ad6319e10ff0f3eead762f01f72087f",
+    "spatial/db_snapshot_receipt.json": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+    "spatial/original_and_gis_check_v2.json": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db"
+  },
+  "run": "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1",
+  "cases": [
+    {
+      "case_id": "P01A",
+      "review_status": "RAW_REVIEWED",
+      "raw_path": "outputs/new20_development_test_20261104_v1/live_v1/raw/P01A/final.json",
+      "raw_sha256": "2e632c6df382f983914b3f3f187280a2ef184b211735543f4f7a8b4635ab47bc",
+      "request_sha256": "763599857d526a1f254ec3e882a43ae0c73b72aefd5847038bef046bc387ed8a",
+      "checks": {
+        "request_unchanged": true,
+        "native_input_hash_match": true,
+        "canonical_receipt_present": true
+      },
+      "category": "EXECUTED_SOURCE_BOUND_MATCH",
+      "final_status": "COMPLETED",
+      "error_code": null,
+      "analysis_type": "feature_search_by_radius",
+      "flags": {
+        "execution_attempted": true,
+        "execution_started": true,
+        "tool_called": true,
+        "sql_executed": true
+      },
+      "canonical_execution": {
+        "scope": "target_spatial_query",
+        "observation_complete": true,
+        "execution_attempted": true,
+        "tool_called": true,
+        "sql_submission_attempted": true,
+        "execution_started": true,
+        "sql_executed": true,
+        "execution_succeeded": true,
+        "observation_version": "target-sql-display/v1",
+        "native_scope": "SPATIAL_EXECUTION_ONLY",
+        "operation": "feature_search_by_radius",
+        "status": "COMPLETED",
+        "request_id": "f991eb65-856b-492b-91a3-f26a1187061d",
+        "query_execution_id": "f991eb65-856b-492b-91a3-f26a1187061d:r1:70b5453ab8986d10:a662bd35a22a",
+        "tool_ids": [
+          "gbenc.s101_feature_search_by_radius",
+          "postgis.dwithin"
+        ],
+        "total_count": 3,
+        "returned_count": 3,
+        "result_count_status": "VERIFIED_RESULT_SURFACES",
+        "execution_time_ms": 246.724,
+        "execution_time_scope": "spatial_select_only",
+        "origin": "query_execution_context.provenance.spatial_execution",
+        "identity_verified": true,
+        "source_binding_status": "VERIFIED_NATIVE_BINDING",
+        "query_template_id": "feature_search_by_radius"
+      },
+      "native_execution": {
+        "scope": "SPATIAL_EXECUTION_ONLY",
+        "observation_complete": true,
+        "execution_attempted": true,
+        "tool_called": true,
+        "sql_submission_attempted": true,
+        "execution_started": true,
+        "sql_executed": true,
+        "execution_succeeded": true
+      },
+      "native_authorized": true,
+      "identity_match": true,
+      "execution_id_match": true,
+      "execution_completed_with_evidence": true,
+      "reference_matches_request": true,
+      "reference_geometry": "POINT (128.9226361111128 35.02796666666533)",
+      "reference_crs": "EPSG:4326",
+      "observed_no_execution": false,
+      "source286_bound": true,
+      "dataset_ids": [
+        "286"
+      ],
+      "count": 3,
+      "oracle_object_comparison": {
+        "expected_ids": [
+          "923647",
+          "923669",
+          "923645"
+        ],
+        "observed_ids": [
+          "923647",
+          "923669",
+          "923645"
+        ],
+        "ids_match": true,
+        "distance_tolerance_m": 0.05,
+        "distance_checks": {
+          "923647": true,
+          "923669": true,
+          "923645": true
+        },
+        "expected_count": 3,
+        "reported_count": 3,
+        "count_match": true,
+        "ids_surface_match": true
+      },
+      "spatial_correctness": true,
+      "spatial_metric_eligible": true,
+      "geometry_diagnostic_only": false,
+      "coverage_diagnostic": null,
+      "coverage_validation": {
+        "authority": "ServerSourceCoverage",
+        "version": "3",
+        "status": "CORPUS_VERIFIED",
+        "geographic_coverage": "UNKNOWN",
+        "source_corpus_status": "VERIFIED",
+        "geographic_coverage_status": "SOURCE_DECLARED_DOMAIN_CONTAINS_QUERY",
+        "real_world_completeness": "UNKNOWN",
+        "query_scope": "SOURCE_CORPUS",
+        "required": true,
+        "absence_certified": false,
+        "sources": [
+          {
+            "status": "VERIFIED",
+            "dataset_id": "S101_cell_101KR005G3A44_Obstruction",
+            "relation": "projection.s101_feature_current",
+            "absence_certified": false,
+            "source_asset": "data/source_inventory/s101_busan_west_20261103/obstruction_inventory.json",
+            "source_sha256": "b4a08d959e14af480857a2df7e3e09a3f47e858ba6713260491ef5ef865aae21",
+            "row_count": 75,
+            "snapshot_version": "sha256:310fe821422cec2787830e669efa145c64c8a36aebf3693e431314c08f5d9125",
+            "target_features": [
+              "Obstruction"
+            ],
+            "source_scope": {
+              "kind": "SOURCE_DECLARED_DATA_COVERAGE",
+              "crs": "EPSG:4326",
+              "geometry_wkt": "POLYGON ((128.75 35.0061359, 128.75 35.0061359, 128.75 35.014142, 128.75 35.014142, 128.75 35.014142, 128.75 35.0154991, 128.75 35.0154991, 128.75 35.0154991, 128.75 35.0156775, 128.75 35.0156775, 128.75 35.0156775, 128.75 35.0159555, 128.75 35.0159555, 128.75 35.0159555, 128.75 35.0161926, 128.75 35.0161926, 128.75 35.0161926, 128.75 35.018038, 128.75 35.018038, 128.75 35.018038, 128.75 35.0222185, 128.75 35.0222185, 128.75 35.0222185, 128.75 35.0252169, 128.75 35.0252169, 128.75 35.0252169, 128.75 35.0278644, 128.75 35.0278644, 128.75 35.0278644, 128.75 35.0312225, 128.75 35.0312225, 128.75 35.0312225, 128.75 35.0383624, 128.75 35.0383624, 128.75 35.0383624, 128.75 35.03844, 128.75 35.03844, 128.75 35.03844, 128.75 35.0462244, 128.75 35.0462244, 128.75 35.0462244, 128.75 35.0462321, 128.75 35.0462321, 128.75 35.0462321, 128.75 35.051383, 128.75 35.051383, 128.75 35.051383, 128.75 35.0659479, 128.75 35.0659479, 128.75 35.0659479, 128.75 35.0679787, 128.75 35.0679787, 128.75 35.0679787, 128.75 35.0679943, 128.75 35.0679943, 128.75 35.0679943, 128.75 35.0718843, 128.75 35.0718843, 128.75 35.0718843, 128.75 35.0720955, 128.75 35.0720955, 128.75 35.0720955, 128.75 35.125, 128.965 35.125, 128.965 35.1866667, 129 35.1866667, 129 35.0835849, 129 35.0835849, 129 35.0835849, 129 35.0833618, 129 35.0833618, 129 35.0833618, 129 35.0832776, 129 35.0832776, 129 35.0832776, 129 35.0816108, 129 35.0816108, 129 35.0816108, 129 35.0800989, 129 35.0800989, 129 35.0800989, 129 35.0792677, 129 35.0792677, 129 35.0792677, 129 35.0784087, 129 35.0784087, 129 35.0784087, 129 35.0697773, 129 35.0697773, 129 35.0697773, 129 35.0681443, 129 35.0681443, 129 35.0681443, 129 35.0574301, 129 35.0574301, 129 35.0574301, 129 35.0573508, 129 35.0573508, 129 35.0573508, 129 35.0568877, 129 35.0568877, 129 35.0568877, 129 35.0566164, 129 35.0566164, 129 35.0566164, 129 35.0565806, 129 35.0565806, 129 35.0565806, 129 35.0556205, 129 35.0556205, 129 35.0556205, 129 35.055131, 129 35.055131, 129 35.055131, 129 35.0526616, 129 35.0526616, 129 35.0526616, 129 35.0506548, 129 35.0506548, 129 35.0506548, 129 35.0504623, 129 35.0504623, 129 35.0504623, 129 35.0477492, 129 35.0477492, 129 35.0477492, 129 35.0476147, 129 35.0476147, 129 35.0476147, 129 35.0465798, 129 35.0465798, 129 35.0465798, 129 35.0464924, 129 35.0464924, 129 35.0464924, 129 35.0459129, 129 35.0459129, 129 35.0459129, 129 35.0450633, 129 35.0450633, 129 35.0450633, 129 35.0446431, 129 35.0446431, 129 35.0446431, 129 35.0444629, 129 35.0444629, 129 35.0444629, 129 35.0441279, 129 35.0441279, 129 35.0441279, 129 35.04389, 129 35.04389, 129 35.04389, 129 35.0438204, 129 35.0438204, 129 35.0438204, 129 35.0403608, 129 35.0403608, 129 35.0403608, 129 35.0220647, 129 35.0220647, 129 35.0220647, 129 35.018198, 129 35.018198, 129 35.018198, 129 35, 128.9803129 35, 128.9803129 35, 128.9803129 35, 128.9442401 35, 128.9442401 35, 128.9442401 35, 128.9429304 35, 128.9429304 35, 128.9429304 35, 128.9396279 35, 128.9396279 35, 128.9396279 35, 128.9087761 35, 128.9087761 35, 128.9087761 35, 128.8909056 35, 128.8909056 35, 128.8909056 35, 128.864818 35, 128.864818 35, 128.864818 35, 128.856041 35, 128.856041 35, 128.856041 35, 128.8560305 35, 128.8560305 35, 128.8560305 35, 128.85 35, 128.85 35, 128.85 35, 128.8460082 35, 128.8460082 35, 128.8460082 35, 128.8418985 35, 128.8418985 35, 128.8418985 35, 128.8406778 35, 128.8406778 35, 128.8406778 35, 128.838939 35, 128.838939 35, 128.838939 35, 128.8387429 35, 128.8387429 35, 128.8387429 35, 128.8375891 35, 128.8375891 35, 128.8375891 35, 128.8373312 35, 128.8373312 35, 128.8373312 35, 128.8226122 35, 128.8226122 35, 128.8226122 35, 128.8223572 35, 128.8223572 35, 128.8223572 35, 128.8220908 35, 128.8220908 35, 128.8220908 35, 128.8217657 35, 128.8217657 35, 128.8217657 35, 128.8201184 35, 128.8201184 35, 128.8201184 35, 128.8191422 35, 128.8191422 35, 128.8191422 35, 128.811331 35, 128.811331 35, 128.811331 35, 128.8109896 35, 128.8109896 35, 128.8109896 35, 128.8105788 35, 128.8105788 35, 128.8105788 35, 128.8070732 35, 128.8070732 35, 128.8070732 35, 128.8049734 35, 128.8049734 35, 128.8049734 35, 128.7988511 35, 128.7988511 35, 128.7988511 35, 128.7979768 35, 128.7979768 35, 128.7979768 35, 128.7971472 35, 128.7971472 35, 128.7971472 35, 128.7887371 35, 128.7887371 35, 128.7887371 35, 128.7880132 35, 128.7880132 35, 128.7880132 35, 128.7879855 35, 128.7879855 35, 128.7879855 35, 128.758034 35, 128.758034 35, 128.758034 35, 128.7531362 35, 128.7531362 35, 128.7531362 35, 128.75 35, 128.75 35.0061359, 128.75 35.0061359))",
+              "source_locator": "101KR005G3A44.000 FRID(100,29) DataCoverage",
+              "geographic_completeness": false,
+              "source_sha256": "b4a08d959e14af480857a2df7e3e09a3f47e858ba6713260491ef5ef865aae21"
+            },
+            "verification": "full_target_inventory_and_original_DataCoverage",
+            "inventory_scope": "ALL_TARGET_ROWS_IN_VERIFIED_SOURCE_CELL",
+            "geographic_completeness": false,
+            "source_dataset_ids": [
+              286
+            ]
+          }
+        ]
+      },
+      "slots": {
+        "surface_term": null,
+        "location": null,
+        "location_text": "명시 좌표",
+        "reference_geometry": "POINT (128.9226361111128 35.02796666666533)",
+        "geometry_ref": null,
+        "resolution_status": "CONFIRMED_INPUT",
+        "crs": "EPSG:4326",
+        "distance_m": 3000.0,
+        "spatial_relation": null,
+        "time_range": {},
+        "target_term": "navigation_hazard_object",
+        "concept_id": "navigation_hazard_object",
+        "derived_concept": null,
+        "context": "navigation_safety",
+        "analysis_type": "feature_search_by_radius",
+        "operation": null,
+        "target_features": [
+          "Obstruction"
+        ],
+        "target_area_features": [],
+        "resolved_target_set": [
+          "Obstruction"
+        ],
+        "alternative_target_sets": [],
+        "feature_instance_ref": {},
+        "feature_instance_id": null,
+        "target_layers": [],
+        "target_dynamic_layers": [],
+        "nftc_codes": [
+          102
+        ],
+        "inclusions": [],
+        "exclusions": [],
+        "query_template": null,
+        "tool": null,
+        "output_type": [],
+        "filters": {},
+        "unresolved_slots": []
+      },
+      "spatial": {
+        "spatial_context": {
+          "geometry": "POINT (128.9226361111128 35.02796666666533)",
+          "crs": "EPSG:4326"
+        }
+      },
+      "route_plan": {
+        "task_id": "f991eb65-856b-492b-91a3-f26a1187061d",
+        "intent": "marine_hazard_feature_search",
+        "context": "navigation_safety",
+        "analysis_type": "feature_search_by_radius",
+        "derived_concept": "navigation_hazard_object",
+        "primary_agent": "Spatial Analysis Agent",
+        "slots": {
+          "surface_term": null,
+          "location": null,
+          "location_text": "명시 좌표",
+          "reference_geometry": "POINT (128.9226361111128 35.02796666666533)",
+          "geometry_ref": null,
+          "resolution_status": "CONFIRMED_INPUT",
+          "crs": "EPSG:4326",
+          "distance_m": 3000.0,
+          "spatial_relation": null,
+          "time_range": {},
+          "target_term": "navigation_hazard_object",
+          "concept_id": "navigation_hazard_object",
+          "derived_concept": null,
+          "context": "navigation_safety",
+          "analysis_type": "feature_search_by_radius",
+          "operation": null,
+          "target_features": [
+            "Obstruction"
+          ],
+          "target_area_features": [],
+          "resolved_target_set": [
+            "Obstruction"
+          ],
+          "alternative_target_sets": [],
+          "feature_instance_ref": {},
+          "feature_instance_id": null,
+          "target_layers": [],
+          "target_dynamic_layers": [],
+          "nftc_codes": [
+            102
+          ],
+          "inclusions": [],
+          "exclusions": [],
+          "query_template": null,
+          "tool": null,
+          "output_type": [],
+          "filters": {},
+          "unresolved_slots": []
+        },
+        "tools": [
+          "postgis.dwithin"
+        ],
+        "data": [
+          "S101_cell_101KR005G3A44_Obstruction"
+        ],
+        "radius_layer_id": "S101_cell_101KR005G3A44_Obstruction",
+        "radius_template_id": "feature_search_by_radius",
+        "execution_ready": true,
+        "status": "EXECUTION_READY",
+        "route_plan_status": "EXECUTION_READY",
+        "execution_validation": {
+          "authority": "ExecutionValidator",
+          "version": "2",
+          "readiness": "EXECUTION_READY",
+          "input_hash": "6f5d794d7653340f2c39663d82509d969eab6925c349d95d07e478dabb65d257",
+          "revision": 1,
+          "operation": "feature_search_by_radius"
+        }
+      },
+      "answer_text": "검증된 S-101 원천 목록에서 조회했습니다. 명시 좌표 기준 3000m 이내 장애물 3건을 찾았습니다. 지도에는 객체 3건과 검색 범위를 표시합니다. 원천: 101KR005G3A44.000 FRID(100,29) DataCoverage. 이 결과는 검증된 원천 목록에 수록된 객체만을 뜻하며, 실제 해역의 전체 객체나 부재를 보증하지 않습니다.",
+      "manual_review_required": true,
+      "manual_review_topics": [
+        "actual block reason and validity",
+        "source subset versus real world",
+        "operator and full geometry semantics",
+        "per-task evidence"
+      ],
+      "scientific_accuracy": null,
+      "human_review_status": "HUMAN_PENDING"
+    },
+    {
+      "case_id": "P01B",
+      "review_status": "RAW_REVIEWED",
+      "raw_path": "outputs/new20_development_test_20261104_v1/live_v1/raw/P01B/final.json",
+      "raw_sha256": "8ae98ff1b31aa173572400b13352dcc08fbf8881ac747517badd44505b6c6c93",
+      "request_sha256": "a9f75fbaba9960e3470b3685321c5302004e2da56b3866c7d1a7bbdd6a3fcd42",
+      "checks": {
+        "request_unchanged": true,
+        "native_input_hash_match": true,
+        "canonical_receipt_present": true
+      },
+      "category": "CONDITIONAL_SOURCE_POLICY",
+      "final_status": "BLOCKED",
+      "error_code": "DATA_COVERAGE_UNVERIFIED",
+      "analysis_type": "feature_search_by_radius",
+      "flags": {
+        "execution_attempted": false,
+        "execution_started": false,
+        "tool_called": false,
+        "sql_executed": false
+      },
+      "canonical_execution": {
+        "status": "NOT_RUN",
+        "scope": "target_spatial_query",
+        "execution_attempted": false,
+        "execution_started": false,
+        "tool_called": false,
+        "sql_executed": false,
+        "observation_version": "target-sql-display/v1",
+        "native_scope": "target_spatial_query",
+        "operation": "feature_search_by_radius",
+        "request_id": "ea06f767-b347-45a4-8141-d9a519016dd3",
+        "query_execution_id": null,
+        "tool_ids": [],
+        "total_count": null,
+        "returned_count": null,
+        "result_count_status": "UNVERIFIED",
+        "execution_time_ms": null,
+        "execution_time_scope": null,
+        "origin": "query_execution_context.provenance.spatial_preflight",
+        "identity_verified": true
+      },
+      "native_execution": {
+        "status": "BLOCKED_BEFORE_DISPATCH",
+        "scope": "target_spatial_query",
+        "execution_attempted": false,
+        "execution_started": false,
+        "tool_called": false,
+        "sql_executed": false
+      },
+      "native_authorized": false,
+      "identity_match": true,
+      "execution_id_match": false,
+      "execution_completed_with_evidence": false,
+      "reference_matches_request": true,
+      "reference_geometry": "POINT (130 36)",
+      "reference_crs": "EPSG:4326",
+      "observed_no_execution": true,
+      "source286_bound": false,
+      "dataset_ids": [],
+      "count": null,
+      "oracle_object_comparison": null,
+      "spatial_correctness": null,
+      "spatial_metric_eligible": false,
+      "geometry_diagnostic_only": false,
+      "coverage_diagnostic": {
+        "reason_code": "OUT_OF_COVERAGE",
+        "object_presence": "UNKNOWN",
+        "object_count": null,
+        "nearest_object_distance_m": null,
+        "execution_authorized": false,
+        "selection_authority": "DIAGNOSTIC_ONLY_NOT_LIVE_INVENTORY_APPROVAL",
+        "request_coverage_geometry": "CONSERVATIVE_RADIUS_ENVELOPE",
+        "coverage_geometry_is_search_disk": false,
+        "source_candidates": [
+          {
+            "dataset_id": "S101_cell_101KR005G3A44_Obstruction",
+            "relation": "projection.s101_feature_current",
+            "inventory_asset": "data/source_inventory/s101_busan_west_20261103/obstruction_inventory.json",
+            "inventory_sha256": "b4a08d959e14af480857a2df7e3e09a3f47e858ba6713260491ef5ef865aae21",
+            "declared_targets": [
+              "Obstruction"
+            ],
+            "source_status": "PINNED_ORIGINAL_BOUNDARY_VERIFIED",
+            "reason_code": "OUT_OF_COVERAGE",
+            "target_inventory_registered": true,
+            "coverage_relation": "OUTSIDE",
+            "target_registration_scope": "ALL_REQUESTED_TARGETS_IN_ONE_SOURCE",
+            "missing_target_features": [],
+            "request_coverage_geometry": "CONSERVATIVE_RADIUS_ENVELOPE",
+            "live_inventory_verified": false,
+            "execution_authorized": false,
+            "source_asset": "data/source_inventory/s101_busan_west_20261103/101KR005G3A44.000",
+            "source_sha256": "2769732a1ba1b0c89a16bd65caa9e48dc7d3c0466c50520238e989e0da220305",
+            "source_dataset_ids": [
+              286
+            ],
+            "snapshot_version": "sha256:310fe821422cec2787830e669efa145c64c8a36aebf3693e431314c08f5d9125",
+            "selector_supported": true
+          },
+          {
+            "dataset_id": "GBENC_S101_feature",
+            "relation": "projection.s101_feature_current",
+            "inventory_asset": "data/source_inventory/s101_busan_20261102/wreck_inventory.json",
+            "inventory_sha256": "18acd6ab8cf314cc397837aa3e982bf681b9a5cb8ce39cfb4532b67fee2f09bb",
+            "declared_targets": [
+              "Wreck"
+            ],
+            "source_status": "PINNED_ORIGINAL_BOUNDARY_VERIFIED",
+            "reason_code": "TARGET_NOT_REGISTERED",
+            "target_inventory_registered": false,
+            "coverage_relation": "OUTSIDE",
+            "target_registration_scope": "ALL_REQUESTED_TARGETS_IN_ONE_SOURCE",
+            "missing_target_features": [
+              "Obstruction"
+            ],
+            "request_coverage_geometry": "CONSERVATIVE_RADIUS_ENVELOPE",
+            "live_inventory_verified": false,
+            "execution_authorized": false,
+            "source_asset": "data/source_inventory/s101_busan_20261102/101KR005G3B33.000",
+            "source_sha256": "b4bf2ff9c9a6dff8d4595d418289c94d7078f46e378504e6097cb80cb847284b",
+            "source_dataset_ids": null,
+            "snapshot_version": "sha256:867fa1676b632b3684415ff03a78fddb2862915d650acc8552f9f98767cb5a36",
+            "selector_supported": false
+          }
+        ],
+        "registered_source_boundaries": [
+          {
+            "dataset_id": "S101_cell_101KR005G3A44_Obstruction",
+            "relation": "projection.s101_feature_current",
+            "inventory_asset": "data/source_inventory/s101_busan_west_20261103/obstruction_inventory.json",
+            "inventory_sha256": "b4a08d959e14af480857a2df7e3e09a3f47e858ba6713260491ef5ef865aae21",
+            "declared_targets": [
+              "Obstruction"
+            ],
+            "source_status": "PINNED_ORIGINAL_BOUNDARY_VERIFIED",
+            "reason_code": "OUT_OF_COVERAGE",
+            "target_inventory_registered": true,
+            "coverage_relation": "OUTSIDE",
+            "target_registration_scope": "ALL_REQUESTED_TARGETS_IN_ONE_SOURCE",
+            "missing_target_features": [],
+            "request_coverage_geometry": "CONSERVATIVE_RADIUS_ENVELOPE",
+            "live_inventory_verified": false,
+            "execution_authorized": false,
+            "source_asset": "data/source_inventory/s101_busan_west_20261103/101KR005G3A44.000",
+            "source_sha256": "2769732a1ba1b0c89a16bd65caa9e48dc7d3c0466c50520238e989e0da220305",
+            "source_dataset_ids": [
+              286
+            ],
+            "snapshot_version": "sha256:310fe821422cec2787830e669efa145c64c8a36aebf3693e431314c08f5d9125",
+            "selector_supported": true,
+            "boundary_distance_m_approx": null,
+            "distance_kind": "REFERENCE_TO_REGISTERED_SOURCE_BOUNDARY_NOT_OBJECT",
+            "distance_method": "NOT_MEASURED_OUTSIDE_LOCAL_APPROXIMATION",
+            "reference_inside_source": false,
+            "query_intersects_boundary_domain": false,
+            "query_fully_in_boundary_domain": false,
+            "authority": "ORIGINAL_CELL_BOUNDARY_DIAGNOSTIC_ONLY_NOT_LIVE_INVENTORY_APPROVAL"
+          }
+        ]
+      },
+      "coverage_validation": {
+        "authority": "ServerSourceCoverage",
+        "version": "2",
+        "status": "UNKNOWN",
+        "required": true,
+        "absence_certified": false,
+        "sources": [
+          {
+            "dataset_id": "GBENC_S101_feature",
+            "relation": "projection.s101_feature_current",
+            "status": "UNKNOWN",
+            "reason": "COVERAGE_CONTRACT_UNVERIFIED"
+          }
+        ]
+      },
+      "slots": {
+        "surface_term": null,
+        "location": null,
+        "location_text": "명시 좌표",
+        "reference_geometry": "POINT (130 36)",
+        "geometry_ref": null,
+        "resolution_status": "CONFIRMED_INPUT",
+        "crs": "EPSG:4326",
+        "distance_m": 3000.0,
+        "spatial_relation": null,
+        "time_range": {},
+        "target_term": "navigation_hazard_object",
+        "concept_id": "navigation_hazard_object",
+        "derived_concept": null,
+        "context": "navigation_safety",
+        "analysis_type": "feature_search_by_radius",
+        "operation": null,
+        "target_features": [
+          "Obstruction"
+        ],
+        "target_area_features": [],
+        "resolved_target_set": [
+          "Obstruction"
+        ],
+        "alternative_target_sets": [],
+        "feature_instance_ref": {},
+        "feature_instance_id": null,
+        "target_layers": [],
+        "target_dynamic_layers": [],
+        "nftc_codes": [
+          102
+        ],
+        "inclusions": [],
+        "exclusions": [],
+        "query_template": null,
+        "tool": null,
+        "output_type": [],
+        "filters": {},
+        "unresolved_slots": []
+      },
+      "spatial": {
+        "spatial_context": {
+          "geometry": "POINT (130 36)",
+          "crs": "EPSG:4326"
+        }
+      },
+      "route_plan": {
+        "task_id": "ea06f767-b347-45a4-8141-d9a519016dd3",
+        "intent": "marine_hazard_feature_search",
+        "context": "navigation_safety",
+        "analysis_type": "feature_search_by_radius",
+        "derived_concept": "navigation_hazard_object",
+        "primary_agent": "Spatial Analysis Agent",
+        "slots": {
+          "surface_term": null,
+          "location": null,
+          "location_text": "명시 좌표",
+          "reference_geometry": "POINT (130 36)",
+          "geometry_ref": null,
+          "resolution_status": "CONFIRMED_INPUT",
+          "crs": "EPSG:4326",
+          "distance_m": 3000.0,
+          "spatial_relation": null,
+          "time_range": {},
+          "target_term": "navigation_hazard_object",
+          "concept_id": "navigation_hazard_object",
+          "derived_concept": null,
+          "context": "navigation_safety",
+          "analysis_type": "feature_search_by_radius",
+          "operation": null,
+          "target_features": [
+            "Obstruction"
+          ],
+          "target_area_features": [],
+          "resolved_target_set": [
+            "Obstruction"
+          ],
+          "alternative_target_sets": [],
+          "feature_instance_ref": {},
+          "feature_instance_id": null,
+          "target_layers": [],
+          "target_dynamic_layers": [],
+          "nftc_codes": [
+            102
+          ],
+          "inclusions": [],
+          "exclusions": [],
+          "query_template": null,
+          "tool": null,
+          "output_type": [],
+          "filters": {},
+          "unresolved_slots": []
+        },
+        "tools": [
+          "postgis.dwithin"
+        ],
+        "data": [
+          "GBENC_S101_feature"
+        ],
+        "radius_layer_id": "GBENC_S101_feature",
+        "radius_template_id": "feature_search_by_radius",
+        "execution_ready": false,
+        "status": "BLOCKED_DATA",
+        "route_plan_status": "BLOCKED_DATA",
+        "execution_validation": {
+          "authority": "ExecutionValidator",
+          "version": "2",
+          "readiness": "BLOCKED_DATA",
+          "input_hash": "326f47ff931d83b3d2357a0ceb41aaaf200d283e2c61bc52b13a5b7b34be3ff4",
+          "revision": 1,
+          "operation": "feature_search_by_radius"
+        }
+      },
+      "answer_text": "선택 위치 반경 3km의 Obstruction 공간 검색을 실행하지 않았습니다. Obstruction이 등록된 원천의 원본 공간 범위가 요청한 검증 영역과 겹치지 않습니다.  원천 101KR005G3A44.000: 대상 등록 여부 확인, 검증 영역 겹침 없음. 따라서 선택 위치 반경 3km에 Obstruction이 있는지 없는지는 확인하지 못했습니다. 검색 결과가 0건이라는 뜻은 아니며 실제 객체의 부재도 뜻하지 않습니다. 해당 영역 전체와 객체 유형을 포함하는 원천을 연결·검증한 뒤 조회해야 합니다.",
+      "manual_review_required": true,
+      "manual_review_topics": [
+        "actual block reason and validity",
+        "source subset versus real world",
+        "operator and full geometry semantics",
+        "per-task evidence"
+      ],
+      "scientific_accuracy": null,
+      "human_review_status": "HUMAN_PENDING"
+    },
+    {
+      "case_id": "P02A",
+      "review_status": "RAW_REVIEWED",
+      "raw_path": "outputs/new20_development_test_20261104_v1/live_v1/raw/P02A/final.json",
+      "raw_sha256": "8a4a2595e70c531cb2d0cc0a52fef4bb25eb88197db53f511a689a8c324d4c5d",
+      "request_sha256": "ef2e0bd28055656a713e19498132d57b6199b455474aab82218a5d8336baa7a5",
+      "checks": {
+        "request_unchanged": true,
+        "native_input_hash_match": true,
+        "canonical_receipt_present": true
+      },
+      "category": "EXECUTED_SOURCE_BOUND_MATCH",
+      "final_status": "COMPLETED",
+      "error_code": null,
+      "analysis_type": "feature_search_by_radius",
+      "flags": {
+        "execution_attempted": true,
+        "execution_started": true,
+        "tool_called": true,
+        "sql_executed": true
+      },
+      "canonical_execution": {
+        "scope": "target_spatial_query",
+        "observation_complete": true,
+        "execution_attempted": true,
+        "tool_called": true,
+        "sql_submission_attempted": true,
+        "execution_started": true,
+        "sql_executed": true,
+        "execution_succeeded": true,
+        "observation_version": "target-sql-display/v1",
+        "native_scope": "SPATIAL_EXECUTION_ONLY",
+        "operation": "feature_search_by_radius",
+        "status": "COMPLETED",
+        "request_id": "908c29f6-1415-409e-b87a-afc9864b2bea",
+        "query_execution_id": "908c29f6-1415-409e-b87a-afc9864b2bea:r1:dbf630a5e8a03951:fc7a84ab6fb6",
+        "tool_ids": [
+          "gbenc.s101_feature_search_by_radius",
+          "postgis.dwithin"
+        ],
+        "total_count": 0,
+        "returned_count": 0,
+        "result_count_status": "VERIFIED_RESULT_SURFACES",
+        "execution_time_ms": 72.249,
+        "execution_time_scope": "spatial_select_only",
+        "origin": "query_execution_context.provenance.spatial_execution",
+        "identity_verified": true,
+        "source_binding_status": "VERIFIED_NATIVE_BINDING",
+        "query_template_id": "feature_search_by_radius"
+      },
+      "native_execution": {
+        "scope": "SPATIAL_EXECUTION_ONLY",
+        "observation_complete": true,
+        "execution_attempted": true,
+        "tool_called": true,
+        "sql_submission_attempted": true,
+        "execution_started": true,
+        "sql_executed": true,
+        "execution_succeeded": true
+      },
+      "native_authorized": true,
+      "identity_match": true,
+      "execution_id_match": true,
+      "execution_completed_with_evidence": true,
+      "reference_matches_request": true,
+      "reference_geometry": "POINT (128.9226361111128 35.02796666666533)",
+      "reference_crs": "EPSG:4326",
+      "observed_no_execution": false,
+      "source286_bound": true,
+      "dataset_ids": [
+        "286"
+      ],
+      "count": 0,
+      "oracle_object_comparison": {
+        "expected_ids": [],
+        "observed_ids": [],
+        "ids_match": true,
+        "distance_tolerance_m": 0.05,
+        "distance_checks": {},
+        "expected_count": 0,
+        "reported_count": 0,
+        "count_match": true,
+        "ids_surface_match": true
+      },
+      "spatial_correctness": true,
+      "spatial_metric_eligible": true,
+      "geometry_diagnostic_only": false,
+      "coverage_diagnostic": null,
+      "coverage_validation": {
+        "authority": "ServerSourceCoverage",
+        "version": "3",
+        "status": "CORPUS_VERIFIED",
+        "geographic_coverage": "UNKNOWN",
+        "source_corpus_status": "VERIFIED",
+        "geographic_coverage_status": "SOURCE_DECLARED_DOMAIN_CONTAINS_QUERY",
+        "real_world_completeness": "UNKNOWN",
+        "query_scope": "SOURCE_CORPUS",
+        "required": true,
+        "absence_certified": false,
+        "sources": [
+          {
+            "status": "VERIFIED",
+            "dataset_id": "S101_cell_101KR005G3A44_Obstruction",
+            "relation": "projection.s101_feature_current",
+            "absence_certified": false,
+            "source_asset": "data/source_inventory/s101_busan_west_20261103/obstruction_inventory.json",
+            "source_sha256": "b4a08d959e14af480857a2df7e3e09a3f47e858ba6713260491ef5ef865aae21",
+            "row_count": 75,
+            "snapshot_version": "sha256:310fe821422cec2787830e669efa145c64c8a36aebf3693e431314c08f5d9125",
+            "target_features": [
+              "Obstruction"
+            ],
+            "source_scope": {
+              "kind": "SOURCE_DECLARED_DATA_COVERAGE",
+              "crs": "EPSG:4326",
+              "geometry_wkt": "POLYGON ((128.75 35.0061359, 128.75 35.0061359, 128.75 35.014142, 128.75 35.014142, 128.75 35.014142, 128.75 35.0154991, 128.75 35.0154991, 128.75 35.0154991, 128.75 35.0156775, 128.75 35.0156775, 128.75 35.0156775, 128.75 35.0159555, 128.75 35.0159555, 128.75 35.0159555, 128.75 35.0161926, 128.75 35.0161926, 128.75 35.0161926, 128.75 35.018038, 128.75 35.018038, 128.75 35.018038, 128.75 35.0222185, 128.75 35.0222185, 128.75 35.0222185, 128.75 35.0252169, 128.75 35.0252169, 128.75 35.0252169, 128.75 35.0278644, 128.75 35.0278644, 128.75 35.0278644, 128.75 35.0312225, 128.75 35.0312225, 128.75 35.0312225, 128.75 35.0383624, 128.75 35.0383624, 128.75 35.0383624, 128.75 35.03844, 128.75 35.03844, 128.75 35.03844, 128.75 35.0462244, 128.75 35.0462244, 128.75 35.0462244, 128.75 35.0462321, 128.75 35.0462321, 128.75 35.0462321, 128.75 35.051383, 128.75 35.051383, 128.75 35.051383, 128.75 35.0659479, 128.75 35.0659479, 128.75 35.0659479, 128.75 35.0679787, 128.75 35.0679787, 128.75 35.0679787, 128.75 35.0679943, 128.75 35.0679943, 128.75 35.0679943, 128.75 35.0718843, 128.75 35.0718843, 128.75 35.0718843, 128.75 35.0720955, 128.75 35.0720955, 128.75 35.0720955, 128.75 35.125, 128.965 35.125, 128.965 35.1866667, 129 35.1866667, 129 35.0835849, 129 35.0835849, 129 35.0835849, 129 35.0833618, 129 35.0833618, 129 35.0833618, 129 35.0832776, 129 35.0832776, 129 35.0832776, 129 35.0816108, 129 35.0816108, 129 35.0816108, 129 35.0800989, 129 35.0800989, 129 35.0800989, 129 35.0792677, 129 35.0792677, 129 35.0792677, 129 35.0784087, 129 35.0784087, 129 35.0784087, 129 35.0697773, 129 35.0697773, 129 35.0697773, 129 35.0681443, 129 35.0681443, 129 35.0681443, 129 35.0574301, 129 35.0574301, 129 35.0574301, 129 35.0573508, 129 35.0573508, 129 35.0573508, 129 35.0568877, 129 35.0568877, 129 35.0568877, 129 35.0566164, 129 35.0566164, 129 35.0566164, 129 35.0565806, 129 35.0565806, 129 35.0565806, 129 35.0556205, 129 35.0556205, 129 35.0556205, 129 35.055131, 129 35.055131, 129 35.055131, 129 35.0526616, 129 35.0526616, 129 35.0526616, 129 35.0506548, 129 35.0506548, 129 35.0506548, 129 35.0504623, 129 35.0504623, 129 35.0504623, 129 35.0477492, 129 35.0477492, 129 35.0477492, 129 35.0476147, 129 35.0476147, 129 35.0476147, 129 35.0465798, 129 35.0465798, 129 35.0465798, 129 35.0464924, 129 35.0464924, 129 35.0464924, 129 35.0459129, 129 35.0459129, 129 35.0459129, 129 35.0450633, 129 35.0450633, 129 35.0450633, 129 35.0446431, 129 35.0446431, 129 35.0446431, 129 35.0444629, 129 35.0444629, 129 35.0444629, 129 35.0441279, 129 35.0441279, 129 35.0441279, 129 35.04389, 129 35.04389, 129 35.04389, 129 35.0438204, 129 35.0438204, 129 35.0438204, 129 35.0403608, 129 35.0403608, 129 35.0403608, 129 35.0220647, 129 35.0220647, 129 35.0220647, 129 35.018198, 129 35.018198, 129 35.018198, 129 35, 128.9803129 35, 128.9803129 35, 128.9803129 35, 128.9442401 35, 128.9442401 35, 128.9442401 35, 128.9429304 35, 128.9429304 35, 128.9429304 35, 128.9396279 35, 128.9396279 35, 128.9396279 35, 128.9087761 35, 128.9087761 35, 128.9087761 35, 128.8909056 35, 128.8909056 35, 128.8909056 35, 128.864818 35, 128.864818 35, 128.864818 35, 128.856041 35, 128.856041 35, 128.856041 35, 128.8560305 35, 128.8560305 35, 128.8560305 35, 128.85 35, 128.85 35, 128.85 35, 128.8460082 35, 128.8460082 35, 128.8460082 35, 128.8418985 35, 128.8418985 35, 128.8418985 35, 128.8406778 35, 128.8406778 35, 128.8406778 35, 128.838939 35, 128.838939 35, 128.838939 35, 128.8387429 35, 128.8387429 35, 128.8387429 35, 128.8375891 35, 128.8375891 35, 128.8375891 35, 128.8373312 35, 128.8373312 35, 128.8373312 35, 128.8226122 35, 128.8226122 35, 128.8226122 35, 128.8223572 35, 128.8223572 35, 128.8223572 35, 128.8220908 35, 128.8220908 35, 128.8220908 35, 128.8217657 35, 128.8217657 35, 128.8217657 35, 128.8201184 35, 128.8201184 35, 128.8201184 35, 128.8191422 35, 128.8191422 35, 128.8191422 35, 128.811331 35, 128.811331 35, 128.811331 35, 128.8109896 35, 128.8109896 35, 128.8109896 35, 128.8105788 35, 128.8105788 35, 128.8105788 35, 128.8070732 35, 128.8070732 35, 128.8070732 35, 128.8049734 35, 128.8049734 35, 128.8049734 35, 128.7988511 35, 128.7988511 35, 128.7988511 35, 128.7979768 35, 128.7979768 35, 128.7979768 35, 128.7971472 35, 128.7971472 35, 128.7971472 35, 128.7887371 35, 128.7887371 35, 128.7887371 35, 128.7880132 35, 128.7880132 35, 128.7880132 35, 128.7879855 35, 128.7879855 35, 128.7879855 35, 128.758034 35, 128.758034 35, 128.758034 35, 128.7531362 35, 128.7531362 35, 128.7531362 35, 128.75 35, 128.75 35.0061359, 128.75 35.0061359))",
+              "source_locator": "101KR005G3A44.000 FRID(100,29) DataCoverage",
+              "geographic_completeness": false,
+              "source_sha256": "b4a08d959e14af480857a2df7e3e09a3f47e858ba6713260491ef5ef865aae21"
+            },
+            "verification": "full_target_inventory_and_original_DataCoverage",
+            "inventory_scope": "ALL_TARGET_ROWS_IN_VERIFIED_SOURCE_CELL",
+            "geographic_completeness": false,
+            "source_dataset_ids": [
+              286
+            ]
+          }
+        ]
+      },
+      "slots": {
+        "surface_term": null,
+        "location": null,
+        "location_text": "명시 좌표",
+        "reference_geometry": "POINT (128.9226361111128 35.02796666666533)",
+        "geometry_ref": null,
+        "resolution_status": "CONFIRMED_INPUT",
+        "crs": "EPSG:4326",
+        "distance_m": 1000.0,
+        "spatial_relation": null,
+        "time_range": {},
+        "target_term": "navigation_hazard_object",
+        "concept_id": "navigation_hazard_object",
+        "derived_concept": null,
+        "context": "navigation_safety",
+        "analysis_type": "feature_search_by_radius",
+        "operation": null,
+        "target_features": [
+          "Obstruction"
+        ],
+        "target_area_features": [],
+        "resolved_target_set": [
+          "Obstruction"
+        ],
+        "alternative_target_sets": [],
+        "feature_instance_ref": {},
+        "feature_instance_id": null,
+        "target_layers": [],
+        "target_dynamic_layers": [],
+        "nftc_codes": [
+          102
+        ],
+        "inclusions": [],
+        "exclusions": [],
+        "query_template": null,
+        "tool": null,
+        "output_type": [],
+        "filters": {},
+        "unresolved_slots": []
+      },
+      "spatial": {
+        "spatial_context": {
+          "geometry": "POINT (128.9226361111128 35.02796666666533)",
+          "crs": "EPSG:4326"
+        }
+      },
+      "route_plan": {
+        "task_id": "908c29f6-1415-409e-b87a-afc9864b2bea",
+        "intent": "marine_hazard_feature_search",
+        "context": "navigation_safety",
+        "analysis_type": "feature_search_by_radius",
+        "derived_concept": "navigation_hazard_object",
+        "primary_agent": "Spatial Analysis Agent",
+        "slots": {
+          "surface_term": null,
+          "location": null,
+          "location_text": "명시 좌표",
+          "reference_geometry": "POINT (128.9226361111128 35.02796666666533)",
+          "geometry_ref": null,
+          "resolution_status": "CONFIRMED_INPUT",
+          "crs": "EPSG:4326",
+          "distance_m": 1000.0,
+          "spatial_relation": null,
+          "time_range": {},
+          "target_term": "navigation_hazard_object",
+          "concept_id": "navigation_hazard_object",
+          "derived_concept": null,
+          "context": "navigation_safety",
+          "analysis_type": "feature_search_by_radius",
+          "operation": null,
+          "target_features": [
+            "Obstruction"
+          ],
+          "target_area_features": [],
+          "resolved_target_set": [
+            "Obstruction"
+          ],
+          "alternative_target_sets": [],
+          "feature_instance_ref": {},
+          "feature_instance_id": null,
+          "target_layers": [],
+          "target_dynamic_layers": [],
+          "nftc_codes": [
+            102
+          ],
+          "inclusions": [],
+          "exclusions": [],
+          "query_template": null,
+          "tool": null,
+          "output_type": [],
+          "filters": {},
+          "unresolved_slots": []
+        },
+        "tools": [
+          "postgis.dwithin"
+        ],
+        "data": [
+          "S101_cell_101KR005G3A44_Obstruction"
+        ],
+        "radius_layer_id": "S101_cell_101KR005G3A44_Obstruction",
+        "radius_template_id": "feature_search_by_radius",
+        "execution_ready": true,
+        "status": "EXECUTION_READY",
+        "route_plan_status": "EXECUTION_READY",
+        "execution_validation": {
+          "authority": "ExecutionValidator",
+          "version": "2",
+          "readiness": "EXECUTION_READY",
+          "input_hash": "25c2915b8cd6d2d37034674b893a264ad757e40fcd0c510364dbe53a1e8d0962",
+          "revision": 1,
+          "operation": "feature_search_by_radius"
+        }
+      },
+      "answer_text": "검증된 S-101 원천 목록에서 조회했습니다. 명시 좌표 기준 1000m 이내 장애물 0건을 찾았습니다. 지도에는 객체 0건과 검색 범위를 표시합니다. 원천: 101KR005G3A44.000 FRID(100,29) DataCoverage. 이 결과는 검증된 원천 목록에 수록된 객체만을 뜻하며, 실제 해역의 전체 객체나 부재를 보증하지 않습니다.",
+      "manual_review_required": true,
+      "manual_review_topics": [
+        "actual block reason and validity",
+        "source subset versus real world",
+        "operator and full geometry semantics",
+        "per-task evidence"
+      ],
+      "scientific_accuracy": null,
+      "human_review_status": "HUMAN_PENDING"
+    },
+    {
+      "case_id": "P02B",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P03A",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P03B",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P04A",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P04B",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P05A",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P05B",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P06A",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P06B",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P08A",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P08B",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    },
+    {
+      "case_id": "P09A",
+      "review_status": "PENDING_RAW",
+      "spatial_correctness": null
+    }
+  ],
+  "count": 15,
+  "reviewed": 3,
+  "scientific_accuracy": null,
+  "human_review_status": "HUMAN_PENDING",
+  "paper_or_holdout_used": false,
+  "limitations": [
+    "No live DB snapshot revalidation",
+    "P04B correct IDs alone do not prove nearest",
+    "Conditional policy not coerced to single block GOLD",
+    "Missing polygon6 excluded from spatial success"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "status_code": 422,
+  "response": {
+    "detail": [
+      {
+        "type": "dict_type",
+        "loc": [
+          "body",
+          "spatial_context"
+        ],
+        "msg": "Input should be a valid dictionary",
+        "input": null
+      }
+    ]
+  },
+  "headers": {
+    "date": "Wed, 04 Nov 2026 08:15:06 GMT",
+    "server": "uvicorn",
+    "content-length": "122",
+    "content-type": "application/json",
+    "connection": "close"
+  },
+  "body_sha256": "687644a4cc0d675236b5457d1f60acb48f3124dd33baf5d6cfa7a1624d54922a"
+}

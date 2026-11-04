@@ -1,0 +1,8 @@
+{
+  "query": "선택 위치에서 검증된 원천 전체를 대상으로 가장 가까운 Obstruction 3개를 찾아줘. 최대 반경은 적용하지 마",
+  "spatial_context": {
+    "geometry": "POINT(128.9226361111128 35.02796666666533)",
+    "crs": "EPSG:4326",
+    "base_location": "명시 좌표"
+  }
+}

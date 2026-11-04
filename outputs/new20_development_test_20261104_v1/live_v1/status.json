@@ -1,0 +1,15 @@
+{
+  "status": "STOPPED",
+  "pid": 476,
+  "expected_cases": 19,
+  "completed": 8,
+  "scope": "OPERATIONAL_PIPELINE_NOT_PAPER_OR_HOLDOUT",
+  "started_at_epoch": 1793779209.80468,
+  "holdout_used": false,
+  "scientific_accuracy": null,
+  "current_case": "P05A",
+  "query": "선택한 다각형이 완전히 덮는 Obstruction만 찾아줘",
+  "error_type": "HTTPError",
+  "error": "HTTP Error 422: Unprocessable Entity",
+  "finished_at_epoch": 1793779900.1383898
+}

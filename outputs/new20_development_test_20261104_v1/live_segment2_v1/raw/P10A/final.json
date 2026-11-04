@@ -1,0 +1,2637 @@
+{
+  "processing_steps": [
+    {
+      "step": "질의 해석",
+      "status": "RECORDED",
+      "detail": "입력: 선택한 Obstruction의 valueOfSounding 실제 값과 FC 속성 정의를 연결해줘 / 정규화: 선택한 Obstruction의 valueOfSounding 실제 값과 FC 속성 정의를 연결해줘 / 처리 유형: selected_feature_lookup"
+    },
+    {
+      "step": "위치·조건 확인",
+      "status": "UNRECORDED",
+      "detail": "기준 지명: 기록 없음 / 기준 좌표: 확인 기록 없음 / 반경: 미지정 또는 해당 없음"
+    },
+    {
+      "step": "실행 승인",
+      "status": "APPROVED",
+      "detail": "ExecutionValidator: EXECUTION_READY"
+    },
+    {
+      "step": "도구 실행",
+      "status": "RECORDED",
+      "detail": "객체 ID 속성 조회 SQL 완료 기록이 있습니다. 반경·공간 술어 실행과는 별도입니다."
+    },
+    {
+      "step": "결과 근거",
+      "status": "RECORDED",
+      "detail": "spatial_feature_evidence: 1건"
+    },
+    {
+      "step": "결과·다음 입력",
+      "status": "COMPLETED",
+      "detail": "선택 객체 923647의 원천 유형은 Obstruction입니다. DB 속성과 geometry를 확인했습니다.\n\nS-101 FC 정의: In marine navigation, anything that hinders or prevents movement, particularly anything that endangers or prevents passage of a vessel. The term is usually used to refer to an isolated danger to navigation, such as a sunken rock or pinnacle.\nvalueOfSounding = \"6.3\": The value of the measurement of a sounding relative to the chart datum. / 단위: metre m [FC_LINKED]\n출처: projection.s101_feature_current / 객체 923647\nFC 원문: outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml\nSHA256: 2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc\n실제 원천값과 FC 소유 유형·단순 값 형식을 연결했습니다. 복합 속성과 전체 S-101 스키마 검증은 별도입니다."
+    }
+  ],
+  "coastal_evidence": {
+    "status": "COMPLETED",
+    "query": "선택한 Obstruction의 valueOfSounding 실제 값과 FC 속성 정의를 연결해줘",
+    "search_terms": [
+      "선택한",
+      "Obstruction",
+      "valueOfSounding",
+      "실제",
+      "값과",
+      "FC",
+      "속성",
+      "정의"
+    ],
+    "document_constraints": {
+      "document_types": [],
+      "relative_text_terms": []
+    },
+    "documents": [],
+    "knowledge_links": [],
+    "revision_mention_verification": {
+      "status": "NOT_APPLICABLE",
+      "rejected": []
+    },
+    "excluded_audit_documents": [],
+    "document_lookup_status": "COMPLETED",
+    "spatial_lookup_status": "COMPLETED",
+    "spatial_lookup_error": null,
+    "harbour_records": [],
+    "harbour_cards": [],
+    "spatial_records": [],
+    "embedding_coverage": {
+      "total": 22904,
+      "embedded": 22904
+    },
+    "retrieval_method": "source_scoped_lexical",
+    "execution_validation": {
+      "authority": "ExecutionValidator",
+      "version": "2",
+      "readiness": "EXECUTION_READY",
+      "input_hash": "28b4e5cf0c9390f2e1ee850733c342993ae4251d87e6393e8e18eb2795f6e432",
+      "revision": 1,
+      "operation": "dataset_source_lookup"
+    },
+    "scope": "document_explanation_only",
+    "coordinate_authority": false,
+    "limitations": [
+      "항만 대표점은 입구 좌표가 아닙니다.",
+      "CSV 원천 기록은 자료명으로 검색합니다. 임의 속성/시계열 집계의 실행 adapter는 별도 검증 대상입니다.",
+      "문서 판·최신성 미검증. 소형선항만 DBF 필드에는 잘림이 있을 수 있습니다."
+    ]
+  },
+  "status": "COMPLETED",
+  "error_code": null,
+  "agent_name": null,
+  "summary": "선택 객체 923647의 원천 유형은 Obstruction입니다. DB 속성과 geometry를 확인했습니다.\n\nS-101 FC 정의: In marine navigation, anything that hinders or prevents movement, particularly anything that endangers or prevents passage of a vessel. The term is usually used to refer to an isolated danger to navigation, such as a sunken rock or pinnacle.\nvalueOfSounding = \"6.3\": The value of the measurement of a sounding relative to the chart datum. / 단위: metre m [FC_LINKED]\n출처: projection.s101_feature_current / 객체 923647\nFC 원문: outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml\nSHA256: 2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc\n실제 원천값과 FC 소유 유형·단순 값 형식을 연결했습니다. 복합 속성과 전체 S-101 스키마 검증은 별도입니다.",
+  "answer_text": "선택 객체 923647의 원천 유형은 Obstruction입니다. DB 속성과 geometry를 확인했습니다.\n\nS-101 FC 정의: In marine navigation, anything that hinders or prevents movement, particularly anything that endangers or prevents passage of a vessel. The term is usually used to refer to an isolated danger to navigation, such as a sunken rock or pinnacle.\nvalueOfSounding = \"6.3\": The value of the measurement of a sounding relative to the chart datum. / 단위: metre m [FC_LINKED]\n출처: projection.s101_feature_current / 객체 923647\nFC 원문: outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml\nSHA256: 2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc\n실제 원천값과 FC 소유 유형·단순 값 형식을 연결했습니다. 복합 속성과 전체 S-101 스키마 검증은 별도입니다.",
+  "external_data_requirement": null,
+  "structured_result": {
+    "retrieved_count": null,
+    "documents": [],
+    "citations": [],
+    "requires_external_api": null,
+    "api_params": null,
+    "external_data_requirement": null,
+    "count": 1,
+    "status": null,
+    "evidence_candidate_summary": null,
+    "quality_metrics": null,
+    "analysis_type": "selected_feature_lookup",
+    "original_query": "선택한 Obstruction의 valueOfSounding 실제 값과 FC 속성 정의를 연결해줘",
+    "search_execution": {
+      "status": "COMPLETED",
+      "execution_attempted": true,
+      "execution_started": true,
+      "tool_called": true,
+      "sql_executed": true,
+      "target_sql_calls": 1,
+      "source_ref": "projection.s101_feature_current",
+      "returned_rows": 1,
+      "execution_succeeded": true,
+      "observation_version": "target-sql-display/v1",
+      "scope": "selected_instance_lookup",
+      "operation": "selected_feature_lookup",
+      "request_id": "f6fc181d-e72e-4b0e-9952-c4496f2272a7",
+      "query_execution_id": "e54d4fdd-91db-4c31-bf14-c888978a2d0d",
+      "tool_ids": [
+        "postgis.selected_feature_lookup"
+      ],
+      "total_count": 1,
+      "returned_count": 1,
+      "result_count_status": "VERIFIED_LOOKUP_ROWS",
+      "execution_time_ms": null,
+      "execution_time_scope": null,
+      "origin": "query_execution_context.provenance.execution",
+      "count_scope": "OBSERVED_ID_LOOKUP_ROWS_NOT_ACCEPTED_RESULTS",
+      "spatial_predicate_execution": false,
+      "identity_verified": true,
+      "source_binding_status": "VERIFIED_NATIVE_BINDING"
+    },
+    "returned": 1,
+    "selected_feature_evidence": {
+      "source_ref": "projection.s101_feature_current",
+      "feature_id": 923647,
+      "feature_type": "Obstruction",
+      "attributes": {
+        "valueOfSounding": "6.3",
+        "surroundingDepth": "5",
+        "waterLevelEffect": "3",
+        "categoryOfObstruction": "6",
+        "qualityOfVerticalMeasurement": "6"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.9045378,
+          35.0304426
+        ]
+      },
+      "row_sha256": "7435f1e84f75a7913a1448c7020099e771b684c832a4fbb3291e28774ee7f494",
+      "dataset_version_id": 286,
+      "source_dataset_id": 286,
+      "query_execution_id": "e54d4fdd-91db-4c31-bf14-c888978a2d0d",
+      "client_properties_used_as_evidence": false
+    },
+    "portrayal_candidate": {
+      "catalogue": "S-101 Portrayal Catalogue 2.0.0",
+      "catalogue_version": "2.0.0",
+      "status": "CANDIDATE_NOT_VERIFIED",
+      "rule": "Obstruction",
+      "symbol": "OBSTRN01",
+      "instruction": "PointInstruction:OBSTRN01",
+      "asset": "/s101-portrayal/OBSTRN01.svg",
+      "selection_reason": "default rule branch",
+      "official_rule_executed": false,
+      "implementation_ref": "services/orchestrator/s101_portrayal.py",
+      "implementation_sha256": "d6d73d5c23c826fb35d8c5717a99a33ae0f3607892d320174d0d791f66e6b054"
+    },
+    "feature_attribute_explanation": {
+      "status": "COMPLETE",
+      "source_ref": "outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml",
+      "source_sha256": "2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc",
+      "parsed_source_sha256": "0d26c66d0e1afd8a6ae33629e9bc1bb929c6a3735ccd1d60f637d149a54cad37",
+      "source_version": "2.0.0",
+      "feature_type": "Obstruction",
+      "feature_id": 923647,
+      "feature_definition": "In marine navigation, anything that hinders or prevents movement, particularly anything that endangers or prevents passage of a vessel. The term is usually used to refer to an isolated danger to navigation, such as a sunken rock or pinnacle.",
+      "feature_locator": "//*[local-name()='S100_FC_FeatureType'][*[local-name()='code' and text()='Obstruction']]",
+      "attributes": [
+        {
+          "attribute": "valueOfSounding",
+          "observed_present": true,
+          "observed_value": "6.3",
+          "owner_feature": "Obstruction",
+          "feature_id": 923647,
+          "status": "FC_LINKED",
+          "definition": "The value of the measurement of a sounding relative to the chart datum.",
+          "value_type": "real",
+          "uom": "metre m",
+          "permitted_values": [],
+          "listed_values": [],
+          "interpreted_values": null,
+          "multiplicity": {
+            "lower": "0",
+            "upper": "1",
+            "unbounded": false
+          },
+          "owner_locator": "//*[local-name()='S100_FC_FeatureType'][*[local-name()='code' and text()='Obstruction']]",
+          "attribute_locator": "//*[local-name()='S100_FC_SimpleAttribute'][*[local-name()='code' and text()='valueOfSounding']]",
+          "binding_locator": "//*[local-name()='S100_FC_FeatureType'][*[local-name()='code' and text()='Obstruction']]/*[local-name()='attributeBinding'][*[local-name()='attribute' and @ref='valueOfSounding']]",
+          "source_ref": "outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml",
+          "source_sha256": "2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc"
+        }
+      ],
+      "missing_required_attributes": [],
+      "explanation": "valueOfSounding = \"6.3\": The value of the measurement of a sounding relative to the chart datum. / 단위: metre m [FC_LINKED]",
+      "client_values_used": false,
+      "semantic_correctness_verified": false,
+      "validation_scope": "OWNER_BINDING_AND_SIMPLE_VALUE_TYPE",
+      "full_schema_validation": false
+    },
+    "catalogue_execution_context": {
+      "contract_version": "geollm.execution.v1",
+      "request_id": "f6fc181d-e72e-4b0e-9952-c4496f2272a7",
+      "conversation_id": null,
+      "task_id": null,
+      "revision": 1,
+      "plan_hash": null,
+      "original_query": "Obstruction S-101 definition",
+      "slots": {
+        "surface_term": null,
+        "location": null,
+        "location_text": null,
+        "reference_geometry": null,
+        "geometry_ref": null,
+        "resolution_status": null,
+        "crs": null,
+        "distance_m": null,
+        "spatial_relation": null,
+        "time_range": {},
+        "target_term": null,
+        "concept_id": null,
+        "derived_concept": null,
+        "context": null,
+        "analysis_type": null,
+        "operation": null,
+        "target_features": [],
+        "target_area_features": [],
+        "resolved_target_set": [],
+        "alternative_target_sets": [],
+        "feature_instance_ref": {},
+        "feature_instance_id": null,
+        "target_layers": [],
+        "target_dynamic_layers": [],
+        "nftc_codes": [],
+        "inclusions": [],
+        "exclusions": [],
+        "query_template": null,
+        "tool": null,
+        "output_type": [],
+        "filters": {},
+        "unresolved_slots": []
+      },
+      "normalized_query": null,
+      "security_context_ref": null,
+      "semantic_resolution": {},
+      "feature_bindings": [],
+      "data_bindings": [
+        {
+          "dataset_id": "s101_feature_catalogue_v2",
+          "relation": "data/s101_feature_catalogue_v2_parsed.json",
+          "geometry_column": "",
+          "distance_column": null,
+          "srid": null,
+          "snapshot_version": "0d26c66d0e1afd8a6ae33629e9bc1bb929c6a3735ccd1d60f637d149a54cad37",
+          "layer_type": null,
+          "source_asset": null,
+          "execution_status": null,
+          "read_only": true
+        }
+      ],
+      "tool_bindings": [
+        {
+          "tool_id": "catalogue.document_lookup",
+          "operation": "public_catalogue_document_lookup",
+          "query_template_id": null,
+          "schema_version": "2.0.0"
+        }
+      ],
+      "kg": {},
+      "context": {},
+      "route_plan": {
+        "analysis_type": "public_catalogue_document_lookup",
+        "execution_ready": true,
+        "status": "EXECUTION_READY",
+        "route_plan_status": "EXECUTION_READY",
+        "execution_validation": {
+          "authority": "ExecutionValidator",
+          "version": "2",
+          "readiness": "EXECUTION_READY",
+          "input_hash": "86bb92a3992bfe80235010bd8e7e0a0099d4f726edb481edfb8d7c8b93ca63b6",
+          "revision": 1,
+          "operation": "public_catalogue_document_lookup"
+        }
+      },
+      "data_discovery": {},
+      "spatial": {
+        "spatial_context": {
+          "selected_feature": {
+            "id": 923647,
+            "source_ref": "projection.s101_feature_current"
+          }
+        }
+      },
+      "rag": {},
+      "readiness": "EXECUTION_READY",
+      "blockers": [],
+      "warnings": [],
+      "snapshot_versions": {},
+      "provenance": {
+        "execution_validation": {
+          "authority": "ExecutionValidator",
+          "version": "2",
+          "readiness": "EXECUTION_READY",
+          "input_hash": "86bb92a3992bfe80235010bd8e7e0a0099d4f726edb481edfb8d7c8b93ca63b6",
+          "revision": 1,
+          "operation": "public_catalogue_document_lookup"
+        },
+        "selected_instance_parent": {
+          "request_id": "f6fc181d-e72e-4b0e-9952-c4496f2272a7",
+          "original_query": "선택한 Obstruction의 valueOfSounding 실제 값과 FC 속성 정의를 연결해줘",
+          "query_execution_id": "e54d4fdd-91db-4c31-bf14-c888978a2d0d",
+          "feature_id": 923647,
+          "feature_type": "Obstruction",
+          "row_sha256": "7435f1e84f75a7913a1448c7020099e771b684c832a4fbb3291e28774ee7f494"
+        }
+      }
+    },
+    "candidate_trace_summary": {
+      "contract": "candidate_first_orchestration.v0.dry_run",
+      "mode": "dry_run_no_execution_change",
+      "top_routes": [
+        {
+          "route": "SPATIAL_ANALYSIS",
+          "score": 0.48,
+          "role": "primary",
+          "signals": [
+            "obstruction",
+            "hazard_target"
+          ]
+        },
+        {
+          "route": "STANDARD_RAG",
+          "score": 0.48,
+          "role": "supporting",
+          "signals": [
+            "정의",
+            "definition_request"
+          ]
+        },
+        {
+          "route": "LAYER_INSPECTION",
+          "score": 0.32,
+          "role": "supporting",
+          "signals": [
+            "hazard_target"
+          ]
+        }
+      ],
+      "top_capabilities": [
+        {
+          "candidate_id": "term.marine_obstruction",
+          "kind": "marine_term",
+          "score": 0.64,
+          "routes": [
+            "STANDARD_RAG",
+            "SPATIAL_ANALYSIS",
+            "LAYER_INSPECTION"
+          ]
+        },
+        {
+          "candidate_id": "ontology.navigation_hazard_object",
+          "kind": "ontology_class_description",
+          "score": 0.544,
+          "routes": [
+            "SPATIAL_ANALYSIS",
+            "LAYER_INSPECTION"
+          ]
+        },
+        {
+          "candidate_id": "resolver.s101_feature_dictionary",
+          "kind": "feature_class_description",
+          "score": 0.543,
+          "routes": [
+            "SPATIAL_ANALYSIS",
+            "STANDARD_RAG",
+            "LAYER_INSPECTION"
+          ]
+        },
+        {
+          "candidate_id": "tool.accident_spatial_history_lookup",
+          "kind": "tool_description",
+          "score": 0.543,
+          "routes": [
+            "ACCIDENT_ANALYSIS",
+            "SPATIAL_ANALYSIS"
+          ]
+        },
+        {
+          "candidate_id": "tool.spatial_radius_search",
+          "kind": "tool_description",
+          "score": 0.525,
+          "routes": [
+            "SPATIAL_ANALYSIS"
+          ]
+        }
+      ],
+      "verified_ready_count": 8,
+      "ollama_needed": true
+    },
+    "execution_contract": {
+      "contract": "validated_execution_reporting.v1",
+      "status": "COMPLETED",
+      "status_scope": "FINAL_RESULT",
+      "execution_authorized": true,
+      "execution_authority": "ExecutionValidator",
+      "execution_readiness": "EXECUTION_READY",
+      "validated_operation": "selected_feature_lookup",
+      "execution_route": null,
+      "route_scope": "UNRESOLVED",
+      "steps": [
+        {
+          "tool_id": "postgis.selected_feature_lookup",
+          "operation": "selected_feature_lookup",
+          "status": "VALIDATED_BINDING"
+        }
+      ],
+      "planning_status": "ready",
+      "planning_execution_contract": {
+        "contract": "candidate_first_execution_contract.v1",
+        "status": "ready",
+        "execution_route": "SPATIAL_ANALYSIS",
+        "steps": [
+          {
+            "step": 1,
+            "name": "route_classification",
+            "status": "ready",
+            "authority": "deterministic_signals_and_route_scores",
+            "selected": {
+              "route": "SPATIAL_ANALYSIS",
+              "score": 0.48,
+              "role": "selected_execution",
+              "signals": [
+                "obstruction",
+                "hazard_target"
+              ],
+              "verification_status": "pending"
+            }
+          },
+          {
+            "step": 2,
+            "name": "resolver_dictionary_tool_candidate_retrieval",
+            "status": "ready",
+            "authority": "pgvector_top_k_then_registry_fallback",
+            "candidate_ids": [
+              "term.marine_obstruction",
+              "ontology.navigation_hazard_object",
+              "resolver.s101_feature_dictionary",
+              "tool.accident_spatial_history_lookup",
+              "tool.spatial_radius_search",
+              "resolver.external_evidence_gap_fill",
+              "resolver.place_registry",
+              "resolver.poi_beach_place"
+            ]
+          },
+          {
+            "step": 3,
+            "name": "ontology_kg_verification",
+            "status": "ready",
+            "authority": "ontology_kg_registry",
+            "candidate_ids": [
+              "term.marine_obstruction",
+              "ontology.navigation_hazard_object",
+              "resolver.s101_feature_dictionary"
+            ]
+          },
+          {
+            "step": 4,
+            "name": "registry_authority_verification",
+            "status": "ready",
+            "authority": "registry_ref_and_authority_ref",
+            "candidate_ids": [
+              "term.marine_obstruction",
+              "resolver.external_evidence_gap_fill",
+              "tool.spatial_radius_search",
+              "resolver.poi_beach_place",
+              "resolver.place_registry",
+              "ontology.navigation_hazard_object",
+              "tool.accident_spatial_history_lookup",
+              "resolver.s101_feature_dictionary"
+            ]
+          },
+          {
+            "step": 5,
+            "name": "tool_readiness",
+            "status": "ready",
+            "authority": "verified_executable_capability_for_selected_route",
+            "candidate_ids": [
+              "tool.accident_spatial_history_lookup",
+              "tool.spatial_radius_search",
+              "resolver.external_evidence_gap_fill",
+              "resolver.place_registry",
+              "resolver.poi_beach_place"
+            ]
+          },
+          {
+            "step": 6,
+            "name": "verified_execution_only",
+            "status": "ready",
+            "authority": "execute_only_after_steps_1_to_5",
+            "policy": "pgvector_never_authority_for_geometry_or_facts"
+          }
+        ]
+      }
+    }
+  },
+  "quality_metrics": null,
+  "orchestrator_v2": {
+    "route_plan": {
+      "intent": "SPATIAL_ANALYSIS",
+      "context": "selected_map_feature",
+      "analysis_type": "selected_feature_lookup",
+      "derived_concept": null,
+      "primary_agent": "Spatial Analysis Agent",
+      "secondary_agents": [],
+      "required_tools": [
+        "geocoder.resolve_location",
+        "postgis.dwithin",
+        "gbenc.s101_feature_search_by_radius",
+        "postgis.selected_feature_lookup"
+      ],
+      "required_data": [
+        "GBENC_codeinformation",
+        "location_gazetteer",
+        "projection.s101_feature_valid",
+        "GBENC_S101_feature",
+        "s101_feature_dictionary",
+        "marine_term_dictionary"
+      ],
+      "outputs": [
+        "selected_feature_evidence"
+      ],
+      "execution_ready": true,
+      "route_plan_status": "EXECUTION_READY",
+      "unresolved_slots": [],
+      "graph_context": {},
+      "data_discovery_result": {},
+      "candidate_query_templates": [],
+      "spatial_execution_available": false,
+      "status": "EXECUTION_READY",
+      "execution_validation": {
+        "authority": "ExecutionValidator",
+        "version": "2",
+        "readiness": "EXECUTION_READY",
+        "input_hash": "436862759e80ef44eb90c5b3160d2d1053da0fa7e5e9542341d63ddbbde36bc3",
+        "revision": 1,
+        "operation": "selected_feature_lookup"
+      }
+    },
+    "quality_metrics": null,
+    "candidate_trace": {
+      "contract": "candidate_first_orchestration.v0.dry_run",
+      "mode": "dry_run_no_execution_change",
+      "query": "선택한 Obstruction의 valueOfSounding 실제 값과 FC 속성 정의를 연결해줘",
+      "normalized_query": "선택한 Obstruction의 valueOfSounding 실제 값과 FC 속성 정의를 연결해줘",
+      "deterministic_signals": [
+        {
+          "signal_id": "definition_request",
+          "value": "정의",
+          "routes": [
+            "STANDARD_RAG"
+          ]
+        },
+        {
+          "signal_id": "hazard_target",
+          "value": "Obstruction",
+          "routes": [
+            "SPATIAL_ANALYSIS",
+            "LAYER_INSPECTION"
+          ]
+        }
+      ],
+      "semantic_prior": {
+        "version": "semantic_prior.v1",
+        "role": "candidate_only_not_authority",
+        "is_place_like": false,
+        "normalized_place_name": null,
+        "operation": "unknown",
+        "place_type_candidates": [],
+        "ollama": {
+          "enabled": true,
+          "used": false,
+          "role": "ambiguity_resolver_only",
+          "model": "qwen2.5:1.5b",
+          "model_selection_source": "GEOLLM_WEB_SHADOW_MODEL",
+          "timeout_seconds": "2.5"
+        }
+      },
+      "route_candidates": [
+        {
+          "route": "SPATIAL_ANALYSIS",
+          "score": 0.48,
+          "role": "primary",
+          "signals": [
+            "obstruction",
+            "hazard_target"
+          ],
+          "verification_status": "pending"
+        },
+        {
+          "route": "STANDARD_RAG",
+          "score": 0.48,
+          "role": "supporting",
+          "signals": [
+            "정의",
+            "definition_request"
+          ],
+          "verification_status": "pending"
+        },
+        {
+          "route": "LAYER_INSPECTION",
+          "score": 0.32,
+          "role": "supporting",
+          "signals": [
+            "hazard_target"
+          ],
+          "verification_status": "pending"
+        }
+      ],
+      "capability_candidates": [
+        {
+          "candidate_id": "term.marine_obstruction",
+          "kind": "marine_term",
+          "label": "Obstruction",
+          "routes": [
+            "STANDARD_RAG",
+            "SPATIAL_ANALYSIS",
+            "LAYER_INSPECTION"
+          ],
+          "role": "supporting_or_primary",
+          "score": 0.64,
+          "semantic_similarity": 0.5085,
+          "matched_routes": [
+            "STANDARD_RAG",
+            "SPATIAL_ANALYSIS",
+            "LAYER_INSPECTION"
+          ],
+          "matched_tokens": [
+            "obstruction"
+          ],
+          "matched_signals": [
+            "definition_request",
+            "hazard_target"
+          ],
+          "input_slots": [
+            "query_text"
+          ],
+          "output_slots": [
+            "canonical_term",
+            "feature_type",
+            "catalogue_ref"
+          ],
+          "authority_ref": "data/s101_catalogue.json",
+          "registry_ref": "data/s101_smart_dictionary.json",
+          "verification_status": "pending",
+          "retrieval_source": "pgvector+registry_signal"
+        },
+        {
+          "candidate_id": "ontology.navigation_hazard_object",
+          "kind": "ontology_class_description",
+          "label": "Navigation Hazard Object",
+          "routes": [
+            "SPATIAL_ANALYSIS",
+            "LAYER_INSPECTION"
+          ],
+          "role": "supporting",
+          "score": 0.544,
+          "semantic_similarity": 0.4571,
+          "matched_routes": [
+            "SPATIAL_ANALYSIS",
+            "LAYER_INSPECTION"
+          ],
+          "matched_tokens": [
+            "obstruction"
+          ],
+          "matched_signals": [
+            "hazard_target"
+          ],
+          "input_slots": [
+            "feature_term"
+          ],
+          "output_slots": [
+            "concept_id",
+            "feature_group",
+            "kg_path"
+          ],
+          "authority_ref": "data/derived_concept_registry_v2.yaml",
+          "registry_ref": "data/derived_concept_registry_v2.yaml",
+          "verification_status": "pending",
+          "retrieval_source": "pgvector+registry_signal"
+        },
+        {
+          "candidate_id": "resolver.s101_feature_dictionary",
+          "kind": "feature_class_description",
+          "label": "S-101 Feature Dictionary Resolver",
+          "routes": [
+            "SPATIAL_ANALYSIS",
+            "STANDARD_RAG",
+            "LAYER_INSPECTION"
+          ],
+          "role": "supporting_or_primary",
+          "score": 0.543,
+          "semantic_similarity": 0.4542,
+          "matched_routes": [
+            "SPATIAL_ANALYSIS",
+            "STANDARD_RAG",
+            "LAYER_INSPECTION"
+          ],
+          "matched_tokens": [
+            "obstruction"
+          ],
+          "matched_signals": [
+            "hazard_target"
+          ],
+          "input_slots": [
+            "query_text",
+            "feature_term"
+          ],
+          "output_slots": [
+            "feature_type",
+            "feature_code",
+            "feature_group",
+            "catalogue_ref",
+            "portrayal_ref"
+          ],
+          "authority_ref": "data/s101_catalogue.json",
+          "registry_ref": "data/derived_concept_registry_v2.yaml",
+          "verification_status": "pending",
+          "retrieval_source": "pgvector+registry_signal"
+        },
+        {
+          "candidate_id": "tool.accident_spatial_history_lookup",
+          "kind": "tool_description",
+          "label": "Structured Accident Spatial History Lookup Tool",
+          "routes": [
+            "ACCIDENT_ANALYSIS",
+            "SPATIAL_ANALYSIS"
+          ],
+          "role": "primary",
+          "score": 0.543,
+          "semantic_similarity": 0.4552,
+          "matched_routes": [
+            "SPATIAL_ANALYSIS"
+          ],
+          "matched_tokens": [],
+          "matched_signals": [],
+          "input_slots": [
+            "place_name",
+            "anchor_geometry",
+            "radius_m"
+          ],
+          "output_slots": [
+            "accident_events",
+            "total_count",
+            "distance_m",
+            "geojson",
+            "map_layers",
+            "evidence_bundle"
+          ],
+          "authority_ref": "serving.accident_events",
+          "registry_ref": "data/query_template_registry.yaml",
+          "verification_status": "pending",
+          "retrieval_source": "pgvector"
+        },
+        {
+          "candidate_id": "tool.spatial_radius_search",
+          "kind": "tool_description",
+          "label": "Spatial Radius Search Tool",
+          "routes": [
+            "SPATIAL_ANALYSIS"
+          ],
+          "role": "primary",
+          "score": 0.525,
+          "semantic_similarity": 0.4245,
+          "matched_routes": [
+            "SPATIAL_ANALYSIS"
+          ],
+          "matched_tokens": [],
+          "matched_signals": [],
+          "input_slots": [
+            "anchor_geometry",
+            "radius_m",
+            "target_feature_group"
+          ],
+          "output_slots": [
+            "spatial_features",
+            "feature_count",
+            "query_extent",
+            "map_layers"
+          ],
+          "authority_ref": "data/query_template_registry.yaml",
+          "registry_ref": "data/spatial_layer_registry.yaml",
+          "verification_status": "pending",
+          "retrieval_source": "pgvector"
+        },
+        {
+          "candidate_id": "resolver.external_evidence_gap_fill",
+          "kind": "resolver_description",
+          "label": "External Evidence Gap-Fill Resolver",
+          "routes": [
+            "EXTERNAL_EVIDENCE_GAP_FILL",
+            "SPATIAL_ANALYSIS",
+            "PLACE_LOOKUP",
+            "DATASET_PROVENANCE"
+          ],
+          "role": "primary_or_supporting",
+          "score": 0.517,
+          "semantic_similarity": 0.4121,
+          "matched_routes": [
+            "SPATIAL_ANALYSIS"
+          ],
+          "matched_tokens": [],
+          "matched_signals": [],
+          "input_slots": [
+            "query_text",
+            "gap_domain",
+            "anchor_place",
+            "radius_m"
+          ],
+          "output_slots": [
+            "local_gap_report",
+            "external_candidates",
+            "evidence_candidates",
+            "promotion_candidates"
+          ],
+          "authority_ref": "data/external_evidence_registry.yaml",
+          "registry_ref": "outputs/external_evidence/gap_fill_candidates.jsonl",
+          "verification_status": "pending",
+          "retrieval_source": "pgvector"
+        },
+        {
+          "candidate_id": "resolver.place_registry",
+          "kind": "resolver_description",
+          "label": "Place Registry Resolver",
+          "routes": [
+            "PLACE_LOOKUP",
+            "SPATIAL_ANALYSIS"
+          ],
+          "role": "supporting_or_primary",
+          "score": 0.515,
+          "semantic_similarity": 0.4089,
+          "matched_routes": [
+            "SPATIAL_ANALYSIS"
+          ],
+          "matched_tokens": [],
+          "matched_signals": [],
+          "input_slots": [
+            "query_text",
+            "place_name"
+          ],
+          "output_slots": [
+            "canonical_name",
+            "geometry",
+            "crs",
+            "source_ref",
+            "authority"
+          ],
+          "authority_ref": "data/place_geometry_registry.yaml",
+          "registry_ref": "data/place_geometry_registry.yaml",
+          "verification_status": "pending",
+          "retrieval_source": "pgvector"
+        },
+        {
+          "candidate_id": "resolver.poi_beach_place",
+          "kind": "resolver_description",
+          "label": "POI and Beach Place Resolver",
+          "routes": [
+            "PLACE_LOOKUP",
+            "SPATIAL_ANALYSIS"
+          ],
+          "role": "primary_or_supporting",
+          "score": 0.512,
+          "semantic_similarity": 0.4038,
+          "matched_routes": [
+            "SPATIAL_ANALYSIS"
+          ],
+          "matched_tokens": [],
+          "matched_signals": [],
+          "input_slots": [
+            "query_text",
+            "place_name",
+            "place_type"
+          ],
+          "output_slots": [
+            "canonical_name",
+            "place_type",
+            "candidate_geometry",
+            "source_ref",
+            "authority_level"
+          ],
+          "authority_ref": "data/place_geometry_registry.yaml",
+          "registry_ref": "data/external_evidence_registry.yaml",
+          "verification_status": "pending",
+          "retrieval_source": "pgvector"
+        }
+      ],
+      "verified_candidates": [
+        {
+          "candidate_id": "term.marine_obstruction",
+          "status": "verified_ready",
+          "reason": "authority_ref and registry_ref verified or declared",
+          "authority_ref": "data/s101_catalogue.json",
+          "registry_ref": "data/s101_smart_dictionary.json",
+          "authority_check": {
+            "status": "verified",
+            "type": "file",
+            "ref": "data/s101_catalogue.json"
+          },
+          "registry_check": {
+            "status": "verified",
+            "type": "file",
+            "ref": "data/s101_smart_dictionary.json"
+          }
+        },
+        {
+          "candidate_id": "ontology.navigation_hazard_object",
+          "status": "verified_ready",
+          "reason": "authority_ref and registry_ref verified or declared",
+          "authority_ref": "data/derived_concept_registry_v2.yaml",
+          "registry_ref": "data/derived_concept_registry_v2.yaml",
+          "authority_check": {
+            "status": "verified",
+            "type": "file",
+            "ref": "data/derived_concept_registry_v2.yaml"
+          },
+          "registry_check": {
+            "status": "verified",
+            "type": "file",
+            "ref": "data/derived_concept_registry_v2.yaml"
+          }
+        },
+        {
+          "candidate_id": "resolver.s101_feature_dictionary",
+          "status": "verified_ready",
+          "reason": "authority_ref and registry_ref verified or declared",
+          "authority_ref": "data/s101_catalogue.json",
+          "registry_ref": "data/derived_concept_registry_v2.yaml",
+          "authority_check": {
+            "status": "verified",
+            "type": "file",
+            "ref": "data/s101_catalogue.json"
+          },
+          "registry_check": {
+            "status": "verified",
+            "type": "file",
+            "ref": "data/derived_concept_registry_v2.yaml"
+          }
+        },
+        {
+          "candidate_id": "tool.accident_spatial_history_lookup",
+          "status": "verified_ready",
+          "reason": "authority_ref and registry_ref verified or declared",
+          "authority_ref": "serving.accident_events",
+          "registry_ref": "data/query_template_registry.yaml",
+          "authority_check": {
+            "status": "verified",
+            "type": "db_relation",
+            "ref": "serving.accident_events"
+          },
+          "registry_check": {
+            "status": "verified",
+            "type": "file",
+            "ref": "data/query_template_registry.yaml"
+          }
+        },
+        {
+          "candidate_id": "tool.spatial_radius_search",
+          "status": "verified_ready",
+          "reason": "authority_ref and registry_ref verified or declared",
+          "authority_ref": "data/query_template_registry.yaml",
+          "registry_ref": "data/spatial_layer_registry.yaml",
+          "authority_check": {
+            "status": "verified",
+            "type": "file",
+            "ref": "data/query_template_registry.yaml"
+          },
+          "registry_check": {
+            "status": "verified",
+            "type": "file",
+            "ref": "data/spatial_layer_registry.yaml"
+          }
+        },
+        {
+          "candidate_id": "resolver.external_evidence_gap_fill",
+          "status": "verified_ready",
+          "reason": "authority_ref and registry_ref verified or declared",
+          "authority_ref": "data/external_evidence_registry.yaml",
+          "registry_ref": "outputs/external_evidence/gap_fill_candidates.jsonl",
+          "authority_check": {
+            "status": "verified",
+            "type": "file",
+            "ref": "data/external_evidence_registry.yaml"
+          },
+          "registry_check": {
+            "status": "verified",
+            "type": "file",
+            "ref": "outputs/external_evidence/gap_fill_candidates.jsonl"
+          }
+        },
+        {
+          "candidate_id": "resolver.place_registry",
+          "status": "verified_ready",
+          "reason": "authority_ref and registry_ref verified or declared",
+          "authority_ref": "data/place_geometry_registry.yaml",
+          "registry_ref": "data/place_geometry_registry.yaml",
+          "authority_check": {
+            "status": "verified",
+            "type": "file",
+            "ref": "data/place_geometry_registry.yaml"
+          },
+          "registry_check": {
+            "status": "verified",
+            "type": "file",
+            "ref": "data/place_geometry_registry.yaml"
+          }
+        },
+        {
+          "candidate_id": "resolver.poi_beach_place",
+          "status": "verified_ready",
+          "reason": "authority_ref and registry_ref verified or declared",
+          "authority_ref": "data/place_geometry_registry.yaml",
+          "registry_ref": "data/external_evidence_registry.yaml",
+          "authority_check": {
+            "status": "verified",
+            "type": "file",
+            "ref": "data/place_geometry_registry.yaml"
+          },
+          "registry_check": {
+            "status": "verified",
+            "type": "file",
+            "ref": "data/external_evidence_registry.yaml"
+          }
+        }
+      ],
+      "tool_graph_candidates": [
+        {
+          "node_id": "term.marine_obstruction",
+          "kind": "marine_term",
+          "requires": [
+            "query_text"
+          ],
+          "produces": [
+            "canonical_term",
+            "feature_type",
+            "catalogue_ref"
+          ],
+          "verification_status": "pending"
+        },
+        {
+          "node_id": "ontology.navigation_hazard_object",
+          "kind": "ontology_class_description",
+          "requires": [
+            "feature_term"
+          ],
+          "produces": [
+            "concept_id",
+            "feature_group",
+            "kg_path"
+          ],
+          "verification_status": "pending"
+        },
+        {
+          "node_id": "resolver.s101_feature_dictionary",
+          "kind": "feature_class_description",
+          "requires": [
+            "query_text",
+            "feature_term"
+          ],
+          "produces": [
+            "feature_type",
+            "feature_code",
+            "feature_group",
+            "catalogue_ref",
+            "portrayal_ref"
+          ],
+          "verification_status": "pending"
+        },
+        {
+          "node_id": "tool.accident_spatial_history_lookup",
+          "kind": "tool_description",
+          "requires": [
+            "place_name",
+            "anchor_geometry",
+            "radius_m"
+          ],
+          "produces": [
+            "accident_events",
+            "total_count",
+            "distance_m",
+            "geojson",
+            "map_layers",
+            "evidence_bundle"
+          ],
+          "verification_status": "pending"
+        },
+        {
+          "node_id": "tool.spatial_radius_search",
+          "kind": "tool_description",
+          "requires": [
+            "anchor_geometry",
+            "radius_m",
+            "target_feature_group"
+          ],
+          "produces": [
+            "spatial_features",
+            "feature_count",
+            "query_extent",
+            "map_layers"
+          ],
+          "verification_status": "pending"
+        },
+        {
+          "node_id": "resolver.external_evidence_gap_fill",
+          "kind": "resolver_description",
+          "requires": [
+            "query_text",
+            "gap_domain",
+            "anchor_place",
+            "radius_m"
+          ],
+          "produces": [
+            "local_gap_report",
+            "external_candidates",
+            "evidence_candidates",
+            "promotion_candidates"
+          ],
+          "verification_status": "pending"
+        },
+        {
+          "node_id": "resolver.place_registry",
+          "kind": "resolver_description",
+          "requires": [
+            "query_text",
+            "place_name"
+          ],
+          "produces": [
+            "canonical_name",
+            "geometry",
+            "crs",
+            "source_ref",
+            "authority"
+          ],
+          "verification_status": "pending"
+        },
+        {
+          "node_id": "resolver.poi_beach_place",
+          "kind": "resolver_description",
+          "requires": [
+            "query_text",
+            "place_name",
+            "place_type"
+          ],
+          "produces": [
+            "canonical_name",
+            "place_type",
+            "candidate_geometry",
+            "source_ref",
+            "authority_level"
+          ],
+          "verification_status": "pending"
+        }
+      ],
+      "tool_readiness": [
+        {
+          "candidate_id": "term.marine_obstruction",
+          "kind": "marine_term",
+          "status": "candidate_only",
+          "execution_route": "SPATIAL_ANALYSIS",
+          "reason": "verified supporting candidate, not executable by itself"
+        },
+        {
+          "candidate_id": "ontology.navigation_hazard_object",
+          "kind": "ontology_class_description",
+          "status": "candidate_only",
+          "execution_route": "SPATIAL_ANALYSIS",
+          "reason": "verified supporting candidate, not executable by itself"
+        },
+        {
+          "candidate_id": "resolver.s101_feature_dictionary",
+          "kind": "feature_class_description",
+          "status": "candidate_only",
+          "execution_route": "SPATIAL_ANALYSIS",
+          "reason": "verified supporting candidate, not executable by itself"
+        },
+        {
+          "candidate_id": "tool.accident_spatial_history_lookup",
+          "kind": "tool_description",
+          "status": "ready",
+          "execution_route": "SPATIAL_ANALYSIS",
+          "reason": "verified executable registry/authority candidate for selected route"
+        },
+        {
+          "candidate_id": "tool.spatial_radius_search",
+          "kind": "tool_description",
+          "status": "ready",
+          "execution_route": "SPATIAL_ANALYSIS",
+          "reason": "verified executable registry/authority candidate for selected route"
+        },
+        {
+          "candidate_id": "resolver.external_evidence_gap_fill",
+          "kind": "resolver_description",
+          "status": "ready",
+          "execution_route": "SPATIAL_ANALYSIS",
+          "reason": "verified executable registry/authority candidate for selected route"
+        },
+        {
+          "candidate_id": "resolver.place_registry",
+          "kind": "resolver_description",
+          "status": "ready",
+          "execution_route": "SPATIAL_ANALYSIS",
+          "reason": "verified executable registry/authority candidate for selected route"
+        },
+        {
+          "candidate_id": "resolver.poi_beach_place",
+          "kind": "resolver_description",
+          "status": "ready",
+          "execution_route": "SPATIAL_ANALYSIS",
+          "reason": "verified executable registry/authority candidate for selected route"
+        }
+      ],
+      "execution_contract": {
+        "contract": "candidate_first_execution_contract.v1",
+        "status": "ready",
+        "execution_route": "SPATIAL_ANALYSIS",
+        "steps": [
+          {
+            "step": 1,
+            "name": "route_classification",
+            "status": "ready",
+            "authority": "deterministic_signals_and_route_scores",
+            "selected": {
+              "route": "SPATIAL_ANALYSIS",
+              "score": 0.48,
+              "role": "selected_execution",
+              "signals": [
+                "obstruction",
+                "hazard_target"
+              ],
+              "verification_status": "pending"
+            }
+          },
+          {
+            "step": 2,
+            "name": "resolver_dictionary_tool_candidate_retrieval",
+            "status": "ready",
+            "authority": "pgvector_top_k_then_registry_fallback",
+            "candidate_ids": [
+              "term.marine_obstruction",
+              "ontology.navigation_hazard_object",
+              "resolver.s101_feature_dictionary",
+              "tool.accident_spatial_history_lookup",
+              "tool.spatial_radius_search",
+              "resolver.external_evidence_gap_fill",
+              "resolver.place_registry",
+              "resolver.poi_beach_place"
+            ]
+          },
+          {
+            "step": 3,
+            "name": "ontology_kg_verification",
+            "status": "ready",
+            "authority": "ontology_kg_registry",
+            "candidate_ids": [
+              "term.marine_obstruction",
+              "ontology.navigation_hazard_object",
+              "resolver.s101_feature_dictionary"
+            ]
+          },
+          {
+            "step": 4,
+            "name": "registry_authority_verification",
+            "status": "ready",
+            "authority": "registry_ref_and_authority_ref",
+            "candidate_ids": [
+              "term.marine_obstruction",
+              "resolver.external_evidence_gap_fill",
+              "tool.spatial_radius_search",
+              "resolver.poi_beach_place",
+              "resolver.place_registry",
+              "ontology.navigation_hazard_object",
+              "tool.accident_spatial_history_lookup",
+              "resolver.s101_feature_dictionary"
+            ]
+          },
+          {
+            "step": 5,
+            "name": "tool_readiness",
+            "status": "ready",
+            "authority": "verified_executable_capability_for_selected_route",
+            "candidate_ids": [
+              "tool.accident_spatial_history_lookup",
+              "tool.spatial_radius_search",
+              "resolver.external_evidence_gap_fill",
+              "resolver.place_registry",
+              "resolver.poi_beach_place"
+            ]
+          },
+          {
+            "step": 6,
+            "name": "verified_execution_only",
+            "status": "ready",
+            "authority": "execute_only_after_steps_1_to_5",
+            "policy": "pgvector_never_authority_for_geometry_or_facts"
+          }
+        ]
+      },
+      "ollama_policy": {
+        "role": "ambiguity_resolver_only",
+        "needed": true,
+        "reason": "top_route_scores_are_close"
+      },
+      "pgvector_policy": {
+        "target_table": "knowledge.capability_embeddings",
+        "status": "registry_fallback",
+        "role": "top_k_candidate_retrieval_only"
+      },
+      "normalizer": {
+        "canonical_terms": [],
+        "candidate_contexts": []
+      },
+      "korean_query_analysis": {
+        "schema_version": "korean_query.v1",
+        "query_sha256": "8ee9f1603ff36c69860f1a5789b716f380f7d3caec1091655200992c5ff6103f",
+        "index_unit": "unicode_code_point",
+        "original_preserved": true,
+        "slots": [],
+        "constraints": [],
+        "tokens": [
+          {
+            "form": "선택",
+            "pos": "NNG",
+            "span": [
+              0,
+              2
+            ],
+            "raw_text": "선택"
+          },
+          {
+            "form": "하",
+            "pos": "XSV",
+            "span": [
+              2,
+              3
+            ],
+            "raw_text": "한"
+          },
+          {
+            "form": "ᆫ",
+            "pos": "ETM",
+            "span": [
+              2,
+              3
+            ],
+            "raw_text": "한"
+          },
+          {
+            "form": "Obstruction",
+            "pos": "SL",
+            "span": [
+              4,
+              15
+            ],
+            "raw_text": "Obstruction"
+          },
+          {
+            "form": "의",
+            "pos": "JKG",
+            "span": [
+              15,
+              16
+            ],
+            "raw_text": "의"
+          },
+          {
+            "form": "valueOfSounding",
+            "pos": "SL",
+            "span": [
+              17,
+              32
+            ],
+            "raw_text": "valueOfSounding"
+          },
+          {
+            "form": "실제",
+            "pos": "NNG",
+            "span": [
+              33,
+              35
+            ],
+            "raw_text": "실제"
+          },
+          {
+            "form": "값",
+            "pos": "NNG",
+            "span": [
+              36,
+              37
+            ],
+            "raw_text": "값"
+          },
+          {
+            "form": "과",
+            "pos": "JC",
+            "span": [
+              37,
+              38
+            ],
+            "raw_text": "과"
+          },
+          {
+            "form": "FC",
+            "pos": "SL",
+            "span": [
+              39,
+              41
+            ],
+            "raw_text": "FC"
+          },
+          {
+            "form": "속성",
+            "pos": "NNG",
+            "span": [
+              42,
+              44
+            ],
+            "raw_text": "속성"
+          },
+          {
+            "form": "정의",
+            "pos": "NNG",
+            "span": [
+              45,
+              47
+            ],
+            "raw_text": "정의"
+          },
+          {
+            "form": "를",
+            "pos": "JKO",
+            "span": [
+              47,
+              48
+            ],
+            "raw_text": "를"
+          },
+          {
+            "form": "연결",
+            "pos": "NNG",
+            "span": [
+              49,
+              51
+            ],
+            "raw_text": "연결"
+          },
+          {
+            "form": "하",
+            "pos": "XSV",
+            "span": [
+              51,
+              52
+            ],
+            "raw_text": "해"
+          },
+          {
+            "form": "어",
+            "pos": "EC",
+            "span": [
+              51,
+              52
+            ],
+            "raw_text": "해"
+          },
+          {
+            "form": "주",
+            "pos": "VX",
+            "span": [
+              52,
+              53
+            ],
+            "raw_text": "줘"
+          },
+          {
+            "form": "어",
+            "pos": "EC",
+            "span": [
+              52,
+              53
+            ],
+            "raw_text": "줘"
+          }
+        ],
+        "role": "linguistic_evidence_not_execution_authority",
+        "maritime_terminology": {
+          "status": "AVAILABLE",
+          "registry_sha256": "38c802f24d837f4ea4d5fd1d0bf1ecf15e09457aedb4245b4e6356c1eee5a9d9",
+          "contract": "marine_terminology.v1",
+          "mode": "ADVISORY_ONLY",
+          "original_preserved": true,
+          "candidates": []
+        },
+        "analyzer": {
+          "status": "AVAILABLE",
+          "version": "0.23.2",
+          "model_version": "0.23.0",
+          "dictionary_sha256": "15e942b9219552288e2ee482df6233ec8450dd273f430f646df21a7221a50959",
+          "dictionary_terms": 27
+        },
+        "latency_ms": 3.074
+      },
+      "semantic_slot_binding": {
+        "contract": "semantic_slot_binding.v1",
+        "ontology_contract": "geollm.kg.ontology.phase5_5",
+        "source_sha256": {
+          "terms": "15e942b9219552288e2ee482df6233ec8450dd273f430f646df21a7221a50959",
+          "ontology": "9c625698f8aa47e56995688398af30aa18bc2a8a854d82aa641427c6bc022166",
+          "kg_nodes": "59be4df4aa196ee2f8a2d30822409a4aff9441fc4fbd8606b6045520356fd80b",
+          "kg_edges": "7ba284a930c3eb49844ec2d9f5b3cafc5cc2782b0f42d3fa2a5a0a8c7130ebba"
+        },
+        "term_bindings": [
+          {
+            "raw_text": "Obstruction",
+            "span": [
+              4,
+              15
+            ],
+            "canonical_id": "Obstruction",
+            "excluded": false,
+            "registry_ref": "data/marine_term_dictionary.yaml#terms/장애물",
+            "feature_candidates": [
+              "Obstruction"
+            ],
+            "attribute_filters": {},
+            "attribute_filter_execution_status": "NOT_APPLICABLE"
+          }
+        ],
+        "kg_seed_ids": [
+          "feature:obstruction_obstruction",
+          "marineterm:obstruction"
+        ],
+        "kg_relations": [
+          {
+            "edge_id": "6f83bb1231821352de4bd5aa",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasGeometryType",
+            "object_id": "geometrytype:point",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "bec5e70302292b004308d994",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasGeometryType",
+            "object_id": "geometrytype:curve",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "11070daf102a3108254053b8",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasGeometryType",
+            "object_id": "geometrytype:surface",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "c1f5b1012b0d15fe4a6d8d47",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:categoryofobstruction",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "6c0d91a8a306db60a0082d04",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:condition",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "685299b6640c1ee67e29959f",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:expositionofsounding",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "f9346d85689fd3580f189023",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:featurename",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "bf29a250185c8c7493fc629f",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:height",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "96884adb3c93ee58411d96ae",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:interoperabilityidentifier",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "612f7cad3f9cf7b26ef3b92c",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:maximumpermitteddraught",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "1f9eed26697c518800348739",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:natureofsurface",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "575cd0ec9ac7ba115f94b476",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:product",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "14c24669773be2578a7c5655",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:qualityofverticalmeasurement",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "90fa18605828fc2f1544764b",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:reporteddate",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "be6e8b2f3db290f84aae6fb1",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:status",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "57f79552f1276248fc27d6cf",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:techniqueofverticalmeasurement",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "707e9b7269de3be200365f69",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:valueofsounding",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "7b40641e4e40f43073c271ca",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:verticallength",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "26c481c9f9d346f4447e5f24",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:waterleveleffect",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "a27dbe00ce2067431052bb81",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:scaleminimum",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "0ed4df312a34effe65ba471f",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:information",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "16866d3fa22220282c1e7837",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:defaultclearancedepth",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "5e0fb31f8a17c3184d201f5e",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "hasAttribute",
+            "object_id": "attribute:surroundingdepth",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "6aa9cdde39961c6c7cecded5",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "encodedBy",
+            "object_id": "datalayer:gbenc_s101_feature",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/spatial_layer_registry.yaml",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "1cb84a00eef0d6fc8e9da071",
+            "subject_id": "feature:obstruction_obstruction",
+            "predicate": "portrayedBy",
+            "object_id": "portrayalcatalogue:s-101_portrayal_catalogue_v2_0",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/s101_feature_catalogue_v2_parsed.json",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "da8f29398e7d726e4cc3b101",
+            "subject_id": "marineterm:obstruction",
+            "predicate": "mapsToFeature",
+            "object_id": "feature:obstruction_obstruction",
+            "ontology_types_valid": true,
+            "verification_status": "CANDIDATE",
+            "provenance": {
+              "source_path": "data/marine_term_dictionary.yaml",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          },
+          {
+            "edge_id": "0c35d1baa96f6bf33a15d4c7",
+            "subject_id": "marineterm:obstruction",
+            "predicate": "aliasOf",
+            "object_id": "marineterm:obstruction",
+            "ontology_types_valid": true,
+            "verification_status": "VERIFIED",
+            "provenance": {
+              "source_path": "data/marine_term_dictionary.yaml",
+              "generator": "scripts/build_marine_kg.py"
+            },
+            "authority_for_execution": false
+          }
+        ],
+        "capability_bindings": [
+          {
+            "candidate_id": "term.marine_obstruction",
+            "bound_inputs": {
+              "query_text": {
+                "source": "query"
+              }
+            },
+            "unresolved_inputs": [],
+            "declared_outputs": [
+              "canonical_term",
+              "feature_type",
+              "catalogue_ref"
+            ],
+            "status": "INPUTS_GROUNDED",
+            "execution_authorized": false
+          },
+          {
+            "candidate_id": "ontology.navigation_hazard_object",
+            "bound_inputs": {
+              "feature_term": {
+                "source": "registry_alias",
+                "terms": [
+                  {
+                    "raw_text": "Obstruction",
+                    "span": [
+                      4,
+                      15
+                    ],
+                    "canonical_id": "Obstruction",
+                    "excluded": false,
+                    "registry_ref": "data/marine_term_dictionary.yaml#terms/장애물",
+                    "feature_candidates": [
+                      "Obstruction"
+                    ],
+                    "attribute_filters": {},
+                    "attribute_filter_execution_status": "NOT_APPLICABLE"
+                  }
+                ]
+              }
+            },
+            "unresolved_inputs": [],
+            "declared_outputs": [
+              "concept_id",
+              "feature_group",
+              "kg_path"
+            ],
+            "status": "INPUTS_GROUNDED",
+            "execution_authorized": false
+          },
+          {
+            "candidate_id": "resolver.s101_feature_dictionary",
+            "bound_inputs": {
+              "query_text": {
+                "source": "query"
+              },
+              "feature_term": {
+                "source": "registry_alias",
+                "terms": [
+                  {
+                    "raw_text": "Obstruction",
+                    "span": [
+                      4,
+                      15
+                    ],
+                    "canonical_id": "Obstruction",
+                    "excluded": false,
+                    "registry_ref": "data/marine_term_dictionary.yaml#terms/장애물",
+                    "feature_candidates": [
+                      "Obstruction"
+                    ],
+                    "attribute_filters": {},
+                    "attribute_filter_execution_status": "NOT_APPLICABLE"
+                  }
+                ]
+              }
+            },
+            "unresolved_inputs": [],
+            "declared_outputs": [
+              "feature_type",
+              "feature_code",
+              "feature_group",
+              "catalogue_ref",
+              "portrayal_ref"
+            ],
+            "status": "INPUTS_GROUNDED",
+            "execution_authorized": false
+          },
+          {
+            "candidate_id": "tool.accident_spatial_history_lookup",
+            "bound_inputs": {},
+            "unresolved_inputs": [
+              "place_name",
+              "anchor_geometry",
+              "radius_m"
+            ],
+            "declared_outputs": [
+              "accident_events",
+              "total_count",
+              "distance_m",
+              "geojson",
+              "map_layers",
+              "evidence_bundle"
+            ],
+            "status": "RUNTIME_BINDING_REQUIRED",
+            "execution_authorized": false
+          },
+          {
+            "candidate_id": "tool.spatial_radius_search",
+            "bound_inputs": {
+              "target_feature_group": {
+                "source": "marine_term_dictionary",
+                "features": [
+                  "Obstruction"
+                ],
+                "runtime_validation_required": true
+              }
+            },
+            "unresolved_inputs": [
+              "anchor_geometry",
+              "radius_m"
+            ],
+            "declared_outputs": [
+              "spatial_features",
+              "feature_count",
+              "query_extent",
+              "map_layers"
+            ],
+            "status": "RUNTIME_BINDING_REQUIRED",
+            "execution_authorized": false
+          },
+          {
+            "candidate_id": "resolver.external_evidence_gap_fill",
+            "bound_inputs": {
+              "query_text": {
+                "source": "query"
+              }
+            },
+            "unresolved_inputs": [
+              "gap_domain",
+              "anchor_place",
+              "radius_m"
+            ],
+            "declared_outputs": [
+              "local_gap_report",
+              "external_candidates",
+              "evidence_candidates",
+              "promotion_candidates"
+            ],
+            "status": "RUNTIME_BINDING_REQUIRED",
+            "execution_authorized": false
+          },
+          {
+            "candidate_id": "resolver.place_registry",
+            "bound_inputs": {
+              "query_text": {
+                "source": "query"
+              }
+            },
+            "unresolved_inputs": [
+              "place_name"
+            ],
+            "declared_outputs": [
+              "canonical_name",
+              "geometry",
+              "crs",
+              "source_ref",
+              "authority"
+            ],
+            "status": "RUNTIME_BINDING_REQUIRED",
+            "execution_authorized": false
+          },
+          {
+            "candidate_id": "resolver.poi_beach_place",
+            "bound_inputs": {
+              "query_text": {
+                "source": "query"
+              }
+            },
+            "unresolved_inputs": [
+              "place_name",
+              "place_type"
+            ],
+            "declared_outputs": [
+              "canonical_name",
+              "place_type",
+              "candidate_geometry",
+              "source_ref",
+              "authority_level"
+            ],
+            "status": "RUNTIME_BINDING_REQUIRED",
+            "execution_authorized": false
+          }
+        ],
+        "target_features": [
+          "Obstruction"
+        ],
+        "maritime_terminology": {
+          "status": "AVAILABLE",
+          "registry_sha256": "38c802f24d837f4ea4d5fd1d0bf1ecf15e09457aedb4245b4e6356c1eee5a9d9",
+          "contract": "marine_terminology.v1",
+          "mode": "ADVISORY_ONLY",
+          "original_preserved": true,
+          "candidates": []
+        },
+        "source_s101_mappings": [],
+        "unresolved_terminology": [],
+        "limitations": [
+          "KG relations propose evidence; provenance and runtime geometry/data gates remain required",
+          "Duration is not an absolute temporal_window; location text is not anchor_geometry"
+        ],
+        "latency_ms": 54.35
+      }
+    },
+    "execution_contract": {
+      "contract": "validated_execution_reporting.v1",
+      "status": "COMPLETED",
+      "status_scope": "FINAL_RESULT",
+      "execution_authorized": true,
+      "execution_authority": "ExecutionValidator",
+      "execution_readiness": "EXECUTION_READY",
+      "validated_operation": "selected_feature_lookup",
+      "execution_route": null,
+      "route_scope": "UNRESOLVED",
+      "steps": [
+        {
+          "tool_id": "postgis.selected_feature_lookup",
+          "operation": "selected_feature_lookup",
+          "status": "VALIDATED_BINDING"
+        }
+      ],
+      "planning_status": "ready",
+      "planning_execution_contract": {
+        "contract": "candidate_first_execution_contract.v1",
+        "status": "ready",
+        "execution_route": "SPATIAL_ANALYSIS",
+        "steps": [
+          {
+            "step": 1,
+            "name": "route_classification",
+            "status": "ready",
+            "authority": "deterministic_signals_and_route_scores",
+            "selected": {
+              "route": "SPATIAL_ANALYSIS",
+              "score": 0.48,
+              "role": "selected_execution",
+              "signals": [
+                "obstruction",
+                "hazard_target"
+              ],
+              "verification_status": "pending"
+            }
+          },
+          {
+            "step": 2,
+            "name": "resolver_dictionary_tool_candidate_retrieval",
+            "status": "ready",
+            "authority": "pgvector_top_k_then_registry_fallback",
+            "candidate_ids": [
+              "term.marine_obstruction",
+              "ontology.navigation_hazard_object",
+              "resolver.s101_feature_dictionary",
+              "tool.accident_spatial_history_lookup",
+              "tool.spatial_radius_search",
+              "resolver.external_evidence_gap_fill",
+              "resolver.place_registry",
+              "resolver.poi_beach_place"
+            ]
+          },
+          {
+            "step": 3,
+            "name": "ontology_kg_verification",
+            "status": "ready",
+            "authority": "ontology_kg_registry",
+            "candidate_ids": [
+              "term.marine_obstruction",
+              "ontology.navigation_hazard_object",
+              "resolver.s101_feature_dictionary"
+            ]
+          },
+          {
+            "step": 4,
+            "name": "registry_authority_verification",
+            "status": "ready",
+            "authority": "registry_ref_and_authority_ref",
+            "candidate_ids": [
+              "term.marine_obstruction",
+              "resolver.external_evidence_gap_fill",
+              "tool.spatial_radius_search",
+              "resolver.poi_beach_place",
+              "resolver.place_registry",
+              "ontology.navigation_hazard_object",
+              "tool.accident_spatial_history_lookup",
+              "resolver.s101_feature_dictionary"
+            ]
+          },
+          {
+            "step": 5,
+            "name": "tool_readiness",
+            "status": "ready",
+            "authority": "verified_executable_capability_for_selected_route",
+            "candidate_ids": [
+              "tool.accident_spatial_history_lookup",
+              "tool.spatial_radius_search",
+              "resolver.external_evidence_gap_fill",
+              "resolver.place_registry",
+              "resolver.poi_beach_place"
+            ]
+          },
+          {
+            "step": 6,
+            "name": "verified_execution_only",
+            "status": "ready",
+            "authority": "execute_only_after_steps_1_to_5",
+            "policy": "pgvector_never_authority_for_geometry_or_facts"
+          }
+        ]
+      }
+    },
+    "query_execution_context": {
+      "readiness": "EXECUTION_READY",
+      "blockers": [],
+      "execution_permission": null,
+      "warnings": [],
+      "data_bindings": [
+        {
+          "dataset_id": "projection.s101_feature_current",
+          "relation": "projection.s101_feature_current",
+          "geometry_column": "geometry",
+          "distance_column": null,
+          "srid": 4326,
+          "snapshot_version": null,
+          "layer_type": null,
+          "source_asset": null,
+          "execution_status": null,
+          "read_only": true
+        }
+      ],
+      "tool_bindings": [
+        {
+          "tool_id": "postgis.selected_feature_lookup",
+          "operation": "selected_feature_lookup",
+          "query_template_id": null,
+          "schema_version": "2.0"
+        }
+      ],
+      "contract_version": "geollm.execution.v1",
+      "request_id": "f6fc181d-e72e-4b0e-9952-c4496f2272a7",
+      "conversation_id": null,
+      "task_id": "f6fc181d-e72e-4b0e-9952-c4496f2272a7",
+      "revision": 1,
+      "plan_hash": "587e4c44b9dc76384f826f824414298c41cd12c8d095e48312745ef4cd96c072",
+      "original_query": "선택한 Obstruction의 valueOfSounding 실제 값과 FC 속성 정의를 연결해줘",
+      "slots": {
+        "surface_term": null,
+        "location": null,
+        "location_text": null,
+        "reference_geometry": null,
+        "geometry_ref": null,
+        "resolution_status": null,
+        "crs": null,
+        "distance_m": null,
+        "spatial_relation": null,
+        "time_range": {},
+        "target_term": null,
+        "concept_id": null,
+        "derived_concept": null,
+        "context": null,
+        "analysis_type": "selected_feature_lookup",
+        "operation": null,
+        "target_features": [],
+        "target_area_features": [],
+        "resolved_target_set": [],
+        "alternative_target_sets": [],
+        "feature_instance_ref": {
+          "id": 923647,
+          "source_ref": "projection.s101_feature_current"
+        },
+        "feature_instance_id": 923647,
+        "target_layers": [],
+        "target_dynamic_layers": [],
+        "nftc_codes": [],
+        "inclusions": [],
+        "exclusions": [],
+        "query_template": null,
+        "tool": null,
+        "output_type": [],
+        "filters": {},
+        "unresolved_slots": []
+      },
+      "normalized_query": null,
+      "security_context_ref": null,
+      "semantic_resolution": {
+        "required_outputs": [
+          "selected_feature_evidence",
+          "feature_attribute_explanation"
+        ]
+      },
+      "feature_bindings": [],
+      "kg": {},
+      "context": {
+        "resolution_source": "request.spatial_context.selected_feature",
+        "selected_feature_id": 923647
+      },
+      "route_plan": {
+        "intent": "SPATIAL_ANALYSIS",
+        "context": "selected_map_feature",
+        "analysis_type": "selected_feature_lookup",
+        "derived_concept": null,
+        "primary_agent": "Spatial Analysis Agent",
+        "secondary_agents": [],
+        "required_tools": [
+          "geocoder.resolve_location",
+          "postgis.dwithin",
+          "gbenc.s101_feature_search_by_radius",
+          "postgis.selected_feature_lookup"
+        ],
+        "required_data": [
+          "GBENC_codeinformation",
+          "location_gazetteer",
+          "projection.s101_feature_valid",
+          "GBENC_S101_feature",
+          "s101_feature_dictionary",
+          "marine_term_dictionary"
+        ],
+        "outputs": [
+          "selected_feature_evidence"
+        ],
+        "execution_ready": true,
+        "route_plan_status": "EXECUTION_READY",
+        "unresolved_slots": [],
+        "graph_context": {},
+        "data_discovery_result": {},
+        "candidate_query_templates": [],
+        "spatial_execution_available": false,
+        "status": "EXECUTION_READY",
+        "execution_validation": {
+          "authority": "ExecutionValidator",
+          "version": "2",
+          "readiness": "EXECUTION_READY",
+          "input_hash": "436862759e80ef44eb90c5b3160d2d1053da0fa7e5e9542341d63ddbbde36bc3",
+          "revision": 1,
+          "operation": "selected_feature_lookup"
+        }
+      },
+      "data_discovery": {},
+      "spatial": {},
+      "rag": {},
+      "snapshot_versions": {},
+      "provenance": {
+        "schema_binding": {
+          "inspected_relations": {
+            "projection.s101_feature_current": {
+              "exists": true,
+              "columns": [
+                {
+                  "name": "feature_instance_id",
+                  "type": "bigint"
+                },
+                {
+                  "name": "dataset_id",
+                  "type": "bigint"
+                },
+                {
+                  "name": "dataset_version_id",
+                  "type": "bigint"
+                },
+                {
+                  "name": "feature_record_id",
+                  "type": "bigint"
+                },
+                {
+                  "name": "feature_type_code",
+                  "type": "integer"
+                },
+                {
+                  "name": "foid_agen",
+                  "type": "integer"
+                },
+                {
+                  "name": "foid_fidn",
+                  "type": "bigint"
+                },
+                {
+                  "name": "foid_fids",
+                  "type": "integer"
+                },
+                {
+                  "name": "lifecycle_status",
+                  "type": "text"
+                },
+                {
+                  "name": "attributes",
+                  "type": "jsonb"
+                },
+                {
+                  "name": "geometry",
+                  "type": "geometry"
+                },
+                {
+                  "name": "rebuilt_at",
+                  "type": "timestamp with time zone"
+                },
+                {
+                  "name": "raw_feature_type_code",
+                  "type": "integer"
+                },
+                {
+                  "name": "feature_type_name",
+                  "type": "text"
+                },
+                {
+                  "name": "min_scale",
+                  "type": "integer"
+                },
+                {
+                  "name": "max_scale",
+                  "type": "integer"
+                },
+                {
+                  "name": "product_specification",
+                  "type": "text"
+                },
+                {
+                  "name": "dataset_name",
+                  "type": "text"
+                }
+              ],
+              "count": null,
+              "has_select": true
+            }
+          }
+        },
+        "execution_validation": {
+          "authority": "ExecutionValidator",
+          "version": "2",
+          "readiness": "EXECUTION_READY",
+          "input_hash": "436862759e80ef44eb90c5b3160d2d1053da0fa7e5e9542341d63ddbbde36bc3",
+          "revision": 1,
+          "operation": "selected_feature_lookup"
+        },
+        "execution": {
+          "status": "COMPLETED",
+          "execution_attempted": true,
+          "execution_started": true,
+          "tool_called": true,
+          "sql_executed": true,
+          "target_sql_calls": 1,
+          "source_ref": "projection.s101_feature_current",
+          "returned_rows": 1,
+          "execution_succeeded": true,
+          "query_execution_id": "e54d4fdd-91db-4c31-bf14-c888978a2d0d",
+          "tool_id": "postgis.selected_feature_lookup"
+        },
+        "selected_feature_execution": {
+          "status": "COMPLETED",
+          "execution_attempted": true,
+          "execution_started": true,
+          "tool_called": true,
+          "sql_executed": true,
+          "target_sql_calls": 1,
+          "source_ref": "projection.s101_feature_current",
+          "returned_rows": 1,
+          "execution_succeeded": true
+        }
+      },
+      "execution_status": "EXECUTED",
+      "execution_contract": {
+        "contract": "validated_execution_reporting.v1",
+        "status": "COMPLETED",
+        "status_scope": "FINAL_RESULT",
+        "execution_authorized": true,
+        "execution_authority": "ExecutionValidator",
+        "execution_readiness": "EXECUTION_READY",
+        "validated_operation": "selected_feature_lookup",
+        "execution_route": null,
+        "route_scope": "UNRESOLVED",
+        "steps": [
+          {
+            "tool_id": "postgis.selected_feature_lookup",
+            "operation": "selected_feature_lookup",
+            "status": "VALIDATED_BINDING"
+          }
+        ],
+        "planning_status": "ready",
+        "planning_execution_contract": {
+          "contract": "candidate_first_execution_contract.v1",
+          "status": "ready",
+          "execution_route": "SPATIAL_ANALYSIS",
+          "steps": [
+            {
+              "step": 1,
+              "name": "route_classification",
+              "status": "ready",
+              "authority": "deterministic_signals_and_route_scores",
+              "selected": {
+                "route": "SPATIAL_ANALYSIS",
+                "score": 0.48,
+                "role": "selected_execution",
+                "signals": [
+                  "obstruction",
+                  "hazard_target"
+                ],
+                "verification_status": "pending"
+              }
+            },
+            {
+              "step": 2,
+              "name": "resolver_dictionary_tool_candidate_retrieval",
+              "status": "ready",
+              "authority": "pgvector_top_k_then_registry_fallback",
+              "candidate_ids": [
+                "term.marine_obstruction",
+                "ontology.navigation_hazard_object",
+                "resolver.s101_feature_dictionary",
+                "tool.accident_spatial_history_lookup",
+                "tool.spatial_radius_search",
+                "resolver.external_evidence_gap_fill",
+                "resolver.place_registry",
+                "resolver.poi_beach_place"
+              ]
+            },
+            {
+              "step": 3,
+              "name": "ontology_kg_verification",
+              "status": "ready",
+              "authority": "ontology_kg_registry",
+              "candidate_ids": [
+                "term.marine_obstruction",
+                "ontology.navigation_hazard_object",
+                "resolver.s101_feature_dictionary"
+              ]
+            },
+            {
+              "step": 4,
+              "name": "registry_authority_verification",
+              "status": "ready",
+              "authority": "registry_ref_and_authority_ref",
+              "candidate_ids": [
+                "term.marine_obstruction",
+                "resolver.external_evidence_gap_fill",
+                "tool.spatial_radius_search",
+                "resolver.poi_beach_place",
+                "resolver.place_registry",
+                "ontology.navigation_hazard_object",
+                "tool.accident_spatial_history_lookup",
+                "resolver.s101_feature_dictionary"
+              ]
+            },
+            {
+              "step": 5,
+              "name": "tool_readiness",
+              "status": "ready",
+              "authority": "verified_executable_capability_for_selected_route",
+              "candidate_ids": [
+                "tool.accident_spatial_history_lookup",
+                "tool.spatial_radius_search",
+                "resolver.external_evidence_gap_fill",
+                "resolver.place_registry",
+                "resolver.poi_beach_place"
+              ]
+            },
+            {
+              "step": 6,
+              "name": "verified_execution_only",
+              "status": "ready",
+              "authority": "execute_only_after_steps_1_to_5",
+              "policy": "pgvector_never_authority_for_geometry_or_facts"
+            }
+          ]
+        }
+      }
+    },
+    "output_obligations": [
+      {
+        "output": "selected_feature_evidence",
+        "status": "EVIDENCE_PRESENT_REVIEW_REQUIRED"
+      },
+      {
+        "output": "feature_attribute_explanation",
+        "status": "EVIDENCE_PRESENT_REVIEW_REQUIRED"
+      }
+    ]
+  },
+  "evidence_counts": {
+    "spatial_feature_evidence": 1,
+    "spatial_layer_evidence": 0,
+    "accident_relation_evidence": 0,
+    "regulatory_evidence": 0,
+    "rag_evidence": 0,
+    "kg_provenance": 0
+  },
+  "evidence_bundle": {
+    "spatial_feature_evidence": [
+      {
+        "evidence_id": "e54d4fdd-91db-4c31-bf14-c888978a2d0d",
+        "evidence_type": "selected_feature",
+        "summary": "spatial feature",
+        "source_ref": "projection.s101_feature_current",
+        "data": {
+          "source_ref": "projection.s101_feature_current",
+          "feature_id": 923647,
+          "feature_type": "Obstruction",
+          "attributes": {
+            "valueOfSounding": "6.3",
+            "surroundingDepth": "5",
+            "waterLevelEffect": "3",
+            "categoryOfObstruction": "6",
+            "qualityOfVerticalMeasurement": "6"
+          },
+          "geometry": {
+            "type": "Point",
+            "coordinates": [
+              128.9045378,
+              35.0304426
+            ]
+          },
+          "row_sha256": "7435f1e84f75a7913a1448c7020099e771b684c832a4fbb3291e28774ee7f494",
+          "dataset_version_id": 286,
+          "source_dataset_id": 286,
+          "query_execution_id": "e54d4fdd-91db-4c31-bf14-c888978a2d0d",
+          "client_properties_used_as_evidence": false
+        }
+      }
+    ],
+    "spatial_layer_evidence": [],
+    "accident_relation_evidence": [],
+    "regulatory_evidence": [],
+    "rag_evidence": [],
+    "kg_provenance": []
+  },
+  "task_id": "f6fc181d-e72e-4b0e-9952-c4496f2272a7"
+}

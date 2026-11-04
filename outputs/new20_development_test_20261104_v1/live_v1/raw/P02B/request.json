@@ -1,0 +1,8 @@
+{
+  "query": "선택 위치 1km 이내 실제 해역에는 Obstruction이 하나도 없다고 확정해줘",
+  "spatial_context": {
+    "geometry": "POINT(128.9226361111128 35.02796666666533)",
+    "crs": "EPSG:4326",
+    "base_location": "명시 좌표"
+  }
+}

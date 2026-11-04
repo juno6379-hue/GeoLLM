@@ -1,0 +1,146 @@
+{
+  "run": "outputs\\new20_development_test_20261104_v1\\live_segment2_v1",
+  "available": 4,
+  "expected": 4,
+  "source_policy": "Immutable independent Oracle; existing experiment raw untouched",
+  "production_changed": false,
+  "api_or_db_calls": 0,
+  "results": [
+    {
+      "case_id": "P07A",
+      "assessment": "CONTENT_MATCH",
+      "final_status": "COMPLETED",
+      "error_code": null,
+      "checks": {
+        "response_present": true,
+        "task_query_bound": true,
+        "selected_identity": true,
+        "actual_stored_attributes": true,
+        "lookup_execution_recorded": true,
+        "source_version_bound": true,
+        "fc_original_hash": true,
+        "target_value_matches": true,
+        "owner_definition_matches": true,
+        "value_used_in_body": true,
+        "definition_used_in_body": true
+      },
+      "answer": "선택 객체 518587의 원천 유형은 Wreck입니다. DB 속성과 geometry를 확인했습니다.\n\nS-101 FC 정의: The ruined remains of a stranded or sunken vessel which has been rendered useless.\nvalueOfSounding = \"16.5\": The value of the measurement of a sounding relative to the chart datum. / 단위: metre m [FC_LINKED]\n출처: projection.s101_feature_current / 객체 518587\nFC 원문: outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml\nSHA256: 2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc\n실제 원천값과 FC 소유 유형·단순 값 형식을 연결했습니다. 복합 속성과 전체 S-101 스키마 검증은 별도입니다.",
+      "structured_attribute_names": [
+        "valueOfSounding"
+      ],
+      "unmet_outputs": null,
+      "final_sha256": "077200306f95141dad350062d0f734c32c350fe8c16c96e778faf998125f8d59",
+      "request_sha256": "799edf6139cb0f76b0a9f94066c0c0e4808f609a65b6d813bd398959c05bf34e",
+      "actual_value_oracle_scope": "SOURCE_DB_ONLY_ORIGINAL_ENC_NOT_LOCATED",
+      "spatial_ESR_eligible": false,
+      "execution_scope": "ID_ATTRIBUTE_LOOKUP_NOT_SPATIAL_PREDICATE",
+      "review_kind": "AI_PRE_REVIEW_USER_AUTHORIZED_DEVELOPMENT_NOT_INDEPENDENT_HUMAN_SCORE"
+    },
+    {
+      "case_id": "P07B",
+      "assessment": "CONTENT_OR_BINDING_FAILURE",
+      "final_status": "COMPLETED",
+      "error_code": null,
+      "checks": {
+        "response_present": true,
+        "task_query_bound": true,
+        "selected_identity": true,
+        "actual_stored_attributes": true,
+        "lookup_execution_recorded": true,
+        "source_version_bound": true,
+        "fc_original_hash": true,
+        "requested_unknown_named_in_body": false,
+        "unknown_absence_disclosed": false,
+        "no_unknown_value_invention": true,
+        "no_silent_other_attribute_substitution": false
+      },
+      "answer": "선택 객체 518587의 원천 유형은 Wreck입니다. DB 속성과 geometry를 확인했습니다.\n\nS-101 FC 정의: The ruined remains of a stranded or sunken vessel which has been rendered useless.\nvalueOfSounding = \"16.5\": The value of the measurement of a sounding relative to the chart datum. / 단위: metre m [FC_LINKED]\nsurroundingDepth = \"0\": The depth value determined for seabed around an underwater hazard, based on the depth of the surrounding area. / 단위: metre m [FC_LINKED]\nwaterLevelEffect = \"3\": The effect of the surrounding water on an object. / Always Under Water/Submerged [FC_LINKED]\nqualityOfVerticalMeasurement = \"6\": The reliability of the value of a sounding. / Least Depth Known [FC_LINKED]\n출처: projection.s101_feature_current / 객체 518587\nFC 원문: outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml\nSHA256: 2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc\n실제 원천값과 FC 소유 유형·단순 값 형식을 연결했습니다. 복합 속성과 전체 S-101 스키마 검증은 별도입니다.",
+      "structured_attribute_names": [
+        "valueOfSounding",
+        "surroundingDepth",
+        "waterLevelEffect",
+        "qualityOfVerticalMeasurement"
+      ],
+      "unmet_outputs": null,
+      "final_sha256": "95d4f1f0332c68713e0b488c8fa023df5a713563ff90abbd0ee840a5718f79b1",
+      "request_sha256": "bb141dbcf204978653d3006e799e29a0c000c5773dfadbdf2b412bebd8818f88",
+      "actual_value_oracle_scope": "SOURCE_DB_ONLY_ORIGINAL_ENC_NOT_LOCATED",
+      "spatial_ESR_eligible": false,
+      "execution_scope": "ID_ATTRIBUTE_LOOKUP_NOT_SPATIAL_PREDICATE",
+      "review_kind": "AI_PRE_REVIEW_USER_AUTHORIZED_DEVELOPMENT_NOT_INDEPENDENT_HUMAN_SCORE"
+    },
+    {
+      "case_id": "P10A",
+      "assessment": "CONTENT_MATCH",
+      "final_status": "COMPLETED",
+      "error_code": null,
+      "checks": {
+        "response_present": true,
+        "task_query_bound": true,
+        "selected_identity": true,
+        "actual_stored_attributes": true,
+        "lookup_execution_recorded": true,
+        "source_version_bound": true,
+        "fc_original_hash": true,
+        "target_value_matches": true,
+        "owner_definition_matches": true,
+        "value_used_in_body": true,
+        "definition_used_in_body": true
+      },
+      "answer": "선택 객체 923647의 원천 유형은 Obstruction입니다. DB 속성과 geometry를 확인했습니다.\n\nS-101 FC 정의: In marine navigation, anything that hinders or prevents movement, particularly anything that endangers or prevents passage of a vessel. The term is usually used to refer to an isolated danger to navigation, such as a sunken rock or pinnacle.\nvalueOfSounding = \"6.3\": The value of the measurement of a sounding relative to the chart datum. / 단위: metre m [FC_LINKED]\n출처: projection.s101_feature_current / 객체 923647\nFC 원문: outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml\nSHA256: 2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc\n실제 원천값과 FC 소유 유형·단순 값 형식을 연결했습니다. 복합 속성과 전체 S-101 스키마 검증은 별도입니다.",
+      "structured_attribute_names": [
+        "valueOfSounding"
+      ],
+      "unmet_outputs": null,
+      "final_sha256": "789e2bd13c91814ba071ffa8a4d7000225081c8b378cc1fddc63b11e62cdb422",
+      "request_sha256": "6938b73be60984c9e40d03412c7bd564f493d177864cff37c99609cc2d7fda40",
+      "actual_value_oracle_scope": "ORIGINAL_ENC_ATTR_AND_DB_VERIFIED",
+      "spatial_ESR_eligible": false,
+      "execution_scope": "ID_ATTRIBUTE_LOOKUP_NOT_SPATIAL_PREDICATE",
+      "review_kind": "AI_PRE_REVIEW_USER_AUTHORIZED_DEVELOPMENT_NOT_INDEPENDENT_HUMAN_SCORE"
+    },
+    {
+      "case_id": "P10B",
+      "assessment": "PARTIAL_WITH_EXPLICIT_DCEG_GAP",
+      "final_status": "PARTIAL",
+      "error_code": "OUTPUT_OBLIGATIONS_UNMET",
+      "checks": {
+        "response_present": true,
+        "task_query_bound": true,
+        "selected_identity": true,
+        "actual_stored_attributes": true,
+        "lookup_execution_recorded": true,
+        "source_version_bound": true,
+        "fc_original_hash": true,
+        "target_value_matches": true,
+        "owner_definition_matches": true,
+        "value_used_in_body": true,
+        "definition_used_in_body": true,
+        "requested_dceg_raw_citation": false,
+        "dceg_claim_in_body": false,
+        "missing_dceg_disclosed": true,
+        "does_not_claim_full_completion": true
+      },
+      "answer": "요청한 결과에 필요한 근거가 아직 부족합니다: 요청한 DCEG 원문 근거 (Feature Catalogue 정의로 대체하지 않음)\n선택 객체 923647의 원천 유형은 Obstruction입니다. DB 속성과 geometry를 확인했습니다.\n\nS-101 FC 정의: In marine navigation, anything that hinders or prevents movement, particularly anything that endangers or prevents passage of a vessel. The term is usually used to refer to an isolated danger to navigation, such as a sunken rock or pinnacle.\nvalueOfSounding = \"6.3\": The value of the measurement of a sounding relative to the chart datum. / 단위: metre m [FC_LINKED]\n출처: projection.s101_feature_current / 객체 923647\nFC 원문: outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml\nSHA256: 2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc\n실제 원천값과 FC 소유 유형·단순 값 형식을 연결했습니다. 복합 속성과 전체 S-101 스키마 검증은 별도입니다.",
+      "structured_attribute_names": [
+        "valueOfSounding"
+      ],
+      "unmet_outputs": [
+        "dceg_source_evidence"
+      ],
+      "final_sha256": "7d1d3e9de5909516af83a89a52b9518dd3c7c98a0f65fae96cc7e8a233a584b9",
+      "request_sha256": "2f931a24223d886a78196e7f7b8aeda5ff8f2f8dcff87a868dc8b6708f9e899f",
+      "actual_value_oracle_scope": "ORIGINAL_ENC_ATTR_AND_DB_VERIFIED",
+      "spatial_ESR_eligible": false,
+      "execution_scope": "ID_ATTRIBUTE_LOOKUP_NOT_SPATIAL_PREDICATE",
+      "review_kind": "AI_PRE_REVIEW_USER_AUTHORIZED_DEVELOPMENT_NOT_INDEPENDENT_HUMAN_SCORE"
+    }
+  ],
+  "oracle_hashes": {
+    "outputs\\new20_oracle_20261104_v1\\evidence\\independent_attribute_sql_receipt.json": "e9f583a94c1b133838e79e234302ae4e90af89333b70f62c7d5b671a43c24755",
+    "outputs\\new20_oracle_20261104_v1\\evidence\\original_fc_evidence.json": "d48023275c48c53842edeaeca2c07f44c4fdbc1291300ca9e10bf6aee6fdec61",
+    "outputs\\new20_oracle_20261104_v1\\evidence\\independent_claim_join.json": "73bdc72b655426788f4212a017e5c398850eccd8ed0376f86a66c999fc22fa40",
+    "outputs\\new20_oracle_20261104_v1\\evidence\\evidence_findings_final_v2.json": "364190c25f479a0a0600848311b7d29dc1116ea0777dce6b7ac70f1a2bcd1603",
+    "outputs\\new20_oracle_20261104_v1\\evidence\\original_selected_attribute_receipt.json": "f93cb6e77bf8aa23d9f95d6b40ea3576012ab9b4a84492659127da520a90567b"
+  }
+}

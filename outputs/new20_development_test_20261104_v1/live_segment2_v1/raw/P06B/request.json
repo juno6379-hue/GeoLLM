@@ -1,0 +1,4 @@
+{
+  "query": "고정 항계 안의 AnchorageArea와 RestrictedArea를 각각 찾고 두 집합을 비교해 각 작업의 근거를 보여줘",
+  "spatial_context": null
+}

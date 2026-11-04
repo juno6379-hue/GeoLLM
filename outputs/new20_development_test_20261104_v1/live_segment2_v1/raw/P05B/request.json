@@ -1,0 +1,4 @@
+{
+  "query": "선택한 다각형과 일부만 교차하는 Obstruction도 포함해 찾아줘",
+  "spatial_context": null
+}

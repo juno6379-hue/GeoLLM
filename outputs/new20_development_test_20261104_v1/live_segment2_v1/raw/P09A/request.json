@@ -1,0 +1,8 @@
+{
+  "query": "선택 위치에서 Obstruction만 3km 이내 찾아줘",
+  "spatial_context": {
+    "geometry": "POINT(128.9226361111128 35.02796666666533)",
+    "crs": "EPSG:4326",
+    "base_location": "명시 좌표"
+  }
+}

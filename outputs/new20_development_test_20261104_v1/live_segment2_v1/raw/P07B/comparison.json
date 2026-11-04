@@ -1,0 +1,2543 @@
+{
+  "comparison_id": "5ed8fece-0855-4c65-83e3-ffaf0c02cbdc",
+  "task_id": "ffd6f9d7-b1ce-4ae6-b2d6-1e7f69422290",
+  "query": "선택한 침선의 inventedDepthAttribute 실제 값과 해당 S-101 FC 정의를 설명해줘",
+  "context": {
+    "selected_feature": {
+      "id": 518587,
+      "source_ref": "projection.s101_feature_current"
+    }
+  },
+  "created_at": 1793780049.6850247,
+  "status": "COMPLETED",
+  "mode": "shadow",
+  "execution_authority": false,
+  "execution": {
+    "status": "COMPLETED",
+    "summary": "선택 객체 518587의 원천 유형은 Wreck입니다. DB 속성과 geometry를 확인했습니다.\n\nS-101 FC 정의: The ruined remains of a stranded or sunken vessel which has been rendered useless.\nvalueOfSounding = \"16.5\": The value of the measurement of a sounding relative to the chart datum. / 단위: metre m [FC_LINKED]\nsurroundingDepth = \"0\": The depth value determined for seabed around an underwater hazard, based on the depth of the surrounding area. / 단위: metre m [FC_LINKED]\nwaterLevelEffect = \"3\": The effect of the surrounding water on an object. / Always Under Water/Submerged [FC_LINKED]\nqualityOfVerticalMeasurement = \"6\": The reliability of the value of a sounding. / Least Depth Known [FC_LINKED]\n출처: projection.s101_feature_current / 객체 518587\nFC 원문: outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml\nSHA256: 2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc\n실제 원천값과 FC 소유 유형·단순 값 형식을 연결했습니다. 복합 속성과 전체 S-101 스키마 검증은 별도입니다.",
+    "normalized_query": "선택한 Wreck의 inventedDepthAttribute 실제 값과 해당 S-101 FC 정의를 설명해줘",
+    "error_code": null,
+    "route_plan": {
+      "intent": "SPATIAL_ANALYSIS",
+      "context": "selected_map_feature",
+      "analysis_type": "selected_feature_lookup",
+      "derived_concept": null,
+      "primary_agent": "Spatial Analysis Agent",
+      "secondary_agents": [],
+      "required_tools": [
+        "geocoder.resolve_location",
+        "postgis.dwithin",
+        "gbenc.s101_feature_search_by_radius",
+        "postgis.selected_feature_lookup"
+      ],
+      "required_data": [
+        "GBENC_codeinformation",
+        "location_gazetteer",
+        "projection.s101_feature_valid",
+        "GBENC_S101_feature",
+        "s101_feature_dictionary",
+        "marine_term_dictionary"
+      ],
+      "outputs": [
+        "selected_feature_evidence"
+      ],
+      "execution_ready": true,
+      "route_plan_status": "EXECUTION_READY",
+      "unresolved_slots": [],
+      "graph_context": {},
+      "data_discovery_result": {},
+      "candidate_query_templates": [],
+      "spatial_execution_available": false,
+      "status": "EXECUTION_READY",
+      "execution_validation": {
+        "authority": "ExecutionValidator",
+        "version": "2",
+        "readiness": "EXECUTION_READY",
+        "input_hash": "fabc5912f9e699d645ed91f1f2f0af6722859e09d99c2951e59fed4bfce123ae",
+        "revision": 1,
+        "operation": "selected_feature_lookup"
+      }
+    },
+    "query_execution_context": {
+      "readiness": "EXECUTION_READY",
+      "blockers": [],
+      "execution_permission": null,
+      "warnings": [],
+      "data_bindings": [
+        {
+          "dataset_id": "projection.s101_feature_current",
+          "relation": "projection.s101_feature_current",
+          "geometry_column": "geometry",
+          "distance_column": null,
+          "srid": 4326,
+          "snapshot_version": null,
+          "layer_type": null,
+          "source_asset": null,
+          "execution_status": null,
+          "read_only": true
+        }
+      ],
+      "tool_bindings": [
+        {
+          "tool_id": "postgis.selected_feature_lookup",
+          "operation": "selected_feature_lookup",
+          "query_template_id": null,
+          "schema_version": "2.0"
+        }
+      ],
+      "contract_version": "geollm.execution.v1",
+      "request_id": "ffd6f9d7-b1ce-4ae6-b2d6-1e7f69422290",
+      "conversation_id": null,
+      "task_id": "ffd6f9d7-b1ce-4ae6-b2d6-1e7f69422290",
+      "revision": 1,
+      "plan_hash": "99a0f46ad5396982a918b6e19adacda43cecf49f74c533934f5201fe6ec76f08",
+      "original_query": "선택한 침선의 inventedDepthAttribute 실제 값과 해당 S-101 FC 정의를 설명해줘",
+      "slots": {
+        "surface_term": null,
+        "location": null,
+        "location_text": null,
+        "reference_geometry": null,
+        "geometry_ref": null,
+        "resolution_status": null,
+        "crs": null,
+        "distance_m": null,
+        "spatial_relation": null,
+        "time_range": {},
+        "target_term": null,
+        "concept_id": null,
+        "derived_concept": null,
+        "context": null,
+        "analysis_type": "selected_feature_lookup",
+        "operation": null,
+        "target_features": [],
+        "target_area_features": [],
+        "resolved_target_set": [],
+        "alternative_target_sets": [],
+        "feature_instance_ref": {
+          "id": 518587,
+          "source_ref": "projection.s101_feature_current"
+        },
+        "feature_instance_id": 518587,
+        "target_layers": [],
+        "target_dynamic_layers": [],
+        "nftc_codes": [],
+        "inclusions": [],
+        "exclusions": [],
+        "query_template": null,
+        "tool": null,
+        "output_type": [],
+        "filters": {},
+        "unresolved_slots": []
+      },
+      "normalized_query": null,
+      "security_context_ref": null,
+      "semantic_resolution": {
+        "required_outputs": [
+          "selected_feature_evidence",
+          "grounded_term_explanation"
+        ]
+      },
+      "feature_bindings": [],
+      "kg": {},
+      "context": {
+        "resolution_source": "request.spatial_context.selected_feature",
+        "selected_feature_id": 518587
+      },
+      "route_plan": {
+        "intent": "SPATIAL_ANALYSIS",
+        "context": "selected_map_feature",
+        "analysis_type": "selected_feature_lookup",
+        "derived_concept": null,
+        "primary_agent": "Spatial Analysis Agent",
+        "secondary_agents": [],
+        "required_tools": [
+          "geocoder.resolve_location",
+          "postgis.dwithin",
+          "gbenc.s101_feature_search_by_radius",
+          "postgis.selected_feature_lookup"
+        ],
+        "required_data": [
+          "GBENC_codeinformation",
+          "location_gazetteer",
+          "projection.s101_feature_valid",
+          "GBENC_S101_feature",
+          "s101_feature_dictionary",
+          "marine_term_dictionary"
+        ],
+        "outputs": [
+          "selected_feature_evidence"
+        ],
+        "execution_ready": true,
+        "route_plan_status": "EXECUTION_READY",
+        "unresolved_slots": [],
+        "graph_context": {},
+        "data_discovery_result": {},
+        "candidate_query_templates": [],
+        "spatial_execution_available": false,
+        "status": "EXECUTION_READY",
+        "execution_validation": {
+          "authority": "ExecutionValidator",
+          "version": "2",
+          "readiness": "EXECUTION_READY",
+          "input_hash": "fabc5912f9e699d645ed91f1f2f0af6722859e09d99c2951e59fed4bfce123ae",
+          "revision": 1,
+          "operation": "selected_feature_lookup"
+        }
+      },
+      "data_discovery": {},
+      "spatial": {},
+      "rag": {},
+      "snapshot_versions": {},
+      "provenance": {
+        "schema_binding": {
+          "inspected_relations": {
+            "projection.s101_feature_current": {
+              "exists": true,
+              "columns": [
+                {
+                  "name": "feature_instance_id",
+                  "type": "bigint"
+                },
+                {
+                  "name": "dataset_id",
+                  "type": "bigint"
+                },
+                {
+                  "name": "dataset_version_id",
+                  "type": "bigint"
+                },
+                {
+                  "name": "feature_record_id",
+                  "type": "bigint"
+                },
+                {
+                  "name": "feature_type_code",
+                  "type": "integer"
+                },
+                {
+                  "name": "foid_agen",
+                  "type": "integer"
+                },
+                {
+                  "name": "foid_fidn",
+                  "type": "bigint"
+                },
+                {
+                  "name": "foid_fids",
+                  "type": "integer"
+                },
+                {
+                  "name": "lifecycle_status",
+                  "type": "text"
+                },
+                {
+                  "name": "attributes",
+                  "type": "jsonb"
+                },
+                {
+                  "name": "geometry",
+                  "type": "geometry"
+                },
+                {
+                  "name": "rebuilt_at",
+                  "type": "timestamp with time zone"
+                },
+                {
+                  "name": "raw_feature_type_code",
+                  "type": "integer"
+                },
+                {
+                  "name": "feature_type_name",
+                  "type": "text"
+                },
+                {
+                  "name": "min_scale",
+                  "type": "integer"
+                },
+                {
+                  "name": "max_scale",
+                  "type": "integer"
+                },
+                {
+                  "name": "product_specification",
+                  "type": "text"
+                },
+                {
+                  "name": "dataset_name",
+                  "type": "text"
+                }
+              ],
+              "count": null,
+              "has_select": true
+            }
+          }
+        },
+        "execution_validation": {
+          "authority": "ExecutionValidator",
+          "version": "2",
+          "readiness": "EXECUTION_READY",
+          "input_hash": "fabc5912f9e699d645ed91f1f2f0af6722859e09d99c2951e59fed4bfce123ae",
+          "revision": 1,
+          "operation": "selected_feature_lookup"
+        },
+        "execution": {
+          "status": "COMPLETED",
+          "execution_attempted": true,
+          "execution_started": true,
+          "tool_called": true,
+          "sql_executed": true,
+          "target_sql_calls": 1,
+          "source_ref": "projection.s101_feature_current",
+          "returned_rows": 1,
+          "execution_succeeded": true,
+          "query_execution_id": "189c4cb3-765f-41e5-95e2-eba4bbb68cb8",
+          "tool_id": "postgis.selected_feature_lookup"
+        },
+        "selected_feature_execution": {
+          "status": "COMPLETED",
+          "execution_attempted": true,
+          "execution_started": true,
+          "tool_called": true,
+          "sql_executed": true,
+          "target_sql_calls": 1,
+          "source_ref": "projection.s101_feature_current",
+          "returned_rows": 1,
+          "execution_succeeded": true
+        }
+      },
+      "execution_status": "EXECUTED",
+      "execution_contract": {
+        "contract": "validated_execution_reporting.v1",
+        "status": "COMPLETED",
+        "status_scope": "FINAL_RESULT",
+        "execution_authorized": true,
+        "execution_authority": "ExecutionValidator",
+        "execution_readiness": "EXECUTION_READY",
+        "validated_operation": "selected_feature_lookup",
+        "execution_route": null,
+        "route_scope": "UNRESOLVED",
+        "steps": [
+          {
+            "tool_id": "postgis.selected_feature_lookup",
+            "operation": "selected_feature_lookup",
+            "status": "VALIDATED_BINDING"
+          }
+        ],
+        "planning_status": "ready",
+        "planning_execution_contract": {
+          "contract": "candidate_first_execution_contract.v1",
+          "status": "ready",
+          "execution_route": "SPATIAL_ANALYSIS",
+          "steps": [
+            {
+              "step": 1,
+              "name": "route_classification",
+              "status": "ready",
+              "authority": "deterministic_signals_and_route_scores",
+              "selected": {
+                "route": "SPATIAL_ANALYSIS",
+                "score": 0.64,
+                "role": "selected_execution",
+                "signals": [
+                  "wreck",
+                  "침선",
+                  "hazard_target"
+                ],
+                "verification_status": "pending"
+              }
+            },
+            {
+              "step": 2,
+              "name": "resolver_dictionary_tool_candidate_retrieval",
+              "status": "ready",
+              "authority": "pgvector_top_k_then_registry_fallback",
+              "candidate_ids": [
+                "term.marine_obstruction",
+                "resolver.s101_feature_dictionary",
+                "ontology.accident_risk_event",
+                "ontology.navigation_hazard_object",
+                "tool.accident_spatial_history_lookup",
+                "resolver.external_evidence_gap_fill",
+                "resolver.marine_gazetteer_spatial",
+                "agent.spatial_analysis"
+              ]
+            },
+            {
+              "step": 3,
+              "name": "ontology_kg_verification",
+              "status": "ready",
+              "authority": "ontology_kg_registry",
+              "candidate_ids": [
+                "term.marine_obstruction",
+                "resolver.s101_feature_dictionary",
+                "ontology.accident_risk_event",
+                "ontology.navigation_hazard_object"
+              ]
+            },
+            {
+              "step": 4,
+              "name": "registry_authority_verification",
+              "status": "ready",
+              "authority": "registry_ref_and_authority_ref",
+              "candidate_ids": [
+                "term.marine_obstruction",
+                "resolver.external_evidence_gap_fill",
+                "ontology.accident_risk_event",
+                "agent.spatial_analysis",
+                "ontology.navigation_hazard_object",
+                "resolver.marine_gazetteer_spatial",
+                "tool.accident_spatial_history_lookup",
+                "resolver.s101_feature_dictionary"
+              ]
+            },
+            {
+              "step": 5,
+              "name": "tool_readiness",
+              "status": "ready",
+              "authority": "verified_executable_capability_for_selected_route",
+              "candidate_ids": [
+                "tool.accident_spatial_history_lookup",
+                "resolver.external_evidence_gap_fill",
+                "resolver.marine_gazetteer_spatial",
+                "agent.spatial_analysis"
+              ]
+            },
+            {
+              "step": 6,
+              "name": "verified_execution_only",
+              "status": "ready",
+              "authority": "execute_only_after_steps_1_to_5",
+              "policy": "pgvector_never_authority_for_geometry_or_facts"
+            }
+          ]
+        }
+      }
+    },
+    "execution_permission": null,
+    "decision_source": "existing_rules_and_execution_validator"
+  },
+  "human_gold": null,
+  "started_at": 1793780049.8516135,
+  "model": "qwen2.5:1.5b",
+  "candidates": [
+    {
+      "candidate_id": "STANDARD_RAG",
+      "rule_score": 0.64,
+      "registry_readiness": 1.0,
+      "context_completeness": 1.0,
+      "capabilities": [
+        {
+          "id": "term.marine_obstruction",
+          "description": "Marine term and S-101 feature candidate for obstruction. Depending on the query, it may require definition retrieval, spatial object search, or layer inspection.\n",
+          "input_slots": [
+            "query_text"
+          ],
+          "output_slots": [
+            "canonical_term",
+            "feature_type",
+            "catalogue_ref"
+          ],
+          "references_verified": true
+        },
+        {
+          "id": "resolver.s101_feature_dictionary",
+          "description": "Resolve S-101 feature class names, aliases, hazard feature groups, geometry type, catalogue references, and portrayal references.\n",
+          "input_slots": [
+            "feature_term",
+            "query_text"
+          ],
+          "output_slots": [
+            "feature_type",
+            "feature_code",
+            "feature_group",
+            "catalogue_ref",
+            "portrayal_ref"
+          ],
+          "references_verified": true
+        },
+        {
+          "id": "tool.graph_scoped_rag",
+          "description": "Retrieve authoritative document chunks, evidence candidates, legal or standard references, and S-101 catalogue/DCEG text with KG context.\n",
+          "input_slots": [
+            "evidence_filter",
+            "query_text",
+            "route_tags"
+          ],
+          "output_slots": [
+            "documents",
+            "citations",
+            "evidence_candidates",
+            "quality_metrics"
+          ],
+          "references_verified": true
+        }
+      ],
+      "signals": [
+        "정의",
+        "S-101",
+        "definition_request"
+      ]
+    },
+    {
+      "candidate_id": "SPATIAL_ANALYSIS",
+      "rule_score": 0.48,
+      "registry_readiness": 1.0,
+      "context_completeness": 1.0,
+      "capabilities": [
+        {
+          "id": "term.marine_obstruction",
+          "description": "Marine term and S-101 feature candidate for obstruction. Depending on the query, it may require definition retrieval, spatial object search, or layer inspection.\n",
+          "input_slots": [
+            "query_text"
+          ],
+          "output_slots": [
+            "canonical_term",
+            "feature_type",
+            "catalogue_ref"
+          ],
+          "references_verified": true
+        },
+        {
+          "id": "resolver.s101_feature_dictionary",
+          "description": "Resolve S-101 feature class names, aliases, hazard feature groups, geometry type, catalogue references, and portrayal references.\n",
+          "input_slots": [
+            "feature_term",
+            "query_text"
+          ],
+          "output_slots": [
+            "feature_type",
+            "feature_code",
+            "feature_group",
+            "catalogue_ref",
+            "portrayal_ref"
+          ],
+          "references_verified": true
+        },
+        {
+          "id": "ontology.navigation_hazard_object",
+          "description": "Ontology concept for hazards to navigation, including obstruction, wreck, underwater or awash rock, and configured navigation-aid risk objects.\n",
+          "input_slots": [
+            "feature_term"
+          ],
+          "output_slots": [
+            "concept_id",
+            "feature_group",
+            "kg_path"
+          ],
+          "references_verified": true
+        }
+      ],
+      "signals": [
+        "침선",
+        "hazard_target"
+      ]
+    },
+    {
+      "candidate_id": "LAYER_INSPECTION",
+      "rule_score": 0.32,
+      "registry_readiness": 1.0,
+      "context_completeness": 1.0,
+      "capabilities": [
+        {
+          "id": "term.marine_obstruction",
+          "description": "Marine term and S-101 feature candidate for obstruction. Depending on the query, it may require definition retrieval, spatial object search, or layer inspection.\n",
+          "input_slots": [
+            "query_text"
+          ],
+          "output_slots": [
+            "canonical_term",
+            "feature_type",
+            "catalogue_ref"
+          ],
+          "references_verified": true
+        },
+        {
+          "id": "resolver.s101_feature_dictionary",
+          "description": "Resolve S-101 feature class names, aliases, hazard feature groups, geometry type, catalogue references, and portrayal references.\n",
+          "input_slots": [
+            "feature_term",
+            "query_text"
+          ],
+          "output_slots": [
+            "feature_type",
+            "feature_code",
+            "feature_group",
+            "catalogue_ref",
+            "portrayal_ref"
+          ],
+          "references_verified": true
+        },
+        {
+          "id": "ontology.navigation_hazard_object",
+          "description": "Ontology concept for hazards to navigation, including obstruction, wreck, underwater or awash rock, and configured navigation-aid risk objects.\n",
+          "input_slots": [
+            "feature_term"
+          ],
+          "output_slots": [
+            "concept_id",
+            "feature_group",
+            "kg_path"
+          ],
+          "references_verified": true
+        }
+      ],
+      "signals": [
+        "hazard_target"
+      ]
+    }
+  ],
+  "candidate_trace": {
+    "contract": "candidate_first_orchestration.v0.dry_run",
+    "mode": "dry_run_no_execution_change",
+    "query": "선택한 침선의 inventedDepthAttribute 실제 값과 해당 S-101 FC 정의를 설명해줘",
+    "normalized_query": null,
+    "deterministic_signals": [
+      {
+        "signal_id": "definition_request",
+        "value": "정의",
+        "routes": [
+          "STANDARD_RAG"
+        ]
+      },
+      {
+        "signal_id": "hazard_target",
+        "value": "침선",
+        "routes": [
+          "SPATIAL_ANALYSIS",
+          "LAYER_INSPECTION"
+        ]
+      }
+    ],
+    "semantic_prior": {
+      "version": "semantic_prior.v1",
+      "role": "candidate_only_not_authority",
+      "is_place_like": false,
+      "normalized_place_name": null,
+      "operation": "unknown",
+      "place_type_candidates": [],
+      "ollama": {
+        "enabled": false,
+        "used": false,
+        "role": "ambiguity_resolver_only",
+        "model": "qwen2.5:1.5b",
+        "model_selection_source": "GEOLLM_WEB_SHADOW_MODEL",
+        "timeout_seconds": "2.5"
+      }
+    },
+    "route_candidates": [
+      {
+        "route": "STANDARD_RAG",
+        "score": 0.64,
+        "role": "primary",
+        "signals": [
+          "정의",
+          "S-101",
+          "definition_request"
+        ],
+        "verification_status": "pending"
+      },
+      {
+        "route": "SPATIAL_ANALYSIS",
+        "score": 0.48,
+        "role": "supporting",
+        "signals": [
+          "침선",
+          "hazard_target"
+        ],
+        "verification_status": "pending"
+      },
+      {
+        "route": "LAYER_INSPECTION",
+        "score": 0.32,
+        "role": "supporting",
+        "signals": [
+          "hazard_target"
+        ],
+        "verification_status": "pending"
+      }
+    ],
+    "capability_candidates": [
+      {
+        "candidate_id": "term.marine_obstruction",
+        "kind": "marine_term",
+        "label": "Obstruction",
+        "routes": [
+          "STANDARD_RAG",
+          "SPATIAL_ANALYSIS",
+          "LAYER_INSPECTION"
+        ],
+        "role": "supporting_or_primary",
+        "score": 0.725,
+        "semantic_similarity": 0.529,
+        "matched_routes": [
+          "STANDARD_RAG",
+          "SPATIAL_ANALYSIS",
+          "LAYER_INSPECTION"
+        ],
+        "matched_tokens": [
+          "s-101"
+        ],
+        "matched_signals": [
+          "definition_request",
+          "hazard_target"
+        ],
+        "input_slots": [
+          "query_text"
+        ],
+        "output_slots": [
+          "canonical_term",
+          "feature_type",
+          "catalogue_ref"
+        ],
+        "authority_ref": "data/s101_catalogue.json",
+        "registry_ref": "data/s101_smart_dictionary.json",
+        "verification_status": "pending",
+        "retrieval_source": "pgvector+registry_signal"
+      },
+      {
+        "candidate_id": "resolver.s101_feature_dictionary",
+        "kind": "feature_class_description",
+        "label": "S-101 Feature Dictionary Resolver",
+        "routes": [
+          "SPATIAL_ANALYSIS",
+          "STANDARD_RAG",
+          "LAYER_INSPECTION"
+        ],
+        "role": "supporting_or_primary",
+        "score": 0.615,
+        "semantic_similarity": 0.508,
+        "matched_routes": [
+          "SPATIAL_ANALYSIS",
+          "STANDARD_RAG",
+          "LAYER_INSPECTION"
+        ],
+        "matched_tokens": [
+          "s-101"
+        ],
+        "matched_signals": [
+          "hazard_target"
+        ],
+        "input_slots": [
+          "query_text",
+          "feature_term"
+        ],
+        "output_slots": [
+          "feature_type",
+          "feature_code",
+          "feature_group",
+          "catalogue_ref",
+          "portrayal_ref"
+        ],
+        "authority_ref": "data/s101_catalogue.json",
+        "registry_ref": "data/derived_concept_registry_v2.yaml",
+        "verification_status": "pending",
+        "retrieval_source": "pgvector+registry_signal"
+      },
+      {
+        "candidate_id": "tool.graph_scoped_rag",
+        "kind": "tool_description",
+        "label": "Graph-Scoped RAG Retriever",
+        "routes": [
+          "STANDARD_RAG",
+          "DATASET_PROVENANCE"
+        ],
+        "role": "primary_or_supporting",
+        "score": 0.563,
+        "semantic_similarity": 0.4195,
+        "matched_routes": [
+          "STANDARD_RAG"
+        ],
+        "matched_tokens": [
+          "s-101"
+        ],
+        "matched_signals": [
+          "definition_request"
+        ],
+        "input_slots": [
+          "query_text",
+          "route_tags",
+          "evidence_filter"
+        ],
+        "output_slots": [
+          "documents",
+          "citations",
+          "evidence_candidates",
+          "quality_metrics"
+        ],
+        "authority_ref": "data/evidence_registry.yaml",
+        "registry_ref": "knowledge.document_chunks",
+        "verification_status": "pending",
+        "retrieval_source": "pgvector+registry_signal"
+      },
+      {
+        "candidate_id": "ontology.navigation_hazard_object",
+        "kind": "ontology_class_description",
+        "label": "Navigation Hazard Object",
+        "routes": [
+          "SPATIAL_ANALYSIS",
+          "LAYER_INSPECTION"
+        ],
+        "role": "supporting",
+        "score": 0.424,
+        "matched_tokens": [],
+        "matched_signals": [
+          "hazard_target"
+        ],
+        "input_slots": [
+          "feature_term"
+        ],
+        "output_slots": [
+          "concept_id",
+          "feature_group",
+          "kg_path"
+        ],
+        "authority_ref": "data/derived_concept_registry_v2.yaml",
+        "registry_ref": "data/derived_concept_registry_v2.yaml",
+        "verification_status": "pending",
+        "retrieval_source": "registry_signal"
+      },
+      {
+        "candidate_id": "ontology.accident_risk_event",
+        "kind": "ontology_class_description",
+        "label": "Accident Risk Event",
+        "routes": [
+          "ACCIDENT_ANALYSIS",
+          "SPATIAL_ANALYSIS"
+        ],
+        "role": "supporting",
+        "score": 0.386,
+        "semantic_similarity": 0.4427,
+        "matched_routes": [
+          "SPATIAL_ANALYSIS"
+        ],
+        "matched_tokens": [],
+        "matched_signals": [],
+        "input_slots": [
+          "accident_event"
+        ],
+        "output_slots": [
+          "upper_class",
+          "kg_path",
+          "evidence_partition"
+        ],
+        "authority_ref": "data/upper_ontology_registry.yaml",
+        "registry_ref": "data/kg_ontology_contract.yaml",
+        "verification_status": "pending",
+        "retrieval_source": "pgvector"
+      },
+      {
+        "candidate_id": "tool.accident_spatial_history_lookup",
+        "kind": "tool_description",
+        "label": "Structured Accident Spatial History Lookup Tool",
+        "routes": [
+          "ACCIDENT_ANALYSIS",
+          "SPATIAL_ANALYSIS"
+        ],
+        "role": "primary",
+        "score": 0.385,
+        "semantic_similarity": 0.4425,
+        "matched_routes": [
+          "SPATIAL_ANALYSIS"
+        ],
+        "matched_tokens": [],
+        "matched_signals": [],
+        "input_slots": [
+          "place_name",
+          "anchor_geometry",
+          "radius_m"
+        ],
+        "output_slots": [
+          "accident_events",
+          "total_count",
+          "distance_m",
+          "geojson",
+          "map_layers",
+          "evidence_bundle"
+        ],
+        "authority_ref": "serving.accident_events",
+        "registry_ref": "data/query_template_registry.yaml",
+        "verification_status": "pending",
+        "retrieval_source": "pgvector"
+      },
+      {
+        "candidate_id": "resolver.external_evidence_gap_fill",
+        "kind": "resolver_description",
+        "label": "External Evidence Gap-Fill Resolver",
+        "routes": [
+          "EXTERNAL_EVIDENCE_GAP_FILL",
+          "SPATIAL_ANALYSIS",
+          "PLACE_LOOKUP",
+          "DATASET_PROVENANCE"
+        ],
+        "role": "primary_or_supporting",
+        "score": 0.38,
+        "semantic_similarity": 0.4339,
+        "matched_routes": [
+          "SPATIAL_ANALYSIS"
+        ],
+        "matched_tokens": [],
+        "matched_signals": [],
+        "input_slots": [
+          "query_text",
+          "gap_domain",
+          "anchor_place",
+          "radius_m"
+        ],
+        "output_slots": [
+          "local_gap_report",
+          "external_candidates",
+          "evidence_candidates",
+          "promotion_candidates"
+        ],
+        "authority_ref": "data/external_evidence_registry.yaml",
+        "registry_ref": "outputs/external_evidence/gap_fill_candidates.jsonl",
+        "verification_status": "pending",
+        "retrieval_source": "pgvector"
+      },
+      {
+        "candidate_id": "resolver.marine_gazetteer_spatial",
+        "kind": "resolver_description",
+        "label": "Marine Gazetteer Spatial Resolver",
+        "routes": [
+          "SPATIAL_ANALYSIS",
+          "PLACE_LOOKUP",
+          "LAYER_INSPECTION"
+        ],
+        "role": "primary_or_supporting",
+        "score": 0.361,
+        "semantic_similarity": 0.4009,
+        "matched_routes": [
+          "SPATIAL_ANALYSIS",
+          "LAYER_INSPECTION"
+        ],
+        "matched_tokens": [],
+        "matched_signals": [],
+        "input_slots": [
+          "query_text",
+          "anchor_geometry",
+          "radius_m"
+        ],
+        "output_slots": [
+          "marine_place_names",
+          "display_name",
+          "geometry",
+          "distance_m",
+          "source_ref"
+        ],
+        "authority_ref": "Dataset/해양수산부_공동활용체계_해양지명_20221231.csv",
+        "registry_ref": "data/spatial_layer_registry.yaml",
+        "verification_status": "pending",
+        "retrieval_source": "pgvector"
+      }
+    ],
+    "verified_candidates": [
+      {
+        "candidate_id": "term.marine_obstruction",
+        "status": "verified_ready",
+        "reason": "authority_ref and registry_ref verified or declared",
+        "authority_ref": "data/s101_catalogue.json",
+        "registry_ref": "data/s101_smart_dictionary.json",
+        "authority_check": {
+          "status": "verified",
+          "type": "file",
+          "ref": "data/s101_catalogue.json"
+        },
+        "registry_check": {
+          "status": "verified",
+          "type": "file",
+          "ref": "data/s101_smart_dictionary.json"
+        }
+      },
+      {
+        "candidate_id": "resolver.s101_feature_dictionary",
+        "status": "verified_ready",
+        "reason": "authority_ref and registry_ref verified or declared",
+        "authority_ref": "data/s101_catalogue.json",
+        "registry_ref": "data/derived_concept_registry_v2.yaml",
+        "authority_check": {
+          "status": "verified",
+          "type": "file",
+          "ref": "data/s101_catalogue.json"
+        },
+        "registry_check": {
+          "status": "verified",
+          "type": "file",
+          "ref": "data/derived_concept_registry_v2.yaml"
+        }
+      },
+      {
+        "candidate_id": "tool.graph_scoped_rag",
+        "status": "verified_ready",
+        "reason": "authority_ref and registry_ref verified or declared",
+        "authority_ref": "data/evidence_registry.yaml",
+        "registry_ref": "knowledge.document_chunks",
+        "authority_check": {
+          "status": "verified",
+          "type": "file",
+          "ref": "data/evidence_registry.yaml"
+        },
+        "registry_check": {
+          "status": "verified",
+          "type": "db_relation",
+          "ref": "knowledge.document_chunks"
+        }
+      },
+      {
+        "candidate_id": "ontology.navigation_hazard_object",
+        "status": "verified_ready",
+        "reason": "authority_ref and registry_ref verified or declared",
+        "authority_ref": "data/derived_concept_registry_v2.yaml",
+        "registry_ref": "data/derived_concept_registry_v2.yaml",
+        "authority_check": {
+          "status": "verified",
+          "type": "file",
+          "ref": "data/derived_concept_registry_v2.yaml"
+        },
+        "registry_check": {
+          "status": "verified",
+          "type": "file",
+          "ref": "data/derived_concept_registry_v2.yaml"
+        }
+      },
+      {
+        "candidate_id": "ontology.accident_risk_event",
+        "status": "verified_ready",
+        "reason": "authority_ref and registry_ref verified or declared",
+        "authority_ref": "data/upper_ontology_registry.yaml",
+        "registry_ref": "data/kg_ontology_contract.yaml",
+        "authority_check": {
+          "status": "verified",
+          "type": "file",
+          "ref": "data/upper_ontology_registry.yaml"
+        },
+        "registry_check": {
+          "status": "verified",
+          "type": "file",
+          "ref": "data/kg_ontology_contract.yaml"
+        }
+      },
+      {
+        "candidate_id": "tool.accident_spatial_history_lookup",
+        "status": "verified_ready",
+        "reason": "authority_ref and registry_ref verified or declared",
+        "authority_ref": "serving.accident_events",
+        "registry_ref": "data/query_template_registry.yaml",
+        "authority_check": {
+          "status": "verified",
+          "type": "db_relation",
+          "ref": "serving.accident_events"
+        },
+        "registry_check": {
+          "status": "verified",
+          "type": "file",
+          "ref": "data/query_template_registry.yaml"
+        }
+      },
+      {
+        "candidate_id": "resolver.external_evidence_gap_fill",
+        "status": "verified_ready",
+        "reason": "authority_ref and registry_ref verified or declared",
+        "authority_ref": "data/external_evidence_registry.yaml",
+        "registry_ref": "outputs/external_evidence/gap_fill_candidates.jsonl",
+        "authority_check": {
+          "status": "verified",
+          "type": "file",
+          "ref": "data/external_evidence_registry.yaml"
+        },
+        "registry_check": {
+          "status": "verified",
+          "type": "file",
+          "ref": "outputs/external_evidence/gap_fill_candidates.jsonl"
+        }
+      },
+      {
+        "candidate_id": "resolver.marine_gazetteer_spatial",
+        "status": "verified_ready",
+        "reason": "authority_ref and registry_ref verified or declared",
+        "authority_ref": "Dataset/해양수산부_공동활용체계_해양지명_20221231.csv",
+        "registry_ref": "data/spatial_layer_registry.yaml",
+        "authority_check": {
+          "status": "verified",
+          "type": "file",
+          "ref": "Dataset/해양수산부_공동활용체계_해양지명_20221231.csv"
+        },
+        "registry_check": {
+          "status": "verified",
+          "type": "file",
+          "ref": "data/spatial_layer_registry.yaml"
+        }
+      }
+    ],
+    "tool_graph_candidates": [
+      {
+        "node_id": "term.marine_obstruction",
+        "kind": "marine_term",
+        "requires": [
+          "query_text"
+        ],
+        "produces": [
+          "canonical_term",
+          "feature_type",
+          "catalogue_ref"
+        ],
+        "verification_status": "pending"
+      },
+      {
+        "node_id": "resolver.s101_feature_dictionary",
+        "kind": "feature_class_description",
+        "requires": [
+          "query_text",
+          "feature_term"
+        ],
+        "produces": [
+          "feature_type",
+          "feature_code",
+          "feature_group",
+          "catalogue_ref",
+          "portrayal_ref"
+        ],
+        "verification_status": "pending"
+      },
+      {
+        "node_id": "tool.graph_scoped_rag",
+        "kind": "tool_description",
+        "requires": [
+          "query_text",
+          "route_tags",
+          "evidence_filter"
+        ],
+        "produces": [
+          "documents",
+          "citations",
+          "evidence_candidates",
+          "quality_metrics"
+        ],
+        "verification_status": "pending"
+      },
+      {
+        "node_id": "ontology.navigation_hazard_object",
+        "kind": "ontology_class_description",
+        "requires": [
+          "feature_term"
+        ],
+        "produces": [
+          "concept_id",
+          "feature_group",
+          "kg_path"
+        ],
+        "verification_status": "pending"
+      },
+      {
+        "node_id": "ontology.accident_risk_event",
+        "kind": "ontology_class_description",
+        "requires": [
+          "accident_event"
+        ],
+        "produces": [
+          "upper_class",
+          "kg_path",
+          "evidence_partition"
+        ],
+        "verification_status": "pending"
+      },
+      {
+        "node_id": "tool.accident_spatial_history_lookup",
+        "kind": "tool_description",
+        "requires": [
+          "place_name",
+          "anchor_geometry",
+          "radius_m"
+        ],
+        "produces": [
+          "accident_events",
+          "total_count",
+          "distance_m",
+          "geojson",
+          "map_layers",
+          "evidence_bundle"
+        ],
+        "verification_status": "pending"
+      },
+      {
+        "node_id": "resolver.external_evidence_gap_fill",
+        "kind": "resolver_description",
+        "requires": [
+          "query_text",
+          "gap_domain",
+          "anchor_place",
+          "radius_m"
+        ],
+        "produces": [
+          "local_gap_report",
+          "external_candidates",
+          "evidence_candidates",
+          "promotion_candidates"
+        ],
+        "verification_status": "pending"
+      },
+      {
+        "node_id": "resolver.marine_gazetteer_spatial",
+        "kind": "resolver_description",
+        "requires": [
+          "query_text",
+          "anchor_geometry",
+          "radius_m"
+        ],
+        "produces": [
+          "marine_place_names",
+          "display_name",
+          "geometry",
+          "distance_m",
+          "source_ref"
+        ],
+        "verification_status": "pending"
+      }
+    ],
+    "tool_readiness": [
+      {
+        "candidate_id": "term.marine_obstruction",
+        "kind": "marine_term",
+        "status": "candidate_only",
+        "execution_route": "STANDARD_RAG",
+        "reason": "verified supporting candidate, not executable by itself"
+      },
+      {
+        "candidate_id": "resolver.s101_feature_dictionary",
+        "kind": "feature_class_description",
+        "status": "candidate_only",
+        "execution_route": "STANDARD_RAG",
+        "reason": "verified supporting candidate, not executable by itself"
+      },
+      {
+        "candidate_id": "tool.graph_scoped_rag",
+        "kind": "tool_description",
+        "status": "ready",
+        "execution_route": "STANDARD_RAG",
+        "reason": "verified executable registry/authority candidate for selected route"
+      },
+      {
+        "candidate_id": "ontology.navigation_hazard_object",
+        "kind": "ontology_class_description",
+        "status": "candidate_only",
+        "execution_route": "STANDARD_RAG",
+        "reason": "verified alternative-route candidate; kept as candidate only"
+      },
+      {
+        "candidate_id": "ontology.accident_risk_event",
+        "kind": "ontology_class_description",
+        "status": "candidate_only",
+        "execution_route": "STANDARD_RAG",
+        "reason": "verified alternative-route candidate; kept as candidate only"
+      },
+      {
+        "candidate_id": "tool.accident_spatial_history_lookup",
+        "kind": "tool_description",
+        "status": "candidate_only",
+        "execution_route": "STANDARD_RAG",
+        "reason": "verified alternative-route candidate; kept as candidate only"
+      },
+      {
+        "candidate_id": "resolver.external_evidence_gap_fill",
+        "kind": "resolver_description",
+        "status": "candidate_only",
+        "execution_route": "STANDARD_RAG",
+        "reason": "verified alternative-route candidate; kept as candidate only"
+      },
+      {
+        "candidate_id": "resolver.marine_gazetteer_spatial",
+        "kind": "resolver_description",
+        "status": "candidate_only",
+        "execution_route": "STANDARD_RAG",
+        "reason": "verified alternative-route candidate; kept as candidate only"
+      }
+    ],
+    "execution_contract": {
+      "contract": "candidate_first_execution_contract.v1",
+      "status": "ready",
+      "execution_route": "STANDARD_RAG",
+      "steps": [
+        {
+          "step": 1,
+          "name": "route_classification",
+          "status": "ready",
+          "authority": "deterministic_signals_and_route_scores",
+          "selected": {
+            "route": "STANDARD_RAG",
+            "score": 0.64,
+            "role": "selected_execution",
+            "signals": [
+              "정의",
+              "S-101",
+              "definition_request"
+            ],
+            "verification_status": "pending"
+          }
+        },
+        {
+          "step": 2,
+          "name": "resolver_dictionary_tool_candidate_retrieval",
+          "status": "ready",
+          "authority": "pgvector_top_k_then_registry_fallback",
+          "candidate_ids": [
+            "term.marine_obstruction",
+            "resolver.s101_feature_dictionary",
+            "tool.graph_scoped_rag",
+            "ontology.navigation_hazard_object",
+            "ontology.accident_risk_event",
+            "tool.accident_spatial_history_lookup",
+            "resolver.external_evidence_gap_fill",
+            "resolver.marine_gazetteer_spatial"
+          ]
+        },
+        {
+          "step": 3,
+          "name": "ontology_kg_verification",
+          "status": "ready",
+          "authority": "ontology_kg_registry",
+          "candidate_ids": [
+            "term.marine_obstruction",
+            "resolver.s101_feature_dictionary",
+            "ontology.navigation_hazard_object",
+            "ontology.accident_risk_event"
+          ]
+        },
+        {
+          "step": 4,
+          "name": "registry_authority_verification",
+          "status": "ready",
+          "authority": "registry_ref_and_authority_ref",
+          "candidate_ids": [
+            "term.marine_obstruction",
+            "tool.graph_scoped_rag",
+            "resolver.external_evidence_gap_fill",
+            "ontology.accident_risk_event",
+            "ontology.navigation_hazard_object",
+            "resolver.marine_gazetteer_spatial",
+            "tool.accident_spatial_history_lookup",
+            "resolver.s101_feature_dictionary"
+          ]
+        },
+        {
+          "step": 5,
+          "name": "tool_readiness",
+          "status": "ready",
+          "authority": "verified_executable_capability_for_selected_route",
+          "candidate_ids": [
+            "tool.graph_scoped_rag"
+          ]
+        },
+        {
+          "step": 6,
+          "name": "verified_execution_only",
+          "status": "ready",
+          "authority": "execute_only_after_steps_1_to_5",
+          "policy": "pgvector_never_authority_for_geometry_or_facts"
+        }
+      ]
+    },
+    "ollama_policy": {
+      "role": "ambiguity_resolver_only",
+      "needed": true,
+      "reason": "top_route_scores_are_close"
+    },
+    "pgvector_policy": {
+      "target_table": "knowledge.capability_embeddings",
+      "status": "registry_fallback",
+      "role": "top_k_candidate_retrieval_only"
+    }
+  },
+  "registry_version": {
+    "capability_registry.yaml": "51e9859f54397e3bcfd5211e9e451e6602fe7b0a59db271d300b227dfb12baa0",
+    "marine_term_dictionary.yaml": "175f02f226ba064253174618eb8d8665ec416bae9ac240b7ff678df1781ae2b6",
+    "derived_concept_registry_v2.yaml": "aa174e9da80cafc63fee462d9a75ac5e79517460977be6d91e3929d187fdc84a",
+    "spatial_layer_registry.yaml": "67bca748b1b75a316096fa46438ae216484f115ffcaa162264bc422f9f78a83b",
+    "query_template_registry.yaml": "7f210b52981f7b87f7b4c57516e406120c2f4b2e0f6d0f642ae06fa30d97b782",
+    "definition_term_registry.yaml": "88f579e1f616a79ffcea3ec0d83711c70437044e0ed090cdd2818163eb7f90af"
+  },
+  "prompt_version": "1964df7d4a48ae20754c16e3c967515bf2c6aa786d8efb431f205d7bda3f765b",
+  "implementation_version": {
+    "live_intent_comparison.py": "d7902591c1fe258599427980a1d75a44f1ff68d167ef9f532ed9fc29fc5ff77f",
+    "query_candidate_broker.py": "5cf6edcbe50052852ab043cd48ba9d0d256c4cbeda25cb1fcfa9c4946a89a158",
+    "semantic_prior.py": "0c93b361f81921c6e49d98bfe8d650b0dcaf07b7bbdf1380ce99f31cae8abb83",
+    "intent_shadow.py": "65930c78056cc598ae10e08f891a5b40fb23874fe329b730665e2f8484d39572"
+  },
+  "request": {
+    "model": "qwen2.5:1.5b",
+    "system": "한국어 지도/해양 질의의 의도를 평가한다. 제공한 동일 후보를 모두 한 번씩 평가한다.\n원문과 문맥에 맞는 후보에 높은 점수를 준다. 맞는 후보가 없으면 abstain=true, 있으면 abstain=false.\nselected 필드는 생성하지 않는다. 서버가 점수의 유일한 최댓값으로 표시용 후보를 정하며 동점이면 선택을 유보한다.\n점수는 0부터 1까지 0.1 간격의 허용값 중 하나다. 확률이나 보정된 정확도가 아닌 표시용 순위 점수다.\nquote와 location/radius/time 슬롯은 원문에서 그대로 인용하거나 null로 둔다. 좌표, 반경, 시간은 만들지 않는다.\n이동은 지도 위치 이동이다. 분석/예측/필터/복합 작업을 단순 이동으로 대체하지 않는다.\ncapabilities에는 제공된 capability id만 쓴다. reason에는 해석과 미충족 작업을 간결하게 설명한다.\n데이터나 도구 실행 여부는 추정하지 않는다. JSON만 출력한다.",
+    "prompt": "{\"query\":\"선택한 침선의 inventedDepthAttribute 실제 값과 해당 S-101 FC 정의를 설명해줘\",\"context\":{\"selected_feature\":{\"id\":518587,\"source_ref\":\"projection.s101_feature_current\"}},\"candidates\":[{\"candidate_id\":\"LAYER_INSPECTION\",\"capabilities\":[\"term.marine_obstruction\",\"resolver.s101_feature_dictionary\",\"ontology.navigation_hazard_object\"]},{\"candidate_id\":\"STANDARD_RAG\",\"capabilities\":[\"term.marine_obstruction\",\"resolver.s101_feature_dictionary\",\"tool.graph_scoped_rag\"]},{\"candidate_id\":\"SPATIAL_ANALYSIS\",\"capabilities\":[\"term.marine_obstruction\",\"resolver.s101_feature_dictionary\",\"ontology.navigation_hazard_object\"]}],\"capabilities\":{\"term.marine_obstruction\":{\"description\":\"Marine term and S-101 feature candidate for obstruction. Depending on the query, it may require definition retrieval, spatial object search, or layer inspection\",\"input_slots\":[\"query_text\"],\"output_slots\":[\"canonical_term\",\"feature_type\",\"catalogue_ref\"]},\"resolver.s101_feature_dictionary\":{\"description\":\"Resolve S-101 feature class names, aliases, hazard feature groups, geometry type, catalogue references, and portrayal references.\\n\",\"input_slots\":[\"feature_term\",\"query_text\"],\"output_slots\":[\"feature_type\",\"feature_code\",\"feature_group\",\"catalogue_ref\",\"portrayal_ref\"]},\"tool.graph_scoped_rag\":{\"description\":\"Retrieve authoritative document chunks, evidence candidates, legal or standard references, and S-101 catalogue/DCEG text with KG context.\\n\",\"input_slots\":[\"evidence_filter\",\"query_text\",\"route_tags\"],\"output_slots\":[\"documents\",\"citations\",\"evidence_candidates\",\"quality_metrics\"]},\"ontology.navigation_hazard_object\":{\"description\":\"Ontology concept for hazards to navigation, including obstruction, wreck, underwater or awash rock, and configured navigation-aid risk objects.\\n\",\"input_slots\":[\"feature_term\"],\"output_slots\":[\"concept_id\",\"feature_group\",\"kg_path\"]}}}",
+    "format": {
+      "additionalProperties": false,
+      "properties": {
+        "scores": {
+          "type": "object",
+          "properties": {
+            "STANDARD_RAG": {
+              "type": "number",
+              "enum": [
+                0.0,
+                0.1,
+                0.2,
+                0.3,
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8,
+                0.9,
+                1.0
+              ]
+            },
+            "SPATIAL_ANALYSIS": {
+              "type": "number",
+              "enum": [
+                0.0,
+                0.1,
+                0.2,
+                0.3,
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8,
+                0.9,
+                1.0
+              ]
+            },
+            "LAYER_INSPECTION": {
+              "type": "number",
+              "enum": [
+                0.0,
+                0.1,
+                0.2,
+                0.3,
+                0.4,
+                0.5,
+                0.6,
+                0.7,
+                0.8,
+                0.9,
+                1.0
+              ]
+            }
+          },
+          "required": [
+            "STANDARD_RAG",
+            "SPATIAL_ANALYSIS",
+            "LAYER_INSPECTION"
+          ],
+          "additionalProperties": false
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string",
+          "enum": [
+            "선택한 침선의 inventedDepthAttribute 실제 값과 해당 S-101 FC 정의를 설명해줘"
+          ]
+        },
+        "location": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null,
+            "FC",
+            "S-101",
+            "inventedDepthAttribute",
+            "값",
+            "값과",
+            "선택한",
+            "설명해줘",
+            "실제",
+            "정의",
+            "정의를",
+            "침선",
+            "침선의",
+            "해당"
+          ]
+        },
+        "radius": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null
+          ]
+        },
+        "time": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null
+          ]
+        },
+        "capabilities": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "ontology.navigation_hazard_object",
+              "resolver.s101_feature_dictionary",
+              "term.marine_obstruction",
+              "tool.graph_scoped_rag"
+            ]
+          },
+          "maxItems": 6,
+          "title": "Capabilities",
+          "type": "array"
+        },
+        "reason": {
+          "maxLength": 400,
+          "title": "Reason",
+          "type": "string"
+        },
+        "needs_clarification": {
+          "title": "Needs Clarification",
+          "type": "boolean"
+        },
+        "abstain": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "scores",
+        "quote",
+        "location",
+        "radius",
+        "time",
+        "capabilities",
+        "reason",
+        "needs_clarification",
+        "abstain"
+      ],
+      "title": "Judgement",
+      "type": "object"
+    },
+    "think": false,
+    "stream": false,
+    "options": {
+      "temperature": 0,
+      "seed": 20260928,
+      "num_predict": 500,
+      "num_ctx": 4096,
+      "num_thread": 4
+    }
+  },
+  "request_hash": "d74b9afe9884c27058a6679cf02fe24c8cd5ec4bbc7912dcb0a8e2c250117838",
+  "called": true,
+  "accepted": true,
+  "calibration": "UNFITTED",
+  "output_contract_version": "bounded_scores_with_explicit_abstention_v3",
+  "acceptance_scope": "structure_and_grounding_only",
+  "semantic_review_required": true,
+  "phase": "MODEL_INFERENCE",
+  "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "raw_response": {
+    "model": "qwen2.5:1.5b",
+    "created_at": "2026-11-04T08:15:06.1431819Z",
+    "response": "{\"scores\": {\"STANDARD_RAG\": 0.8, \"SPATIAL_ANALYSIS\": 0.6, \"LAYER_INSPECTION\": 0.4}, \"quote\": \"선택한 침선의 inventedDepthAttribute 실제 값과 해당 S-101 FC 정의를 설명해줘\", \"location\": null, \"radius\": null, \"time\": null, \"capabilities\": [\"term.marine_obstruction\", \"resolver.s101_feature_dictionary\", \"tool.graph_scoped_rag\", \"ontology.navigation_hazard_object\"], \"reason\": \"이 요청은 침선의 inventedDepthAttribute의 실제 값과 해당 S-101 Feature Class의 정의를 설명하는 데 초점을 두고 있습니다. 이는 S-101 Feature Class의 정의를 이해하고 침선의 실제 값과 비교하는 데 도움이 될 수 있습니다.\",\"needs_clarification\": false, \"abstain\": false}",
+    "done": true,
+    "done_reason": "stop",
+    "context": [
+      151644,
+      8948,
+      198,
+      23573,
+      124785,
+      31079,
+      66790,
+      47985,
+      14,
+      33883,
+      126345,
+      138519,
+      20401,
+      20401,
+      124970,
+      47985,
+      18411,
+      69441,
+      231,
+      19969,
+      51876,
+      13,
+      130094,
+      23573,
+      126322,
+      32077,
+      94315,
+      41671,
+      18411,
+      130593,
+      61298,
+      84621,
+      141906,
+      69441,
+      231,
+      19969,
+      51876,
+      624,
+      54321,
+      51588,
+      53680,
+      53435,
+      144026,
+      19391,
+      131417,
+      16560,
+      94315,
+      41671,
+      19391,
+      5140,
+      228,
+      240,
+      33704,
+      18585,
+      238,
+      23259,
+      18411,
+      138267,
+      13146,
+      13,
+      131417,
+      16560,
+      94315,
+      41671,
+      19969,
+      46682,
+      89940,
+      62844,
+      466,
+      11265,
+      11,
+      35339,
+      89940,
+      62844,
+      466,
+      12219,
+      624,
+      4525,
+      75528,
+      29346,
+      16560,
+      51917,
+      87425,
+      137764,
+      13,
+      89860,
+      79004,
+      19969,
+      18585,
+      238,
+      23259,
+      20401,
+      126310,
+      32077,
+      23573,
+      81173,
+      144899,
+      82801,
+      42039,
+      139052,
+      29326,
+      26699,
+      94315,
+      41671,
+      18411,
+      36055,
+      130705,
+      126322,
+      126333,
+      12802,
+      32290,
+      86038,
+      17877,
+      126310,
+      41671,
+      51876,
+      624,
+      126333,
+      23259,
+      16560,
+      220,
+      15,
+      126558,
+      220,
+      16,
+      128878,
+      220,
+      15,
+      13,
+      16,
+      16778,
+      226,
+      126614,
+      20401,
+      10764,
+      245,
+      230,
+      26699,
+      82801,
+      70943,
+      125703,
+      13146,
+      13,
+      130729,
+      127834,
+      129835,
+      63332,
+      29281,
+      52300,
+      36055,
+      133085,
+      47985,
+      19969,
+      134808,
+      139052,
+      29326,
+      26699,
+      143802,
+      80901,
+      18585,
+      238,
+      23259,
+      13146,
+      624,
+      2949,
+      80573,
+      3728,
+      7382,
+      4037,
+      35263,
+      79207,
+      105,
+      143719,
+      33704,
+      129093,
+      51588,
+      56475,
+      54825,
+      129923,
+      58677,
+      26699,
+      135405,
+      845,
+      17380,
+      5140,
+      239,
+      242,
+      13146,
+      13,
+      65699,
+      234,
+      126414,
+      11,
+      63757,
+      65306,
+      11,
+      130217,
+      33704,
+      127579,
+      21329,
+      137764,
+      624,
+      12802,
+      57089,
+      33704,
+      66790,
+      47985,
+      98987,
+      23084,
+      57089,
+      125489,
+      13,
+      128618,
+      129150,
+      14,
+      127027,
+      132612,
+      14,
+      133055,
+      33861,
+      14,
+      97834,
+      128747,
+      139495,
+      17877,
+      129400,
+      130237,
+      23084,
+      57089,
+      42039,
+      60960,
+      49543,
+      87425,
+      137764,
+      624,
+      94392,
+      126377,
+      130094,
+      52300,
+      22302,
+      877,
+      72553,
+      3315,
+      241,
+      112,
+      13146,
+      13,
+      2874,
+      126377,
+      60716,
+      129150,
+      53680,
+      125714,
+      131347,
+      129704,
+      139495,
+      17877,
+      16778,
+      226,
+      88781,
+      128555,
+      133828,
+      51876,
+      624,
+      167,
+      50362,
+      60315,
+      129392,
+      88259,
+      85788,
+      83518,
+      63089,
+      16560,
+      57835,
+      29281,
+      87425,
+      137764,
+      13,
+      4718,
+      72553,
+      61126,
+      51876,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      4913,
+      1631,
+      3252,
+      14559,
+      75132,
+      23573,
+      90711,
+      101,
+      125519,
+      20401,
+      35492,
+      19776,
+      3907,
+      142700,
+      45563,
+      53680,
+      94613,
+      328,
+      12,
+      16,
+      15,
+      16,
+      16013,
+      36055,
+      20401,
+      18411,
+      133828,
+      33883,
+      144131,
+      2198,
+      2147,
+      22317,
+      4525,
+      17069,
+      22317,
+      307,
+      788,
+      20,
+      16,
+      23,
+      20,
+      23,
+      22,
+      1335,
+      2427,
+      7793,
+      3252,
+      60471,
+      514,
+      16,
+      15,
+      16,
+      17069,
+      11080,
+      30975,
+      1335,
+      91345,
+      66582,
+      46274,
+      842,
+      3252,
+      43,
+      14765,
+      31650,
+      1740,
+      3580,
+      2198,
+      94392,
+      36799,
+      4991,
+      56148,
+      482,
+      36322,
+      3024,
+      2198,
+      48943,
+      514,
+      16,
+      15,
+      16,
+      17069,
+      42605,
+      2198,
+      62233,
+      15018,
+      1523,
+      57657,
+      5314,
+      1341,
+      36828,
+      46274,
+      842,
+      3252,
+      784,
+      38635,
+      2568,
+      1890,
+      2198,
+      94392,
+      36799,
+      4991,
+      56148,
+      482,
+      36322,
+      3024,
+      2198,
+      48943,
+      514,
+      16,
+      15,
+      16,
+      17069,
+      42605,
+      2198,
+      14172,
+      10763,
+      13171,
+      16367,
+      1710,
+      351,
+      1341,
+      36828,
+      46274,
+      842,
+      3252,
+      4592,
+      828,
+      6208,
+      59753,
+      74464,
+      2198,
+      94392,
+      36799,
+      4991,
+      56148,
+      482,
+      36322,
+      3024,
+      2198,
+      48943,
+      514,
+      16,
+      15,
+      16,
+      17069,
+      42605,
+      2198,
+      62233,
+      15018,
+      1523,
+      57657,
+      5314,
+      92446,
+      28503,
+      94392,
+      22317,
+      4991,
+      56148,
+      482,
+      36322,
+      3024,
+      22317,
+      4684,
+      3252,
+      12061,
+      482,
+      4647,
+      323,
+      328,
+      12,
+      16,
+      15,
+      16,
+      4565,
+      9144,
+      369,
+      59951,
+      13,
+      39630,
+      389,
+      279,
+      3239,
+      11,
+      432,
+      1231,
+      1373,
+      7271,
+      56370,
+      11,
+      27979,
+      1633,
+      2711,
+      11,
+      476,
+      6193,
+      25683,
+      2198,
+      1355,
+      54161,
+      36799,
+      1631,
+      4326,
+      68882,
+      3006,
+      54161,
+      36799,
+      77942,
+      17464,
+      2198,
+      12753,
+      1819,
+      2198,
+      26539,
+      361,
+      7793,
+      1341,
+      51193,
+      48943,
+      514,
+      16,
+      15,
+      16,
+      17069,
+      42605,
+      22317,
+      4684,
+      3252,
+      56808,
+      328,
+      12,
+      16,
+      15,
+      16,
+      4565,
+      536,
+      5036,
+      11,
+      40386,
+      11,
+      30297,
+      4565,
+      5203,
+      11,
+      17047,
+      943,
+      11,
+      48539,
+      15057,
+      11,
+      323,
+      73933,
+      15057,
+      7110,
+      77,
+      2198,
+      1355,
+      54161,
+      36799,
+      12753,
+      17464,
+      2198,
+      1631,
+      4326,
+      68882,
+      3006,
+      54161,
+      36799,
+      12753,
+      1819,
+      2198,
+      12753,
+      4136,
+      2198,
+      12753,
+      6288,
+      2198,
+      26539,
+      361,
+      7793,
+      2198,
+      403,
+      11611,
+      278,
+      7793,
+      1341,
+      51193,
+      14172,
+      10763,
+      13171,
+      16367,
+      1710,
+      351,
+      22317,
+      4684,
+      3252,
+      87665,
+      64593,
+      2197,
+      26757,
+      11,
+      5904,
+      11178,
+      11,
+      5777,
+      476,
+      5297,
+      15057,
+      11,
+      323,
+      328,
+      12,
+      16,
+      15,
+      16,
+      48539,
+      14953,
+      2104,
+      38,
+      1467,
+      448,
+      70087,
+      2266,
+      7110,
+      77,
+      2198,
+      1355,
+      54161,
+      36799,
+      68,
+      27480,
+      8727,
+      2198,
+      1631,
+      4326,
+      2198,
+      8966,
+      16333,
+      68882,
+      3006,
+      54161,
+      36799,
+      50778,
+      2198,
+      66,
+      30667,
+      2198,
+      68,
+      27480,
+      73553,
+      2198,
+      10473,
+      37686,
+      1341,
+      51193,
+      62233,
+      15018,
+      1523,
+      57657,
+      5314,
+      22317,
+      4684,
+      3252,
+      66303,
+      2449,
+      7286,
+      369,
+      51542,
+      311,
+      10646,
+      11,
+      2670,
+      59951,
+      11,
+      35750,
+      11,
+      45374,
+      476,
+      1360,
+      988,
+      6946,
+      11,
+      323,
+      19755,
+      10646,
+      12,
+      3779,
+      5214,
+      6171,
+      7110,
+      77,
+      2198,
+      1355,
+      54161,
+      36799,
+      12753,
+      17464,
+      68882,
+      3006,
+      54161,
+      36799,
+      68487,
+      842,
+      2198,
+      12753,
+      6288,
+      2198,
+      7351,
+      2638,
+      1341,
+      75542,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      4913,
+      46695,
+      788,
+      5212,
+      784,
+      38635,
+      2568,
+      1890,
+      788,
+      220,
+      15,
+      13,
+      23,
+      11,
+      330,
+      4592,
+      828,
+      6208,
+      59753,
+      74464,
+      788,
+      220,
+      15,
+      13,
+      21,
+      11,
+      330,
+      43,
+      14765,
+      31650,
+      1740,
+      3580,
+      788,
+      220,
+      15,
+      13,
+      19,
+      2137,
+      330,
+      2949,
+      788,
+      330,
+      14559,
+      75132,
+      23573,
+      90711,
+      101,
+      125519,
+      20401,
+      35492,
+      19776,
+      3907,
+      142700,
+      45563,
+      53680,
+      94613,
+      328,
+      12,
+      16,
+      15,
+      16,
+      16013,
+      36055,
+      20401,
+      18411,
+      133828,
+      33883,
+      144131,
+      497,
+      330,
+      2527,
+      788,
+      845,
+      11,
+      330,
+      26715,
+      788,
+      845,
+      11,
+      330,
+      1678,
+      788,
+      845,
+      11,
+      330,
+      94392,
+      788,
+      4383,
+      4991,
+      56148,
+      482,
+      36322,
+      3024,
+      497,
+      330,
+      48943,
+      514,
+      16,
+      15,
+      16,
+      17069,
+      42605,
+      497,
+      330,
+      14172,
+      10763,
+      13171,
+      16367,
+      1710,
+      351,
+      497,
+      330,
+      62233,
+      15018,
+      1523,
+      57657,
+      5314,
+      7914,
+      330,
+      19895,
+      788,
+      330,
+      12802,
+      142163,
+      33704,
+      90711,
+      101,
+      125519,
+      20401,
+      35492,
+      19776,
+      3907,
+      20401,
+      142700,
+      45563,
+      53680,
+      94613,
+      328,
+      12,
+      16,
+      15,
+      16,
+      19998,
+      3228,
+      20401,
+      36055,
+      20401,
+      18411,
+      133828,
+      42905,
+      5140,
+      41902,
+      83315,
+      138913,
+      129419,
+      34395,
+      128472,
+      13,
+      23084,
+      16560,
+      328,
+      12,
+      16,
+      15,
+      16,
+      19998,
+      3228,
+      20401,
+      36055,
+      20401,
+      18411,
+      133329,
+      126204,
+      90711,
+      101,
+      125519,
+      20401,
+      142700,
+      45563,
+      53680,
+      142350,
+      42905,
+      5140,
+      41902,
+      129392,
+      133914,
+      12802,
+      130647,
+      28733,
+      128472,
+      47891,
+      55245,
+      6794,
+      277,
+      2404,
+      788,
+      895,
+      11,
+      330,
+      370,
+      267,
+      466,
+      788,
+      895,
+      92
+    ],
+    "total_duration": 54002998400,
+    "load_duration": 5944981800,
+    "prompt_eval_count": 703,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_duration": 21642266000,
+    "eval_count": 215,
+    "eval_duration": 26384695000
+  },
+  "judgement": {
+    "scores": [
+      {
+        "candidate_id": "STANDARD_RAG",
+        "score": 0.8
+      },
+      {
+        "candidate_id": "SPATIAL_ANALYSIS",
+        "score": 0.6
+      },
+      {
+        "candidate_id": "LAYER_INSPECTION",
+        "score": 0.4
+      }
+    ],
+    "selected": "STANDARD_RAG",
+    "quote": "선택한 침선의 inventedDepthAttribute 실제 값과 해당 S-101 FC 정의를 설명해줘",
+    "location": null,
+    "radius": null,
+    "time": null,
+    "capabilities": [
+      "term.marine_obstruction",
+      "resolver.s101_feature_dictionary",
+      "tool.graph_scoped_rag",
+      "ontology.navigation_hazard_object"
+    ],
+    "reason": "이 요청은 침선의 inventedDepthAttribute의 실제 값과 해당 S-101 Feature Class의 정의를 설명하는 데 초점을 두고 있습니다. 이는 S-101 Feature Class의 정의를 이해하고 침선의 실제 값과 비교하는 데 도움이 될 수 있습니다.",
+    "needs_clarification": false
+  },
+  "selection_derivation": {
+    "contract_version": "bounded_scores_with_explicit_abstention_v3",
+    "origin": "unique_score_argmax",
+    "model_abstained": false,
+    "top_candidates": [
+      "STANDARD_RAG"
+    ],
+    "tie_abstention": false,
+    "used_for_execution": false,
+    "semantic_accuracy_verified": false
+  },
+  "rankings": {
+    "rule": {
+      "ranking": [
+        "STANDARD_RAG",
+        "SPATIAL_ANALYSIS",
+        "LAYER_INSPECTION"
+      ],
+      "probabilities": {
+        "STANDARD_RAG": 0.38785354010232337,
+        "SPATIAL_ANALYSIS": 0.33050698522675226,
+        "LAYER_INSPECTION": 0.2816394746709243
+      }
+    },
+    "ollama": {
+      "ranking": [
+        "STANDARD_RAG",
+        "SPATIAL_ANALYSIS",
+        "LAYER_INSPECTION"
+      ],
+      "probabilities": {
+        "STANDARD_RAG": 0.4017595785333554,
+        "SPATIAL_ANALYSIS": 0.3289329222889067,
+        "LAYER_INSPECTION": 0.2693074991777379
+      },
+      "abstained": false
+    },
+    "simple_mix": {
+      "ranking": [
+        "STANDARD_RAG",
+        "SPATIAL_ANALYSIS",
+        "LAYER_INSPECTION"
+      ],
+      "probabilities": {
+        "STANDARD_RAG": 0.39480655931783937,
+        "SPATIAL_ANALYSIS": 0.3297199537578295,
+        "LAYER_INSPECTION": 0.2754734869243311
+      }
+    }
+  },
+  "disagreement": false,
+  "latency_ms": 54867,
+  "finished_at": 1793780106.1979177
+}

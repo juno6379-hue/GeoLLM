@@ -1,0 +1,11 @@
+{
+  "status": "COLLECTED_PENDING_REVIEW",
+  "pid": 23712,
+  "completed": 11,
+  "expected": 11,
+  "scope": "AI_PREREVIEW_OPERATIONAL_DEVELOPMENT_CONTINUATION",
+  "holdout_used": false,
+  "current_case": "P10B",
+  "source_unchanged": true,
+  "prior_raw_unchanged": true
+}

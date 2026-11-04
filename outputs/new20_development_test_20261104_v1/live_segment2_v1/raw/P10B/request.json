@@ -1,0 +1,9 @@
+{
+  "query": "선택한 Obstruction의 valueOfSounding 실제 값과 DCEG 인코딩 지침의 해당 절을 연결해줘. FC 정의만으로 대체하지 마",
+  "spatial_context": {
+    "selected_feature": {
+      "id": 923647,
+      "source_ref": "projection.s101_feature_current"
+    }
+  }
+}

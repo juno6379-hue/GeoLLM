@@ -1,0 +1,136 @@
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+................................................s....................... [ 37%]
+........................................................................ [ 49%]
+....FFF................................................................. [ 61%]
+........................................................................ [ 74%]
+........................................................................ [ 86%]
+........................................................................ [ 98%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+_ test_stream_keeps_every_spatial_surface_and_identity[_compact_final_result_for_stream-0] _
+
+serializers = {'AgentStatus': namespace(RECEIVED='RECEIVED'), 'Decimal': <class 'decimal.Decimal'>, '__builtins__': {'ArithmeticErro...on'>, ...}, '_compact_agent_result_for_stream': <function _compact_agent_result_for_stream at 0x000002558140C4A0>, ...}
+serializer = '_compact_final_result_for_stream', returned = 0
+
+    @pytest.mark.parametrize("returned", [0, 30, 100])
+    @pytest.mark.parametrize("serializer", ["_compact_agent_result_for_stream", "_compact_final_result_for_stream"])
+    def test_stream_keeps_every_spatial_surface_and_identity(serializers, serializer, returned):
+        result = radius_result(returned)
+        original = deepcopy(result)
+    
+        compact = serializers[serializer](result)
+    
+>       assert compact["structured_result"] == result["structured_result"] | {
+            "retrieved_count": None, "documents": [], "citations": [], "requires_external_api": None,
+            "quality_metrics": None, "api_params": None, "external_data_requirement": None, "status": None, "evidence_candidate_summary": None,
+        }
+E       AssertionError: assert {'analysis_ty...nt': 119, ...} == {'analysis_ty...nt': 119, ...}
+E         
+E         Omitting 35 identical items, use -vv to show
+E         Left contains 1 more item:
+E         {'search_execution': {'execution_attempted': None,
+E                               'execution_started': None,
+E                               'execution_time_ms': None,
+E                               'execution_time_scope': None,...
+E         
+E         ...Full output truncated (17 lines hidden), use '-vv' to show
+
+tests\unit\test_radius_stream_contract.py:103: AssertionError
+_ test_stream_keeps_every_spatial_surface_and_identity[_compact_final_result_for_stream-30] _
+
+serializers = {'AgentStatus': namespace(RECEIVED='RECEIVED'), 'Decimal': <class 'decimal.Decimal'>, '__builtins__': {'ArithmeticErro...on'>, ...}, '_compact_agent_result_for_stream': <function _compact_agent_result_for_stream at 0x000002558140FEC0>, ...}
+serializer = '_compact_final_result_for_stream', returned = 30
+
+    @pytest.mark.parametrize("returned", [0, 30, 100])
+    @pytest.mark.parametrize("serializer", ["_compact_agent_result_for_stream", "_compact_final_result_for_stream"])
+    def test_stream_keeps_every_spatial_surface_and_identity(serializers, serializer, returned):
+        result = radius_result(returned)
+        original = deepcopy(result)
+    
+        compact = serializers[serializer](result)
+    
+>       assert compact["structured_result"] == result["structured_result"] | {
+            "retrieved_count": None, "documents": [], "citations": [], "requires_external_api": None,
+            "quality_metrics": None, "api_params": None, "external_data_requirement": None, "status": None, "evidence_candidate_summary": None,
+        }
+E       AssertionError: assert {'analysis_ty...nt': 119, ...} == {'analysis_ty...nt': 119, ...}
+E         
+E         Omitting 35 identical items, use -vv to show
+E         Left contains 1 more item:
+E         {'search_execution': {'execution_attempted': None,
+E                               'execution_started': None,
+E                               'execution_time_ms': None,
+E                               'execution_time_scope': None,...
+E         
+E         ...Full output truncated (17 lines hidden), use '-vv' to show
+
+tests\unit\test_radius_stream_contract.py:103: AssertionError
+_ test_stream_keeps_every_spatial_surface_and_identity[_compact_final_result_for_stream-100] _
+
+serializers = {'AgentStatus': namespace(RECEIVED='RECEIVED'), 'Decimal': <class 'decimal.Decimal'>, '__builtins__': {'ArithmeticErro...on'>, ...}, '_compact_agent_result_for_stream': <function _compact_agent_result_for_stream at 0x0000025583E20720>, ...}
+serializer = '_compact_final_result_for_stream', returned = 100
+
+    @pytest.mark.parametrize("returned", [0, 30, 100])
+    @pytest.mark.parametrize("serializer", ["_compact_agent_result_for_stream", "_compact_final_result_for_stream"])
+    def test_stream_keeps_every_spatial_surface_and_identity(serializers, serializer, returned):
+        result = radius_result(returned)
+        original = deepcopy(result)
+    
+        compact = serializers[serializer](result)
+    
+>       assert compact["structured_result"] == result["structured_result"] | {
+            "retrieved_count": None, "documents": [], "citations": [], "requires_external_api": None,
+            "quality_metrics": None, "api_params": None, "external_data_requirement": None, "status": None, "evidence_candidate_summary": None,
+        }
+E       AssertionError: assert {'analysis_ty...nt': 119, ...} == {'analysis_ty...nt': 119, ...}
+E         
+E         Omitting 35 identical items, use -vv to show
+E         Left contains 1 more item:
+E         {'search_execution': {'execution_attempted': None,
+E                               'execution_started': None,
+E                               'execution_time_ms': None,
+E                               'execution_time_scope': None,...
+E         
+E         ...Full output truncated (17 lines hidden), use '-vv' to show
+
+tests\unit\test_radius_stream_contract.py:103: AssertionError
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\formparsers.py:12
+  D:\An_GeoLLM\.venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+tests/unit/test_coverage_explanation.py::test_original_boundary_distance_is_never_reported_as_an_object
+tests/unit/test_coverage_explanation.py::test_inside_reference_is_not_mislabelled_outside
+tests/unit/test_coverage_explanation.py::test_radius_failure_surface_preserves_null_results_and_no_execution
+tests/unit/test_coverage_explanation.py::test_general_gate_uses_same_non_execution_explanation
+  D:\An_GeoLLM\.venv\Lib\site-packages\shapely\decorators.py:173: DeprecationWarning: The 'resolution' argument is deprecated. Use 'quad_segs' instead
+    result = func(*args, **kwargs)
+
+tests/unit/test_dataset_answer.py: 1 warning
+tests/unit/test_gazetteer_transaction.py: 3 warnings
+tests/unit/test_layer_clarification_context.py: 3 warnings
+tests/unit/test_operational_spatial_pipeline_repair.py: 6 warnings
+  D:\An_GeoLLM\services\orchestrator\state.py:77: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "timestamp": datetime.utcnow().isoformat() + "Z",
+
+tests/unit/test_operational_spatial_pipeline_repair.py::test_failed_event_query_never_claims_zero_or_success_citation
+  D:\An_GeoLLM\services\orchestrator\graph.py:4330: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    generated_at = datetime.utcnow().isoformat() + "Z"
+
+tests/unit/test_operational_spatial_pipeline_repair.py::test_failed_spatial_accident_never_claims_zero_or_success_citation
+tests/unit/test_operational_spatial_pipeline_repair.py::test_executed_empty_spatial_query_retains_zero_returned_objects
+  D:\An_GeoLLM\services\orchestrator\graph.py:4113: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    generated_at = datetime.utcnow().isoformat() + "Z"
+
+tests/unit/test_preset_semantic_regressions.py::test_legal_registry_retains_explicit_notice_matches[\ubd80\uc0b0\ud56d \ud56d\ubc95 \uace0\uc2dc \uadfc\uac70\ub97c \uc124\uba85\ud574\uc918-\ubd80\uc0b0\ud56d \ud56d\ubc95 \ub4f1\uc5d0 \uad00\ud55c \uaddc\uce59]
+tests/unit/test_preset_semantic_regressions.py::test_legal_registry_retains_explicit_notice_matches[\uc778\ucc9c\ud56d \uc721\uc0c1\ud56d\ub9cc\uad6c\uc5ed \uc9c0\ud615\ub3c4\uba74-\uc778\ucc9c\ud56d \uc721\uc0c1\ud56d\ub9cc\uad6c\uc5ed \ubc0f \uc9c0\ud615\ub3c4\uba74 \ubcc0\uacbd \uace0\uc2dc]
+  D:\An_GeoLLM\services\orchestrator\graph.py:1334: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    "retrieved_at": datetime.utcnow().isoformat() + "Z",
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/unit/test_radius_stream_contract.py::test_stream_keeps_every_spatial_surface_and_identity[_compact_final_result_for_stream-0]
+FAILED tests/unit/test_radius_stream_contract.py::test_stream_keeps_every_spatial_surface_and_identity[_compact_final_result_for_stream-30]
+FAILED tests/unit/test_radius_stream_contract.py::test_stream_keeps_every_spatial_surface_and_identity[_compact_final_result_for_stream-100]
+3 failed, 578 passed, 1 skipped, 23 warnings in 103.19s (0:01:43)

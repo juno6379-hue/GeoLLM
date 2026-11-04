@@ -1,0 +1,24 @@
+{
+  "scope": "AI_PREREVIEW_OPERATIONAL_DEVELOPMENT_ONLY",
+  "human_review_complete": false,
+  "paper_final_accuracy": null,
+  "holdout_used": false,
+  "contract_sha256": "cef51f650e682a57a2f08e67e9d83def1ad6319e10ff0f3eead762f01f72087f",
+  "ordinary_requests": 19,
+  "separate_plan_fault": 1,
+  "missing_geometry_cases": [
+    "P05A",
+    "P05B",
+    "P06A",
+    "P06B",
+    "P08A",
+    "P08B"
+  ],
+  "limits": [
+    "Missing geometry diagnostic is not original spatial success",
+    "P01B outside policy remains conditional",
+    "P03 partial coverage and P07A DB-only are conditional",
+    "P04B same object IDs cannot prove nearest operator",
+    "No K1 or eight-method run resumed"
+  ]
+}

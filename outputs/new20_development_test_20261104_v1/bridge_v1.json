@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "files": [
+    "tests/unit/test_execution_observation_bridge.py"
+  ],
+  "elapsed_s": 15.351588726043701,
+  "blocked_calls": {
+    "requests": 0,
+    "httpx": 0,
+    "httpx_async": 0,
+    "db": 0
+  },
+  "external_calls_from_runner": 0
+}

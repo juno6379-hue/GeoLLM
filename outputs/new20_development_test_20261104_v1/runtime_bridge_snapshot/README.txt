@@ -1,0 +1,1 @@
+Referenced 14-file bridge snapshot only; not a standalone runtime image. All operational source hashes are in live_v1/source_hashes.json. Existing production working-tree changes were not staged by this evidence commit.

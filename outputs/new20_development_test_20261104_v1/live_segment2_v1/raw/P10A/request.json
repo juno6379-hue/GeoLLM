@@ -1,0 +1,9 @@
+{
+  "query": "선택한 Obstruction의 valueOfSounding 실제 값과 FC 속성 정의를 연결해줘",
+  "spatial_context": {
+    "selected_feature": {
+      "id": 923647,
+      "source_ref": "projection.s101_feature_current"
+    }
+  }
+}

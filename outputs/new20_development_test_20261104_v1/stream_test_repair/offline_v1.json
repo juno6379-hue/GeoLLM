@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "files": [
+    "tests/unit/test_radius_stream_contract.py"
+  ],
+  "elapsed_s": 9.743448972702026,
+  "blocked_calls": {
+    "requests": 0,
+    "httpx": 0,
+    "httpx_async": 0,
+    "db": 0
+  },
+  "external_calls_from_runner": 0
+}

@@ -1,0 +1,38 @@
+{
+  "scope": "PURE_FUNCTION_AST_OFFLINE_NO_SERVICE_IMPORT",
+  "source": "services/orchestrator/s101_radius_execution.py",
+  "source_sha256": "782472d0056e9829b13ab3d066708ffc3769e63171f5d51a9388e58455b41985",
+  "duplicate_definition_lines": [
+    101,
+    176
+  ],
+  "effective_definition_line": 176,
+  "cases": [
+    {
+      "text": "Obstruction이 하나도 없다고 확정해줘",
+      "alias": "Obstruction",
+      "matched": false
+    },
+    {
+      "text": "Obstruction을 찾아줘",
+      "alias": "Obstruction",
+      "matched": true
+    },
+    {
+      "text": "Obstruction만 찾아줘",
+      "alias": "Obstruction",
+      "matched": true
+    },
+    {
+      "text": "Obstruction의 속성",
+      "alias": "Obstruction",
+      "matched": false
+    },
+    {
+      "text": "Obstruction은",
+      "alias": "Obstruction",
+      "matched": false
+    }
+  ],
+  "supersedes": "p02b_target_alias_reproduction.json inspected first definition; effective last definition yields same original failure"
+}

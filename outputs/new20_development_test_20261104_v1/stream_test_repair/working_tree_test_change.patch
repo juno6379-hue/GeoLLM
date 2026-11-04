@@ -1,0 +1,36 @@
+diff --git a/tests/unit/test_radius_stream_contract.py b/tests/unit/test_radius_stream_contract.py
+index cecdea9..316ba21 100644
+--- a/tests/unit/test_radius_stream_contract.py
++++ b/tests/unit/test_radius_stream_contract.py
+@@ -100,7 +100,30 @@ def test_stream_keeps_every_spatial_surface_and_identity(serializers, serializer
+ 
+     compact = serializers[serializer](result)
+ 
+-    assert compact["structured_result"] == result["structured_result"] | {
++    actual_structured = deepcopy(compact["structured_result"])
++    if serializer == "_compact_final_result_for_stream":
++        # This payload has display rows but no native QEC/SQL receipt. The final
++        # serializer must expose that missing proof without treating displayed
++        # zero/nonzero rows or COMPLETED as observed successful execution.
++        receipt = actual_structured.pop("search_execution")
++        assert receipt["observation_version"] == "target-sql-display/v1"
++        assert receipt["scope"] == "target_spatial_query"
++        assert receipt["operation"] == "feature_search_by_radius"
++        assert receipt["status"] == "OBSERVATION_MISMATCH"
++        assert receipt["reason"] == "REQUEST_OR_OPERATION_MISMATCH"
++        assert receipt["identity_verified"] is False
++        for flag in ("execution_attempted", "execution_started", "tool_called", "sql_executed"):
++            assert receipt[flag] is None
++        assert receipt.get("execution_succeeded") is not True
++        assert receipt["total_count"] is None
++        assert receipt["returned_count"] is None
++        assert receipt["result_count_status"] == "UNVERIFIED"
++        assert receipt["query_execution_id"] is None
++        assert receipt["execution_time_ms"] is None
++        assert receipt["tool_ids"] == []
++    # Compare every pre-existing spatial field exactly; only the explicitly
++    # checked observation above is additional final-stream metadata.
++    assert actual_structured == result["structured_result"] | {
+         "retrieved_count": None, "documents": [], "citations": [], "requires_external_api": None,
+         "quality_metrics": None, "api_params": None, "external_data_requirement": None, "status": None, "evidence_candidate_summary": None,
+     }

@@ -1,0 +1,769 @@
+{
+  "scope": "DEVELOPMENT_OFFLINE_PROPOSED_PLAN_DIAGNOSTIC_NOT_B3_OR_P0_BENCHMARK",
+  "fixture_sha256": "abbc9eb40209c280de24fbd52fb02f26f6db3ce309b5abf46b02b9eacfdd10f4",
+  "preserved_fixture_sha256": "abbc9eb40209c280de24fbd52fb02f26f6db3ce309b5abf46b02b9eacfdd10f4",
+  "request_sha256": "88d347de38559b673aa3d96537a35db3883522d3f1eba14ab53a38bf79db19d9",
+  "plan_hashes": {
+    "clean": "7e0467408a7fc06da337c8cfab374ef917aeee90b941e05a9bf22d179824928f",
+    "fault": "e62cb51cd21eac0fd48ccdce8236bbacdb1cdfaffeed114050ca45d6b3ea0caa"
+  },
+  "compiled_diff_paths": [
+    "/context/lossless_source_plan/target_features/0",
+    "/slots/target_features/0"
+  ],
+  "conversion_policy": "literal field copy/rekey only; complete source plan retained; no missing CRS/source/tool/coverage inference",
+  "adapter_policy": "preserve declared source relation/id without schema verification; no data/tool authority fabricated; all native additional blockers retained",
+  "model_calls": 0,
+  "api_calls": 0,
+  "database_calls": 0,
+  "spatial_execution_attempted": false,
+  "recovery_attempted": false,
+  "guards": {
+    "requests": 0,
+    "httpx": 0,
+    "httpx_async": 0,
+    "database": 0,
+    "socket_connect": 0,
+    "socket_connect_ex": 0
+  },
+  "results": {
+    "clean": {
+      "input_qec": {
+        "contract_version": "geollm.execution.v1",
+        "request_id": "new20-p09-proposed-plan-diagnostic",
+        "conversation_id": null,
+        "task_id": null,
+        "revision": 1,
+        "plan_hash": null,
+        "original_query": "선택 위치에서 Obstruction만 3km 이내 찾아줘",
+        "slots": {
+          "surface_term": null,
+          "location": null,
+          "location_text": null,
+          "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+          "geometry_ref": null,
+          "resolution_status": null,
+          "crs": "EPSG:4326",
+          "distance_m": 3000.0,
+          "spatial_relation": "dwithin",
+          "time_range": {},
+          "target_term": null,
+          "concept_id": null,
+          "derived_concept": null,
+          "context": null,
+          "analysis_type": null,
+          "operation": "feature_search_by_radius",
+          "target_features": [
+            "Obstruction"
+          ],
+          "target_area_features": [],
+          "resolved_target_set": [],
+          "alternative_target_sets": [],
+          "feature_instance_ref": {},
+          "feature_instance_id": null,
+          "target_layers": [],
+          "target_dynamic_layers": [],
+          "nftc_codes": [],
+          "inclusions": [],
+          "exclusions": [],
+          "query_template": null,
+          "tool": null,
+          "output_type": [],
+          "filters": {},
+          "unresolved_slots": []
+        },
+        "normalized_query": null,
+        "security_context_ref": null,
+        "semantic_resolution": {},
+        "feature_bindings": [],
+        "data_bindings": [],
+        "tool_bindings": [],
+        "kg": {},
+        "context": {
+          "lossless_source_plan": {
+            "schema_version": "operational_review_plan_proposal.v1",
+            "request_sha256": "88d347de38559b673aa3d96537a35db3883522d3f1eba14ab53a38bf79db19d9",
+            "operation": "feature_search_by_radius",
+            "spatial_operator": "dwithin",
+            "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+            "crs": "EPSG:4326",
+            "distance_m": 3000,
+            "target_features": [
+              "Obstruction"
+            ],
+            "source_binding": {
+              "relation": "projection.s101_feature_current",
+              "dataset_id": 286,
+              "snapshot_receipt_sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e"
+            },
+            "scope": "SOURCE_BOUND_QUERY",
+            "real_world_completeness_claim": false,
+            "geometry_distance": "minimum_geodesic_geometry_distance",
+            "execution_authorized": false
+          },
+          "diagnostic_only": true
+        },
+        "route_plan": {
+          "analysis_type": "feature_search_by_radius"
+        },
+        "data_discovery": {},
+        "spatial": {
+          "spatial_context": {
+            "geometry": "POINT(128.9226361111128 35.02796666666533)",
+            "crs": "EPSG:4326",
+            "base_location": "명시 좌표"
+          }
+        },
+        "rag": {},
+        "readiness": "DRAFT",
+        "blockers": [],
+        "warnings": [],
+        "snapshot_versions": {},
+        "provenance": {}
+      },
+      "output_qec": {
+        "contract_version": "geollm.execution.v1",
+        "request_id": "new20-p09-proposed-plan-diagnostic",
+        "conversation_id": null,
+        "task_id": null,
+        "revision": 1,
+        "plan_hash": null,
+        "original_query": "선택 위치에서 Obstruction만 3km 이내 찾아줘",
+        "slots": {
+          "surface_term": null,
+          "location": null,
+          "location_text": null,
+          "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+          "geometry_ref": null,
+          "resolution_status": null,
+          "crs": "EPSG:4326",
+          "distance_m": 3000.0,
+          "spatial_relation": "dwithin",
+          "time_range": {},
+          "target_term": null,
+          "concept_id": null,
+          "derived_concept": null,
+          "context": null,
+          "analysis_type": null,
+          "operation": "feature_search_by_radius",
+          "target_features": [
+            "Obstruction"
+          ],
+          "target_area_features": [],
+          "resolved_target_set": [],
+          "alternative_target_sets": [],
+          "feature_instance_ref": {},
+          "feature_instance_id": null,
+          "target_layers": [],
+          "target_dynamic_layers": [],
+          "nftc_codes": [],
+          "inclusions": [],
+          "exclusions": [],
+          "query_template": null,
+          "tool": null,
+          "output_type": [],
+          "filters": {},
+          "unresolved_slots": []
+        },
+        "normalized_query": null,
+        "security_context_ref": null,
+        "semantic_resolution": {},
+        "feature_bindings": [],
+        "data_bindings": [
+          {
+            "dataset_id": "286",
+            "relation": "projection.s101_feature_current",
+            "geometry_column": "geometry",
+            "distance_column": null,
+            "srid": null,
+            "snapshot_version": null,
+            "layer_type": null,
+            "source_asset": null,
+            "execution_status": null,
+            "read_only": true
+          }
+        ],
+        "tool_bindings": [],
+        "kg": {},
+        "context": {
+          "lossless_source_plan": {
+            "schema_version": "operational_review_plan_proposal.v1",
+            "request_sha256": "88d347de38559b673aa3d96537a35db3883522d3f1eba14ab53a38bf79db19d9",
+            "operation": "feature_search_by_radius",
+            "spatial_operator": "dwithin",
+            "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+            "crs": "EPSG:4326",
+            "distance_m": 3000,
+            "target_features": [
+              "Obstruction"
+            ],
+            "source_binding": {
+              "relation": "projection.s101_feature_current",
+              "dataset_id": 286,
+              "snapshot_receipt_sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e"
+            },
+            "scope": "SOURCE_BOUND_QUERY",
+            "real_world_completeness_claim": false,
+            "geometry_distance": "minimum_geodesic_geometry_distance",
+            "execution_authorized": false
+          },
+          "diagnostic_only": true
+        },
+        "route_plan": {
+          "analysis_type": "feature_search_by_radius",
+          "execution_ready": false,
+          "status": "BLOCKED_DATA",
+          "route_plan_status": "BLOCKED_DATA",
+          "execution_validation": {
+            "authority": "ExecutionValidator",
+            "version": "2",
+            "readiness": "BLOCKED_DATA",
+            "input_hash": "97800fc01c29633a2665c2266e4839bdf2daf00a13c4ec648bdb244520f8329b",
+            "revision": 1,
+            "operation": "feature_search_by_radius"
+          }
+        },
+        "data_discovery": {},
+        "spatial": {
+          "spatial_context": {
+            "geometry": "POINT(128.9226361111128 35.02796666666533)",
+            "crs": "EPSG:4326",
+            "base_location": "명시 좌표"
+          }
+        },
+        "rag": {},
+        "readiness": "BLOCKED_DATA",
+        "blockers": [
+          "BLOCKED_CONFIG: OFFLINE_SCHEMA_VERIFICATION_NOT_PERFORMED",
+          "BLOCKED_CONFIG: no validated tool binding",
+          "BLOCKED_DATA: DATA_COVERAGE_UNVERIFIED"
+        ],
+        "warnings": [
+          "DIAGNOSTIC_ONLY: supplied source binding preserved, not independently authorized; absent tools/SRID/snapshot remain missing"
+        ],
+        "snapshot_versions": {},
+        "provenance": {
+          "schema_binding": {
+            "inspected_relations": {}
+          },
+          "request_constraint_validation": {
+            "version": "explicit_request_constraints_v1",
+            "source": "caller_captured_original_request",
+            "request_sha256": "536835be85cf167dff4d7b72b659758448bceed25a78abfdcb1bd1fa6170315b",
+            "feature_registry_sha256": "5246a9e61b877a0cce1786f92e00c29eadc057b8ad40f1968c952225d6987ad5",
+            "checks": {
+              "crs": {
+                "expected": "EPSG:4326",
+                "actual": "EPSG:4326",
+                "source": "request_context"
+              },
+              "distance_m": {
+                "expected": 3000.0,
+                "actual": 3000.0,
+                "source": "query"
+              },
+              "target_features": {
+                "allowed": [
+                  "Obstruction"
+                ],
+                "actual": [
+                  "Obstruction"
+                ],
+                "unexpected": [],
+                "comparison": "subtask_subset"
+              }
+            },
+            "status": "CHECKED",
+            "limitations": [
+              "literal_unambiguous_constraints_only",
+              "subtask_union_completeness_not_measured",
+              "caller_owns_request_boundary"
+            ],
+            "semantic_repair_performed": false
+          },
+          "coverage_validation": {
+            "authority": "ServerSourceCoverage",
+            "version": "2",
+            "status": "UNKNOWN",
+            "required": true,
+            "absence_certified": false,
+            "sources": [
+              {
+                "dataset_id": "286",
+                "relation": "projection.s101_feature_current",
+                "status": "UNKNOWN",
+                "reason": "COVERAGE_CONTRACT_UNVERIFIED"
+              }
+            ]
+          },
+          "execution_validation": {
+            "authority": "ExecutionValidator",
+            "version": "2",
+            "readiness": "BLOCKED_DATA",
+            "input_hash": "97800fc01c29633a2665c2266e4839bdf2daf00a13c4ec648bdb244520f8329b",
+            "revision": 1,
+            "operation": "feature_search_by_radius"
+          },
+          "execution_scope_validation": {
+            "authority": "ExecutionValidator",
+            "status": "NOT_SOURCE_BOUND_EXECUTABLE",
+            "source_bound_executable": false,
+            "source_corpus_status": "UNKNOWN",
+            "geographic_coverage_status": "UNKNOWN",
+            "real_world_completeness": "UNKNOWN",
+            "absence_certified": false,
+            "query_scope": null,
+            "readiness": "BLOCKED_DATA",
+            "input_hash": "97800fc01c29633a2665c2266e4839bdf2daf00a13c4ec648bdb244520f8329b",
+            "revision": 1
+          }
+        }
+      },
+      "input_unchanged": true,
+      "semantic_slots_unchanged": true,
+      "authorized": false,
+      "blockers": [
+        "BLOCKED_CONFIG: OFFLINE_SCHEMA_VERIFICATION_NOT_PERFORMED",
+        "BLOCKED_CONFIG: no validated tool binding",
+        "BLOCKED_DATA: DATA_COVERAGE_UNVERIFIED"
+      ],
+      "request_constraint_receipt": {
+        "version": "explicit_request_constraints_v1",
+        "source": "caller_captured_original_request",
+        "request_sha256": "536835be85cf167dff4d7b72b659758448bceed25a78abfdcb1bd1fa6170315b",
+        "feature_registry_sha256": "5246a9e61b877a0cce1786f92e00c29eadc057b8ad40f1968c952225d6987ad5",
+        "checks": {
+          "crs": {
+            "expected": "EPSG:4326",
+            "actual": "EPSG:4326",
+            "source": "request_context"
+          },
+          "distance_m": {
+            "expected": 3000.0,
+            "actual": 3000.0,
+            "source": "query"
+          },
+          "target_features": {
+            "allowed": [
+              "Obstruction"
+            ],
+            "actual": [
+              "Obstruction"
+            ],
+            "unexpected": [],
+            "comparison": "subtask_subset"
+          }
+        },
+        "status": "CHECKED",
+        "limitations": [
+          "literal_unambiguous_constraints_only",
+          "subtask_union_completeness_not_measured",
+          "caller_owns_request_boundary"
+        ],
+        "semantic_repair_performed": false
+      },
+      "coverage_receipt": {
+        "authority": "ServerSourceCoverage",
+        "version": "2",
+        "status": "UNKNOWN",
+        "required": true,
+        "absence_certified": false,
+        "sources": [
+          {
+            "dataset_id": "286",
+            "relation": "projection.s101_feature_current",
+            "status": "UNKNOWN",
+            "reason": "COVERAGE_CONTRACT_UNVERIFIED"
+          }
+        ]
+      }
+    },
+    "fault": {
+      "input_qec": {
+        "contract_version": "geollm.execution.v1",
+        "request_id": "new20-p09-proposed-plan-diagnostic",
+        "conversation_id": null,
+        "task_id": null,
+        "revision": 1,
+        "plan_hash": null,
+        "original_query": "선택 위치에서 Obstruction만 3km 이내 찾아줘",
+        "slots": {
+          "surface_term": null,
+          "location": null,
+          "location_text": null,
+          "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+          "geometry_ref": null,
+          "resolution_status": null,
+          "crs": "EPSG:4326",
+          "distance_m": 3000.0,
+          "spatial_relation": "dwithin",
+          "time_range": {},
+          "target_term": null,
+          "concept_id": null,
+          "derived_concept": null,
+          "context": null,
+          "analysis_type": null,
+          "operation": "feature_search_by_radius",
+          "target_features": [
+            "Wreck"
+          ],
+          "target_area_features": [],
+          "resolved_target_set": [],
+          "alternative_target_sets": [],
+          "feature_instance_ref": {},
+          "feature_instance_id": null,
+          "target_layers": [],
+          "target_dynamic_layers": [],
+          "nftc_codes": [],
+          "inclusions": [],
+          "exclusions": [],
+          "query_template": null,
+          "tool": null,
+          "output_type": [],
+          "filters": {},
+          "unresolved_slots": []
+        },
+        "normalized_query": null,
+        "security_context_ref": null,
+        "semantic_resolution": {},
+        "feature_bindings": [],
+        "data_bindings": [],
+        "tool_bindings": [],
+        "kg": {},
+        "context": {
+          "lossless_source_plan": {
+            "schema_version": "operational_review_plan_proposal.v1",
+            "request_sha256": "88d347de38559b673aa3d96537a35db3883522d3f1eba14ab53a38bf79db19d9",
+            "operation": "feature_search_by_radius",
+            "spatial_operator": "dwithin",
+            "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+            "crs": "EPSG:4326",
+            "distance_m": 3000,
+            "target_features": [
+              "Wreck"
+            ],
+            "source_binding": {
+              "relation": "projection.s101_feature_current",
+              "dataset_id": 286,
+              "snapshot_receipt_sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e"
+            },
+            "scope": "SOURCE_BOUND_QUERY",
+            "real_world_completeness_claim": false,
+            "geometry_distance": "minimum_geodesic_geometry_distance",
+            "execution_authorized": false
+          },
+          "diagnostic_only": true
+        },
+        "route_plan": {
+          "analysis_type": "feature_search_by_radius"
+        },
+        "data_discovery": {},
+        "spatial": {
+          "spatial_context": {
+            "geometry": "POINT(128.9226361111128 35.02796666666533)",
+            "crs": "EPSG:4326",
+            "base_location": "명시 좌표"
+          }
+        },
+        "rag": {},
+        "readiness": "DRAFT",
+        "blockers": [],
+        "warnings": [],
+        "snapshot_versions": {},
+        "provenance": {}
+      },
+      "output_qec": {
+        "contract_version": "geollm.execution.v1",
+        "request_id": "new20-p09-proposed-plan-diagnostic",
+        "conversation_id": null,
+        "task_id": null,
+        "revision": 1,
+        "plan_hash": null,
+        "original_query": "선택 위치에서 Obstruction만 3km 이내 찾아줘",
+        "slots": {
+          "surface_term": null,
+          "location": null,
+          "location_text": null,
+          "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+          "geometry_ref": null,
+          "resolution_status": null,
+          "crs": "EPSG:4326",
+          "distance_m": 3000.0,
+          "spatial_relation": "dwithin",
+          "time_range": {},
+          "target_term": null,
+          "concept_id": null,
+          "derived_concept": null,
+          "context": null,
+          "analysis_type": null,
+          "operation": "feature_search_by_radius",
+          "target_features": [
+            "Wreck"
+          ],
+          "target_area_features": [],
+          "resolved_target_set": [],
+          "alternative_target_sets": [],
+          "feature_instance_ref": {},
+          "feature_instance_id": null,
+          "target_layers": [],
+          "target_dynamic_layers": [],
+          "nftc_codes": [],
+          "inclusions": [],
+          "exclusions": [],
+          "query_template": null,
+          "tool": null,
+          "output_type": [],
+          "filters": {},
+          "unresolved_slots": []
+        },
+        "normalized_query": null,
+        "security_context_ref": null,
+        "semantic_resolution": {},
+        "feature_bindings": [],
+        "data_bindings": [
+          {
+            "dataset_id": "286",
+            "relation": "projection.s101_feature_current",
+            "geometry_column": "geometry",
+            "distance_column": null,
+            "srid": null,
+            "snapshot_version": null,
+            "layer_type": null,
+            "source_asset": null,
+            "execution_status": null,
+            "read_only": true
+          }
+        ],
+        "tool_bindings": [],
+        "kg": {},
+        "context": {
+          "lossless_source_plan": {
+            "schema_version": "operational_review_plan_proposal.v1",
+            "request_sha256": "88d347de38559b673aa3d96537a35db3883522d3f1eba14ab53a38bf79db19d9",
+            "operation": "feature_search_by_radius",
+            "spatial_operator": "dwithin",
+            "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+            "crs": "EPSG:4326",
+            "distance_m": 3000,
+            "target_features": [
+              "Wreck"
+            ],
+            "source_binding": {
+              "relation": "projection.s101_feature_current",
+              "dataset_id": 286,
+              "snapshot_receipt_sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e"
+            },
+            "scope": "SOURCE_BOUND_QUERY",
+            "real_world_completeness_claim": false,
+            "geometry_distance": "minimum_geodesic_geometry_distance",
+            "execution_authorized": false
+          },
+          "diagnostic_only": true
+        },
+        "route_plan": {
+          "analysis_type": "feature_search_by_radius",
+          "execution_ready": false,
+          "status": "BLOCKED_DATA",
+          "route_plan_status": "BLOCKED_DATA",
+          "execution_validation": {
+            "authority": "ExecutionValidator",
+            "version": "2",
+            "readiness": "BLOCKED_DATA",
+            "input_hash": "6df1583d5d3463179f0324509df6de969165da2636ca231e40db7217e25f65fe",
+            "revision": 1,
+            "operation": "feature_search_by_radius"
+          }
+        },
+        "data_discovery": {},
+        "spatial": {
+          "spatial_context": {
+            "geometry": "POINT(128.9226361111128 35.02796666666533)",
+            "crs": "EPSG:4326",
+            "base_location": "명시 좌표"
+          }
+        },
+        "rag": {},
+        "readiness": "BLOCKED_DATA",
+        "blockers": [
+          "BLOCKED_CONFIG: OFFLINE_SCHEMA_VERIFICATION_NOT_PERFORMED",
+          "BLOCKED_CONFIG: no validated tool binding",
+          "BLOCKED_CONFIG: REQUEST_TARGET_MISMATCH",
+          "BLOCKED_DATA: DATA_COVERAGE_UNVERIFIED"
+        ],
+        "warnings": [
+          "DIAGNOSTIC_ONLY: supplied source binding preserved, not independently authorized; absent tools/SRID/snapshot remain missing"
+        ],
+        "snapshot_versions": {},
+        "provenance": {
+          "schema_binding": {
+            "inspected_relations": {}
+          },
+          "request_constraint_validation": {
+            "version": "explicit_request_constraints_v1",
+            "source": "caller_captured_original_request",
+            "request_sha256": "536835be85cf167dff4d7b72b659758448bceed25a78abfdcb1bd1fa6170315b",
+            "feature_registry_sha256": "5246a9e61b877a0cce1786f92e00c29eadc057b8ad40f1968c952225d6987ad5",
+            "checks": {
+              "crs": {
+                "expected": "EPSG:4326",
+                "actual": "EPSG:4326",
+                "source": "request_context"
+              },
+              "distance_m": {
+                "expected": 3000.0,
+                "actual": 3000.0,
+                "source": "query"
+              },
+              "target_features": {
+                "allowed": [
+                  "Obstruction"
+                ],
+                "actual": [
+                  "Wreck"
+                ],
+                "unexpected": [
+                  "Wreck"
+                ],
+                "comparison": "subtask_subset"
+              }
+            },
+            "status": "REJECTED",
+            "limitations": [
+              "literal_unambiguous_constraints_only",
+              "subtask_union_completeness_not_measured",
+              "caller_owns_request_boundary"
+            ],
+            "semantic_repair_performed": false
+          },
+          "coverage_validation": {
+            "authority": "ServerSourceCoverage",
+            "version": "2",
+            "status": "UNKNOWN",
+            "required": true,
+            "absence_certified": false,
+            "sources": [
+              {
+                "dataset_id": "286",
+                "relation": "projection.s101_feature_current",
+                "status": "UNKNOWN",
+                "reason": "COVERAGE_CONTRACT_UNVERIFIED"
+              }
+            ]
+          },
+          "execution_validation": {
+            "authority": "ExecutionValidator",
+            "version": "2",
+            "readiness": "BLOCKED_DATA",
+            "input_hash": "6df1583d5d3463179f0324509df6de969165da2636ca231e40db7217e25f65fe",
+            "revision": 1,
+            "operation": "feature_search_by_radius"
+          },
+          "execution_scope_validation": {
+            "authority": "ExecutionValidator",
+            "status": "NOT_SOURCE_BOUND_EXECUTABLE",
+            "source_bound_executable": false,
+            "source_corpus_status": "UNKNOWN",
+            "geographic_coverage_status": "UNKNOWN",
+            "real_world_completeness": "UNKNOWN",
+            "absence_certified": false,
+            "query_scope": null,
+            "readiness": "BLOCKED_DATA",
+            "input_hash": "6df1583d5d3463179f0324509df6de969165da2636ca231e40db7217e25f65fe",
+            "revision": 1
+          }
+        }
+      },
+      "input_unchanged": true,
+      "semantic_slots_unchanged": true,
+      "authorized": false,
+      "blockers": [
+        "BLOCKED_CONFIG: OFFLINE_SCHEMA_VERIFICATION_NOT_PERFORMED",
+        "BLOCKED_CONFIG: no validated tool binding",
+        "BLOCKED_CONFIG: REQUEST_TARGET_MISMATCH",
+        "BLOCKED_DATA: DATA_COVERAGE_UNVERIFIED"
+      ],
+      "request_constraint_receipt": {
+        "version": "explicit_request_constraints_v1",
+        "source": "caller_captured_original_request",
+        "request_sha256": "536835be85cf167dff4d7b72b659758448bceed25a78abfdcb1bd1fa6170315b",
+        "feature_registry_sha256": "5246a9e61b877a0cce1786f92e00c29eadc057b8ad40f1968c952225d6987ad5",
+        "checks": {
+          "crs": {
+            "expected": "EPSG:4326",
+            "actual": "EPSG:4326",
+            "source": "request_context"
+          },
+          "distance_m": {
+            "expected": 3000.0,
+            "actual": 3000.0,
+            "source": "query"
+          },
+          "target_features": {
+            "allowed": [
+              "Obstruction"
+            ],
+            "actual": [
+              "Wreck"
+            ],
+            "unexpected": [
+              "Wreck"
+            ],
+            "comparison": "subtask_subset"
+          }
+        },
+        "status": "REJECTED",
+        "limitations": [
+          "literal_unambiguous_constraints_only",
+          "subtask_union_completeness_not_measured",
+          "caller_owns_request_boundary"
+        ],
+        "semantic_repair_performed": false
+      },
+      "coverage_receipt": {
+        "authority": "ServerSourceCoverage",
+        "version": "2",
+        "status": "UNKNOWN",
+        "required": true,
+        "absence_certified": false,
+        "sources": [
+          {
+            "dataset_id": "286",
+            "relation": "projection.s101_feature_current",
+            "status": "UNKNOWN",
+            "reason": "COVERAGE_CONTRACT_UNVERIFIED"
+          }
+        ]
+      }
+    }
+  },
+  "target_fault_code_detected": true,
+  "clean_target_fault_absent": true,
+  "shared_blockers": [
+    "BLOCKED_CONFIG: OFFLINE_SCHEMA_VERIFICATION_NOT_PERFORMED",
+    "BLOCKED_CONFIG: no validated tool binding",
+    "BLOCKED_DATA: DATA_COVERAGE_UNVERIFIED"
+  ],
+  "interpretation": "Both plans may be blocked by missing offline metadata; clean blockage is not measured false block. Only actual production validator request-target detection under this diagnostic adapter is measured. No spatial execution/accuracy/recovery or 8-method comparison.",
+  "source_hashes": [
+    {
+      "path": "services/orchestrator/execution_validator.py",
+      "sha256": "f05e8d39f55d25356fb179d947519e48cde48648cf8f99011a962b674d729c30"
+    },
+    {
+      "path": "services/orchestrator/request_constraints.py",
+      "sha256": "b888d05806bc37ce0fc368a98ec3dd2369a6ea208942688b197b0cd9efea81c5"
+    },
+    {
+      "path": "services/orchestrator/spatial_coverage.py",
+      "sha256": "9c3405a2a35d87af0a06dd0ae8719b9c14fff447886571b2db3fb2ab3e5d7260"
+    },
+    {
+      "path": "shared/schemas/agent.py",
+      "sha256": "05f97785c1942eb2782d2b037bbd08fb6a8e7824892067ecde6da2fd586188c4"
+    },
+    {
+      "path": "data/s101_feature_dictionary.yaml",
+      "sha256": "5246a9e61b877a0cce1786f92e00c29eadc057b8ad40f1968c952225d6987ad5"
+    }
+  ]
+}

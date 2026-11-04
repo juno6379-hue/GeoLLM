@@ -1,0 +1,24 @@
+{
+  "scope": "FINAL_SPATIAL_REVIEW_COLLECTION_CROSSCHECK",
+  "collection_receipt": "outputs/new20_development_test_20261104_v1/collection_verification.json",
+  "collection_sha256": "5baa09f1004b3583562c6528aa6acf0787f62fb39cf96ddfce0617ba63417876",
+  "raw_hash_matches_parent": {
+    "P01A": true,
+    "P01B": true,
+    "P02A": true,
+    "P02B": true,
+    "P03A": true,
+    "P03B": true,
+    "P04A": true,
+    "P04B": true,
+    "P09A": true
+  },
+  "all_match": true,
+  "unique_requests": 19,
+  "physical_requests": 20,
+  "pipeline_finals": 13,
+  "parent_source_unchanged": true,
+  "parent_model_inventory_digests_unchanged": true,
+  "parent_old_oracle_delivery_files_unchanged": 115,
+  "independent_live_DB_or_model_check": false
+}
