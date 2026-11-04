@@ -1,0 +1,17 @@
+{
+  "valid": true,
+  "A_B_cases": 40,
+  "filled_A_B_domain_opinions": 240,
+  "source_references_checked": 477,
+  "checks": 1388,
+  "errors": [],
+  "previous_delivery_files_unchanged": 115,
+  "actual_human_review_complete": false,
+  "human_consensus": "UNRESOLVED",
+  "existing_gold_or_holdout_accessed": false,
+  "consensus_ai_summary": {
+    "PASS": 8,
+    "CONDITIONAL": 6,
+    "HOLD": 6
+  }
+}

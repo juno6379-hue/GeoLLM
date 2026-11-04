@@ -1,0 +1,61 @@
+{
+  "scope": "AI_PREREVIEW_AND_PROPOSED_RESOLUTION_NOT_HUMAN_APPROVAL",
+  "files": [
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/ai_prereview_v2/18과_New20_실험구성_제안_KR.md",
+      "sha256": "dc1cdc9c94397302df3d7c8528b32c825b72a299d764dbe96dfecad9da138b9b"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/ai_prereview_v2/A_AI사전검토.json",
+      "sha256": "5c209a4c20073e944466f52c5b790a15ffb3c65e313f32f13e0ebf47cad98594"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/ai_prereview_v2/A_AI사전검토_KR.md",
+      "sha256": "6358084ae0372d03f6913f50072e9ddbe2dd1186fd755aed9d06a93734da687b"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/ai_prereview_v2/B_AI사전검토.json",
+      "sha256": "312c9ee90633a68b5c1bafb86b11596621f4cb8ecdd2a156066e356b8c430170"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/ai_prereview_v2/B_AI사전검토_KR.md",
+      "sha256": "a5f12533d3c7bba9e3feb34bce72a54e2b88e978bf80dd18bc34e9a42bb4bbb6"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/ai_prereview_v2/build_A_prereview.py",
+      "sha256": "3d7ba151e9410d2e848daebc67252bd9a98a17ece32a965ac35bc272c8139d1b"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/ai_prereview_v2/build_consensus_proposal.py",
+      "sha256": "387d7294dcaf8648a9fe6a8a7a78058f2ff36a3ff7864397d353d401d93ad4a6"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/ai_prereview_v2/commit_prereview.py",
+      "sha256": "0b7dbee717afb29a241feba2272223e15b25d736e9928e520136c2eced953ac0"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/ai_prereview_v2/handoff_section.md",
+      "sha256": "36f9ccbe535a3985e277c19c674ee4fbfb2c6d5b1c27e0b48005f3bcd76c84b5"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/ai_prereview_v2/verification.json",
+      "sha256": "b3a618e354e4556e1202d36d8826e87e5d622c4c172e3c99b5f92cab7b905c15"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/ai_prereview_v2/verify_ai_reviews.py",
+      "sha256": "d8e685dc873066e7bf421badcfe6986a3b5256b1b375a0e0fdb2929a6f4052fe"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/ai_prereview_v2/읽는순서_KR.md",
+      "sha256": "695b6a2e94ed4047f7eaba3fb4542ae3ca9bb5d8e1e7a805bff1cb5680c8691e"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/ai_prereview_v2/합의검토_AI제안.json",
+      "sha256": "ff6d8bb5b3d742616a6e9d7e49b3f22414ce21162c44fb7e4a638faa268f3cb3"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/ai_prereview_v2/합의검토_AI제안_KR.md",
+      "sha256": "3375f5ef314765ca4f26a7091c77fef6ea9d9e23c6c5418f1ee2da340a341c90"
+    }
+  ]
+}
