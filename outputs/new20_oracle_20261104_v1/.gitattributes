@@ -1,0 +1,2 @@
+# Preserve the exact bytes referenced by Oracle/review SHA256 receipts.
+* -text

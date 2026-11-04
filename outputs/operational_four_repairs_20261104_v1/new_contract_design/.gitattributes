@@ -1,0 +1,3 @@
+# Preserve the original new-case proposal bytes; these are not existing GOLD.
+case_proposals.json -text
+proposal_requests.json -text

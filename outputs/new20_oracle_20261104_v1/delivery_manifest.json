@@ -3,6 +3,11 @@
   "human_review_complete": false,
   "files": [
     {
+      "path": "outputs/new20_oracle_20261104_v1/.gitattributes",
+      "bytes": 80,
+      "sha256": "105c450f17ac593c7b17fa5406a4ace563417b5fa56523552dfba4a5b39cd3c2"
+    },
+    {
       "path": "outputs/new20_oracle_20261104_v1/assemble_review.py",
       "bytes": 24827,
       "sha256": "4b916c8ad54831203b1c0fc8deac866dca599f4f859b209e3e84b90f798495f3"
@@ -401,6 +406,11 @@
       "path": "outputs/new20_oracle_20261104_v1/prepare.py",
       "bytes": 1338,
       "sha256": "8274bb72b4187b9c8db6fdcb92e297e248a58f3c9c4f99241b066c2633876458"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/preserve_git_bytes.py",
+      "bytes": 2331,
+      "sha256": "08526594a1a8622bb9f527795b5b3f11ecdee93994f13c301da63a450e40850d"
     },
     {
       "path": "outputs/new20_oracle_20261104_v1/review/candidate_contract.json",
