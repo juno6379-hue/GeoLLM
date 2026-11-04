@@ -1,0 +1,66 @@
+58 
+Data Classification and Encoding Guide 
+ 
+S-101 Annex A 
+December 2024 
+Edition 2.0.0 
+Feature Associations 
+S-101 Role 
+Association Type 
+Associated to 
+Type 
+Multiplicity 
+The Updated 
+Object 
+Updated Information (see clause 
+25.21) 
+Update Information 
+Association 
+0,* 
+-  
+Spatial Association (see clause 
+25.15) 
+Spatial Quality 
+Association 
+0,* 
+†  For each instance of information, at least one of the sub-attributes file reference or text must be populated. 
+INT 1 Reference:  
+3.9.1 
+Sounding datum 
+For depth information that is encoded using the attributes value of sounding, depth range minimum value, 
+depth range maximum value and value of depth contour the sounding datum is encoded using the Meta 
+feature Sounding Datum, and must be constant over large areas. 
+All parts of the dataset containing depth data or bathymetry must be covered by Sounding Datum features, 
+with the attribute vertical datum indicating the sounding datum. Sounding Datum features must not overlap. 
+For sounding features (Sounding and Depth – No Bottom Found) both the position and depth information is 
+encoded by means of coordinates, with the depth information stored in the Z-coordinate. The sounding datum 
+is defined by the Coordinate Reference System (CRS) for the Z-Coordinate (“Coordinate in Z Axis” [ZCOO] 
+subfield of the “3-D Integer Coordinate Tuple” [C3IT] field or the “3-D Integer Coordinate List” [C3IL] field). 
+The definition of the CRS is stored in the “Dataset Coordinate Reference System” record and referred by the 
+“Vertical CRS Id” [VCID] subfield of the “3-D Integer Coordinate Tuple” [C3IT] field or the “3-D Integer Coordinate 
+List” [C3IL] field. 
+The CRS for the Z-coordinate should also have the subfield “Axis Type” [AXTY] of the corresponding “Coordinate 
+System Axes” [CSAX] field set to 12 (Gravity Related Depth). 
+Note, that because every ZCOO value is explicitly linked to sounding datum there is no default value. 
+Remarks: 
+• The default sounding datum of the dataset must be encoded using the Meta feature Sounding Datum, and 
+must be equivalent to the definition of the CRS as stored in the “Dataset Coordinate Reference System” 
+record for the dataset. 
+• If an area of the dataset is referenced to a different sounding datum than the default, a separate Sounding 
+Datum feature must be encoded. All parts of the dataset covered by Quality of Bathymetric Data features 
+(see clause 3.8) must be covered by Sounding Datum features, with the attribute vertical datum indicating 
+the sounding (depth) datum. 
+• The vertical CRS encoded in the Coordinate Reference System record fields for soundings is not utilized by 
+the ECDIS in conveying the sounding datum information for an ENC to the Mariner in ECDIS. This information 
+is provided instead using Sounding Datum. See also S-101 Product Specification Main document, clause 
+5.3. 
+• Sounding groups, depth contours and depth areas going across areas having different values of sounding 
+datum must be split at the border of those areas. Other features that should be split include Marine 
+Farm/Culture, Obstruction and Wreck, but only where the value of value of sounding is known; and Berth, 
+Cable Submarine, Deep Water Route Centreline, Deep Water Route Part, Dredged Area, Dry Dock, 
+Fairway, Floating Dock, Gate, Pipeline Submarine/On Land, Recommended Route Centreline, 
+Recommended Track, Swept Area, Two-Way Route Part and Quality of Bathymetric Data, but only if the 
+value of depth range minimum value and/or depth range maximum value is known. 
+• Meta features Sounding Datum and Vertical Datum of Data may overlap. 
+Distinction: Vertical Datum of Data. 
+ 

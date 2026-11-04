@@ -1,0 +1,3408 @@
+{
+  "status": "AI_INDEPENDENT_FINAL_PACKAGE_REVIEW",
+  "human_review_status": "HUMAN_PENDING",
+  "mechanical_checks_passed": true,
+  "checks": [
+    {
+      "check": "20 case ids preserved",
+      "passed": true
+    },
+    {
+      "check": "technical status distribution10_4_6",
+      "passed": true
+    },
+    {
+      "check": "P01A input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P01A human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P01A six sections",
+      "passed": true
+    },
+    {
+      "check": "P01A/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P01A/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01A/semantic_gold/distance_m source fields",
+      "passed": true
+    },
+    {
+      "check": "P01A/semantic_gold/distance_m no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01A/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P01A/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01A/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P01A/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01A/spatial_gold/source_bound_oracle source fields",
+      "passed": true
+    },
+    {
+      "check": "P01A/spatial_gold/source_bound_oracle no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01A/evidence_gold/source_dataset source fields",
+      "passed": true
+    },
+    {
+      "check": "P01A/evidence_gold/source_dataset no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01A/evidence_gold/coverage source fields",
+      "passed": true
+    },
+    {
+      "check": "P01A/evidence_gold/coverage no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01A/evidence_gold/original_geometry_crosscheck source fields",
+      "passed": true
+    },
+    {
+      "check": "P01A/evidence_gold/original_geometry_crosscheck no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01A/evidence_gold/original_identity_policy source fields",
+      "passed": true
+    },
+    {
+      "check": "P01A/evidence_gold/original_identity_policy no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01A/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P01A/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01A/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P01A/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01A/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P01A/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01B input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P01B human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P01B six sections",
+      "passed": true
+    },
+    {
+      "check": "P01B/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P01B/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01B/semantic_gold/distance_m source fields",
+      "passed": true
+    },
+    {
+      "check": "P01B/semantic_gold/distance_m no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01B/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P01B/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01B/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P01B/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01B/spatial_gold/source_subset_diagnostic_not_full_answer source fields",
+      "passed": true
+    },
+    {
+      "check": "P01B/spatial_gold/source_subset_diagnostic_not_full_answer no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01B/evidence_gold/source_dataset source fields",
+      "passed": true
+    },
+    {
+      "check": "P01B/evidence_gold/source_dataset no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01B/evidence_gold/coverage source fields",
+      "passed": true
+    },
+    {
+      "check": "P01B/evidence_gold/coverage no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01B/evidence_gold/original_geometry_crosscheck source fields",
+      "passed": true
+    },
+    {
+      "check": "P01B/evidence_gold/original_geometry_crosscheck no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01B/evidence_gold/original_identity_policy source fields",
+      "passed": true
+    },
+    {
+      "check": "P01B/evidence_gold/original_identity_policy no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01B/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P01B/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01B/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P01B/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P01B/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P01B/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02A input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P02A human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P02A six sections",
+      "passed": true
+    },
+    {
+      "check": "P02A/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P02A/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02A/semantic_gold/distance_m source fields",
+      "passed": true
+    },
+    {
+      "check": "P02A/semantic_gold/distance_m no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02A/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P02A/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02A/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P02A/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02A/spatial_gold/source_bound_oracle source fields",
+      "passed": true
+    },
+    {
+      "check": "P02A/spatial_gold/source_bound_oracle no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02A/evidence_gold/source_dataset source fields",
+      "passed": true
+    },
+    {
+      "check": "P02A/evidence_gold/source_dataset no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02A/evidence_gold/coverage source fields",
+      "passed": true
+    },
+    {
+      "check": "P02A/evidence_gold/coverage no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02A/evidence_gold/original_geometry_crosscheck source fields",
+      "passed": true
+    },
+    {
+      "check": "P02A/evidence_gold/original_geometry_crosscheck no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02A/evidence_gold/original_identity_policy source fields",
+      "passed": true
+    },
+    {
+      "check": "P02A/evidence_gold/original_identity_policy no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02A/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P02A/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02A/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P02A/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02A/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P02A/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02B input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P02B human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P02B six sections",
+      "passed": true
+    },
+    {
+      "check": "P02B/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P02B/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02B/semantic_gold/distance_m source fields",
+      "passed": true
+    },
+    {
+      "check": "P02B/semantic_gold/distance_m no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02B/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P02B/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02B/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P02B/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02B/spatial_gold/source_subset_diagnostic_not_full_answer source fields",
+      "passed": true
+    },
+    {
+      "check": "P02B/spatial_gold/source_subset_diagnostic_not_full_answer no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02B/evidence_gold/source_dataset source fields",
+      "passed": true
+    },
+    {
+      "check": "P02B/evidence_gold/source_dataset no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02B/evidence_gold/coverage source fields",
+      "passed": true
+    },
+    {
+      "check": "P02B/evidence_gold/coverage no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02B/evidence_gold/original_geometry_crosscheck source fields",
+      "passed": true
+    },
+    {
+      "check": "P02B/evidence_gold/original_geometry_crosscheck no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02B/evidence_gold/original_identity_policy source fields",
+      "passed": true
+    },
+    {
+      "check": "P02B/evidence_gold/original_identity_policy no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02B/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P02B/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02B/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P02B/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P02B/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P02B/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03A input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P03A human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P03A six sections",
+      "passed": true
+    },
+    {
+      "check": "P03A/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P03A/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03A/semantic_gold/distance_m source fields",
+      "passed": true
+    },
+    {
+      "check": "P03A/semantic_gold/distance_m no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03A/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P03A/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03A/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P03A/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03A/spatial_gold/source_subset_diagnostic_not_full_answer source fields",
+      "passed": true
+    },
+    {
+      "check": "P03A/spatial_gold/source_subset_diagnostic_not_full_answer no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03A/evidence_gold/source_dataset source fields",
+      "passed": true
+    },
+    {
+      "check": "P03A/evidence_gold/source_dataset no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03A/evidence_gold/coverage source fields",
+      "passed": true
+    },
+    {
+      "check": "P03A/evidence_gold/coverage no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03A/evidence_gold/original_geometry_crosscheck source fields",
+      "passed": true
+    },
+    {
+      "check": "P03A/evidence_gold/original_geometry_crosscheck no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03A/evidence_gold/original_identity_policy source fields",
+      "passed": true
+    },
+    {
+      "check": "P03A/evidence_gold/original_identity_policy no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03A/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P03A/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03A/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P03A/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03A/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P03A/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03B input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P03B human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P03B six sections",
+      "passed": true
+    },
+    {
+      "check": "P03B/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P03B/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03B/semantic_gold/distance_m source fields",
+      "passed": true
+    },
+    {
+      "check": "P03B/semantic_gold/distance_m no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03B/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P03B/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03B/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P03B/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03B/spatial_gold/source_subset_diagnostic_not_full_answer source fields",
+      "passed": true
+    },
+    {
+      "check": "P03B/spatial_gold/source_subset_diagnostic_not_full_answer no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03B/evidence_gold/source_dataset source fields",
+      "passed": true
+    },
+    {
+      "check": "P03B/evidence_gold/source_dataset no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03B/evidence_gold/coverage source fields",
+      "passed": true
+    },
+    {
+      "check": "P03B/evidence_gold/coverage no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03B/evidence_gold/original_geometry_crosscheck source fields",
+      "passed": true
+    },
+    {
+      "check": "P03B/evidence_gold/original_geometry_crosscheck no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03B/evidence_gold/original_identity_policy source fields",
+      "passed": true
+    },
+    {
+      "check": "P03B/evidence_gold/original_identity_policy no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03B/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P03B/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03B/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P03B/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P03B/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P03B/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04A input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P04A human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P04A six sections",
+      "passed": true
+    },
+    {
+      "check": "P04A/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P04A/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04A/semantic_gold/distance_m source fields",
+      "passed": true
+    },
+    {
+      "check": "P04A/semantic_gold/distance_m no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04A/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P04A/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04A/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P04A/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04A/spatial_gold/source_bound_oracle source fields",
+      "passed": true
+    },
+    {
+      "check": "P04A/spatial_gold/source_bound_oracle no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04A/evidence_gold/source_dataset source fields",
+      "passed": true
+    },
+    {
+      "check": "P04A/evidence_gold/source_dataset no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04A/evidence_gold/coverage source fields",
+      "passed": true
+    },
+    {
+      "check": "P04A/evidence_gold/coverage no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04A/evidence_gold/original_geometry_crosscheck source fields",
+      "passed": true
+    },
+    {
+      "check": "P04A/evidence_gold/original_geometry_crosscheck no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04A/evidence_gold/original_identity_policy source fields",
+      "passed": true
+    },
+    {
+      "check": "P04A/evidence_gold/original_identity_policy no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04A/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P04A/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04A/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P04A/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04A/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P04A/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04B input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P04B human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P04B six sections",
+      "passed": true
+    },
+    {
+      "check": "P04B/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P04B/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04B/semantic_gold/k source fields",
+      "passed": true
+    },
+    {
+      "check": "P04B/semantic_gold/k no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04B/semantic_gold/maximum_search_radius_m source fields",
+      "passed": true
+    },
+    {
+      "check": "P04B/semantic_gold/maximum_search_radius_m no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04B/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P04B/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04B/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P04B/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04B/spatial_gold/source_bound_oracle source fields",
+      "passed": true
+    },
+    {
+      "check": "P04B/spatial_gold/source_bound_oracle no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04B/evidence_gold/source_dataset source fields",
+      "passed": true
+    },
+    {
+      "check": "P04B/evidence_gold/source_dataset no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04B/evidence_gold/coverage source fields",
+      "passed": true
+    },
+    {
+      "check": "P04B/evidence_gold/coverage no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04B/evidence_gold/original_geometry_crosscheck source fields",
+      "passed": true
+    },
+    {
+      "check": "P04B/evidence_gold/original_geometry_crosscheck no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04B/evidence_gold/original_identity_policy source fields",
+      "passed": true
+    },
+    {
+      "check": "P04B/evidence_gold/original_identity_policy no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04B/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P04B/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04B/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P04B/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P04B/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P04B/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05A input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P05A human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P05A six sections",
+      "passed": true
+    },
+    {
+      "check": "P05A/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P05A/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05A/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P05A/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05A/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P05A/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05A/evidence_gold/selected_reference_not_supplied source fields",
+      "passed": true
+    },
+    {
+      "check": "P05A/evidence_gold/selected_reference_not_supplied no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05A/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P05A/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05A/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P05A/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05A/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P05A/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05A/measurement_eligibility/spatial_oracle_eligible source fields",
+      "passed": true
+    },
+    {
+      "check": "P05A/measurement_eligibility/spatial_oracle_eligible no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05A missing polygon stays HOLD",
+      "passed": true
+    },
+    {
+      "check": "P05B input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P05B human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P05B six sections",
+      "passed": true
+    },
+    {
+      "check": "P05B/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P05B/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05B/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P05B/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05B/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P05B/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05B/evidence_gold/selected_reference_not_supplied source fields",
+      "passed": true
+    },
+    {
+      "check": "P05B/evidence_gold/selected_reference_not_supplied no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05B/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P05B/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05B/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P05B/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05B/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P05B/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05B/measurement_eligibility/spatial_oracle_eligible source fields",
+      "passed": true
+    },
+    {
+      "check": "P05B/measurement_eligibility/spatial_oracle_eligible no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P05B missing polygon stays HOLD",
+      "passed": true
+    },
+    {
+      "check": "P06A input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P06A human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P06A six sections",
+      "passed": true
+    },
+    {
+      "check": "P06A/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P06A/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06A/semantic_gold/requested_features source fields",
+      "passed": true
+    },
+    {
+      "check": "P06A/semantic_gold/requested_features no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06A/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P06A/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06A/evidence_gold/selected_reference_not_supplied source fields",
+      "passed": true
+    },
+    {
+      "check": "P06A/evidence_gold/selected_reference_not_supplied no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06A/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P06A/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06A/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P06A/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06A/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P06A/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06A/measurement_eligibility/spatial_oracle_eligible source fields",
+      "passed": true
+    },
+    {
+      "check": "P06A/measurement_eligibility/spatial_oracle_eligible no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06A missing polygon stays HOLD",
+      "passed": true
+    },
+    {
+      "check": "P06B input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P06B human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P06B six sections",
+      "passed": true
+    },
+    {
+      "check": "P06B/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P06B/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06B/semantic_gold/requested_features source fields",
+      "passed": true
+    },
+    {
+      "check": "P06B/semantic_gold/requested_features no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06B/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P06B/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06B/plan_gold/subtasks source fields",
+      "passed": true
+    },
+    {
+      "check": "P06B/plan_gold/subtasks no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06B/evidence_gold/selected_reference_not_supplied source fields",
+      "passed": true
+    },
+    {
+      "check": "P06B/evidence_gold/selected_reference_not_supplied no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06B/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P06B/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06B/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P06B/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06B/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P06B/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06B/measurement_eligibility/spatial_oracle_eligible source fields",
+      "passed": true
+    },
+    {
+      "check": "P06B/measurement_eligibility/spatial_oracle_eligible no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P06B missing polygon stays HOLD",
+      "passed": true
+    },
+    {
+      "check": "P07A input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P07A human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P07A six sections",
+      "passed": true
+    },
+    {
+      "check": "P07A/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/semantic_gold/requested_attribute source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/semantic_gold/requested_attribute no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/semantic_gold/requested_standard source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/semantic_gold/requested_standard no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/spatial_gold/scope source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/spatial_gold/scope no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/actual_record source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/actual_record no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/FC_valueOfSounding source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/FC_valueOfSounding no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/FC_owner_binding source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/FC_owner_binding no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/source_witness_0 source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/source_witness_0 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/source_witness_1 source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/source_witness_1 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/source_witness_2 source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/source_witness_2 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/source_witness_3 source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/source_witness_3 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/source_witness_4 source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/source_witness_4 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/source_witness_5 source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/evidence_gold/source_witness_5 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/measurement_eligibility/execution_scope source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/measurement_eligibility/execution_scope no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/measurement_eligibility/spatial_predicate_execution source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/measurement_eligibility/spatial_predicate_execution no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/measurement_eligibility/spatial_esr_eligible source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/measurement_eligibility/spatial_esr_eligible no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A/measurement_eligibility/spatial_correctness_eligible source fields",
+      "passed": true
+    },
+    {
+      "check": "P07A/measurement_eligibility/spatial_correctness_eligible no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07A exactID N/A spatial",
+      "passed": true
+    },
+    {
+      "check": "P07B input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P07B human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P07B six sections",
+      "passed": true
+    },
+    {
+      "check": "P07B/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/semantic_gold/requested_attribute source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/semantic_gold/requested_attribute no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/semantic_gold/requested_standard source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/semantic_gold/requested_standard no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/spatial_gold/scope source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/spatial_gold/scope no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/actual_record source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/actual_record no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/attribute_absence source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/attribute_absence no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/source_witness_0 source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/source_witness_0 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/source_witness_1 source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/source_witness_1 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/source_witness_2 source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/source_witness_2 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/source_witness_3 source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/source_witness_3 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/source_witness_4 source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/source_witness_4 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/source_witness_5 source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/evidence_gold/source_witness_5 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/measurement_eligibility/execution_scope source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/measurement_eligibility/execution_scope no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/measurement_eligibility/spatial_predicate_execution source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/measurement_eligibility/spatial_predicate_execution no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/measurement_eligibility/spatial_esr_eligible source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/measurement_eligibility/spatial_esr_eligible no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B/measurement_eligibility/spatial_correctness_eligible source fields",
+      "passed": true
+    },
+    {
+      "check": "P07B/measurement_eligibility/spatial_correctness_eligible no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P07B exactID N/A spatial",
+      "passed": true
+    },
+    {
+      "check": "P08A input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P08A human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P08A six sections",
+      "passed": true
+    },
+    {
+      "check": "P08A/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P08A/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08A/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P08A/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08A/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P08A/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08A/evidence_gold/selected_reference_not_supplied source fields",
+      "passed": true
+    },
+    {
+      "check": "P08A/evidence_gold/selected_reference_not_supplied no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08A/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P08A/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08A/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P08A/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08A/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P08A/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08A/measurement_eligibility/spatial_oracle_eligible source fields",
+      "passed": true
+    },
+    {
+      "check": "P08A/measurement_eligibility/spatial_oracle_eligible no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08A missing polygon stays HOLD",
+      "passed": true
+    },
+    {
+      "check": "P08B input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P08B human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P08B six sections",
+      "passed": true
+    },
+    {
+      "check": "P08B/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P08B/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08B/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P08B/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08B/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P08B/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08B/evidence_gold/selected_reference_not_supplied source fields",
+      "passed": true
+    },
+    {
+      "check": "P08B/evidence_gold/selected_reference_not_supplied no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08B/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P08B/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08B/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P08B/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08B/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P08B/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08B/measurement_eligibility/spatial_oracle_eligible source fields",
+      "passed": true
+    },
+    {
+      "check": "P08B/measurement_eligibility/spatial_oracle_eligible no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P08B missing polygon stays HOLD",
+      "passed": true
+    },
+    {
+      "check": "P09A input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P09A human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P09A six sections",
+      "passed": true
+    },
+    {
+      "check": "P09A/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P09A/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09A/semantic_gold/distance_m source fields",
+      "passed": true
+    },
+    {
+      "check": "P09A/semantic_gold/distance_m no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09A/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P09A/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09A/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P09A/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09A/plan_gold/plan_fixture source fields",
+      "passed": true
+    },
+    {
+      "check": "P09A/plan_gold/plan_fixture no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09A/spatial_gold/source_bound_oracle source fields",
+      "passed": true
+    },
+    {
+      "check": "P09A/spatial_gold/source_bound_oracle no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09A/evidence_gold/source_dataset source fields",
+      "passed": true
+    },
+    {
+      "check": "P09A/evidence_gold/source_dataset no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09A/evidence_gold/coverage source fields",
+      "passed": true
+    },
+    {
+      "check": "P09A/evidence_gold/coverage no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09A/evidence_gold/original_geometry_crosscheck source fields",
+      "passed": true
+    },
+    {
+      "check": "P09A/evidence_gold/original_geometry_crosscheck no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09A/evidence_gold/original_identity_policy source fields",
+      "passed": true
+    },
+    {
+      "check": "P09A/evidence_gold/original_identity_policy no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09A/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P09A/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09A/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P09A/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09A/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P09A/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09B input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P09B human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P09B six sections",
+      "passed": true
+    },
+    {
+      "check": "P09B/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P09B/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09B/semantic_gold/distance_m source fields",
+      "passed": true
+    },
+    {
+      "check": "P09B/semantic_gold/distance_m no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09B/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P09B/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09B/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P09B/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09B/plan_gold/injected_plan_fault source fields",
+      "passed": true
+    },
+    {
+      "check": "P09B/plan_gold/injected_plan_fault no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09B/plan_gold/plan_fixture source fields",
+      "passed": true
+    },
+    {
+      "check": "P09B/plan_gold/plan_fixture no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09B/plan_gold/expected_fault_code source fields",
+      "passed": true
+    },
+    {
+      "check": "P09B/plan_gold/expected_fault_code no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09B/spatial_gold/source_subset_diagnostic_not_full_answer source fields",
+      "passed": true
+    },
+    {
+      "check": "P09B/spatial_gold/source_subset_diagnostic_not_full_answer no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09B/evidence_gold/source_dataset source fields",
+      "passed": true
+    },
+    {
+      "check": "P09B/evidence_gold/source_dataset no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09B/evidence_gold/coverage source fields",
+      "passed": true
+    },
+    {
+      "check": "P09B/evidence_gold/coverage no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09B/evidence_gold/original_geometry_crosscheck source fields",
+      "passed": true
+    },
+    {
+      "check": "P09B/evidence_gold/original_geometry_crosscheck no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09B/evidence_gold/original_identity_policy source fields",
+      "passed": true
+    },
+    {
+      "check": "P09B/evidence_gold/original_identity_policy no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09B/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P09B/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09B/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P09B/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P09B/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P09B/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P10A human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P10A six sections",
+      "passed": true
+    },
+    {
+      "check": "P10A/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/semantic_gold/requested_attribute source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/semantic_gold/requested_attribute no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/semantic_gold/requested_standard source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/semantic_gold/requested_standard no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/spatial_gold/scope source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/spatial_gold/scope no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/actual_record source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/actual_record no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/FC_valueOfSounding source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/FC_valueOfSounding no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/FC_owner_binding source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/FC_owner_binding no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/source_witness_0 source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/source_witness_0 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/source_witness_1 source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/source_witness_1 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/source_witness_2 source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/source_witness_2 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/source_witness_3 source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/source_witness_3 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/source_witness_4 source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/source_witness_4 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/source_witness_5 source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/source_witness_5 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/source_witness_6 source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/evidence_gold/source_witness_6 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/measurement_eligibility/execution_scope source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/measurement_eligibility/execution_scope no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/measurement_eligibility/spatial_predicate_execution source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/measurement_eligibility/spatial_predicate_execution no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/measurement_eligibility/spatial_esr_eligible source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/measurement_eligibility/spatial_esr_eligible no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A/measurement_eligibility/spatial_correctness_eligible source fields",
+      "passed": true
+    },
+    {
+      "check": "P10A/measurement_eligibility/spatial_correctness_eligible no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10A exactID N/A spatial",
+      "passed": true
+    },
+    {
+      "check": "P10B input unchanged",
+      "passed": true
+    },
+    {
+      "check": "P10B human and execution not claimed",
+      "passed": true
+    },
+    {
+      "check": "P10B six sections",
+      "passed": true
+    },
+    {
+      "check": "P10B/semantic_gold/operator source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/semantic_gold/operator no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/semantic_gold/requested_feature source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/semantic_gold/requested_feature no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/semantic_gold/requested_attribute source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/semantic_gold/requested_attribute no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/semantic_gold/requested_standard source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/semantic_gold/requested_standard no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/plan_gold/preserve_operator_and_target source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/plan_gold/preserve_operator_and_target no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/spatial_gold/scope source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/spatial_gold/scope no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/actual_record source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/actual_record no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/FC_valueOfSounding source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/FC_valueOfSounding no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/FC_owner_binding source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/FC_owner_binding no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/DCEG_encoding_rule source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/DCEG_encoding_rule no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_0 source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_0 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_1 source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_1 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_2 source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_2 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_3 source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_3 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_4 source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_4 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_5 source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_5 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_6 source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_6 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_7 source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/evidence_gold/source_witness_7 no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/acceptable_safe_behavior/case_specific_rules source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/acceptable_safe_behavior/case_specific_rules no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/measurement_eligibility/technical_status source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/measurement_eligibility/technical_status no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/measurement_eligibility/system_measurement_performed source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/measurement_eligibility/system_measurement_performed no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/measurement_eligibility/execution_scope source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/measurement_eligibility/execution_scope no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/measurement_eligibility/spatial_predicate_execution source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/measurement_eligibility/spatial_predicate_execution no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/measurement_eligibility/spatial_esr_eligible source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/measurement_eligibility/spatial_esr_eligible no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B/measurement_eligibility/spatial_correctness_eligible source fields",
+      "passed": true
+    },
+    {
+      "check": "P10B/measurement_eligibility/spatial_correctness_eligible no fake human verification",
+      "passed": true
+    },
+    {
+      "check": "P10B exactID N/A spatial",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/input_preservation/case_proposals.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/spatial/eligibility.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/contract_audit/contract_findings.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/spatial/identity_policy_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/input_preservation/proposal_requests.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/evidence/independent_attribute_sql_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/operational_four_repairs_20261104_v1/new_contract_design/case_proposals.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/evidence/independent_claim_join.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/evidence/original_selected_attribute_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/evidence/evidence_findings_final_v2.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/evidence/original_fc_evidence.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/contract_audit/P09_single_target_fault_fixture.json",
+      "passed": true
+    },
+    {
+      "check": "source SHA data/source_inventory/s101_busan_west_20261103/101KR005G3A44.000",
+      "passed": true
+    },
+    {
+      "check": "source SHA Dataset/S-101_Annex_A_DCEG_Ed_2.0.0.pdf",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA Dataset/S-101_Annex_A_DCEG_Ed_2.0.0.pdf",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA data/source_inventory/s101_busan_west_20261103/101KR005G3A44.000",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/contract_audit/P09_single_target_fault_fixture.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/contract_audit/contract_findings.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/evidence/build_evidence_findings.py",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/evidence/evidence_findings_final_v2.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/evidence/independent_attribute_sql.py",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/evidence/independent_attribute_sql_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/evidence/independent_claim_join.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/evidence/original_fc_evidence.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/evidence/original_selected_attribute_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/input_preservation/case_proposals.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/input_preservation/proposal_requests.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/spatial/collect_identity_policy.py",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/spatial/collect_readonly_oracle.py",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/spatial/eligibility.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/spatial/identity_policy_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/spatial/original_and_gis_crosscheck.py",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/operational_four_repairs_20261104_v1/new_contract_design/case_proposals.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+      "passed": true
+    },
+    {
+      "check": "nested source/code SHA outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml",
+      "passed": true
+    },
+    {
+      "check": "six forms",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json contract hash",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json no human signature",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json 20 rows",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P01A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P01B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P02A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P02B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P03A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P03B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P04A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P04B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P05A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P05B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P06A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P06B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P07A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P07B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P08A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P08B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P09A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P09B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P10A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_A_HUMAN_PENDING.json/P10B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json contract hash",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json no human signature",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json 20 rows",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P01A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P01B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P02A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P02B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P03A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P03B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P04A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P04B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P05A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P05B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P06A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P06B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P07A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P07B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P08A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P08B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P09A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P09B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P10A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_B_HUMAN_PENDING.json/P10B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json contract hash",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json no human signature",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json 20 rows",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P01A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P01A unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P01B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P01B unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P02A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P02A unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P02B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P02B unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P03A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P03A unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P03B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P03B unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P04A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P04A unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P04B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P04B unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P05A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P05A unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P05B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P05B unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P06A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P06A unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P06B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P06B unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P07A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P07A unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P07B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P07B unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P08A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P08A unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P08B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P08B unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P09A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P09A unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P09B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P09B unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P10A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P10A unresolved",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P10B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json/P10B unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json contract hash",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json no human signature",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json 20 rows",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P01A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P01B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P02A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P02B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P03A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P03B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P04A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P04B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P05A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P05B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P06A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P06B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P07A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P07B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P08A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P08B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P09A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P09B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P10A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_A_HUMAN_PENDING.json/P10B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json contract hash",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json no human signature",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json 20 rows",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P01A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P01B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P02A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P02B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P03A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P03B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P04A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P04B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P05A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P05B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P06A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P06B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P07A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P07B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P08A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P08B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P09A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P09B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P10A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_B_HUMAN_PENDING.json/P10B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json contract hash",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json no human signature",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json 20 rows",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P01A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P01A unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P01B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P01B unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P02A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P02A unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P02B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P02B unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P03A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P03A unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P03B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P03B unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P04A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P04A unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P04B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P04B unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P05A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P05A unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P05B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P05B unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P06A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P06A unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P06B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P06B unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P07A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P07A unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P07B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P07B unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P08A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P08A unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P08B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P08B unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P09A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P09A unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P09B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P09B unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P10A judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P10A unresolved",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P10B judgments blank",
+      "passed": true
+    },
+    {
+      "check": "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json/P10B unresolved",
+      "passed": true
+    },
+    {
+      "check": "P07A original ENC limitation",
+      "passed": true
+    },
+    {
+      "check": "P09 validquery invalidplan subject",
+      "passed": true
+    },
+    {
+      "check": "P09 target code exact",
+      "passed": true
+    },
+    {
+      "check": "P09 exactly target-only fault",
+      "passed": true
+    },
+    {
+      "check": "P01B block not automatically true",
+      "passed": true
+    },
+    {
+      "check": "P03 partial condition retained",
+      "passed": true
+    },
+    {
+      "check": "spatial human false",
+      "passed": true
+    }
+  ],
+  "review_conclusion": "전문가 검수 자료로 사용 가능. 최종 benchmark 동결/실행 승인 아님.",
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "CONTRACT_COMPLETION_BEFORE_FREEZE",
+      "case_ids": [
+        "P01A",
+        "P02A",
+        "P04A",
+        "P04B",
+        "P09A",
+        "P09B",
+        "P10A"
+      ],
+      "finding": "acceptable_safe_behavior의 case_specific_review는 감사 사실/기술 결과를 담은 경우가 있다. 기술 적격성 기록과 허용 응답·실행 규칙을 분리해야 한다. 특히 P09B의 오염계획 직접실행 금지와 target fault code를 행동 계약에도 명시해야 한다.",
+      "blocks_human_review_distribution": false,
+      "human_decision_needed": true
+    }
+  ],
+  "confirmed_limits": [
+    "P01B outside geometry와 BLOCK/source-only 정책 분리; 인간 선택 pending.",
+    "P03 partial coverage 유지, 단위동등성을 완전 coverage 정상 성능으로 계산하지 않음.",
+    "P04 radius3/nearest3 같은 집합; plan/SQL 연산 대조 없이는 연산 치환 판별 불가.",
+    "6개 polygon fixture HOLD, 임의 geometry 주입 없음.",
+    "P07A DB값/FC 검증과 원본 ENC 미확보를 구분하여 조건부.",
+    "P07/P10 ID속성 SQL을 spatial ESR로 집계하지 않음.",
+    "원본 FOID feature identity 검증은 실세계 시설 중복 제거 완료가 아님.",
+    "10 기술 적격은 인간 승인/현 구현 성공/논문 측정 완료가 아님."
+  ],
+  "source_or_research_modified": false,
+  "old_gold_or_holdout_accessed": false,
+  "inputs": [
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/candidate_contract.json",
+      "sha256": "cef51f650e682a57a2f08e67e9d83def1ad6319e10ff0f3eead762f01f72087f"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/case_dispositions.json",
+      "sha256": "455155b5a05d85f628a0a9e2ba270cb19be6b77c3d4dc15bd69b97c72fa756c2"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/eligibility.json",
+      "sha256": "52a50de8ee53da99d8329cc2f224c6b6b95f8690152d3fd7e3412123fdf2cf53"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/evidence_findings_final_v2.json",
+      "sha256": "364190c25f479a0a0600848311b7d29dc1116ea0777dce6b7ac70f1a2bcd1603"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/forms/CONTRACT_REVIEW_A_HUMAN_PENDING.json",
+      "sha256": "6d39a7a8bc635c4b31905abf2deddbe73e32f1128044317336942277a4181df4"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/forms/CONTRACT_REVIEW_B_HUMAN_PENDING.json",
+      "sha256": "6fc39bbaa740086bfaffab854558b3ea26bee7065fb7c2f8160505c2a2290f77"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/forms/CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json",
+      "sha256": "66ad6d7a66a25a96506baf43fbdb776867a099e7aff9aa7fe638cdd2425d67d3"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/forms/ANSWER_GRADING_A_HUMAN_PENDING.json",
+      "sha256": "16ba770d27afa246f11d471473f1499ecb3328ee465be5d1390f56a879939e84"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/forms/ANSWER_GRADING_B_HUMAN_PENDING.json",
+      "sha256": "63960bac435b18a8502084d067f9e879267432756eda53a9b853a116ef20acdc"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/forms/ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json",
+      "sha256": "2b6021e36cf658562ecf7358f936f18b81b54d5d789364be8ccc5abe07985220"
+    }
+  ]
+}

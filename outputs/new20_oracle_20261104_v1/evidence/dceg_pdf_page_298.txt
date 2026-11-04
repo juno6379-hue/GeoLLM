@@ -1,0 +1,98 @@
+278 
+Data Classification and Encoding Guide 
+ 
+S-101 Annex A 
+December 2024 
+Edition 2.0.0 
+Population of the attributes quality of vertical measurement, water level effect, reported date and the spatial 
+attribute quality of horizontal measurement are described in the Table below: 
+Rock or coral reef 
+INT 1 
+water level 
+effect 
+quality of 
+vertical 
+measurement 
+Comment 
+Covers and uncovers, depth unknown 
+K11 
+4 
+2 or 
+<undefined> 
+See Remarks below for 
+population of the attribute 
+exposition of sounding. 
+Covers and uncovers, depth known 
+K11 
+4 
+any value 
+except 2; or 
+<undefined> 
+Negative value for value of 
+sounding 
+Awash 
+K12 
+5 
+ 
+ 
+Always submerged, depth unknown 
+K13 
+3 
+2 or 
+<undefined> 
+See Remarks below for 
+population of the attribute 
+exposition of sounding. 
+Always submerged, depth known 
+K14 
+3 
+any value 
+except 2; or 
+<undefined> 
+ 
+Reported, not confirmed 
+I3.1,3.2 
+3,4 or 5 
+9 
+If available, the year 
+reported should be encoded 
+in reported date. 
+The spatial attribute quality 
+of horizontal 
+measurement should be 
+set to 4 (approximate). 
+Table 13-2 – Underwater rocks – Attribute encoding 
+Remarks: 
+• 
+For rocks which do not cover (islets), see clause 5.4.2. 
+• 
+All Underwater/Awash Rock features should be encoded using one of the above combinations of attributes. 
+• 
+The minimum depth, if known, over any submerged rock, must be encoded using the attribute value of 
+sounding. Where value of sounding is populated with an empty (null) value, display of the rock in ECDIS 
+as an underwater hazard, in accordance with the Mariner’s selected safety depth, will be dependent on the 
+value populated for the ECDIS “system” attribute default clearance depth (see clauses 2.4.5.1, 30.1 and 
+8th bullet below). 
+• 
+An instance of the information type Spatial Quality (see clause 25.4) may be associated to the rock point 
+geometry, using the association Spatial Association, to indicate, where required, that the horizontal 
+position and/or the vertical uncertainty for the rock is of different (higher or lower) accuracy than indicated 
+by the underlaying Quality of Bathymetric Data Meta feature (see clause 3.8). Where Spatial Quality is 
+associated to the rock and value of sounding is populated with an empty (null) value, the value for the 
+attribute vertical uncertainty (uncertainty fixed) on the associated Spatial Quality, where required, must 
+also be populated as empty (null). See also clause 3.8.1.3 (Sounding uncertainty). 
+• 
+Where Underwater/Awash Rock is encoded, there must be no Sounding feature encoded coincident. 
+• 
+For area rock and coral reef features, see clause 12.1.1. 
+• 
+When a group of rocks is surrounded by a danger line, each rock should be encoded as a separate 
+Underwater/Awash Rock feature covered by an obstruction area feature (Obstruction – see clause 13.6). 
+• 
+If it is required to encode an Underwater/Awash Rock feature where the attribute value of sounding is 
+populated with an empty (null) value, but the source information indicates the depth of the feature is within 
+the range of the surrounding depth area, the value exposition of sounding = 1 (within the range of the 
+surrounding depth area) must be populated in order to avoid the unnecessary display of isolated danger 
+symbols in ECDIS. 
+Distinction: Obstruction; Seabed Area; Sounding; Wreck. 
+ 

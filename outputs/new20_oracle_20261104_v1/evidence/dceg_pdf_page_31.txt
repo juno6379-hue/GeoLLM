@@ -1,0 +1,68 @@
+ 
+Data Classification and Encoding Guide 
+11 
+S-101 Annex A 
+December 2024 
+Edition 2.0.0 
+ 
+Feature 
+ 
+Mandatory Attributes 
+INFORMATION TYPES 
+Nautical Information 
+at least one of:  information *;  pictorial representation * 
+Non-Standard Working Day 
+at least one of:  date fixed *;  date variable * 
+Service Hours 
+schedule by day of week * 
+Spatial Quality 
+at least one of:  quality of horizontal measurement;  spatial accuracy 
+ECDIS CHART 1 FEATURES 
+Chart 1 Feature 
+at least one of:  drawing instruction *;  feature name * 
+Table 2-3 - Mandatory attributes 
+NOTE 1: Sub-attributes of complex attributes, as well as the complex attribute itself, may also be 
+designated as mandatory (see NOTE 2 below). “Conditional” mandatory attributes are identified in the 
+feature Tables in Sections 3-24 by the superscript †, with qualifying comments included after the 
+attribute list for the relevant feature; and are also indicated in Table 2-3 above by the following additional 
+text: 
+over navigable water* 
+for Bridge, Cable Overhead, Conveyor, Pipeline Overhead 
+at least one of 
+for Caution Area, Information Area, Land Region, Marine 
+Farm/Culture, Sea Area/Named Water Area, Nautical Information, 
+Non-Standard Working Day, Spatial Quality, Chart 1 Feature 
+if navigable at…. 
+for Gate 
+except when….. 
+for Archipelagic Sea Lane Area, Archipelagic Sea Lane Axis, 
+Traffic Separation Scheme Lane Part 
+(point features only) 
+for Radio Calling-In Point 
+one of 
+for Cable Overhead, Obstruction, Wreck 
+*  over navigable water, in the context of ENC encoding, is defined as areas covered by Skin of 
+the Earth features Depth Area, Dredged Area, or Unsurveyed Area. 
+Compilers must consider these conditional circumstances when encoding features for ENC, as well as 
+any additional information given in the feature class descriptions in this document. For example, when 
+encoding a Cation Area, the mandatory attributes are at least one of information or pictorial 
+representation – if the relevant information is textual, information must be populated and there is no 
+requirement to populate pictorial representation, which therefore should not be populated with an 
+empty (null) value, as it is not mandatory in this case. 
+NOTE 2: For complex attributes, at least one sub-attribute is mandatory (or conditionally mandatory) 
+however mandatory sub-attributes of complex attributes have not been included in Table 2-3 above. 
+Where the sub-attribute of a complex is conditionally mandatory (for example, for the feature Seabed 
+Area at least one of the sub-attributes nature of surface or nature of surface – qualifying terms 
+must be populated for the complex attribute surface characteristics), this is indicated by the 
+superscript † as for the “Conditional” mandatory attributes described in Note 1 above. 
+NOTE 3: The attribute colour pattern is mandatory for any feature (except lights features) that has 
+more than one value populated for the attribute colour. 
+NOTE 4: The ECDIS "system" attribute default clearance depth must be populated with a value, which 
+must not be an empty (null) value, if the attribute value of sounding is populated with an empty (null) 
+value (see clause 30.1). 
+2.4.4 
+Missing attribute values 
+Where a value of a mandatory attribute is not known, the attribute must be populated with an empty 
+(null) value (however, see first paragraph of clause 2.4.3 above). 
+Where the value of a non-mandatory attribute is not known, the attribute should not be included in the 
+dataset. 

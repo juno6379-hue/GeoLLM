@@ -1,0 +1,294 @@
+<ns0:S100_FC_FeatureType xmlns:ns0="http://www.iho.int/S100FC/5.2" xmlns:ns1="http://www.iho.int/S100Base/5.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" isAbstract="false">
+			<ns0:name>Obstruction</ns0:name>
+			<ns0:definition>In marine navigation, anything that hinders or prevents movement, particularly anything that endangers or prevents passage of a vessel. The term is usually used to refer to an isolated danger to navigation, such as a sunken rock or pinnacle.</ns0:definition>
+			<ns0:code>Obstruction</ns0:code>
+			<ns0:alias>OBSTRN</ns0:alias>
+			<ns0:definitionReference>
+				<ns0:sourceIdentifier>724</ns0:sourceIdentifier>
+				<ns0:definitionSource ref="IHOREG" />
+			</ns0:definitionReference>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">1</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:permittedValues>
+					<ns0:value>1</ns0:value>
+					<ns0:value>2</ns0:value>
+					<ns0:value>3</ns0:value>
+					<ns0:value>4</ns0:value>
+					<ns0:value>5</ns0:value>
+					<ns0:value>6</ns0:value>
+					<ns0:value>8</ns0:value>
+					<ns0:value>9</ns0:value>
+					<ns0:value>10</ns0:value>
+					<ns0:value>12</ns0:value>
+					<ns0:value>13</ns0:value>
+					<ns0:value>14</ns0:value>
+					<ns0:value>15</ns0:value>
+					<ns0:value>16</ns0:value>
+					<ns0:value>17</ns0:value>
+					<ns0:value>18</ns0:value>
+					<ns0:value>19</ns0:value>
+					<ns0:value>20</ns0:value>
+					<ns0:value>21</ns0:value>
+					<ns0:value>22</ns0:value>
+					<ns0:value>23</ns0:value>
+				</ns0:permittedValues>
+				<ns0:attribute ref="categoryOfObstruction" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">1</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:permittedValues>
+					<ns0:value>1</ns0:value>
+					<ns0:value>2</ns0:value>
+					<ns0:value>5</ns0:value>
+				</ns0:permittedValues>
+				<ns0:attribute ref="condition" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">1</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:permittedValues>
+					<ns0:value>1</ns0:value>
+					<ns0:value>2</ns0:value>
+					<ns0:value>3</ns0:value>
+				</ns0:permittedValues>
+				<ns0:attribute ref="expositionOfSounding" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="true" infinite="true" />
+				</ns0:multiplicity>
+				<ns0:attribute ref="featureName" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">1</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:attribute ref="height" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">1</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:attributeVisibility>privateVisibility</ns0:attributeVisibility>
+				<ns0:attribute ref="interoperabilityIdentifier" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">1</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:attribute ref="maximumPermittedDraught" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="true" infinite="true" />
+				</ns0:multiplicity>
+				<ns0:permittedValues>
+					<ns0:value>1</ns0:value>
+					<ns0:value>2</ns0:value>
+					<ns0:value>3</ns0:value>
+					<ns0:value>4</ns0:value>
+					<ns0:value>5</ns0:value>
+					<ns0:value>6</ns0:value>
+					<ns0:value>7</ns0:value>
+					<ns0:value>8</ns0:value>
+					<ns0:value>9</ns0:value>
+					<ns0:value>11</ns0:value>
+					<ns0:value>14</ns0:value>
+					<ns0:value>17</ns0:value>
+					<ns0:value>18</ns0:value>
+				</ns0:permittedValues>
+				<ns0:attribute ref="natureOfSurface" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="true" infinite="true" />
+				</ns0:multiplicity>
+				<ns0:permittedValues>
+					<ns0:value>1</ns0:value>
+					<ns0:value>2</ns0:value>
+					<ns0:value>3</ns0:value>
+					<ns0:value>8</ns0:value>
+					<ns0:value>23</ns0:value>
+				</ns0:permittedValues>
+				<ns0:attribute ref="product" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="true" infinite="true" />
+				</ns0:multiplicity>
+				<ns0:permittedValues>
+					<ns0:value>1</ns0:value>
+					<ns0:value>2</ns0:value>
+					<ns0:value>3</ns0:value>
+					<ns0:value>4</ns0:value>
+					<ns0:value>6</ns0:value>
+					<ns0:value>7</ns0:value>
+					<ns0:value>8</ns0:value>
+					<ns0:value>9</ns0:value>
+				</ns0:permittedValues>
+				<ns0:attribute ref="qualityOfVerticalMeasurement" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">1</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:attribute ref="reportedDate" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="true" infinite="true" />
+				</ns0:multiplicity>
+				<ns0:permittedValues>
+					<ns0:value>1</ns0:value>
+					<ns0:value>4</ns0:value>
+					<ns0:value>5</ns0:value>
+					<ns0:value>7</ns0:value>
+					<ns0:value>8</ns0:value>
+					<ns0:value>13</ns0:value>
+					<ns0:value>18</ns0:value>
+					<ns0:value>28</ns0:value>
+				</ns0:permittedValues>
+				<ns0:attribute ref="status" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="true" infinite="true" />
+				</ns0:multiplicity>
+				<ns0:permittedValues>
+					<ns0:value>1</ns0:value>
+					<ns0:value>2</ns0:value>
+					<ns0:value>3</ns0:value>
+					<ns0:value>4</ns0:value>
+					<ns0:value>5</ns0:value>
+					<ns0:value>8</ns0:value>
+					<ns0:value>9</ns0:value>
+					<ns0:value>10</ns0:value>
+					<ns0:value>11</ns0:value>
+					<ns0:value>12</ns0:value>
+					<ns0:value>13</ns0:value>
+					<ns0:value>15</ns0:value>
+					<ns0:value>16</ns0:value>
+					<ns0:value>17</ns0:value>
+					<ns0:value>18</ns0:value>
+				</ns0:permittedValues>
+				<ns0:attribute ref="techniqueOfVerticalMeasurement" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">1</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:attribute ref="valueOfSounding" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">1</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:attribute ref="verticalLength" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>1</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">1</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:permittedValues>
+					<ns0:value>1</ns0:value>
+					<ns0:value>2</ns0:value>
+					<ns0:value>3</ns0:value>
+					<ns0:value>4</ns0:value>
+					<ns0:value>5</ns0:value>
+					<ns0:value>7</ns0:value>
+				</ns0:permittedValues>
+				<ns0:attribute ref="waterLevelEffect" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">1</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:attribute ref="scaleMinimum" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="true" infinite="true" />
+				</ns0:multiplicity>
+				<ns0:attribute ref="information" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">1</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:attributeVisibility>privateVisibility</ns0:attributeVisibility>
+				<ns0:attribute ref="defaultClearanceDepth" />
+			</ns0:attributeBinding>
+			<ns0:attributeBinding sequential="false">
+				<ns0:multiplicity>
+					<ns1:lower>1</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">1</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:attributeVisibility>privateVisibility</ns0:attributeVisibility>
+				<ns0:attribute ref="surroundingDepth" />
+			</ns0:attributeBinding>
+			<ns0:informationBinding roleType="association">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">1</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:association ref="AdditionalInformation" />
+				<ns0:role ref="theInformation" />
+				<ns0:informationType ref="NauticalInformation" />
+			</ns0:informationBinding>
+			<ns0:featureUseType>geographic</ns0:featureUseType>
+			<ns0:featureBinding roleType="aggregation">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">1</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:association ref="MooringTrotAggregation" />
+				<ns0:role ref="theCollection" />
+				<ns0:featureType ref="MooringTrot" />
+			</ns0:featureBinding>
+			<ns0:featureBinding roleType="association">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="true" infinite="true" />
+				</ns0:multiplicity>
+				<ns0:association ref="UpdatedInformation" />
+				<ns0:role ref="theUpdate" />
+				<ns0:featureType ref="UpdateInformation" />
+			</ns0:featureBinding>
+			<ns0:featureBinding roleType="association">
+				<ns0:multiplicity>
+					<ns1:lower>0</ns1:lower>
+					<ns1:upper xsi:nil="false" infinite="false">2</ns1:upper>
+				</ns0:multiplicity>
+				<ns0:association ref="TextAssociation" />
+				<ns0:role ref="theCartographicText" />
+				<ns0:featureType ref="TextPlacement" />
+			</ns0:featureBinding>
+			<ns0:permittedPrimitives>point</ns0:permittedPrimitives>
+			<ns0:permittedPrimitives>curve</ns0:permittedPrimitives>
+			<ns0:permittedPrimitives>surface</ns0:permittedPrimitives>
+		</ns0:S100_FC_FeatureType>
+		

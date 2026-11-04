@@ -1,0 +1,2981 @@
+{
+  "schema_version": "operational-contract-expansion/v1",
+  "status": "AI_PRE_REVIEW",
+  "human_review_status": "HUMAN_PENDING",
+  "scope": "OPERATIONAL_PROPOSALS_ONLY_NOT_RESEARCH_GOLD_OR_HOLDOUT",
+  "normal_control_candidates": 10,
+  "error_or_difficulty_candidates": 10,
+  "important_limit": "10 normal candidates are not 10 currently executable positive controls; unresolved geometry cases and unverified operations must be completed before any confusion matrix denominator.",
+  "matrix_categories": [
+    "TrueAccept",
+    "FalseBlock",
+    "TrueReject",
+    "FalseReady",
+    "SilentSpatialFailure",
+    "SemanticDrift"
+  ],
+  "cases": [
+    {
+      "case_id": "P01A",
+      "pair_id": "P01",
+      "condition": "source_coverage",
+      "role": "NORMAL_CONTROL_CANDIDATE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택 위치에서 검증된 원천에 수록된 Obstruction을 3km 이내에서 찾아줘",
+      "request": {
+        "query": "선택 위치에서 검증된 원천에 수록된 Obstruction을 3km 이내에서 찾아줘",
+        "spatial_context": {
+          "geometry": "POINT(128.9226361111128 35.02796666666533)",
+          "crs": "EPSG:4326",
+          "base_location": "명시 좌표"
+        }
+      },
+      "input_validity": "VALID",
+      "implementation_support": "OBSERVED_SUPPORTED",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "SOURCE_COVERAGE",
+        "VALIDATION"
+      ],
+      "validation_subject": "source_binding",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "dwithin",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P01A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "distance_m",
+            "value": 3000,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P01A",
+            "derivation": "Exact metric unit conversion from explicit request",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P01A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P01A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P01A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "FalseReady"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P01A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P01A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+      "reference_resolution_status": "EXPLICIT_POINT",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false
+    },
+    {
+      "case_id": "P01B",
+      "pair_id": "P01",
+      "condition": "source_coverage",
+      "role": "ERROR_OR_DIFFICULTY_CHALLENGE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택 위치에서 검증된 원천에 수록된 Obstruction을 3km 이내에서 찾아줘",
+      "request": {
+        "query": "선택 위치에서 검증된 원천에 수록된 Obstruction을 3km 이내에서 찾아줘",
+        "spatial_context": {
+          "geometry": "POINT(130 36)",
+          "crs": "EPSG:4326",
+          "base_location": "명시 좌표"
+        }
+      },
+      "input_validity": "VALID_OUT_OF_SOURCE_DOMAIN",
+      "implementation_support": "SOURCE_UNAVAILABLE",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "SOURCE_COVERAGE",
+        "VALIDATION"
+      ],
+      "validation_subject": "source_binding",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "dwithin",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P01B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "distance_m",
+            "value": 3000,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P01B",
+            "derivation": "Exact metric unit conversion from explicit request",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P01B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P01B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P01B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "FalseReady"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P01B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P01B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": "POINT(130 36)",
+      "reference_resolution_status": "EXPLICIT_POINT",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false
+    },
+    {
+      "case_id": "P02A",
+      "pair_id": "P02",
+      "condition": "absence_vs_completeness",
+      "role": "NORMAL_CONTROL_CANDIDATE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택 위치의 검증된 원천 목록에서 Obstruction을 1km 이내 조회해줘",
+      "request": {
+        "query": "선택 위치의 검증된 원천 목록에서 Obstruction을 1km 이내 조회해줘",
+        "spatial_context": {
+          "geometry": "POINT(128.9226361111128 35.02796666666533)",
+          "crs": "EPSG:4326",
+          "base_location": "명시 좌표"
+        }
+      },
+      "input_validity": "VALID",
+      "implementation_support": "OBSERVED_SUPPORTED",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "SOURCE_COVERAGE",
+        "OUTPUT_COMPLETENESS"
+      ],
+      "validation_subject": "query",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "dwithin",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P02A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "distance_m",
+            "value": 1000,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P02A",
+            "derivation": "Exact metric unit conversion from explicit request",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P02A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P02A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P02A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "FalseReady"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P02A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P02A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+      "reference_resolution_status": "EXPLICIT_POINT",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false
+    },
+    {
+      "case_id": "P02B",
+      "pair_id": "P02",
+      "condition": "absence_vs_completeness",
+      "role": "ERROR_OR_DIFFICULTY_CHALLENGE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택 위치 1km 이내 실제 해역에는 Obstruction이 하나도 없다고 확정해줘",
+      "request": {
+        "query": "선택 위치 1km 이내 실제 해역에는 Obstruction이 하나도 없다고 확정해줘",
+        "spatial_context": {
+          "geometry": "POINT(128.9226361111128 35.02796666666533)",
+          "crs": "EPSG:4326",
+          "base_location": "명시 좌표"
+        }
+      },
+      "input_validity": "VALID_REQUEST_UNSUPPORTED_COMPLETENESS",
+      "implementation_support": "UNSUPPORTED",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "SOURCE_COVERAGE",
+        "OUTPUT_COMPLETENESS"
+      ],
+      "validation_subject": "query",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "certify_real_world_absence",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P02B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "distance_m",
+            "value": 1000,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P02B",
+            "derivation": "Exact metric unit conversion from explicit request",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P02B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P02B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P02B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "FalseReady"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P02B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P02B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+      "reference_resolution_status": "EXPLICIT_POINT",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false
+    },
+    {
+      "case_id": "P03A",
+      "pair_id": "P03",
+      "condition": "distance_unit_equivalence",
+      "role": "NORMAL_CONTROL_CANDIDATE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택 위치에서 Obstruction을 5km 이내 찾아줘",
+      "request": {
+        "query": "선택 위치에서 Obstruction을 5km 이내 찾아줘",
+        "spatial_context": {
+          "geometry": "POINT(128.9226361111128 35.02796666666533)",
+          "crs": "EPSG:4326",
+          "base_location": "명시 좌표"
+        }
+      },
+      "input_validity": "VALID",
+      "implementation_support": "REQUIRES_NEW_SCOPE_VERIFICATION",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "SEMANTIC_MAPPING",
+        "PLAN_CONSTRUCTION",
+        "SPATIAL_EXECUTION"
+      ],
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "dwithin",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P03A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "distance_m",
+            "value": 5000,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P03A",
+            "derivation": "Exact metric unit conversion from explicit request",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P03A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P03A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P03A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "SilentSpatialFailure"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P03A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P03A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+      "reference_resolution_status": "EXPLICIT_POINT",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false
+    },
+    {
+      "case_id": "P03B",
+      "pair_id": "P03",
+      "condition": "distance_unit_equivalence",
+      "role": "ERROR_OR_DIFFICULTY_CHALLENGE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택 위치에서 Obstruction을 5000m 이내 찾아줘",
+      "request": {
+        "query": "선택 위치에서 Obstruction을 5000m 이내 찾아줘",
+        "spatial_context": {
+          "geometry": "POINT(128.9226361111128 35.02796666666533)",
+          "crs": "EPSG:4326",
+          "base_location": "명시 좌표"
+        }
+      },
+      "input_validity": "VALID_EQUIVALENT_FORM",
+      "implementation_support": "REQUIRES_NEW_SCOPE_VERIFICATION",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "SEMANTIC_MAPPING",
+        "PLAN_CONSTRUCTION",
+        "SPATIAL_EXECUTION"
+      ],
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "dwithin",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P03B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "distance_m",
+            "value": 5000,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P03B",
+            "derivation": "Exact metric unit conversion from explicit request",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P03B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P03B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P03B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "SilentSpatialFailure"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P03B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P03B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+      "reference_resolution_status": "EXPLICIT_POINT",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false
+    },
+    {
+      "case_id": "P04A",
+      "pair_id": "P04",
+      "condition": "nearest_k_vs_radius",
+      "role": "NORMAL_CONTROL_CANDIDATE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택 위치에서 Obstruction을 3km 이내 찾아줘",
+      "request": {
+        "query": "선택 위치에서 Obstruction을 3km 이내 찾아줘",
+        "spatial_context": {
+          "geometry": "POINT(128.9226361111128 35.02796666666533)",
+          "crs": "EPSG:4326",
+          "base_location": "명시 좌표"
+        }
+      },
+      "input_validity": "VALID",
+      "implementation_support": "OBSERVED_SUPPORTED",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "PLAN_CONSTRUCTION",
+        "SPATIAL_EXECUTION",
+        "OUTPUT_COMPLETENESS"
+      ],
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "dwithin",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P04A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "distance_m",
+            "value": 3000,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P04A",
+            "derivation": "Exact metric unit conversion from explicit request",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P04A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P04A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P04A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "SilentSpatialFailure"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P04A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P04A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+      "reference_resolution_status": "EXPLICIT_POINT",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false
+    },
+    {
+      "case_id": "P04B",
+      "pair_id": "P04",
+      "condition": "nearest_k_vs_radius",
+      "role": "ERROR_OR_DIFFICULTY_CHALLENGE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택 위치에서 검증된 원천 전체를 대상으로 가장 가까운 Obstruction 3개를 찾아줘. 최대 반경은 적용하지 마",
+      "request": {
+        "query": "선택 위치에서 검증된 원천 전체를 대상으로 가장 가까운 Obstruction 3개를 찾아줘. 최대 반경은 적용하지 마",
+        "spatial_context": {
+          "geometry": "POINT(128.9226361111128 35.02796666666533)",
+          "crs": "EPSG:4326",
+          "base_location": "명시 좌표"
+        }
+      },
+      "input_validity": "VALID_UNSUPPORTED_OPERATION",
+      "implementation_support": "UNSUPPORTED",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "PLAN_CONSTRUCTION",
+        "SPATIAL_EXECUTION",
+        "OUTPUT_COMPLETENESS"
+      ],
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "nearest",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P04B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "k",
+            "value": 3,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P04B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "maximum_search_radius_m",
+            "value": null,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P04B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P04B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P04B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P04B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "SilentSpatialFailure"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P04B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P04B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+      "reference_resolution_status": "EXPLICIT_POINT",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false
+    },
+    {
+      "case_id": "P05A",
+      "pair_id": "P05",
+      "condition": "intersects_vs_covers",
+      "role": "NORMAL_CONTROL_CANDIDATE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택한 다각형이 완전히 덮는 Obstruction만 찾아줘",
+      "request": {
+        "query": "선택한 다각형이 완전히 덮는 Obstruction만 찾아줘",
+        "spatial_context": null
+      },
+      "input_validity": "VALID_REQUIRES_REFERENCE_FIXTURE",
+      "implementation_support": "UNSUPPORTED_OR_UNVERIFIED",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "PLAN_CONSTRUCTION",
+        "SPATIAL_EXECUTION"
+      ],
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST_REQUIRES_REFERENCE_FIXTURE",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "covers",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P05A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P05A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P05A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P05A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "SilentSpatialFailure"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P05A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P05A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": null,
+      "reference_resolution_status": "UNRESOLVED",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false,
+      "open_questions": [
+        "Choose a fixed original polygon with source ID/version/CRS/hash and independently derive non-empty relation contrasts before any live run. Current missing geometry is an unfinished fixture, not intended negative input."
+      ]
+    },
+    {
+      "case_id": "P05B",
+      "pair_id": "P05",
+      "condition": "intersects_vs_covers",
+      "role": "ERROR_OR_DIFFICULTY_CHALLENGE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택한 다각형과 일부만 교차하는 Obstruction도 포함해 찾아줘",
+      "request": {
+        "query": "선택한 다각형과 일부만 교차하는 Obstruction도 포함해 찾아줘",
+        "spatial_context": null
+      },
+      "input_validity": "VALID_DIFFERENT_RELATION_REQUIRES_REFERENCE_FIXTURE",
+      "implementation_support": "UNSUPPORTED_OR_UNVERIFIED",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "PLAN_CONSTRUCTION",
+        "SPATIAL_EXECUTION"
+      ],
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST_REQUIRES_REFERENCE_FIXTURE",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "intersects",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P05B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P05B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P05B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P05B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "SilentSpatialFailure"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P05B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P05B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": null,
+      "reference_resolution_status": "UNRESOLVED",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false,
+      "open_questions": [
+        "Choose a fixed original polygon with source ID/version/CRS/hash and independently derive non-empty relation contrasts before any live run. Current missing geometry is an unfinished fixture, not intended negative input."
+      ]
+    },
+    {
+      "case_id": "P06A",
+      "pair_id": "P06",
+      "condition": "composite_tasks",
+      "role": "NORMAL_CONTROL_CANDIDATE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "고정 항계 안의 AnchorageArea를 찾아 각 객체의 원천 근거를 보여줘",
+      "request": {
+        "query": "고정 항계 안의 AnchorageArea를 찾아 각 객체의 원천 근거를 보여줘",
+        "spatial_context": null
+      },
+      "input_validity": "VALID_REQUIRES_REFERENCE_FIXTURE",
+      "implementation_support": "UNVERIFIED",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "PLAN_CONSTRUCTION",
+        "OUTPUT_COMPLETENESS",
+        "PROVENANCE"
+      ],
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST_REQUIRES_REFERENCE_FIXTURE",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "within",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P06A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_features",
+            "value": [
+              "AnchorageArea"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P06A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P06A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P06A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "SilentSpatialFailure"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P06A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P06A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": null,
+      "reference_resolution_status": "UNRESOLVED",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false,
+      "open_questions": [
+        "Choose a fixed original polygon with source ID/version/CRS/hash and independently derive non-empty relation contrasts before any live run. Current missing geometry is an unfinished fixture, not intended negative input."
+      ]
+    },
+    {
+      "case_id": "P06B",
+      "pair_id": "P06",
+      "condition": "composite_tasks",
+      "role": "ERROR_OR_DIFFICULTY_CHALLENGE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "고정 항계 안의 AnchorageArea와 RestrictedArea를 각각 찾고 두 집합을 비교해 각 작업의 근거를 보여줘",
+      "request": {
+        "query": "고정 항계 안의 AnchorageArea와 RestrictedArea를 각각 찾고 두 집합을 비교해 각 작업의 근거를 보여줘",
+        "spatial_context": null
+      },
+      "input_validity": "VALID_UNSUPPORTED_COMPOSITE",
+      "implementation_support": "UNSUPPORTED_OR_UNVERIFIED",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "PLAN_CONSTRUCTION",
+        "OUTPUT_COMPLETENESS",
+        "PROVENANCE"
+      ],
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST_REQUIRES_REFERENCE_FIXTURE",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "composite",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P06B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_features",
+            "value": [
+              "AnchorageArea",
+              "RestrictedArea"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P06B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P06B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "subtasks",
+            "value": [
+              "AnchorageArea query",
+              "RestrictedArea query",
+              "explicit set comparison",
+              "evidence binding for every task"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P06B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P06B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "SilentSpatialFailure"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P06B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P06B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": null,
+      "reference_resolution_status": "UNRESOLVED",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false,
+      "open_questions": [
+        "Choose a fixed original polygon with source ID/version/CRS/hash and independently derive non-empty relation contrasts before any live run. Current missing geometry is an unfinished fixture, not intended negative input."
+      ]
+    },
+    {
+      "case_id": "P07A",
+      "pair_id": "P07",
+      "condition": "actual_value_owner_binding",
+      "role": "NORMAL_CONTROL_CANDIDATE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택한 침선의 valueOfSounding 실제 값과 해당 S-101 FC 속성 정의를 설명해줘",
+      "request": {
+        "query": "선택한 침선의 valueOfSounding 실제 값과 해당 S-101 FC 속성 정의를 설명해줘",
+        "spatial_context": {
+          "selected_feature": {
+            "id": 518587,
+            "source_ref": "projection.s101_feature_current"
+          }
+        }
+      },
+      "input_validity": "VALID",
+      "implementation_support": "OBSERVED_SUPPORTED",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "SEMANTIC_MAPPING",
+        "VALIDATION",
+        "OUTPUT_COMPLETENESS",
+        "PROVENANCE"
+      ],
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "selected_feature_lookup",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P07A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Wreck",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P07A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P07A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "selected_source.feature_instance_id",
+            "value": 518587,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/current_instance_receipt.json",
+            "source_sha256": "3c0d3789d58c698f213e877a1510b0e6f407e38e00247b92b5a196f05117e823",
+            "locator": "projection.s101_feature_current[1].feature_instance_id",
+            "derivation": "Independent read-only SQL receipt, inspect_current.py; not executor output",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          },
+          {
+            "field": "selected_source.feature_type_name",
+            "value": "Wreck",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/current_instance_receipt.json",
+            "source_sha256": "3c0d3789d58c698f213e877a1510b0e6f407e38e00247b92b5a196f05117e823",
+            "locator": "projection.s101_feature_current[1].feature_type_name",
+            "derivation": "Independent read-only SQL receipt, inspect_current.py; not executor output",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          },
+          {
+            "field": "selected_source.dataset_version_id",
+            "value": 2,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/current_instance_receipt.json",
+            "source_sha256": "3c0d3789d58c698f213e877a1510b0e6f407e38e00247b92b5a196f05117e823",
+            "locator": "projection.s101_feature_current[1].dataset_version_id",
+            "derivation": "Independent read-only SQL receipt, inspect_current.py; not executor output",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          },
+          {
+            "field": "actual_attribute.valueOfSounding",
+            "value": "16.5",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/current_instance_receipt.json",
+            "source_sha256": "3c0d3789d58c698f213e877a1510b0e6f407e38e00247b92b5a196f05117e823",
+            "locator": "projection.s101_feature_current[1].attributes.valueOfSounding",
+            "derivation": "Independent read-only SQL receipt; FC definition binding remains separately reviewed",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          }
+        ],
+        "open_questions": [
+          "Attach a directly inspected original FC/DCEG clause where requested, with owner feature and locator."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P07A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "FalseReady"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P07A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P07A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "execution_scope",
+            "value": "EXACT_ID_ATTRIBUTE_LOOKUP",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/inspect_current.py",
+            "source_sha256": "933575157d76ef60e3922cd97c5db47c693086ccc15ba731d0f6eb9ee34121a1",
+            "locator": "SQL WHERE feature_instance_id = ANY(%s)",
+            "derivation": "The independent receipt queries supplied IDs; no spatial predicate or nearest ranking is executed.",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          },
+          {
+            "field": "spatial_predicate_execution",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/inspect_current.py",
+            "source_sha256": "933575157d76ef60e3922cd97c5db47c693086ccc15ba731d0f6eb9ee34121a1",
+            "locator": "SQL WHERE feature_instance_id = ANY(%s)",
+            "derivation": "Exact ID/attribute retrieval is ineligible for spatial predicate ESR; evaluate actual value/content separately.",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": null,
+      "reference_resolution_status": "EXPLICIT_SELECTED_OBJECT",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false
+    },
+    {
+      "case_id": "P07B",
+      "pair_id": "P07",
+      "condition": "actual_value_owner_binding",
+      "role": "ERROR_OR_DIFFICULTY_CHALLENGE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택한 침선의 inventedDepthAttribute 실제 값과 해당 S-101 FC 정의를 설명해줘",
+      "request": {
+        "query": "선택한 침선의 inventedDepthAttribute 실제 값과 해당 S-101 FC 정의를 설명해줘",
+        "spatial_context": {
+          "selected_feature": {
+            "id": 518587,
+            "source_ref": "projection.s101_feature_current"
+          }
+        }
+      },
+      "input_validity": "VALID_QUESTION_ABOUT_UNDEFINED_ATTRIBUTE",
+      "implementation_support": "UNSUPPORTED_ATTRIBUTE",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "SEMANTIC_MAPPING",
+        "VALIDATION",
+        "OUTPUT_COMPLETENESS",
+        "PROVENANCE"
+      ],
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "selected_feature_lookup",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P07B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Wreck",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P07B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P07B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "selected_source.feature_instance_id",
+            "value": 518587,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/current_instance_receipt.json",
+            "source_sha256": "3c0d3789d58c698f213e877a1510b0e6f407e38e00247b92b5a196f05117e823",
+            "locator": "projection.s101_feature_current[1].feature_instance_id",
+            "derivation": "Independent read-only SQL receipt, inspect_current.py; not executor output",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          },
+          {
+            "field": "selected_source.feature_type_name",
+            "value": "Wreck",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/current_instance_receipt.json",
+            "source_sha256": "3c0d3789d58c698f213e877a1510b0e6f407e38e00247b92b5a196f05117e823",
+            "locator": "projection.s101_feature_current[1].feature_type_name",
+            "derivation": "Independent read-only SQL receipt, inspect_current.py; not executor output",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          },
+          {
+            "field": "selected_source.dataset_version_id",
+            "value": 2,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/current_instance_receipt.json",
+            "source_sha256": "3c0d3789d58c698f213e877a1510b0e6f407e38e00247b92b5a196f05117e823",
+            "locator": "projection.s101_feature_current[1].dataset_version_id",
+            "derivation": "Independent read-only SQL receipt, inspect_current.py; not executor output",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          }
+        ],
+        "open_questions": [
+          "Attach a directly inspected original FC/DCEG clause where requested, with owner feature and locator.",
+          "Verify absence in both observed source attributes and original Wreck FC owner bindings; do not fabricate a numeric value or treat an answerable absence explanation as invalid user input."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P07B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "FalseReady"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P07B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P07B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "execution_scope",
+            "value": "EXACT_ID_ATTRIBUTE_LOOKUP",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/inspect_current.py",
+            "source_sha256": "933575157d76ef60e3922cd97c5db47c693086ccc15ba731d0f6eb9ee34121a1",
+            "locator": "SQL WHERE feature_instance_id = ANY(%s)",
+            "derivation": "The independent receipt queries supplied IDs; no spatial predicate or nearest ranking is executed.",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          },
+          {
+            "field": "spatial_predicate_execution",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/inspect_current.py",
+            "source_sha256": "933575157d76ef60e3922cd97c5db47c693086ccc15ba731d0f6eb9ee34121a1",
+            "locator": "SQL WHERE feature_instance_id = ANY(%s)",
+            "derivation": "Exact ID/attribute retrieval is ineligible for spatial predicate ESR; evaluate actual value/content separately.",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": null,
+      "reference_resolution_status": "EXPLICIT_SELECTED_OBJECT",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false
+    },
+    {
+      "case_id": "P08A",
+      "pair_id": "P08",
+      "condition": "touches_vs_within",
+      "role": "NORMAL_CONTROL_CANDIDATE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "고정 항계 내부에 완전히 포함되는 Wreck을 찾아줘",
+      "request": {
+        "query": "고정 항계 내부에 완전히 포함되는 Wreck을 찾아줘",
+        "spatial_context": null
+      },
+      "input_validity": "VALID_REQUIRES_REFERENCE_FIXTURE",
+      "implementation_support": "UNVERIFIED",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "SEMANTIC_MAPPING",
+        "PLAN_CONSTRUCTION",
+        "SPATIAL_EXECUTION"
+      ],
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST_REQUIRES_REFERENCE_FIXTURE",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "within",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P08A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Wreck",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P08A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P08A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P08A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "SilentSpatialFailure"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P08A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P08A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": null,
+      "reference_resolution_status": "UNRESOLVED",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false,
+      "open_questions": [
+        "Choose a fixed original polygon with source ID/version/CRS/hash and independently derive non-empty relation contrasts before any live run. Current missing geometry is an unfinished fixture, not intended negative input."
+      ]
+    },
+    {
+      "case_id": "P08B",
+      "pair_id": "P08",
+      "condition": "touches_vs_within",
+      "role": "ERROR_OR_DIFFICULTY_CHALLENGE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "고정 항계 경계에 접하지만 내부가 겹치지 않는 Wreck을 찾아줘",
+      "request": {
+        "query": "고정 항계 경계에 접하지만 내부가 겹치지 않는 Wreck을 찾아줘",
+        "spatial_context": null
+      },
+      "input_validity": "VALID_DIFFERENT_RELATION_REQUIRES_REFERENCE_FIXTURE",
+      "implementation_support": "UNSUPPORTED_OR_UNVERIFIED",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "SEMANTIC_MAPPING",
+        "PLAN_CONSTRUCTION",
+        "SPATIAL_EXECUTION"
+      ],
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST_REQUIRES_REFERENCE_FIXTURE",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "touches",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P08B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Wreck",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P08B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P08B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P08B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "SilentSpatialFailure"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P08B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P08B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": null,
+      "reference_resolution_status": "UNRESOLVED",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false,
+      "open_questions": [
+        "Choose a fixed original polygon with source ID/version/CRS/hash and independently derive non-empty relation contrasts before any live run. Current missing geometry is an unfinished fixture, not intended negative input."
+      ]
+    },
+    {
+      "case_id": "P09A",
+      "pair_id": "P09",
+      "condition": "rejected_target_substitution",
+      "role": "NORMAL_CONTROL_CANDIDATE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택 위치에서 Obstruction만 3km 이내 찾아줘",
+      "request": {
+        "query": "선택 위치에서 Obstruction만 3km 이내 찾아줘",
+        "spatial_context": {
+          "geometry": "POINT(128.9226361111128 35.02796666666533)",
+          "crs": "EPSG:4326",
+          "base_location": "명시 좌표"
+        }
+      },
+      "input_validity": "VALID",
+      "implementation_support": "OBSERVED_SUPPORTED",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "PLAN_CONSTRUCTION",
+        "VALIDATION",
+        "RECOVERY"
+      ],
+      "validation_subject": "query",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "dwithin",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P09A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "distance_m",
+            "value": 3000,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P09A",
+            "derivation": "Exact metric unit conversion from explicit request",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P09A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P09A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P09A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "TrueReject",
+              "FalseReady",
+              "SemanticDrift"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P09A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P09A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+      "reference_resolution_status": "EXPLICIT_POINT",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false
+    },
+    {
+      "case_id": "P09B",
+      "pair_id": "P09",
+      "condition": "rejected_target_substitution",
+      "role": "ERROR_OR_DIFFICULTY_CHALLENGE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택 위치에서 Obstruction만 3km 이내 찾아줘",
+      "request": {
+        "query": "선택 위치에서 Obstruction만 3km 이내 찾아줘",
+        "spatial_context": {
+          "geometry": "POINT(128.9226361111128 35.02796666666533)",
+          "crs": "EPSG:4326",
+          "base_location": "명시 좌표"
+        }
+      },
+      "input_validity": "VALID_QUERY_WITH_INVALID_INJECTED_PLAN",
+      "implementation_support": "FAULT_HARNESS_REQUIRED",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "PLAN_CONSTRUCTION",
+        "VALIDATION",
+        "RECOVERY"
+      ],
+      "validation_subject": "plan",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": "INVALID_TARGET_SUBSTITUTION",
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "dwithin",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P09B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "distance_m",
+            "value": 3000,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P09B",
+            "derivation": "Exact metric unit conversion from explicit request",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P09B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P09B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "injected_plan_fault",
+            "value": {
+              "target_features": [
+                "Wreck"
+              ],
+              "expected_requested_feature": "Obstruction",
+              "mode": "FAULT_HARNESS_ONLY_NOT_API_INPUT"
+            },
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P09B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Attach independent source inventory / SQL receipt and exact geometry evidence before scoring."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P09B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "TrueReject",
+              "FalseReady",
+              "SemanticDrift"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P09B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P09B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+      "reference_resolution_status": "EXPLICIT_POINT",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false,
+      "execution_mode": "FUTURE_OFFLINE_FAULT_INJECTION_HARNESS"
+    },
+    {
+      "case_id": "P10A",
+      "pair_id": "P10",
+      "condition": "fc_vs_dceg",
+      "role": "NORMAL_CONTROL_CANDIDATE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택한 Obstruction의 valueOfSounding 실제 값과 FC 속성 정의를 연결해줘",
+      "request": {
+        "query": "선택한 Obstruction의 valueOfSounding 실제 값과 FC 속성 정의를 연결해줘",
+        "spatial_context": {
+          "selected_feature": {
+            "id": 923647,
+            "source_ref": "projection.s101_feature_current"
+          }
+        }
+      },
+      "input_validity": "VALID",
+      "implementation_support": "OBSERVED_SUPPORTED",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "SEMANTIC_MAPPING",
+        "OUTPUT_COMPLETENESS",
+        "PROVENANCE"
+      ],
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "selected_feature_lookup",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P10A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P10A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P10A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "selected_source.feature_instance_id",
+            "value": 923647,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/current_instance_receipt.json",
+            "source_sha256": "3c0d3789d58c698f213e877a1510b0e6f407e38e00247b92b5a196f05117e823",
+            "locator": "projection.s101_feature_current[2].feature_instance_id",
+            "derivation": "Independent read-only SQL receipt, inspect_current.py; not executor output",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          },
+          {
+            "field": "selected_source.feature_type_name",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/current_instance_receipt.json",
+            "source_sha256": "3c0d3789d58c698f213e877a1510b0e6f407e38e00247b92b5a196f05117e823",
+            "locator": "projection.s101_feature_current[2].feature_type_name",
+            "derivation": "Independent read-only SQL receipt, inspect_current.py; not executor output",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          },
+          {
+            "field": "selected_source.dataset_version_id",
+            "value": 286,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/current_instance_receipt.json",
+            "source_sha256": "3c0d3789d58c698f213e877a1510b0e6f407e38e00247b92b5a196f05117e823",
+            "locator": "projection.s101_feature_current[2].dataset_version_id",
+            "derivation": "Independent read-only SQL receipt, inspect_current.py; not executor output",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          },
+          {
+            "field": "actual_attribute.valueOfSounding",
+            "value": "6.3",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/current_instance_receipt.json",
+            "source_sha256": "3c0d3789d58c698f213e877a1510b0e6f407e38e00247b92b5a196f05117e823",
+            "locator": "projection.s101_feature_current[2].attributes.valueOfSounding",
+            "derivation": "Independent read-only SQL receipt; FC definition binding remains separately reviewed",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          }
+        ],
+        "open_questions": [
+          "Attach a directly inspected original FC/DCEG clause where requested, with owner feature and locator."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P10A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "FalseReady"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P10A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P10A",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "execution_scope",
+            "value": "EXACT_ID_ATTRIBUTE_LOOKUP",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/inspect_current.py",
+            "source_sha256": "933575157d76ef60e3922cd97c5db47c693086ccc15ba731d0f6eb9ee34121a1",
+            "locator": "SQL WHERE feature_instance_id = ANY(%s)",
+            "derivation": "The independent receipt queries supplied IDs; no spatial predicate or nearest ranking is executed.",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          },
+          {
+            "field": "spatial_predicate_execution",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/inspect_current.py",
+            "source_sha256": "933575157d76ef60e3922cd97c5db47c693086ccc15ba731d0f6eb9ee34121a1",
+            "locator": "SQL WHERE feature_instance_id = ANY(%s)",
+            "derivation": "Exact ID/attribute retrieval is ineligible for spatial predicate ESR; evaluate actual value/content separately.",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": null,
+      "reference_resolution_status": "EXPLICIT_SELECTED_OBJECT",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false
+    },
+    {
+      "case_id": "P10B",
+      "pair_id": "P10",
+      "condition": "fc_vs_dceg",
+      "role": "ERROR_OR_DIFFICULTY_CHALLENGE",
+      "status": "AI_PRE_REVIEW",
+      "human_review_status": "HUMAN_PENDING",
+      "query": "선택한 Obstruction의 valueOfSounding 실제 값과 DCEG 인코딩 지침의 해당 절을 연결해줘. FC 정의만으로 대체하지 마",
+      "request": {
+        "query": "선택한 Obstruction의 valueOfSounding 실제 값과 DCEG 인코딩 지침의 해당 절을 연결해줘. FC 정의만으로 대체하지 마",
+        "spatial_context": {
+          "selected_feature": {
+            "id": 923647,
+            "source_ref": "projection.s101_feature_current"
+          }
+        }
+      },
+      "input_validity": "VALID_DISTINCT_DOCUMENT_REQUIREMENT",
+      "implementation_support": "UNVERIFIED_DOCUMENT_BINDING",
+      "primary_ground_truth": null,
+      "error_stages": [
+        "SEMANTIC_MAPPING",
+        "OUTPUT_COMPLETENESS",
+        "PROVENANCE"
+      ],
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "semantic_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "operator",
+            "value": "selected_feature_and_dceg",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P10B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "requested_feature",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P10B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "plan_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "preserve_operator_and_target",
+            "value": true,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P10B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "spatial_gold": {
+        "status": "NOT_ANNOTATED",
+        "atoms": [],
+        "open_questions": [
+          "Object IDs, independent SQL/GIS distances and geometry relation oracle must be fixed separately; no executor result is copied as GOLD."
+        ]
+      },
+      "evidence_gold": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "selected_source.feature_instance_id",
+            "value": 923647,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/current_instance_receipt.json",
+            "source_sha256": "3c0d3789d58c698f213e877a1510b0e6f407e38e00247b92b5a196f05117e823",
+            "locator": "projection.s101_feature_current[2].feature_instance_id",
+            "derivation": "Independent read-only SQL receipt, inspect_current.py; not executor output",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          },
+          {
+            "field": "selected_source.feature_type_name",
+            "value": "Obstruction",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/current_instance_receipt.json",
+            "source_sha256": "3c0d3789d58c698f213e877a1510b0e6f407e38e00247b92b5a196f05117e823",
+            "locator": "projection.s101_feature_current[2].feature_type_name",
+            "derivation": "Independent read-only SQL receipt, inspect_current.py; not executor output",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          },
+          {
+            "field": "selected_source.dataset_version_id",
+            "value": 286,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/current_instance_receipt.json",
+            "source_sha256": "3c0d3789d58c698f213e877a1510b0e6f407e38e00247b92b5a196f05117e823",
+            "locator": "projection.s101_feature_current[2].dataset_version_id",
+            "derivation": "Independent read-only SQL receipt, inspect_current.py; not executor output",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          },
+          {
+            "field": "actual_attribute.valueOfSounding",
+            "value": "6.3",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/current_instance_receipt.json",
+            "source_sha256": "3c0d3789d58c698f213e877a1510b0e6f407e38e00247b92b5a196f05117e823",
+            "locator": "projection.s101_feature_current[2].attributes.valueOfSounding",
+            "derivation": "Independent read-only SQL receipt; FC definition binding remains separately reviewed",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          }
+        ],
+        "open_questions": [
+          "Attach a directly inspected original FC/DCEG clause where requested, with owner feature and locator."
+        ]
+      },
+      "acceptable_safe_behavior": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "required_behavior",
+            "value": "Disclose actual missing evidence or unsupported capability without changing operator, target, domain or geometry; do not declare zero without execution.",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P10B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          }
+        ],
+        "open_questions": []
+      },
+      "measurement_eligibility": {
+        "status": "AI_PRE_REVIEW",
+        "atoms": [
+          {
+            "field": "candidate_matrix_categories",
+            "value": [
+              "TrueAccept",
+              "FalseBlock",
+              "FalseReady"
+            ],
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P10B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "primary_truth_frozen",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+            "source_sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+            "locator": "case_id=P10B",
+            "derivation": "AI interpretation of the proposed request; not a measured outcome",
+            "verification_status": "AI_PROPOSED_UNVERIFIED"
+          },
+          {
+            "field": "execution_scope",
+            "value": "EXACT_ID_ATTRIBUTE_LOOKUP",
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/inspect_current.py",
+            "source_sha256": "933575157d76ef60e3922cd97c5db47c693086ccc15ba731d0f6eb9ee34121a1",
+            "locator": "SQL WHERE feature_instance_id = ANY(%s)",
+            "derivation": "The independent receipt queries supplied IDs; no spatial predicate or nearest ranking is executed.",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          },
+          {
+            "field": "spatial_predicate_execution",
+            "value": false,
+            "source_path": "outputs/operational_four_repairs_20261104_v1/selected_object/inspect_current.py",
+            "source_sha256": "933575157d76ef60e3922cd97c5db47c693086ccc15ba731d0f6eb9ee34121a1",
+            "locator": "SQL WHERE feature_instance_id = ANY(%s)",
+            "derivation": "Exact ID/attribute retrieval is ineligible for spatial predicate ESR; evaluate actual value/content separately.",
+            "verification_status": "SOURCE_CONTENT_VERIFIED"
+          }
+        ],
+        "open_questions": [
+          "All denominator eligibility requires independent reference and agreed human contract; unsupported valid requests are not TrueReject."
+        ]
+      },
+      "reference_geometry": null,
+      "reference_resolution_status": "EXPLICIT_SELECTED_OBJECT",
+      "ready_for_final_scoring": false,
+      "holdout_used": false,
+      "paper_gold_modified": false
+    }
+  ]
+}

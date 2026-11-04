@@ -1,0 +1,16 @@
+<ns0:S100_FC_SimpleAttribute xmlns:ns0="http://www.iho.int/S100FC/5.2" xmlns:ns1="http://www.iho.int/S100Base/5.0">
+			<ns0:name>Value of Sounding</ns0:name>
+			<ns0:definition>The value of the measurement of a sounding relative to the chart datum.</ns0:definition>
+			<ns0:code>valueOfSounding</ns0:code>
+			<ns0:alias>VALSOU</ns0:alias>
+			<ns0:definitionReference>
+				<ns0:sourceIdentifier>1210</ns0:sourceIdentifier>
+				<ns0:definitionSource ref="IHOREG" />
+			</ns0:definitionReference>
+			<ns0:valueType>real</ns0:valueType>
+			<ns0:uom>
+				<ns1:name>metre</ns1:name>
+				<ns1:symbol>m</ns1:symbol>
+			</ns0:uom>
+		</ns0:S100_FC_SimpleAttribute>
+		

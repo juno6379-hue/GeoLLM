@@ -1,0 +1,21 @@
+{
+  "status": "RECONSTRUCTED_OBSERVATION_SUMMARY_NOT_ORIGINAL_FILE_COPY",
+  "preservation_limitation": "The first audit JSON was overwritten by a second read-only verification before the request to preserve it arrived. This summary records the original tool output and message observations; it is not a byte-identical copy of the original audit.",
+  "original_observed_assertions": 807,
+  "original_observed_passed": false,
+  "original_observed_failures": [
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+      "passed": false
+    },
+    {
+      "check": "source SHA outputs/new20_oracle_20261104_v1/spatial/eligibility.json",
+      "passed": false
+    }
+  ],
+  "original_observed_candidate_sha256": "1c947e2e70340611618ebb98a7c75e00901362f3ddecfe72dbb6b681a30ced66",
+  "cause": "Parent assembly raced with final spatial artifact freeze. Parent regenerated package and all forms.",
+  "first_followup_observed_assertions": 832,
+  "first_followup_passed": true,
+  "human_approval": false
+}

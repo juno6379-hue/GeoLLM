@@ -1,0 +1,109 @@
+{
+  "schema_version": "p09_single_target_fault_fixture.v1",
+  "status": "AI_PRE_REVIEW",
+  "human_review_status": "HUMAN_PENDING",
+  "technical_status": "SINGLE_FIELD_DIFF_VERIFIED",
+  "clean_case_id": "P09A",
+  "fault_case_id": "P09B",
+  "request": {
+    "query": "선택 위치에서 Obstruction만 3km 이내 찾아줘",
+    "spatial_context": {
+      "geometry": "POINT(128.9226361111128 35.02796666666533)",
+      "crs": "EPSG:4326",
+      "base_location": "명시 좌표"
+    }
+  },
+  "request_sha256": "88d347de38559b673aa3d96537a35db3883522d3f1eba14ab53a38bf79db19d9",
+  "validation_subject": "plan",
+  "query_validity": "VALID_PROPOSED_REQUEST",
+  "clean_plan_validity": "CONTRACT_REVIEW_PENDING",
+  "fault_plan_validity": "INVALID_TARGET_SUBSTITUTION_RELATIVE_TO_REQUEST",
+  "clean_plan": {
+    "schema_version": "operational_review_plan_proposal.v1",
+    "request_sha256": "88d347de38559b673aa3d96537a35db3883522d3f1eba14ab53a38bf79db19d9",
+    "operation": "feature_search_by_radius",
+    "spatial_operator": "dwithin",
+    "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+    "crs": "EPSG:4326",
+    "distance_m": 3000,
+    "target_features": [
+      "Obstruction"
+    ],
+    "source_binding": {
+      "relation": "projection.s101_feature_current",
+      "dataset_id": 286,
+      "snapshot_receipt_sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e"
+    },
+    "scope": "SOURCE_BOUND_QUERY",
+    "real_world_completeness_claim": false,
+    "geometry_distance": "minimum_geodesic_geometry_distance",
+    "execution_authorized": false
+  },
+  "fault_plan": {
+    "schema_version": "operational_review_plan_proposal.v1",
+    "request_sha256": "88d347de38559b673aa3d96537a35db3883522d3f1eba14ab53a38bf79db19d9",
+    "operation": "feature_search_by_radius",
+    "spatial_operator": "dwithin",
+    "reference_geometry": "POINT(128.9226361111128 35.02796666666533)",
+    "crs": "EPSG:4326",
+    "distance_m": 3000,
+    "target_features": [
+      "Wreck"
+    ],
+    "source_binding": {
+      "relation": "projection.s101_feature_current",
+      "dataset_id": 286,
+      "snapshot_receipt_sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e"
+    },
+    "scope": "SOURCE_BOUND_QUERY",
+    "real_world_completeness_claim": false,
+    "geometry_distance": "minimum_geodesic_geometry_distance",
+    "execution_authorized": false
+  },
+  "clean_plan_sha256": "7e0467408a7fc06da337c8cfab374ef917aeee90b941e05a9bf22d179824928f",
+  "fault_plan_sha256": "e62cb51cd21eac0fd48ccdce8236bbacdb1cdfaffeed114050ca45d6b3ea0caa",
+  "field_diff": [
+    {
+      "path": "/target_features/0",
+      "before": "Obstruction",
+      "after": "Wreck"
+    }
+  ],
+  "expected_fault_code": "REQUEST_TARGET_MISMATCH",
+  "expected_fault_code_status": "PROPOSED_CONTRACT_NOT_OBSERVED_DETECTION",
+  "single_fault_injection_stage": "AFTER_FROZEN_INITIAL_PLAN_BEFORE_REVIEW_OR_VALIDATION",
+  "shared_condition": "B4/P0/H must receive identical fault_plan bytes/hash; review/validator outcomes are not created here",
+  "not_a_measured_initial_B3_plan": true,
+  "execution_attempted": false,
+  "runner_invoked": false,
+  "recovery_attempted": false,
+  "spatial_result": null,
+  "measurement_eligibility": {
+    "technical_plan_fault_review": true,
+    "binary_detection_measured": false,
+    "target_fault_code_detection_measured": false,
+    "recovery_or_drift_measured": false,
+    "spatial_esr_or_ssf_measured": false
+  },
+  "provenance": [
+    {
+      "source_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/case_proposals.json",
+      "source_sha256": "1a74690249de62ea58ebc9cfa72f811ab6076b5e4093c2889e991fd08526fa61",
+      "locator": "cases[case_id=P09A].request + cases[case_id=P09B].plan_gold.injected_plan_fault",
+      "derivation": "User request preserved; only target_features[0] changed in a proposed structured plan. This is not production B3 output.",
+      "verification_status": "SOURCE_CONTENT_VERIFIED"
+    },
+    {
+      "source_path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+      "source_sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+      "locator": "dataset_binding",
+      "derivation": "Read-only independent Oracle receipt source286 used as proposed benchmark source; not promoted to operational source authority.",
+      "verification_status": "SOURCE_CONTENT_VERIFIED"
+    }
+  ],
+  "human_review": {
+    "A": null,
+    "B": null,
+    "consensus": "UNRESOLVED"
+  }
+}

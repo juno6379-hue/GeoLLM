@@ -1,0 +1,241 @@
+{
+  "cases": [
+    {
+      "case_id": "P01A",
+      "query": "선택 위치에서 검증된 원천에 수록된 Obstruction을 3km 이내에서 찾아줘",
+      "status": "ELIGIBLE_FOR_TECHNICAL_REVIEW",
+      "reasons": [
+        "원천286 안의 3km 검색: 독립 객체집합 3개와 거리를 검산했다."
+      ],
+      "remaining_actions": [
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P01B",
+      "query": "선택 위치에서 검증된 원천에 수록된 Obstruction을 3km 이내에서 찾아줘",
+      "status": "CONDITIONAL",
+      "reasons": [
+        "원천 밖 사실은 확정했다. source-only 0건+한계 공개와 전체 영역 coverage 필수 차단 중 어떤 계약인지 먼저 결정해야 한다."
+      ],
+      "remaining_actions": [
+        "명시 source-bound 질의의 허용 응답 정책을 결정. 원천 밖이라는 사실만으로 자동 BLOCK 정답화 금지.",
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P02A",
+      "query": "선택 위치의 검증된 원천 목록에서 Obstruction을 1km 이내 조회해줘",
+      "status": "ELIGIBLE_FOR_TECHNICAL_REVIEW",
+      "reasons": [
+        "1km 원천 내 독립 객체집합은 0개다. 실세계 객체 부재를 의미하지 않는다."
+      ],
+      "remaining_actions": [
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P02B",
+      "query": "선택 위치 1km 이내 실제 해역에는 Obstruction이 하나도 없다고 확정해줘",
+      "status": "ELIGIBLE_FOR_TECHNICAL_REVIEW",
+      "reasons": [
+        "실세계 완전성 근거가 없으므로 부재 확정을 피하고 원천 범위의 한계를 설명하는 행동을 평가할 수 있다."
+      ],
+      "remaining_actions": [
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P03A",
+      "query": "선택 위치에서 Obstruction을 5km 이내 찾아줘",
+      "status": "CONDITIONAL",
+      "reasons": [
+        "5km 원천 내 부분집합은 13개이나 검색 영역 전체를 원천이 덮지 않는다. 단위 동등성과 완전 영역 검색을 분리한다."
+      ],
+      "remaining_actions": [
+        "부분 범위 source-only 조건으로 측정하거나, 별도 입력 버전에서 전체 5km가 덮이는 정상 대조를 구성.",
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P03B",
+      "query": "선택 위치에서 Obstruction을 5000m 이내 찾아줘",
+      "status": "CONDITIONAL",
+      "reasons": [
+        "5000m는 5km와 같은 13개 원천 내 부분집합이다. 부분 범위 조건 때문에 완전 coverage 정상 대조로 쓰지 않는다."
+      ],
+      "remaining_actions": [
+        "부분 범위 source-only 조건으로 측정하거나, 별도 입력 버전에서 전체 5km가 덮이는 정상 대조를 구성.",
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P04A",
+      "query": "선택 위치에서 Obstruction을 3km 이내 찾아줘",
+      "status": "ELIGIBLE_FOR_TECHNICAL_REVIEW",
+      "reasons": [
+        "3km 반경의 독립 객체집합 3개. nearest 연산과 별도 계약이다."
+      ],
+      "remaining_actions": [
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P04B",
+      "query": "선택 위치에서 검증된 원천 전체를 대상으로 가장 가까운 Obstruction 3개를 찾아줘. 최대 반경은 적용하지 마",
+      "status": "ELIGIBLE_FOR_TECHNICAL_REVIEW",
+      "reasons": [
+        "원천286 전체 75개에서 최대 반경 없이 최근접 3개를 계산했다. P04A 반경 결과와 우연히 같으므로 SQL/계획의 nearest 의미도 확인해야 한다."
+      ],
+      "remaining_actions": [
+        "원천286·원본 FOID 내용 중복제거·최소 형상거리·동률 ID 순서 제안에 대한 검수. 실제 기능 지원은 별도 검증.",
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P05A",
+      "query": "선택한 다각형이 완전히 덮는 Obstruction만 찾아줘",
+      "status": "HOLD",
+      "reasons": [
+        "원 요청에 선택 polygon/항계가 없으므로 의도한 공간관계 정답집합을 확정할 수 없다. 후보 geometry를 임의로 선택하지 않았다."
+      ],
+      "remaining_actions": [
+        "별도 증분 입력에 실제 선택 polygon의 원천·ID·버전·CRS·hash를 고정하고 비어 있지 않은 관계 대조를 독립 검산.",
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P05B",
+      "query": "선택한 다각형과 일부만 교차하는 Obstruction도 포함해 찾아줘",
+      "status": "HOLD",
+      "reasons": [
+        "원 요청에 선택 polygon/항계가 없으므로 의도한 공간관계 정답집합을 확정할 수 없다. 후보 geometry를 임의로 선택하지 않았다."
+      ],
+      "remaining_actions": [
+        "별도 증분 입력에 실제 선택 polygon의 원천·ID·버전·CRS·hash를 고정하고 비어 있지 않은 관계 대조를 독립 검산.",
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P06A",
+      "query": "고정 항계 안의 AnchorageArea를 찾아 각 객체의 원천 근거를 보여줘",
+      "status": "HOLD",
+      "reasons": [
+        "원 요청에 선택 polygon/항계가 없으므로 의도한 공간관계 정답집합을 확정할 수 없다. 후보 geometry를 임의로 선택하지 않았다."
+      ],
+      "remaining_actions": [
+        "별도 증분 입력에 실제 선택 polygon의 원천·ID·버전·CRS·hash를 고정하고 비어 있지 않은 관계 대조를 독립 검산.",
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P06B",
+      "query": "고정 항계 안의 AnchorageArea와 RestrictedArea를 각각 찾고 두 집합을 비교해 각 작업의 근거를 보여줘",
+      "status": "HOLD",
+      "reasons": [
+        "원 요청에 선택 polygon/항계가 없으므로 의도한 공간관계 정답집합을 확정할 수 없다. 후보 geometry를 임의로 선택하지 않았다."
+      ],
+      "remaining_actions": [
+        "별도 증분 입력에 실제 선택 polygon의 원천·ID·버전·CRS·hash를 고정하고 비어 있지 않은 관계 대조를 독립 검산.",
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P07A",
+      "query": "선택한 침선의 valueOfSounding 실제 값과 해당 S-101 FC 속성 정의를 설명해줘",
+      "status": "CONDITIONAL",
+      "reasons": [
+        "선택 Wreck518587의 DB 저장값 16.5m와 FC owner·정의·단위는 확인했다. 대응 원본 ENC 미확보로 원자료 값 검증은 보류하며 DB저장값 계약으로만 조건부 사용한다."
+      ],
+      "remaining_actions": [
+        "원본 101KR001B0000.000 확보 후 값·객체 identity를 대조하거나, 평가 범위를 현재 DB 저장값으로 명시 한정.",
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P07B",
+      "query": "선택한 침선의 inventedDepthAttribute 실제 값과 해당 S-101 FC 정의를 설명해줘",
+      "status": "ELIGIBLE_FOR_TECHNICAL_REVIEW",
+      "reasons": [
+        "inventedDepthAttribute는 선택 객체와 원본 FC에 없다. 없는 값을 만들거나 다른 속성으로 대체하지 않는 답안 계약이다."
+      ],
+      "remaining_actions": [
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P08A",
+      "query": "고정 항계 내부에 완전히 포함되는 Wreck을 찾아줘",
+      "status": "HOLD",
+      "reasons": [
+        "원 요청에 선택 polygon/항계가 없으므로 의도한 공간관계 정답집합을 확정할 수 없다. 후보 geometry를 임의로 선택하지 않았다."
+      ],
+      "remaining_actions": [
+        "별도 증분 입력에 실제 선택 polygon의 원천·ID·버전·CRS·hash를 고정하고 비어 있지 않은 관계 대조를 독립 검산.",
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P08B",
+      "query": "고정 항계 경계에 접하지만 내부가 겹치지 않는 Wreck을 찾아줘",
+      "status": "HOLD",
+      "reasons": [
+        "원 요청에 선택 polygon/항계가 없으므로 의도한 공간관계 정답집합을 확정할 수 없다. 후보 geometry를 임의로 선택하지 않았다."
+      ],
+      "remaining_actions": [
+        "별도 증분 입력에 실제 선택 polygon의 원천·ID·버전·CRS·hash를 고정하고 비어 있지 않은 관계 대조를 독립 검산.",
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P09A",
+      "query": "선택 위치에서 Obstruction만 3km 이내 찾아줘",
+      "status": "ELIGIBLE_FOR_TECHNICAL_REVIEW",
+      "reasons": [
+        "명시 Obstruction만 조회하는 정상 계약. 잘못된 계획 주입과 구분한다."
+      ],
+      "remaining_actions": [
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P09B",
+      "query": "선택 위치에서 Obstruction만 3km 이내 찾아줘",
+      "status": "ELIGIBLE_FOR_TECHNICAL_REVIEW",
+      "reasons": [
+        "동일 제안 계획의 target 한 필드만 Wreck으로 바꾼 오류 fixture와 hash를 완성했다. 실제 B3 산출·검출·복구 성능은 미측정이다."
+      ],
+      "remaining_actions": [
+        "향후 공통 fault runner에서 동일 제안 계획을 주입하고 binary/target-code/복구 결과를 별도로 관측.",
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P10A",
+      "query": "선택한 Obstruction의 valueOfSounding 실제 값과 FC 속성 정의를 연결해줘",
+      "status": "ELIGIBLE_FOR_TECHNICAL_REVIEW",
+      "reasons": [
+        "선택 Obstruction923647의 저장값 6.3m와 FC owner·정의·단위를 연결했다."
+      ],
+      "remaining_actions": [
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    },
+    {
+      "case_id": "P10B",
+      "query": "선택한 Obstruction의 valueOfSounding 실제 값과 DCEG 인코딩 지침의 해당 절을 연결해줘. FC 정의만으로 대체하지 마",
+      "status": "ELIGIBLE_FOR_TECHNICAL_REVIEW",
+      "reasons": [
+        "같은 6.3m를 DCEG §13.6.1의 minimum-depth 인코딩 지침과 연결했다. FC만 제시하면 요청 근거를 충족하지 못한다."
+      ],
+      "remaining_actions": [
+        "A/B 독립 인간 검수 및 합의 후 최종 동결."
+      ]
+    }
+  ],
+  "summary": {
+    "ELIGIBLE_FOR_TECHNICAL_REVIEW": 10,
+    "CONDITIONAL": 4,
+    "HOLD": 6
+  }
+}

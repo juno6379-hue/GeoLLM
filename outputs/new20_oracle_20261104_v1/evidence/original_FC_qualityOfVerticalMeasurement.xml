@@ -1,0 +1,104 @@
+<ns0:S100_FC_SimpleAttribute xmlns:ns0="http://www.iho.int/S100FC/5.2">
+			<ns0:name>Quality of Vertical Measurement</ns0:name>
+			<ns0:definition>The reliability of the value of a sounding.</ns0:definition>
+			<ns0:code>qualityOfVerticalMeasurement</ns0:code>
+			<ns0:alias>QUASOU</ns0:alias>
+			<ns0:definitionReference>
+				<ns0:sourceIdentifier>145</ns0:sourceIdentifier>
+				<ns0:definitionSource ref="IHOREG" />
+			</ns0:definitionReference>
+			<ns0:valueType>enumeration</ns0:valueType>
+			<ns0:listedValues>
+				<ns0:listedValue>
+					<ns0:label>Depth Known</ns0:label>
+					<ns0:definition>The depth from the chart datum to the seabed (or to the top of a drying feature) is known.</ns0:definition>
+					<ns0:code>1</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1001</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Depth or Least Depth Unknown</ns0:label>
+					<ns0:definition>The depth from chart datum to the seabed, or the shoalest depth of the feature is unknown.</ns0:definition>
+					<ns0:code>2</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1002</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Doubtful Sounding</ns0:label>
+					<ns0:definition>A depth that may be less than indicated.</ns0:definition>
+					<ns0:code>3</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1003</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Unreliable Sounding</ns0:label>
+					<ns0:definition>A depth that is considered to be an unreliable value.</ns0:definition>
+					<ns0:code>4</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1004</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Least Depth Known</ns0:label>
+					<ns0:definition>The shoalest depth over a feature is of known value.</ns0:definition>
+					<ns0:code>6</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1005</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Least Depth Unknown, Safe Clearance at Value Shown</ns0:label>
+					<ns0:definition>The least depth over a feature is unknown, but there is considered to be safe clearance at this depth.</ns0:definition>
+					<ns0:code>7</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1006</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Value Reported (Not Surveyed)</ns0:label>
+					<ns0:definition>Depth value obtained from a report, but not fully surveyed.</ns0:definition>
+					<ns0:code>8</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1007</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Value Reported (Not Confirmed)</ns0:label>
+					<ns0:definition>Depth value obtained from a report, which it has not been possible to confirm.</ns0:definition>
+					<ns0:code>9</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1008</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Maintained Depth</ns0:label>
+					<ns0:definition>The depth at which a channel is kept by human influence, usually by dredging.</ns0:definition>
+					<ns0:code>10</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1009</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Not Regularly Maintained</ns0:label>
+					<ns0:definition>Depths may be altered by human influence, but will not be routinely maintained.</ns0:definition>
+					<ns0:code>11</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1010</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+			</ns0:listedValues>
+		</ns0:S100_FC_SimpleAttribute>
+		

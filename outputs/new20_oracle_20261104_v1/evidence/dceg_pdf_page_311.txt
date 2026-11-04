@@ -1,0 +1,119 @@
+ 
+Data Classification and Encoding Guide 
+291 
+S-101 Annex A 
+December 2024 
+Edition 2.0.0 
+value of sounding 
+(VALSOU) 
+ 
+RE 
+0,1 
+vertical uncertainty 
+(SOUACC) 
+ 
+C 
+0,1 
+     uncertainty fixed 
+ 
+ 
+(S) RE 
+1,1 
+     uncertainty variable factor 
+ 
+ 
+(S) RE 
+0,1 
+scale minimum 
+(SCAMIN) 
+See clause 2.5.9 
+IN 
+0,1 
+information 
+ 
+See clause 2.4.6 
+C 
+0,* 
+     file locator 
+ 
+ 
+(S) TE 
+0,1 
+     file reference 
+(TXTDSC) 
+(NTXTDS) 
+ 
+(S) TE 
+0,1  † 
+     headline 
+ 
+ 
+(S) TE 
+0,1 
+     language 
+ 
+ISO 639-2/T 
+(S) TE 
+1,1 
+     text 
+(INFORM) 
+(NINFOM) 
+ 
+(S) TE 
+0,1  † 
+Feature Associations 
+S-101 Role 
+Association Type 
+Associated to 
+Type 
+Multiplicity 
+The Updated 
+Object 
+Updated Information (see clause 
+25.21) 
+Update Information 
+Association 
+0,* 
+The Position 
+Provider 
+Text Association (see clause 
+25.17). 
+Text Placement 
+Composition 
+0,1 
+- 
+Additional Information (see clause 
+25.1) 
+Nautical Information 
+Association 
+0,* 
+-  
+Spatial Association (see clause 
+25.15) 
+Spatial Quality 
+Association 
+0,* 
+†  Complex attribute feature name, sub-attribute name usage is mandatory if the name is intended to be 
+displayed when display of names is enabled by the Mariner. See clause 2.5.8. 
+    For each instance of information, at least one of the sub-attributes file reference or text must be populated. 
+INT 1 Reference: K 31 
+13.7.1 
+Foul ground (see S-4 – B-422.9) 
+If it is required to encode an area where seabed operations are unsafe, but over which it is safe to navigate for 
+surface vessels, it must be done using the feature Foul Ground. Such areas are distinct from the feature 
+Obstruction, attribute category of obstruction = 6 (foul area), where navigation is considered to be unsafe for 
+surface vessels (see clause 13.6). 
+It is important when encoding foul ground to be aware of the distinction between foul ground and the feature 
+Obstruction, attribute category of obstruction = 6 (foul area) :  
+Foul ground is defined as an area over which it is safe to navigate but which should be avoided for anchoring, 
+taking the ground or ground fishing. When encoded on ENC, Foul Ground features of type surface will display 
+in the ECDIS “other” display as a “foul area of seabed safe for navigation but not for anchoring”, indicating to the 
+Mariner that it is safe to enter or transit the area but hazardous to take the ground or undertake other subsurface 
+activities. 
+Foul areas are defined as areas of numerous uncharted dangers to navigation. When encoded on ENC, 
+Obstruction features of type surface with attribute category of obstruction = 6 (foul area) will display in the 
+ECDIS “base display” as an obstruction to navigation, with all associated alarms to indicate that it is unsafe for 
+vessels to enter or transit the area. 
+It is recommended that if there is any doubt as to whether a feature should be encoded as Obstruction or Foul 
+Ground, preference should be given to encoding the feature as Obstruction (see clause 13.6). 
+Remarks: 

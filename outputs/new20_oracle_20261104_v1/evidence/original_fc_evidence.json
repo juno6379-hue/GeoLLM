@@ -1,0 +1,585 @@
+{
+  "source_ref": "outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml",
+  "source_sha256": "2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc",
+  "features": {
+    "Wreck": {
+      "definition": "The ruined remains of a stranded or sunken vessel which has been rendered useless.",
+      "bindings": [
+        {
+          "attribute": "categoryOfWreck",
+          "permitted_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>1</ns0:value>\n\t\t\t\t\t<ns0:value>2</ns0:value>\n\t\t\t\t\t<ns0:value>3</ns0:value>\n\t\t\t\t\t<ns0:value>4</ns0:value>\n\t\t\t\t\t<ns0:value>5</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"categoryOfWreck\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "expositionOfSounding",
+          "permitted_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>1</ns0:value>\n\t\t\t\t\t<ns0:value>2</ns0:value>\n\t\t\t\t\t<ns0:value>3</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"expositionOfSounding\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "featureName",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"true\" infinite=\"true\" />\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"featureName\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "height",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"height\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "interoperabilityIdentifier",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attributeVisibility>privateVisibility</ns0:attributeVisibility>\n\t\t\t\t<ns0:attribute ref=\"interoperabilityIdentifier\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "qualityOfVerticalMeasurement",
+          "permitted_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"true\" infinite=\"true\" />\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>1</ns0:value>\n\t\t\t\t\t<ns0:value>2</ns0:value>\n\t\t\t\t\t<ns0:value>3</ns0:value>\n\t\t\t\t\t<ns0:value>4</ns0:value>\n\t\t\t\t\t<ns0:value>6</ns0:value>\n\t\t\t\t\t<ns0:value>7</ns0:value>\n\t\t\t\t\t<ns0:value>8</ns0:value>\n\t\t\t\t\t<ns0:value>9</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"qualityOfVerticalMeasurement\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "radarConspicuous",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"radarConspicuous\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "reportedDate",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"reportedDate\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "status",
+          "permitted_values": [
+            "7",
+            "13",
+            "18"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"true\" infinite=\"true\" />\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>7</ns0:value>\n\t\t\t\t\t<ns0:value>13</ns0:value>\n\t\t\t\t\t<ns0:value>18</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"status\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "techniqueOfVerticalMeasurement",
+          "permitted_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "15",
+            "16",
+            "17",
+            "18"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"true\" infinite=\"true\" />\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>1</ns0:value>\n\t\t\t\t\t<ns0:value>2</ns0:value>\n\t\t\t\t\t<ns0:value>3</ns0:value>\n\t\t\t\t\t<ns0:value>4</ns0:value>\n\t\t\t\t\t<ns0:value>5</ns0:value>\n\t\t\t\t\t<ns0:value>8</ns0:value>\n\t\t\t\t\t<ns0:value>9</ns0:value>\n\t\t\t\t\t<ns0:value>10</ns0:value>\n\t\t\t\t\t<ns0:value>11</ns0:value>\n\t\t\t\t\t<ns0:value>12</ns0:value>\n\t\t\t\t\t<ns0:value>13</ns0:value>\n\t\t\t\t\t<ns0:value>15</ns0:value>\n\t\t\t\t\t<ns0:value>16</ns0:value>\n\t\t\t\t\t<ns0:value>17</ns0:value>\n\t\t\t\t\t<ns0:value>18</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"techniqueOfVerticalMeasurement\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "valueOfSounding",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"valueOfSounding\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "visualProminence",
+          "permitted_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>1</ns0:value>\n\t\t\t\t\t<ns0:value>2</ns0:value>\n\t\t\t\t\t<ns0:value>3</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"visualProminence\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "waterLevelEffect",
+          "permitted_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>1</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>1</ns0:value>\n\t\t\t\t\t<ns0:value>2</ns0:value>\n\t\t\t\t\t<ns0:value>3</ns0:value>\n\t\t\t\t\t<ns0:value>4</ns0:value>\n\t\t\t\t\t<ns0:value>5</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"waterLevelEffect\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "scaleMinimum",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"scaleMinimum\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "information",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"true\" infinite=\"true\" />\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"information\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "pictorialRepresentation",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"pictorialRepresentation\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "defaultClearanceDepth",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attributeVisibility>privateVisibility</ns0:attributeVisibility>\n\t\t\t\t<ns0:attribute ref=\"defaultClearanceDepth\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "surroundingDepth",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>1</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attributeVisibility>privateVisibility</ns0:attributeVisibility>\n\t\t\t\t<ns0:attribute ref=\"surroundingDepth\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        }
+      ],
+      "locator": "//*[local-name()='S100_FC_FeatureType'][*[local-name()='code']='Wreck']"
+    },
+    "Obstruction": {
+      "definition": "In marine navigation, anything that hinders or prevents movement, particularly anything that endangers or prevents passage of a vessel. The term is usually used to refer to an isolated danger to navigation, such as a sunken rock or pinnacle.",
+      "bindings": [
+        {
+          "attribute": "categoryOfObstruction",
+          "permitted_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "8",
+            "9",
+            "10",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>1</ns0:value>\n\t\t\t\t\t<ns0:value>2</ns0:value>\n\t\t\t\t\t<ns0:value>3</ns0:value>\n\t\t\t\t\t<ns0:value>4</ns0:value>\n\t\t\t\t\t<ns0:value>5</ns0:value>\n\t\t\t\t\t<ns0:value>6</ns0:value>\n\t\t\t\t\t<ns0:value>8</ns0:value>\n\t\t\t\t\t<ns0:value>9</ns0:value>\n\t\t\t\t\t<ns0:value>10</ns0:value>\n\t\t\t\t\t<ns0:value>12</ns0:value>\n\t\t\t\t\t<ns0:value>13</ns0:value>\n\t\t\t\t\t<ns0:value>14</ns0:value>\n\t\t\t\t\t<ns0:value>15</ns0:value>\n\t\t\t\t\t<ns0:value>16</ns0:value>\n\t\t\t\t\t<ns0:value>17</ns0:value>\n\t\t\t\t\t<ns0:value>18</ns0:value>\n\t\t\t\t\t<ns0:value>19</ns0:value>\n\t\t\t\t\t<ns0:value>20</ns0:value>\n\t\t\t\t\t<ns0:value>21</ns0:value>\n\t\t\t\t\t<ns0:value>22</ns0:value>\n\t\t\t\t\t<ns0:value>23</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"categoryOfObstruction\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "condition",
+          "permitted_values": [
+            "1",
+            "2",
+            "5"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>1</ns0:value>\n\t\t\t\t\t<ns0:value>2</ns0:value>\n\t\t\t\t\t<ns0:value>5</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"condition\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "expositionOfSounding",
+          "permitted_values": [
+            "1",
+            "2",
+            "3"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>1</ns0:value>\n\t\t\t\t\t<ns0:value>2</ns0:value>\n\t\t\t\t\t<ns0:value>3</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"expositionOfSounding\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "featureName",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"true\" infinite=\"true\" />\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"featureName\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "height",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"height\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "interoperabilityIdentifier",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attributeVisibility>privateVisibility</ns0:attributeVisibility>\n\t\t\t\t<ns0:attribute ref=\"interoperabilityIdentifier\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "maximumPermittedDraught",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"maximumPermittedDraught\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "natureOfSurface",
+          "permitted_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "11",
+            "14",
+            "17",
+            "18"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"true\" infinite=\"true\" />\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>1</ns0:value>\n\t\t\t\t\t<ns0:value>2</ns0:value>\n\t\t\t\t\t<ns0:value>3</ns0:value>\n\t\t\t\t\t<ns0:value>4</ns0:value>\n\t\t\t\t\t<ns0:value>5</ns0:value>\n\t\t\t\t\t<ns0:value>6</ns0:value>\n\t\t\t\t\t<ns0:value>7</ns0:value>\n\t\t\t\t\t<ns0:value>8</ns0:value>\n\t\t\t\t\t<ns0:value>9</ns0:value>\n\t\t\t\t\t<ns0:value>11</ns0:value>\n\t\t\t\t\t<ns0:value>14</ns0:value>\n\t\t\t\t\t<ns0:value>17</ns0:value>\n\t\t\t\t\t<ns0:value>18</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"natureOfSurface\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "product",
+          "permitted_values": [
+            "1",
+            "2",
+            "3",
+            "8",
+            "23"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"true\" infinite=\"true\" />\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>1</ns0:value>\n\t\t\t\t\t<ns0:value>2</ns0:value>\n\t\t\t\t\t<ns0:value>3</ns0:value>\n\t\t\t\t\t<ns0:value>8</ns0:value>\n\t\t\t\t\t<ns0:value>23</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"product\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "qualityOfVerticalMeasurement",
+          "permitted_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"true\" infinite=\"true\" />\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>1</ns0:value>\n\t\t\t\t\t<ns0:value>2</ns0:value>\n\t\t\t\t\t<ns0:value>3</ns0:value>\n\t\t\t\t\t<ns0:value>4</ns0:value>\n\t\t\t\t\t<ns0:value>6</ns0:value>\n\t\t\t\t\t<ns0:value>7</ns0:value>\n\t\t\t\t\t<ns0:value>8</ns0:value>\n\t\t\t\t\t<ns0:value>9</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"qualityOfVerticalMeasurement\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "reportedDate",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"reportedDate\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "status",
+          "permitted_values": [
+            "1",
+            "4",
+            "5",
+            "7",
+            "8",
+            "13",
+            "18",
+            "28"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"true\" infinite=\"true\" />\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>1</ns0:value>\n\t\t\t\t\t<ns0:value>4</ns0:value>\n\t\t\t\t\t<ns0:value>5</ns0:value>\n\t\t\t\t\t<ns0:value>7</ns0:value>\n\t\t\t\t\t<ns0:value>8</ns0:value>\n\t\t\t\t\t<ns0:value>13</ns0:value>\n\t\t\t\t\t<ns0:value>18</ns0:value>\n\t\t\t\t\t<ns0:value>28</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"status\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "techniqueOfVerticalMeasurement",
+          "permitted_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "15",
+            "16",
+            "17",
+            "18"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"true\" infinite=\"true\" />\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>1</ns0:value>\n\t\t\t\t\t<ns0:value>2</ns0:value>\n\t\t\t\t\t<ns0:value>3</ns0:value>\n\t\t\t\t\t<ns0:value>4</ns0:value>\n\t\t\t\t\t<ns0:value>5</ns0:value>\n\t\t\t\t\t<ns0:value>8</ns0:value>\n\t\t\t\t\t<ns0:value>9</ns0:value>\n\t\t\t\t\t<ns0:value>10</ns0:value>\n\t\t\t\t\t<ns0:value>11</ns0:value>\n\t\t\t\t\t<ns0:value>12</ns0:value>\n\t\t\t\t\t<ns0:value>13</ns0:value>\n\t\t\t\t\t<ns0:value>15</ns0:value>\n\t\t\t\t\t<ns0:value>16</ns0:value>\n\t\t\t\t\t<ns0:value>17</ns0:value>\n\t\t\t\t\t<ns0:value>18</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"techniqueOfVerticalMeasurement\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "valueOfSounding",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"valueOfSounding\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "verticalLength",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"verticalLength\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "waterLevelEffect",
+          "permitted_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "7"
+          ],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>1</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:permittedValues>\n\t\t\t\t\t<ns0:value>1</ns0:value>\n\t\t\t\t\t<ns0:value>2</ns0:value>\n\t\t\t\t\t<ns0:value>3</ns0:value>\n\t\t\t\t\t<ns0:value>4</ns0:value>\n\t\t\t\t\t<ns0:value>5</ns0:value>\n\t\t\t\t\t<ns0:value>7</ns0:value>\n\t\t\t\t</ns0:permittedValues>\n\t\t\t\t<ns0:attribute ref=\"waterLevelEffect\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "scaleMinimum",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"scaleMinimum\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "information",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"true\" infinite=\"true\" />\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attribute ref=\"information\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "defaultClearanceDepth",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>0</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attributeVisibility>privateVisibility</ns0:attributeVisibility>\n\t\t\t\t<ns0:attribute ref=\"defaultClearanceDepth\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        },
+        {
+          "attribute": "surroundingDepth",
+          "permitted_values": [],
+          "raw_xml": "<ns0:attributeBinding xmlns:ns0=\"http://www.iho.int/S100FC/5.2\" xmlns:ns1=\"http://www.iho.int/S100Base/5.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" sequential=\"false\">\n\t\t\t\t<ns0:multiplicity>\n\t\t\t\t\t<ns1:lower>1</ns1:lower>\n\t\t\t\t\t<ns1:upper xsi:nil=\"false\" infinite=\"false\">1</ns1:upper>\n\t\t\t\t</ns0:multiplicity>\n\t\t\t\t<ns0:attributeVisibility>privateVisibility</ns0:attributeVisibility>\n\t\t\t\t<ns0:attribute ref=\"surroundingDepth\" />\n\t\t\t</ns0:attributeBinding>\n\t\t\t"
+        }
+      ],
+      "locator": "//*[local-name()='S100_FC_FeatureType'][*[local-name()='code']='Obstruction']"
+    }
+  },
+  "attributes": {
+    "categoryOfObstruction": {
+      "definition": "Classification of objects that impede movement.",
+      "value_type": "enumeration",
+      "listed_values": [
+        {
+          "code": "1",
+          "label": "Snag/Stump",
+          "definition": "A tree, branch or broken pile embedded in the ocean floor, river or lake bottom and not visible on the surface, forming thereby a hazard to vessels."
+        },
+        {
+          "code": "2",
+          "label": "Wellhead",
+          "definition": "A submarine structure projecting some distance above the seabed and capping a temporarily abandoned or suspended oil or gas well."
+        },
+        {
+          "code": "3",
+          "label": "Diffuser",
+          "definition": "A structure on an outfall through which liquids are discharged. The structure will usually project above the level of the outfall and can be an obstruction to navigation."
+        },
+        {
+          "code": "4",
+          "label": "Crib",
+          "definition": "A permanent marine structure usually designed to support or elevate pipelines; especially a structure enclosing a screening device at the offshore end of a potable water intake pipe. The structure is commonly a heavy timber enclosure that has been sunken with rocks or other debris."
+        },
+        {
+          "code": "5",
+          "label": "Fish Haven",
+          "definition": "Areas established by private interests, usually sport fishermen, to simulate natural reefs and wrecks that attract fish. The reefs are constructed by dumping assorted junk in areas which may be of very small extent or may stretch a considerable distance along a depth contour."
+        },
+        {
+          "code": "6",
+          "label": "Foul Area",
+          "definition": "An area of numerous unidentified dangers to navigation. The area serves as a warning to the mariner that all dangers are not identified individually and that navigation through the area may be hazardous."
+        },
+        {
+          "code": "8",
+          "label": "Ice Boom",
+          "definition": "Floating barriers, anchored to the bottom, used to deflect the path of floating ice in order to prevent the obstruction of locks, intakes, etc., and to prevent damage to bridge piers and other structures."
+        },
+        {
+          "code": "9",
+          "label": "Ground Tackle",
+          "definition": "Equipment such as anchors, concrete blocks, chains and cables, etc., used to position floating structures such as trot and mooring buoys etc."
+        },
+        {
+          "code": "10",
+          "label": "Boom",
+          "definition": "A floating barrier used to protect a river or harbour mouth or to create a sheltered area for storage purposes."
+        },
+        {
+          "code": "12",
+          "label": "Wave Energy Device",
+          "definition": "A device to extract energy from the surface motion of ocean waves or from pressure fluctuations below the surface."
+        },
+        {
+          "code": "13",
+          "label": "Subsurface Ocean Data Acquisition System",
+          "definition": "A submerged device, not being a ship, together with its appurtenant equipment, deployed at sea essentially for the purpose of collecting, storing or transmitting samples or data relating to the marine environment."
+        },
+        {
+          "code": "14",
+          "label": "Artificial Reef",
+          "definition": "A man-made structure that may mimic some of the characteristics of a natural reef, intended to attract sea life."
+        },
+        {
+          "code": "15",
+          "label": "Template",
+          "definition": "A structure placed on the seafloor below a drilling rig to guide the drill."
+        },
+        {
+          "code": "16",
+          "label": "Manifold",
+          "definition": "A large steel structure up to 20 metres in height above the seafloor, or a steel frame secured to the seafloor with piles to anchor the end of a submarine pipeline, for delivery to a production platform."
+        },
+        {
+          "code": "17",
+          "label": "Submerged Pingo",
+          "definition": "A hill of soil-covered ice pushed up by hydrostatic pressure in an area of permafrost that is located underwater."
+        },
+        {
+          "code": "18",
+          "label": "Remains of Platform",
+          "definition": "The distributed remains of a platform."
+        },
+        {
+          "code": "19",
+          "label": "Scientific Instrument",
+          "definition": "An instrument used for scientific purposes."
+        },
+        {
+          "code": "20",
+          "label": "Underwater Turbine",
+          "definition": "Any of various machines having a rotor, usually with vanes or blades, driven by the pressure, momentum, or reactive thrust of a moving fluid, as steam, water, hot gases, or air, either occurring in the form of free jets or as a fluid passing through and entirely filling a housing around the rotor and is located underwater."
+        },
+        {
+          "code": "21",
+          "label": "Active Submarine Volcano",
+          "definition": "An active seabed volcano, which may be submerged or projecting above the water at the chart sounding datum."
+        },
+        {
+          "code": "22",
+          "label": "Shark Net",
+          "definition": "A submerged net placed around beaches to reduce shark attacks on swimmers."
+        },
+        {
+          "code": "23",
+          "label": "Mangrove",
+          "definition": "One of several genera of tropical trees or shrubs which produce many prop roots and grow along low-lying coasts into shallow water."
+        }
+      ],
+      "uom": null,
+      "locator": "//*[local-name()='S100_FC_SimpleAttribute'][*[local-name()='code']='categoryOfObstruction']"
+    },
+    "qualityOfVerticalMeasurement": {
+      "definition": "The reliability of the value of a sounding.",
+      "value_type": "enumeration",
+      "listed_values": [
+        {
+          "code": "1",
+          "label": "Depth Known",
+          "definition": "The depth from the chart datum to the seabed (or to the top of a drying feature) is known."
+        },
+        {
+          "code": "2",
+          "label": "Depth or Least Depth Unknown",
+          "definition": "The depth from chart datum to the seabed, or the shoalest depth of the feature is unknown."
+        },
+        {
+          "code": "3",
+          "label": "Doubtful Sounding",
+          "definition": "A depth that may be less than indicated."
+        },
+        {
+          "code": "4",
+          "label": "Unreliable Sounding",
+          "definition": "A depth that is considered to be an unreliable value."
+        },
+        {
+          "code": "6",
+          "label": "Least Depth Known",
+          "definition": "The shoalest depth over a feature is of known value."
+        },
+        {
+          "code": "7",
+          "label": "Least Depth Unknown, Safe Clearance at Value Shown",
+          "definition": "The least depth over a feature is unknown, but there is considered to be safe clearance at this depth."
+        },
+        {
+          "code": "8",
+          "label": "Value Reported (Not Surveyed)",
+          "definition": "Depth value obtained from a report, but not fully surveyed."
+        },
+        {
+          "code": "9",
+          "label": "Value Reported (Not Confirmed)",
+          "definition": "Depth value obtained from a report, which it has not been possible to confirm."
+        },
+        {
+          "code": "10",
+          "label": "Maintained Depth",
+          "definition": "The depth at which a channel is kept by human influence, usually by dredging."
+        },
+        {
+          "code": "11",
+          "label": "Not Regularly Maintained",
+          "definition": "Depths may be altered by human influence, but will not be routinely maintained."
+        }
+      ],
+      "uom": null,
+      "locator": "//*[local-name()='S100_FC_SimpleAttribute'][*[local-name()='code']='qualityOfVerticalMeasurement']"
+    },
+    "surroundingDepth": {
+      "definition": "The depth value determined for seabed around an underwater hazard, based on the depth of the surrounding area.",
+      "value_type": "real",
+      "listed_values": [],
+      "uom": "metre \n\t\t\t\t m",
+      "locator": "//*[local-name()='S100_FC_SimpleAttribute'][*[local-name()='code']='surroundingDepth']"
+    },
+    "valueOfSounding": {
+      "definition": "The value of the measurement of a sounding relative to the chart datum.",
+      "value_type": "real",
+      "listed_values": [],
+      "uom": "metre \n\t\t\t\t m",
+      "locator": "//*[local-name()='S100_FC_SimpleAttribute'][*[local-name()='code']='valueOfSounding']"
+    },
+    "waterLevelEffect": {
+      "definition": "The effect of the surrounding water on an object.",
+      "value_type": "enumeration",
+      "listed_values": [
+        {
+          "code": "1",
+          "label": "Partly Submerged at High Water",
+          "definition": "Partially covered and partially dry at high water."
+        },
+        {
+          "code": "2",
+          "label": "Always Dry",
+          "definition": "Not covered at high water under average meteorological conditions."
+        },
+        {
+          "code": "3",
+          "label": "Always Under Water/Submerged",
+          "definition": "Remains covered by water at all times under average meteorological conditions."
+        },
+        {
+          "code": "4",
+          "label": "Covers and Uncovers",
+          "definition": "Expression intended to indicate an area of a reef or other projection from the bottom of a body of water which periodically extends above and is submerged below the surface. Also referred to as dries or uncovers."
+        },
+        {
+          "code": "5",
+          "label": "Awash",
+          "definition": "Flush with, or washed by the waves at low water under average meteorological conditions."
+        },
+        {
+          "code": "6",
+          "label": "Subject to Inundation or Flooding",
+          "definition": "An area periodically covered by flood water, excluding tidal waters."
+        },
+        {
+          "code": "7",
+          "label": "Floating",
+          "definition": "Resting or moving on the surface of a liquid without sinking."
+        }
+      ],
+      "uom": null,
+      "locator": "//*[local-name()='S100_FC_SimpleAttribute'][*[local-name()='code']='waterLevelEffect']"
+    }
+  },
+  "inventedDepthAttribute_absent": true,
+  "total_attribute_codes": 278,
+  "all_attribute_codes_sha256": "84d91ed306fd68867f3392af4fcc473519084278cbc244e3692252ab639a510d",
+  "invented_owner_binding_absence": {
+    "Wreck": true,
+    "Obstruction": true
+  }
+}

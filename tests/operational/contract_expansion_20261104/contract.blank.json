@@ -1,0 +1,7 @@
+{
+  "schema_version": "operational-contract-expansion/v1",
+  "status": "AI_PRE_REVIEW",
+  "human_review_status": "HUMAN_PENDING",
+  "scope": "NEW_OPERATIONAL_EXPANSION_ONLY_NOT_RESEARCH_OR_HOLDOUT",
+  "cases": []
+}

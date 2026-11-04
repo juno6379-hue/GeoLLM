@@ -1,0 +1,61 @@
+ 
+Data Classification and Encoding Guide 
+303 
+S-101 Annex A 
+December 2024 
+Edition 2.0.0 
+associated buoys, as a hazard to fishing and, dependent on depth, as a hazard to deep-draught vessels and 
+towed structures. 
+If it is required to encode wellheads, this must be done using Obstruction features of type point (see clause 
+13.6), with attributes: 
+category of obstruction  
+- 
+2 - wellhead 
+height 
+status 
+ 
+ 
+ 
+ 
+ 
+ 
+- 
+4 - not in use (disused) 
+value of sounding 
+vertical length  
+ 
+ 
+ 
+- 
+vertical length of the wellhead above the seabed 
+water level effect  
+ 
+ 
+- 
+2 - always dry (for wellheads that protrude at high water) 
+ 
+ 
+ 
+ 
+ 
+ 
+3 - always under water/submerged 
+14.1.3 
+Offshore safety zones (see S-4 – B-445.6) 
+Under UNCLOS, a coastal State may establish safety zones around artificial islands, installations and structures 
+in their EEZ and on their continental shelf. These installations include drilling rigs, production platforms, 
+wellheads, moorings and other associated structures. Safety zones normally extend 500 metres from the 
+outermost points of the installations. Within these zones, appropriate measures can be taken to ensure the 
+safety of navigation and of the installations. 
+If it is required to encode an offshore safety zone, it must be done using a Restricted Area feature (see clause 
+17.8), with attribute category of restricted area = 1 (offshore safety zone). 
+14.1.4 
+Offshore flare stacks (see S-4 – B-445.2) 
+As with refineries on land, offshore terminals may burn off gas from production platforms or from “flare stacks” 
+set up as separate structures at a short distance from the production platforms. 
+If it is required to indicate the presence of a flare stack on an offshore platform, it must be done through 
+population of the Boolean attribute flare stack = True. 
+Remarks: 
+• Flare stacks on land must be encoded, if required, using a Landmark feature (see clause 7.2). 
+Distinction: Hulk; Landmark; Installation Buoy; Offshore Production Area; Wind Turbine. 
+ 

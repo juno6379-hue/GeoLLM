@@ -1,0 +1,63 @@
+{
+  "scope": "OPERATIONAL_READ_ONLY_ORACLE_NOT_PAPER_GOLD",
+  "collected_utc": "2026-11-04T06:37:17.067364+00:00",
+  "statements": [
+    "SELECT feature_instance_id, feature_type_name, dataset_version_id, attributes FROM projection.s101_feature_current WHERE feature_instance_id IN (518587,923647) ORDER BY feature_instance_id",
+    "SELECT feature_instance_id, feature_type_name, dataset_version_id, attributes FROM projection.s101_feature_valid WHERE feature_instance_id IN (518587,923647) ORDER BY feature_instance_id"
+  ],
+  "rows": {
+    "projection.s101_feature_current": [
+      {
+        "feature_instance_id": 518587,
+        "feature_type_name": "Wreck",
+        "dataset_version_id": 2,
+        "attributes": {
+          "valueOfSounding": "16.5",
+          "surroundingDepth": "0",
+          "waterLevelEffect": "3",
+          "qualityOfVerticalMeasurement": "6"
+        }
+      },
+      {
+        "feature_instance_id": 923647,
+        "feature_type_name": "Obstruction",
+        "dataset_version_id": 286,
+        "attributes": {
+          "valueOfSounding": "6.3",
+          "surroundingDepth": "5",
+          "waterLevelEffect": "3",
+          "categoryOfObstruction": "6",
+          "qualityOfVerticalMeasurement": "6"
+        }
+      }
+    ],
+    "projection.s101_feature_valid": [
+      {
+        "feature_instance_id": 518587,
+        "feature_type_name": "Wreck",
+        "dataset_version_id": 2,
+        "attributes": {
+          "valueOfSounding": "16.5",
+          "surroundingDepth": "0",
+          "waterLevelEffect": "3",
+          "qualityOfVerticalMeasurement": "6"
+        }
+      },
+      {
+        "feature_instance_id": 923647,
+        "feature_type_name": "Obstruction",
+        "dataset_version_id": 286,
+        "attributes": {
+          "valueOfSounding": "6.3",
+          "surroundingDepth": "5",
+          "waterLevelEffect": "3",
+          "categoryOfObstruction": "6",
+          "qualityOfVerticalMeasurement": "6"
+        }
+      }
+    ]
+  },
+  "errors": [],
+  "transaction_read_only": "on",
+  "script_sha256": "cd6506fb056961d042d5ff399392639830c6a517f25d22c20090dd8217093d56"
+}

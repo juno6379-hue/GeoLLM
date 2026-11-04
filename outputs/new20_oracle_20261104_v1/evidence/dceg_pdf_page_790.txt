@@ -1,0 +1,62 @@
+770 
+Data Classification and Encoding Guide 
+ 
+S-101 Annex A 
+December 2024 
+Edition 2.0.0 
+30 
+ECDIS System (Portrayal) Attributes 
+30.1 
+default clearance depth 
+IHO Definition: DEFAULT CLEARANCE DEPTH. The depth value determined for an underwater hazard of 
+unknown depth, based on the depth of the surrounding area. 
+Attribute Type: Real 
+Unit: Defined as an attribute in the ENC Dataset Discovery Metadata: metre (m) 
+Precision: 0∙1m 
+Minimum range: -30 
+Maximum range: 12500 
+Range closure: Open interval   
+(minimum < default clearance depth < maximum) 
+Examples:  12.5  for a default clearance depth of 12.5 metres 
+-2.4  for a drying default clearance height of 2∙4 metres 
+Remarks: 
+• The attribute default clearance depth must be populated with a value, which must not be an empty (null) 
+value, only if the attribute value of sounding for the feature instance is populated with an empty (null) value 
+and the attribute height, if an allowable attribute for the feature, is not populated. 
+• The value for default clearance depth is determined from the attribute depth range minimum value for the 
+surrounding encoded Depth Area(s) or Dredged Area (see clauses 11.4 and 11.7) in accordance with the 
+Tables below. For an area feature covered by more than one depth area, the default clearance depth is 
+determined based on the depth range minimum value of the shoalest of the depth areas covering the 
+feature. 
+• The auto-populated value for default clearance depth may be amended by the Data Producer if the resulting 
+isolated danger indication in the ECDIS is not considered appropriate (if, for example, it is known that vessels 
+having a draught deeper than 20.1 metres are able to navigate safely in the area; or if the Data Producer 
+wishes to indicate that only vessels to a specified draught that is less than 20 metres may navigate safely in 
+the area). 
+• A drying height is indicated by a negative value. 
+The following Tables provide an indication for the values (if relevant) to be populated for the attribute default 
+clearance depth. The Tables have been partitioned such that the top section has the precondition that the target 
+feature (Obstruction, Underwater/Awash Rock or Wreck) is completely covered by Depth Area and/or 
+Dredged Area feature(s) having a known value for the attribute depth range minimum value; and the bottom 
+section has the precondition that the target feature is of unknown depth (attribute value of sounding = 
+Unknown) and is completely or partially covered by an Unsurveyed Area feature, or a Depth Area and/or 
+Dredged Area feature having an unknown value for the attribute depth range minimum value.  
+In the Tables: 
+• The symbol “/” indicates that this attribute is not relevant for the feature instance and therefore is not present. 
+Where “/” appears in the default clearance depth column, the attribute must not be populated. 
+• A blank indicates that the attribute may have any allowable value, including an unknown (empty (null)) value. 
+For non-mandatory attributes, a blank also indicates that the attribute may not be present. 
+• Where attribute values are quoted: 
+o Enumerate values separated by commas indicate that any one of the listed values may be populated; 
+o “Known” means that the attribute is mandatory and has been populated with a value; 
+o “Unknown” means that the attribute is mandatory and is therefore present, but has not been populated 
+with a value; 
+o “Empty (null)” means that the attribute is not mandatory, but is present and has no value. For the purposes 
+of these Tables, “Empty (null)” also equates to the non-mandatory attribute not being present for the 
+feature instance. 
+o “Least Depth” in the default clearance depth column is related to the underlying Skin of the Earth depth 
+feature(s) where the value for attribute depth range minimum value for the covering Depth Area and/or 
+Dredged Area feature(s) is known, and is determined as follows: 
+- 
+For features of geometric primitive point covered by a Depth Area or Dredged Area feature; or for 
+features of geometric primitive curve or surface covered by a single Depth Area or Dredged Area 

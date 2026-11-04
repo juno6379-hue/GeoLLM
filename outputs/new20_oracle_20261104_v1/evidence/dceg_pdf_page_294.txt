@@ -1,0 +1,78 @@
+274 
+Data Classification and Encoding Guide 
+ 
+S-101 Annex A 
+December 2024 
+Edition 2.0.0 
+13 
+Geo Features – Rocks, Wrecks, Foul Ground, Obstructions 
+Full details of all dangers to navigation must be encoded except in those areas for which the ENC is 
+clearly inappropriate for navigation. The fullest possible information on clearance depths must be given 
+irrespective of their depths, in preference to making any arbitrary distinction between “dangerous” and 
+“non-dangerous” depths. This will allow navigators of all classes of vessels, including deep-draught 
+ships and submarines, to make their own assessments of what is dangerous to them. 
+Due to possible ECDIS display issues isolated dangers of type point (feature types Underwater Rock, 
+Wreck and Obstruction) should be encoded as isolated nodes; that is, they should not be encoded on 
+connected nodes. Similarly, isolated dangers should not be encoded on an edge of a Depth Area, 
+Dredged Area or Unsurveyed Area; where this occurs the geometry of the Skin of the Earth features 
+should be amended. 
+ 
+13.1 
+Danger line limiting an area of wrecks or obstructions 
+Figure 13-1 – Area of wrecks 
+The area enclosed by the danger line must be encoded using Wreck (see clause 13.5) or Obstruction 
+(see clause 13.6) features of type surface, with the attribute values, when encoded, reflecting the 
+characteristics of the shallowest point feature encoded in the area. The area must also be covered by 
+Depth Area or Unsurveyed Area features as appropriate.  
+If it is required to encode one or more least depths in such an area, it must be done using a point feature 
+for each of the depths, in addition to the surface feature. 
+ 
+13.2 
+Danger line bordering an area through which navigation is not safe (see S-4 – 
+B-420.1) 
+A danger line, bordering an area through which navigation is not safe, should be encoded using an 
+Obstruction feature of type surface, with attribute category of obstruction = 6 (foul area). 
+ 
+13.3 
+Doubtful dangers (see S-4 – B-424) 
+The fact that a danger is doubtful should be encoded using the feature attributes quality of vertical 
+measurement and status and the spatial attribute quality of horizontal measurement for the feature:  
+ 
+S-4 
+INT 1 
+quality of 
+horizontal 
+measurement 
+quality of 
+vertical 
+measurement 
+status 
+Position approximate  
+B-424.1 
+B7 
+4 
+ 
+ 
+Position doubtful  
+B-424.2 
+B8 
+4 
+ 
+ 
+Existence doubtful  
+B-424.3 
+I1 
+ 
+ 
+18 
+6 8 
+32 
+Wks 
+Obstruction (surface)  
+category of obstruction = 6  
+value of sounding = 3.2 
+Wreck (point) 
+value of 
+sounding = 6.8 
+Wreck (point)  
+value of sounding = 3.2 

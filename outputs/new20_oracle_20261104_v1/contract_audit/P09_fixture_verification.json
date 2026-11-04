@@ -1,0 +1,16 @@
+{
+  "fixture_sha256": "abbc9eb40209c280de24fbd52fb02f26f6db3ce309b5abf46b02b9eacfdd10f4",
+  "exactly_one_diff": true,
+  "diff": [
+    {
+      "path": "/target_features/0",
+      "before": "Obstruction",
+      "after": "Wreck"
+    }
+  ],
+  "request_A_B_equal": true,
+  "clean_hash_matches": true,
+  "fault_hash_matches": true,
+  "no_runner_or_model": true,
+  "human_approval": false
+}

@@ -1,0 +1,33 @@
+{
+  "status": "AI_READ_ONLY_CROSSCHECK_HUMAN_PENDING",
+  "checks": {
+    "gis_receipt_hash_matches": true,
+    "original_source_hash_matches": true,
+    "all_original_geometry_matches": true,
+    "both_references_gis_within_tolerance": true,
+    "raw_foid_75_unique": true,
+    "no_unproven_facility_merge": true,
+    "nearest_vs_radius_same_set": true
+  },
+  "critical_design_limit": "P04A radius3km and P04B nearest3 have identical object sets. Object-set equality cannot identify radius-for-nearest substitution. Inspect plan/operator/actual SQL scope, or propose a separately approved contrasting fixture; existing query remains unchanged.",
+  "source_vs_policy_limit": "P01B technical outside coverage does not determine BLOCK vs disclosed source-only zero. Contract choice remains human pending.",
+  "partial_scope_limit": "P03 5km crosses source coverage; source-bound13 is not complete 5km real-world truth.",
+  "dedup_limit": "Raw complete FOID uniqueness verifies feature identity only, not real-world facility dedup. No facility merge claimed.",
+  "oracle_precision_limit": "pyproj.Geod WGS84 point inverse; polygon full geodesic rings densified <=25m then nearest segment bounded golden-section minimization. Densified containment; never centroid. Sampling gives at most12.5m nearest-vertex upper-bound gap, numerical SQL agreement tested at0.05m; not a proof for every global geodesic polygon.",
+  "final_scoring_ready": false,
+  "human_approved": false,
+  "inputs": [
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+      "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+      "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy.json",
+      "sha256": "89536815afe6d26c445f3df483c18551b98c85ec1164ffaae39b19cbc7d5bab2"
+    }
+  ]
+}

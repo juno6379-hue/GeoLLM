@@ -1,0 +1,88 @@
+{
+  "scope": "ORIGINAL_ENC_ATTR_VS_READ_ONLY_DATABASE_NOT_EXECUTOR_OUTPUT",
+  "source_path": "data/source_inventory/s101_busan_west_20261103/101KR005G3A44.000",
+  "source_sha256": "2769732a1ba1b0c89a16bd65caa9e48dc7d3c0466c50520238e989e0da220305",
+  "DDR_ATTR_descriptor": "2600;&%/GAttribute\u001f*NATC!ATIX!PAIX!ATIN!ATVL\u001f(3b12,b11,A)",
+  "field_dictionary_source": "DSID.ATCS",
+  "feature_dictionary_source": "DSID.FTCS",
+  "feature_instance_id": 923647,
+  "matches": [
+    {
+      "feature_record_kind": 100,
+      "original_FRID": 3048,
+      "feature_type": "Obstruction",
+      "record_file_offset": 1759736,
+      "FOID": {
+        "AGEN": 280,
+        "FIDN": 3814335,
+        "FIDS": 1
+      },
+      "raw_FOID_hex": "1801bf333a000100",
+      "attributes": [
+        {
+          "attribute": "categoryOfObstruction",
+          "NATC": 27,
+          "ATIX": 1,
+          "PAIX": 0,
+          "ATIN": 1,
+          "raw_value": "6",
+          "file_offset": 1759813,
+          "raw_attribute_hex": "1b000100000001361f"
+        },
+        {
+          "attribute": "qualityOfVerticalMeasurement",
+          "NATC": 28,
+          "ATIX": 1,
+          "PAIX": 0,
+          "ATIN": 1,
+          "raw_value": "6",
+          "file_offset": 1759822,
+          "raw_attribute_hex": "1c000100000001361f"
+        },
+        {
+          "attribute": "valueOfSounding",
+          "NATC": 29,
+          "ATIX": 1,
+          "PAIX": 0,
+          "ATIN": 1,
+          "raw_value": "6.3",
+          "file_offset": 1759831,
+          "raw_attribute_hex": "1d000100000001362e331f"
+        },
+        {
+          "attribute": "waterLevelEffect",
+          "NATC": 30,
+          "ATIX": 1,
+          "PAIX": 0,
+          "ATIN": 1,
+          "raw_value": "3",
+          "file_offset": 1759842,
+          "raw_attribute_hex": "1e000100000001331f"
+        },
+        {
+          "attribute": "surroundingDepth",
+          "NATC": 31,
+          "ATIX": 1,
+          "PAIX": 0,
+          "ATIN": 1,
+          "raw_value": "5",
+          "file_offset": 1759851,
+          "raw_attribute_hex": "1f000100000001351f"
+        }
+      ],
+      "all_actual_db_attributes_match": true,
+      "actual_valueOfSounding_matches": true
+    }
+  ],
+  "partial_DB_identity_note": "DB AGEN/FIDS are NULL. Original complete FOID is retained; source SHA+FIDN+owner+unique match binds this record.",
+  "Wreck518587": {
+    "status": "SOURCE_DB_ONLY",
+    "database_value": "16.5",
+    "original_source_name": "101KR001B0000.000",
+    "original_source_sha256": "db07ee88a1f9730fc8222bce2299fef57b203cd2f401781091ee43faca6188fc",
+    "source_file_located": false,
+    "search_scope": "Operational repository direct filename search, excluding research/holdout; no archive-unavailability claim.",
+    "reason": "DB source_uri points to another machine; current host direct operational source file was not found.",
+    "remaining_action": "Obtain original source matching stored SHA; independently decode raw Wreck FOID/ATTR and compare16.5 before claiming original ENC verification."
+  }
+}

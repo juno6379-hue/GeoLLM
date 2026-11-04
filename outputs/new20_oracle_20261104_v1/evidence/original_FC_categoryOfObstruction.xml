@@ -1,0 +1,203 @@
+<ns0:S100_FC_SimpleAttribute xmlns:ns0="http://www.iho.int/S100FC/5.2">
+			<ns0:name>Category of Obstruction</ns0:name>
+			<ns0:definition>Classification of objects that impede movement.</ns0:definition>
+			<ns0:code>categoryOfObstruction</ns0:code>
+			<ns0:alias>CATOBS</ns0:alias>
+			<ns0:definitionReference>
+				<ns0:sourceIdentifier>989</ns0:sourceIdentifier>
+				<ns0:definitionSource ref="IHOREG" />
+			</ns0:definitionReference>
+			<ns0:valueType>enumeration</ns0:valueType>
+			<ns0:listedValues>
+				<ns0:listedValue>
+					<ns0:label>Snag/Stump</ns0:label>
+					<ns0:definition>A tree, branch or broken pile embedded in the ocean floor, river or lake bottom and not visible on the surface, forming thereby a hazard to vessels.</ns0:definition>
+					<ns0:code>1</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>311</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Wellhead</ns0:label>
+					<ns0:definition>A submarine structure projecting some distance above the seabed and capping a temporarily abandoned or suspended oil or gas well.</ns0:definition>
+					<ns0:code>2</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>312</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Diffuser</ns0:label>
+					<ns0:definition>A structure on an outfall through which liquids are discharged. The structure will usually project above the level of the outfall and can be an obstruction to navigation.</ns0:definition>
+					<ns0:code>3</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>313</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Crib</ns0:label>
+					<ns0:definition>A permanent marine structure usually designed to support or elevate pipelines; especially a structure enclosing a screening device at the offshore end of a potable water intake pipe. The structure is commonly a heavy timber enclosure that has been sunken with rocks or other debris.</ns0:definition>
+					<ns0:code>4</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>314</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Fish Haven</ns0:label>
+					<ns0:definition>Areas established by private interests, usually sport fishermen, to simulate natural reefs and wrecks that attract fish. The reefs are constructed by dumping assorted junk in areas which may be of very small extent or may stretch a considerable distance along a depth contour.</ns0:definition>
+					<ns0:code>5</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>315</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Foul Area</ns0:label>
+					<ns0:definition>An area of numerous unidentified dangers to navigation. The area serves as a warning to the mariner that all dangers are not identified individually and that navigation through the area may be hazardous.</ns0:definition>
+					<ns0:code>6</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>316</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Ice Boom</ns0:label>
+					<ns0:definition>Floating barriers, anchored to the bottom, used to deflect the path of floating ice in order to prevent the obstruction of locks, intakes, etc., and to prevent damage to bridge piers and other structures.</ns0:definition>
+					<ns0:code>8</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>317</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Ground Tackle</ns0:label>
+					<ns0:definition>Equipment such as anchors, concrete blocks, chains and cables, etc., used to position floating structures such as trot and mooring buoys etc.</ns0:definition>
+					<ns0:code>9</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>318</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Boom</ns0:label>
+					<ns0:definition>A floating barrier used to protect a river or harbour mouth or to create a sheltered area for storage purposes.</ns0:definition>
+					<ns0:code>10</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>319</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Wave Energy Device</ns0:label>
+					<ns0:definition>A device to extract energy from the surface motion of ocean waves or from pressure fluctuations below the surface.</ns0:definition>
+					<ns0:code>12</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>320</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Subsurface Ocean Data Acquisition System</ns0:label>
+					<ns0:definition>A submerged device, not being a ship, together with its appurtenant equipment, deployed at sea essentially for the purpose of collecting, storing or transmitting samples or data relating to the marine environment.</ns0:definition>
+					<ns0:code>13</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>321</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Artificial Reef</ns0:label>
+					<ns0:definition>A man-made structure that may mimic some of the characteristics of a natural reef, intended to attract sea life.</ns0:definition>
+					<ns0:code>14</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>322</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Template</ns0:label>
+					<ns0:definition>A structure placed on the seafloor below a drilling rig to guide the drill.</ns0:definition>
+					<ns0:code>15</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>323</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Manifold</ns0:label>
+					<ns0:definition>A large steel structure up to 20 metres in height above the seafloor, or a steel frame secured to the seafloor with piles to anchor the end of a submarine pipeline, for delivery to a production platform.</ns0:definition>
+					<ns0:code>16</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>324</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Submerged Pingo</ns0:label>
+					<ns0:definition>A hill of soil-covered ice pushed up by hydrostatic pressure in an area of permafrost that is located underwater.</ns0:definition>
+					<ns0:code>17</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>325</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Remains of Platform</ns0:label>
+					<ns0:definition>The distributed remains of a platform.</ns0:definition>
+					<ns0:code>18</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>326</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Scientific Instrument</ns0:label>
+					<ns0:definition>An instrument used for scientific purposes.</ns0:definition>
+					<ns0:code>19</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>327</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Underwater Turbine</ns0:label>
+					<ns0:definition>Any of various machines having a rotor, usually with vanes or blades, driven by the pressure, momentum, or reactive thrust of a moving fluid, as steam, water, hot gases, or air, either occurring in the form of free jets or as a fluid passing through and entirely filling a housing around the rotor and is located underwater.</ns0:definition>
+					<ns0:code>20</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>328</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Active Submarine Volcano</ns0:label>
+					<ns0:definition>An active seabed volcano, which may be submerged or projecting above the water at the chart sounding datum.</ns0:definition>
+					<ns0:code>21</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>2860</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Shark Net</ns0:label>
+					<ns0:definition>A submerged net placed around beaches to reduce shark attacks on swimmers.</ns0:definition>
+					<ns0:code>22</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>2909</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Mangrove</ns0:label>
+					<ns0:definition>One of several genera of tropical trees or shrubs which produce many prop roots and grow along low-lying coasts into shallow water.</ns0:definition>
+					<ns0:code>23</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>77</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+			</ns0:listedValues>
+		</ns0:S100_FC_SimpleAttribute>
+		

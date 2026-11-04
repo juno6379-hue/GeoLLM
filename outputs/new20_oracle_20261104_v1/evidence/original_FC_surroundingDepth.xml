@@ -1,0 +1,15 @@
+<ns0:S100_FC_SimpleAttribute xmlns:ns0="http://www.iho.int/S100FC/5.2" xmlns:ns1="http://www.iho.int/S100Base/5.0">
+			<ns0:name>Surrounding Depth</ns0:name>
+			<ns0:definition>The depth value determined for seabed around an underwater hazard, based on the depth of the surrounding area.</ns0:definition>
+			<ns0:code>surroundingDepth</ns0:code>
+			<ns0:definitionReference>
+				<ns0:sourceIdentifier>880</ns0:sourceIdentifier>
+				<ns0:definitionSource ref="IHOREG" />
+			</ns0:definitionReference>
+			<ns0:valueType>real</ns0:valueType>
+			<ns0:uom>
+				<ns1:name>metre</ns1:name>
+				<ns1:symbol>m</ns1:symbol>
+			</ns0:uom>
+		</ns0:S100_FC_SimpleAttribute>
+		

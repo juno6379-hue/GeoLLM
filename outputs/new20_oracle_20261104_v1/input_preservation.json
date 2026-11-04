@@ -1,0 +1,28 @@
+{
+  "local_date": "2026-11-04",
+  "inputs": [
+    {
+      "path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/case_proposals.json",
+      "sha256": "1a74690249de62ea58ebc9cfa72f811ab6076b5e4093c2889e991fd08526fa61",
+      "copy": "outputs/new20_oracle_20261104_v1/input_preservation/case_proposals.json"
+    },
+    {
+      "path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/proposal_requests.json",
+      "sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746",
+      "copy": "outputs/new20_oracle_20261104_v1/input_preservation/proposal_requests.json"
+    },
+    {
+      "path": "tests/operational/contract_expansion_20261104/contract.schema.json",
+      "sha256": "76848b9b66a9217151024469a11cbdb3a773d164b85b950f53a3148f56910872",
+      "copy": "outputs/new20_oracle_20261104_v1/input_preservation/contract.schema.json"
+    },
+    {
+      "path": "tests/operational/contract_expansion_20261104/review.schema.json",
+      "sha256": "88b0daf7904e36719b6d69973119fbe2616497fb59b248891ca0e72b3780acd1",
+      "copy": "outputs/new20_oracle_20261104_v1/input_preservation/review.schema.json"
+    }
+  ],
+  "research_and_holdout_accessed": false,
+  "note": "No research or holdout file was read, hashed or enumerated by this script.",
+  "head": "b79a1b6f701200d3f208b80e0f7be6f379d82699"
+}

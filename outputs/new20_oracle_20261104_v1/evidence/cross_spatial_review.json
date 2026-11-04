@@ -1,0 +1,80 @@
+{
+  "scope": "INDEPENDENT_READ_ONLY_SPATIAL_ARTIFACT_REVIEW_NOT_HUMAN_GOLD",
+  "technical_status": "PASS_WITH_LIMITATIONS",
+  "checks": {
+    "database_readonly_repeatable_read": true,
+    "sql_queries_preserved": true,
+    "input_receipt_hash_bound": true,
+    "source_identity_consistent": true,
+    "source_domain_not_implicitly_user_authorized": true,
+    "real_world_completeness_not_promoted": true,
+    "original_geometry_unique_topological_match": true,
+    "complete_original_identity_not_filled_from_missing_DB": true,
+    "dedup_effect_valid_for_observed_sample": true,
+    "full_geometry_sql_geodesic": true,
+    "executor_answer_not_imported": true,
+    "distance_pairs150_all_within_005m": true,
+    "threshold_margins_exceed_sampling_bound": true,
+    "polygon_candidates_not_filled_into_requests": true
+  },
+  "witnesses": [
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+      "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/queries.json",
+      "sha256": "68c90500bcc3fdce4b01f20a61d173490c0ada0f1d767abf20ad2b5007881778"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/queries.sql",
+      "sha256": "de4dca948ddd9010d92b5947a67681bb035d29286bc3972df1965694efcd56bb"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/identity_policy_receipt.json",
+      "sha256": "29710c90e6798774fdee44e4b353f718baa26a33bb618e33ec317ee39ca4c9de"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+      "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy.json",
+      "sha256": "89536815afe6d26c445f3df483c18551b98c85ec1164ffaae39b19cbc7d5bab2"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/collect_readonly_oracle.py",
+      "sha256": "5a9898770a8ce9734a4227fa45d869dbf0a487957852e0c56b36510d45f96f66"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/collect_identity_policy.py",
+      "sha256": "25a36ff6df189853124b237fa2722f68a2e9afb93765a1abbb2f789edd19c44a"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_crosscheck.py",
+      "sha256": "eaf5a24c4dbf337bfb4e2f2d3c3c7fa024b550370854e1789f72f914f22ed6c1"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/derive_original_identity.py",
+      "sha256": "d383262ed8ea8bf96e0e6118c754b603b0ce0966bb46fbb913ed9ba38fd92444"
+    }
+  ],
+  "metrics": {
+    "source_objects": 75,
+    "original_geometries_with_coverage": 76,
+    "distance_comparisons": 150,
+    "maximum_observed_distance_difference_m": 0.0018709807191044092,
+    "numerical_agreement_tolerance_m": 0.05,
+    "polygon_sample_upper_bound_m": 12.5,
+    "minimum_query_threshold_margin_m": 31.056230539999888
+  },
+  "limitations": [
+    "Shapely.equals establishes topological geometry equality, not byte-identical WKB or identical vertex ordering; geometry_exact_match wording must use this scope.",
+    "25m edge densification bounds nearest-sample error by12.5m; measured agreement<=0.05m is a separate sample result, not a global mathematical accuracy guarantee.",
+    "Current methods directly query the operational projection view and compare original ENC geometry. They do not copy executor responses, but are not an independent survey of the real world.",
+    "Raw75 original FOIDs are unique; exact dedup has no observed effect. No cross-source real-world facility merging is established.",
+    "External dataset286 and reference polygons require contract approval; source coverage does not imply full requested region or real-world completeness.",
+    "Review pins current scripts and immutable data artifacts. Historical producer script hash was not embedded in every older receipt.",
+    "No new API/DB/model call was made for this cross-review; human adjudication remains pending."
+  ]
+}

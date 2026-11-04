@@ -1,0 +1,40 @@
+{
+  "schema_version": "operational-review/v1",
+  "review_kind": "CONTRACT_REVIEW",
+  "reviewer_role": "A",
+  "status": "HUMAN_PENDING",
+  "reviewer_name": null,
+  "reviewer_expertise": null,
+  "signed_at": null,
+  "independence": {
+    "first_pass_independent": null,
+    "other_reviewer_labels_visible": null,
+    "ai_assistance_used": null,
+    "first_pass_completed_at": null
+  },
+  "candidate_contract_path": null,
+  "candidate_contract_sha256": null,
+  "approved_contract_sha256": null,
+  "human_review_completed": false,
+  "rows": [
+    {
+      "case_id": null,
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    }
+  ]
+}

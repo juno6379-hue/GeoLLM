@@ -1,0 +1,52 @@
+{
+  "scope": "NEW_OPERATIONAL_EXPANSION_NOT_EXISTING126_OR_RESEARCH_OR_HOLDOUT",
+  "case_package_path": "outputs/operational_four_repairs_20261104_v1/new_contract_design/case_proposals.json",
+  "case_package_sha256": "1a74690249de62ea58ebc9cfa72f811ab6076b5e4093c2889e991fd08526fa61",
+  "candidate_count": 20,
+  "schema_and_source_hash_valid": true,
+  "schema_errors": [],
+  "human_review_status": "HUMAN_PENDING",
+  "eligible_for_frozen_execution": false,
+  "freeze_gate_expected_rejections": 261,
+  "freeze_gate_examples": [
+    "P01A.semantic_gold: not approved",
+    "P01A.semantic_gold: atom human verification pending",
+    "P01A.plan_gold: not approved",
+    "P01A.plan_gold: atom human verification pending",
+    "P01A.spatial_gold: not approved",
+    "P01A.spatial_gold: no approved witness atoms, including eligibility/NA basis",
+    "P01A.evidence_gold: not approved",
+    "P01A.evidence_gold: no approved witness atoms, including eligibility/NA basis"
+  ],
+  "review_forms_count": 12,
+  "review_form_errors": {
+    "tests\\operational\\contract_expansion_20261104\\blank_forms\\CONTRACT_REVIEW_A_HUMAN_PENDING.json": [],
+    "tests\\operational\\contract_expansion_20261104\\blank_forms\\CONTRACT_REVIEW_B_HUMAN_PENDING.json": [],
+    "tests\\operational\\contract_expansion_20261104\\blank_forms\\CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json": [],
+    "tests\\operational\\contract_expansion_20261104\\blank_forms\\ANSWER_GRADING_A_HUMAN_PENDING.json": [],
+    "tests\\operational\\contract_expansion_20261104\\blank_forms\\ANSWER_GRADING_B_HUMAN_PENDING.json": [],
+    "tests\\operational\\contract_expansion_20261104\\blank_forms\\ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json": [],
+    "tests\\operational\\contract_expansion_20261104\\candidate_20_forms\\CONTRACT_REVIEW_A_HUMAN_PENDING.json": [],
+    "tests\\operational\\contract_expansion_20261104\\candidate_20_forms\\CONTRACT_REVIEW_B_HUMAN_PENDING.json": [],
+    "tests\\operational\\contract_expansion_20261104\\candidate_20_forms\\CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json": [],
+    "tests\\operational\\contract_expansion_20261104\\candidate_20_forms\\ANSWER_GRADING_A_HUMAN_PENDING.json": [],
+    "tests\\operational\\contract_expansion_20261104\\candidate_20_forms\\ANSWER_GRADING_B_HUMAN_PENDING.json": [],
+    "tests\\operational\\contract_expansion_20261104\\candidate_20_forms\\ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json": []
+  },
+  "offline_unit_tests": "28 passed",
+  "api_calls": 0,
+  "db_calls": 0,
+  "model_calls": 0,
+  "source_hash_verification_is_not_semantic_gold_validation": true,
+  "source_hashes": {
+    "tests/operational/contract_expansion_20261104/contract.schema.json": "76848b9b66a9217151024469a11cbdb3a773d164b85b950f53a3148f56910872",
+    "tests/operational/contract_expansion_20261104/review.schema.json": "88b0daf7904e36719b6d69973119fbe2616497fb59b248891ca0e72b3780acd1",
+    "tests/operational/contract_expansion_20261104/contract.blank.json": "1240d1aec07f3e700fd304646475fad5b9f514c73f9ca2f2760059408a6616b9",
+    "tests/operational/contract_expansion_20261104/validate_contract.py": "fae32508c957678a8ab2674e4d10bd7403d858019fc28bd8eeed94ad5cb9dbac",
+    "tests/operational/contract_expansion_20261104/make_review_forms.py": "4bb7e1cce3dc9dfb6e295d41b7eeb27fbd2342c15625445d978edfc59ebc187c",
+    "tests/operational/contract_expansion_20261104/README_KR.md": "080d84f2c60e81a768646b1251efe7840a89b734de738ddb59a821d47659d0c7",
+    "tests/operational/contract_expansion_20261104/test_contract_validation.py": "5e7a834899d0887af2dbab8218e4253e8c1ca2b317c8b4f3f7f72d30f4f271d8"
+  },
+  "freeze_always_verifies_source_hashes": true,
+  "claimed_human_approved_cli_wrong_hash_and_missing_source_rejected": true
+}

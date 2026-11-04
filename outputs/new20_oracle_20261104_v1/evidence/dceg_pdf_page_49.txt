@@ -1,0 +1,176 @@
+ 
+Data Classification and Encoding Guide 
+29 
+S-101 Annex A 
+December 2024 
+Edition 2.0.0 
+FEATURE 
+PRIMITIVE 
+CONDITION 
+scale minimum STEPS 
+Magnetic Variation 
+Point/Curve/Surface 
+ 
+1 
+Marine Farm/Culture 
+Point/Curve/Surface 
+If exposition of sounding = 2 (shoaler than range 
+of the surrounding depth area) and value of 
+sounding ≤ 30 
+4 
+Marine Farm/Culture 
+Point/Curve/Surface 
+If restriction defined 
+3 
+Marine Farm/Culture 
+Point/Curve/Surface 
+ 
+1 
+Marine Pollution 
+Regulations Area 
+Surface 
+ 
+3 
+Military Practice Area 
+Point/Surface 
+ 
+3 
+Mooring Area 
+Point/Surface 
+ 
+2 
+Mooring Buoy 
+Point 
+ 
+2 (see Note 3 above) 
+Mooring Trot 
+Surface 
+ 
+3 
+Navigation Line 
+Curve 
+ 
+3 
+Obstruction 
+Point/Curve/Surface 
+If value of sounding > 30 and exposition of 
+sounding ≠ 2 (shoaler than range of the 
+surrounding depth area) 
+4 
+Obstruction 
+Point/Curve/Surface 
+ 
+NOT SET 
+Offshore Platform 
+Point/Surface 
+Covered by a surface Offshore Production Area 
+3 
+Offshore Platform 
+Point/Surface 
+ 
+4 
+Offshore Production Area 
+Surface 
+ 
+4 
+Oil Barrier 
+Curve 
+ 
+4 
+Physical AIS Aid to 
+Navigation 
+Point 
+ 
+3 (see Notes 2, 3 & 4 
+above) 
+Pile 
+Point 
+Where used to mark position of Light feature in 
+water 
+4 (see Notes 3 & 4 
+above) 
+Pile 
+Point/Curve/Surface 
+If visual prominence = 1 (visually conspicuous) 
+NOT SET 
+Pile 
+Point/Curve/Surface 
+ 
+2 
+Pilot Boarding Place 
+Point/Surface 
+ 
+3 
+Pilotage District 
+Surface 
+ 
+3 
+Pipeline Overhead 
+Curve 
+Covered by a surface Depth Area, Dredged Area, 
+or Unsurveyed Area feature 
+4 
+Pipeline Overhead 
+Curve 
+If visual prominence = 1 (visually conspicuous) 
+or radar conspicuous = True 
+NOT SET 
+Pipeline Overhead 
+Curve 
+ 
+1 
+Pipeline Submarine/On 
+Land 
+Curve 
+Covered by a surface Depth Area, Dredged Area, 
+or Unsurveyed Area feature 
+3 
+Pipeline Submarine/On 
+Land 
+Curve 
+ 
+1 
+Pontoon 
+Curve 
+If visual prominence = 1 (visually conspicuous) 
+or radar conspicuous = True 
+NOT SET 
+Pontoon 
+Curve 
+ 
+2 
+Pontoon 
+Surface 
+ 
+4 
+Precautionary Area 
+Point/Surface 
+ 
+NOT SET 
+Production/Storage Area 
+Point/Surface 
+If visual prominence = 1 (visually conspicuous) 
+or radar conspicuous = True 
+NOT SET 
+Production/Storage Area 
+Point/Surface 
+ 
+1 
+Pylon/Bridge Support 
+Point/Surface 
+Covered by a surface Depth Area, Dredged Area, 
+or Unsurveyed Area feature 
+NOT SET 
+Pylon/Bridge Support 
+Point/Surface 
+If visual prominence = 1 (visually conspicuous) 
+or radar conspicuous = True 
+NOT SET 
+Pylon/Bridge Support 
+Point/Surface 
+ 
+1 
+Radar Line 
+Curve 
+ 
+3 

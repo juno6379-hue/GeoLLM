@@ -1,0 +1,82 @@
+{
+  "source_ref": "Dataset/S-101_Annex_A_DCEG_Ed_2.0.0.pdf",
+  "source_sha256": "7168ea98269736b0713c27d661177dc9c65f5c3dd038e0f33b481bec31c5645e",
+  "page_count": 802,
+  "matches": [
+    {
+      "pdf_page_1based": 29,
+      "text_sha256": "8e7f2de8c80c47da6286520abb27739ba9bc5242b1ccc2cfd26cb70fb90812d4",
+      "preview": " \nData Classification and Encoding Guide \n9 \nS-101 Annex A \nDecember 2024 \nEdition 2.0.0 \n \nFeature \n \nMandatory Attributes \nFerry Route \nca"
+    },
+    {
+      "pdf_page_1based": 31,
+      "text_sha256": "cc4c401fa02940d62da892ab9c1cca05409f46466d916df17f021e75f091fa38",
+      "preview": " \nData Classification and Encoding Guide \n11 \nS-101 Annex A \nDecember 2024 \nEdition 2.0.0 \n \nFeature \n \nMandatory Attributes \nINFORMATION TY"
+    },
+    {
+      "pdf_page_1based": 32,
+      "text_sha256": "30e50b523036831431038825103f50d55d06c291c35c097ab4d9f984bc45ae0e",
+      "preview": "12 \nData Classification and Encoding Guide \n \nS-101 Annex A \nDecember 2024 \nEdition 2.0.0 \nIn a base dataset, when an attribute code is pres"
+    },
+    {
+      "pdf_page_1based": 49,
+      "text_sha256": "6ed9dceec5073f23e7e2231506d82153c62bfb303ef2e38796239aac435f2c42",
+      "preview": " \nData Classification and Encoding Guide \n29 \nS-101 Annex A \nDecember 2024 \nEdition 2.0.0 \nFEATURE \nPRIMITIVE \nCONDITION \nscale minimum STEP"
+    },
+    {
+      "pdf_page_1based": 51,
+      "text_sha256": "3e94c14aac7ff1c6294642d8f74e19d71ff21e80c5b35656c008e899941b2f30",
+      "preview": " \nData Classification and Encoding Guide \n31 \nS-101 Annex A \nDecember 2024 \nEdition 2.0.0 \nFEATURE \nPRIMITIVE \nCONDITION \nscale minimum STEP"
+    },
+    {
+      "pdf_page_1based": 78,
+      "text_sha256": "7f4d096971ccad955cdb2672212fb88e38f5d90bae70b46ff6602ef35c08a310",
+      "preview": "58 \nData Classification and Encoding Guide \n \nS-101 Annex A \nDecember 2024 \nEdition 2.0.0 \nFeature Associations \nS-101 Role \nAssociation Typ"
+    },
+    {
+      "pdf_page_1based": 294,
+      "text_sha256": "d6f75282f56e83965905bbb09f79ec170601df26bc87751463e57a58eb47dd55",
+      "preview": "274 \nData Classification and Encoding Guide \n \nS-101 Annex A \nDecember 2024 \nEdition 2.0.0 \n13 \nGeo Features – Rocks, Wrecks, Foul Ground, O"
+    },
+    {
+      "pdf_page_1based": 298,
+      "text_sha256": "b973aafcff23a5585c99575321b7d2d467fdcaf33beae17863f19b7f4033f06c",
+      "preview": "278 \nData Classification and Encoding Guide \n \nS-101 Annex A \nDecember 2024 \nEdition 2.0.0 \nPopulation of the attributes quality of vertical"
+    },
+    {
+      "pdf_page_1based": 306,
+      "text_sha256": "6ddbf7593146b8bacd913cfd5a8b802bb69d8e72a79944345c1a599b3081eb37",
+      "preview": "286 \nData Classification and Encoding Guide \n \nS-101 Annex A \nDecember 2024 \nEdition 2.0.0 \nvertical length \n(VERLEN) \n \nRE \n0,1 \nwater leve"
+    },
+    {
+      "pdf_page_1based": 307,
+      "text_sha256": "1a640d2263b96b5a5461a7e419598609016add8eacdf55524876b2c5ffa5e33a",
+      "preview": " \nData Classification and Encoding Guide \n287 \nS-101 Annex A \nDecember 2024 \nEdition 2.0.0 \nIn the following Table, the symbol ‘/’ indicates"
+    },
+    {
+      "pdf_page_1based": 308,
+      "text_sha256": "e07d5b7d9fef5595a1cc7ff8973430147ddb4722e97c567bba1e09367ce9a076",
+      "preview": "288 \nData Classification and Encoding Guide \n \nS-101 Annex A \nDecember 2024 \nEdition 2.0.0 \nvalue, the value for the attribute vertical unce"
+    },
+    {
+      "pdf_page_1based": 311,
+      "text_sha256": "767c473a0d8c78fa30d1623c949ae199264c6e6b334c0a6f3f89e516595dcb50",
+      "preview": " \nData Classification and Encoding Guide \n291 \nS-101 Annex A \nDecember 2024 \nEdition 2.0.0 \nvalue of sounding \n(VALSOU) \n \nRE \n0,1 \nvertical"
+    },
+    {
+      "pdf_page_1based": 323,
+      "text_sha256": "cd970a30d1e7a7ace979d96903a10686cf5240212c9e58dc32dc18e9f50e28e4",
+      "preview": " \nData Classification and Encoding Guide \n303 \nS-101 Annex A \nDecember 2024 \nEdition 2.0.0 \nassociated buoys, as a hazard to fishing and, de"
+    },
+    {
+      "pdf_page_1based": 626,
+      "text_sha256": "834eb1d65d2101fbe6099945954704b0a1d67dcf14423e0e67b36ef13b1fe8ff",
+      "preview": "606 \nData Classification and Encoding Guide \n \nS-101 Annex A \nDecember 2024 \nEdition 2.0.0 \nEach instance of Spatial Quality must be associa"
+    },
+    {
+      "pdf_page_1based": 790,
+      "text_sha256": "8040e2819762d5656f643debd9b4ce7ec434bb9c383ff644f0d115a165cfb844",
+      "preview": "770 \nData Classification and Encoding Guide \n \nS-101 Annex A \nDecember 2024 \nEdition 2.0.0 \n30 \nECDIS System (Portrayal) Attributes \n30.1 \nd"
+    }
+  ]
+}

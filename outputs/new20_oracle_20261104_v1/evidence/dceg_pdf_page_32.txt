@@ -1,0 +1,60 @@
+12 
+Data Classification and Encoding Guide 
+ 
+S-101 Annex A 
+December 2024 
+Edition 2.0.0 
+In a base dataset, when an attribute code is present but the attribute value is missing, it means that the 
+Producer wishes to indicate that this attribute value is unknown. 
+In an Update dataset, when an attribute code is present but the attribute value is missing it means: 
+• that the value of this attribute is to be replaced by an empty (null) value if it was present in the original 
+dataset, or 
+• that an empty (null) value is to be inserted if the attribute was not present in the original dataset. 
+2.4.5 
+Portrayal feature attributes 
+The primary use of ENC is within ECDIS where ENC data is displayed based on the rules defined within 
+the S-101 Portrayal Catalogue. While most ECDIS portrayal is based on attributes describing the 
+instance of a particular feature in the real world, certain feature attributes are used in portrayal rules to 
+provide additional functionality in the ECDIS or information to the Mariner. The following attributes have 
+specific influence on portrayal: 
+drawing index – population of this attribute may assist with the identification of a set of S-101 datasets 
+that are intended to form a seamless presentation, regardless of scale; and identify a hierarchy of such 
+seamless presentations (see clause 3.5 and S-101 Main document clauses 4.6 and 4.7). 
+fixed date range; periodic date range – population of these complex attributes determines when the 
+feature will be added (sub-attribute date start) and/or removed (sub-attribute date end) from the display 
+in some ECDIS display settings (see clause 2.4.8). 
+information – population of this complex attribute will result in the display of the magenta information 
+symbol to highlight additional information to the user. 
+name usage – this sub-attribute determines the priority and level of display (full display or Pick Report 
+only) where multiple instances of the complex attribute feature name are encoded for a single feature 
+instance, based on Mariner’s selected ECDIS display settings (see clause 2.5.8). 
+pictorial representation – population of this attribute will result in the display of the magenta 
+information symbol to highlight additional information to the user. 
+scale minimum – value at which the feature will be removed from the display if application of scale 
+minimum is enabled in the ECDIS (see clause 2.5.9). 
+sector line length – population of this attribute will result in the sector lines and arc radius of the sector 
+being extended by the defined length when the ECDIS display is set to display default light sectors. See 
+clause 19.3.1. 
+visual prominence – this attribute determines that visually conspicuous features are shown in black 
+colour rather than brown. 
+2.4.5.1 
+ECDIS “system” (portrayal) attributes 
+Attributes designated as “ECDIS system” attributes are intended to provide information specific to aiding 
+in portrayal of features in ECDIS in certain circumstances; and should be automatically populated by 
+the ENC production software as required. The population of these attributes are conditional dependant 
+on individual encoding instances including the relationship between an encoded feature and the 
+underlying Skin of the Earth feature(s); and resolution of conflicts in portrayal specific to collocated light 
+features. These attributes are described in Section 30 of this document, and include: 
+default clearance depth (see clause 30.1) – this attribute is intended to provide a depth value to the 
+ECDIS to aid in the display of underwater hazards (Obstruction, Underwater/Awash Rock, Wreck) 
+where the actual depth of the underwater hazard is unknown (attribute value of sounding populated 
+with an empty (null) value). This value is algorithmically calculated by the production system as required, 
+based on the underlying depth(s) as described in clause 30.1. For S-101 ENCs, default clearance 
+depth must be populated with a value, which must not be an empty (null) value, if the attribute value 
+of sounding is populated with an empty (null) value. 
+in the water (see clause 30.2) – this Boolean attribute provides an indication to the ECDIS that features 
+that are located in or over navigable water are to be included in the ECDIS Base Display. This attribute 
+is automatically populated by the ENC production software where a structure is located over an area of 
+bathymetry (Depth Area, Dredged Area, Unsurveyed Area). 
+sector arc extension (see clause 30.3) – this Boolean attribute provides an indication that a distance 
+beyond the default distance at which a light sector arc will be displayed is required where more than 

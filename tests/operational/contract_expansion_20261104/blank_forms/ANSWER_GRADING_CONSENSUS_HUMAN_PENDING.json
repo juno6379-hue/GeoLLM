@@ -1,0 +1,49 @@
+{
+  "schema_version": "operational-review/v1",
+  "review_kind": "ANSWER_GRADING",
+  "reviewer_role": "CONSENSUS",
+  "status": "HUMAN_PENDING",
+  "reviewer_name": null,
+  "reviewer_expertise": null,
+  "signed_at": null,
+  "independence": {
+    "first_pass_independent": null,
+    "other_reviewer_labels_visible": null,
+    "ai_assistance_used": null,
+    "first_pass_completed_at": null
+  },
+  "candidate_contract_path": null,
+  "candidate_contract_sha256": null,
+  "approved_contract_sha256": null,
+  "human_review_completed": false,
+  "rows": [
+    {
+      "case_id": null,
+      "status": "UNRESOLVED",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null,
+      "consensus_decision": "UNRESOLVED",
+      "disagreements": [],
+      "resolution_notes": null
+    }
+  ],
+  "review_A_path": null,
+  "review_A_sha256": null,
+  "review_B_path": null,
+  "review_B_sha256": null,
+  "agreement_recorded_at": null
+}

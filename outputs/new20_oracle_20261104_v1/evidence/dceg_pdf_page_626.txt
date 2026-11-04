@@ -1,0 +1,68 @@
+606 
+Data Classification and Encoding Guide 
+ 
+S-101 Annex A 
+December 2024 
+Edition 2.0.0 
+Each instance of Spatial Quality must be associated to the geometry to which the information applies using the 
+association Spatial Association (see clause 25.15); or in the case of Spatial Quality associated with Quality 
+of Bathymetric Data, using the association Quality of Bathymetric Data Composition (see clause 25.12). 
+Remarks: 
+• 
+The sub-complex attributes horizontal position uncertainty and vertical uncertainty must be encoded 
+using either Spatial Quality or the Meta feature Quality of Bathymetric Data (see clause 3.8) to provide 
+the spatial accuracy components for provision of an overall indication of the quality of bathymetric data for 
+an area. The decision as to which option to use should be based on whether the horizontal position and 
+vertical uncertainty values are specific to a single Quality of Bathymetric Data feature or relate to multiple 
+Quality of Bathymetric Data features. In general, specific values are related to areas of changeable 
+bathymetry over time or varying bathymetric data quality in the water column (as shown in Figure 3-2 in 
+clause 3.8.1); and common values are specific to general quality uncertainty values in non-changeable 
+areas. It is prohibited to use both options for a single Quality of Bathymetric Data instance. 
+• 
+The complex attribute spatial accuracy is used to specify the vertical and horizontal position uncertainty, 
+which may degrade in changeable areas over time. In order to provide the spatial accuracy components for 
+provision of an overall indication of the quality of bathymetric data for an area, an instance of Spatial Quality 
+may be associated with one or more instances of Quality of Bathymetric Data using the association 
+Quality of Bathymetric Data Composition (see clauses 3.8 and 25.12); or encoded using the complex 
+attribute zone of confidence on the Quality of Bathymetric Data itself. Where the attribute category of 
+temporal variation for the associated Quality of Bathymetric Data is set to values 2 (likely to change and 
+significant shoaling expected) or 3 (likely to change but significant shoaling not expected) and the spatial 
+accuracy is encoded using Spatial Quality, multiple instances of spatial accuracy should be encoded to 
+provide an indication of the degradation of the vertical and horizontal position accuracy of the charted 
+bathymetric information over time. Where multiple instances of spatial quality are encoded, these must 
+correspond to the number of instances and values (including the zone of confidence categories and date 
+ranges) populated for the complex attribute zone of confidence on the associated Quality of Bathymetric 
+Data feature. 
+o The sub-complex attribute fixed date range is used, where required, to define the date range(s) where 
+the spatial accuracy is degraded over time. Where multiple date ranges are specified, the attributes date 
+start and date end for each instance of fixed date range must be equal to the corresponding instances 
+of zone of confidence (fixed date range) for the associated Quality of Bathymetric Data feature (see 
+clause 3.8). 
+o The sub-complex attribute vertical uncertainty, where encoded, is used to specify the vertical 
+uncertainty of the depths covered by the associated Quality of Bathymetric Data feature within a 
+specified date range (where encoded); and should be adjusted to indicate the degradation of the vertical 
+uncertainty over time where multiple instances of zone of confidence are encoded (see above). When 
+depth range minimum value is specified for the associated Quality of Bathymetric Data feature, 
+vertical uncertainty refers only to the uncertainty of the swept depth defined by depth range minimum 
+value. 
+o The sub-complex attribute horizontal position uncertainty, where encoded, is used to specify the 
+positional uncertainty of the depths covered by the associated Quality of Bathymetric Data feature 
+within a specified date range (where encoded); and should be adjusted to indicate the degradation of 
+the horizontal position uncertainty over time where multiple instances of zone of confidence are 
+encoded (see above). 
+o The sub-attribute quality of horizontal measurement must not be populated for Spatial Quality 
+associated to Quality of Bathymetric Data. 
+• 
+For the geometry associated with Obstruction, Sounding, Underwater/Awash Rock and Wreck features, 
+an instance of Spatial Quality using the association Spatial Association (see clause 25.15) may be 
+associated to indicate, where required, that the horizontal position and/or the vertical uncertainty for the 
+associated feature is of different (higher or lower) accuracy than indicated by the underlying Quality of 
+Bathymetric Data Meta feature. Where Spatial Quality is associated to Obstruction, Underwater/Awash 
+Rock or Wreck and attribute height or value of sounding is populated with an empty (null) value, the value 
+for the attribute vertical uncertainty (uncertainty fixed) on the associated Spatial Quality, where required, 
+must also be populated as empty (null). See also clause 3.8.1.3 (Sounding uncertainty). 
+• 
+The attribute quality of horizontal measurement may be used on Spatial Quality to provide an indication 
+of lower accuracy quality of depth features, in addition to population of horizontal position accuracy, than 
+the underlying Quality of Bathymetric Data indicates, however where this is done the Spatial Quality 
+feature must not be associated to a Quality of Bathymetric Data feature. 

@@ -1,0 +1,173 @@
+ 
+Data Classification and Encoding Guide 
+31 
+S-101 Annex A 
+December 2024 
+Edition 2.0.0 
+FEATURE 
+PRIMITIVE 
+CONDITION 
+scale minimum STEPS 
+Special Purpose/General 
+Beacon 
+Point 
+ 
+3 (see Notes 2, 3 & 4 
+above) 
+Special Purpose/General 
+Buoy 
+Point 
+ 
+3 (see Notes 2, 3 & 4 
+above) 
+Spring 
+Point 
+ 
+1 
+Straight Territorial Sea 
+Baseline 
+Curve 
+ 
+3 
+Structure Over Navigable 
+Water 
+Surface 
+ 
+NOT SET 
+Submarine Pipeline Area 
+Point/Surface 
+ 
+3 
+Submarine Transit Lane 
+Surface 
+ 
+3 
+Swept Area 
+Surface 
+ 
+3 
+Territorial Sea Area 
+Curve/Surface 
+ 
+3 
+Tidal Stream – Flood/Ebb 
+Point/Surface 
+ 
+3 
+Tidal Stream Panel Data 
+Point/Surface 
+ 
+2 
+Tideway 
+Curve/Surface 
+ 
+1 
+Traffic Separation Scheme 
+Surface 
+ 
+4 
+Traffic Separation Scheme 
+Boundary 
+Curve 
+ 
+NOT SET 
+Traffic Separation Scheme 
+Crossing 
+Surface 
+ 
+NOT SET 
+Traffic Separation Scheme 
+Lane Part 
+Surface 
+ 
+NOT SET 
+Traffic Separation Scheme 
+Roundabout 
+Surface 
+ 
+NOT SET 
+Tunnel 
+Curve/Surface 
+Covered by a surface Depth Area, Dredged Area, 
+or Unsurveyed Area feature 
+4 
+Tunnel 
+Curve/Surface 
+ 
+1 
+Two-Way Route 
+Surface 
+ 
+4 
+Two-Way Route Part 
+Surface 
+ 
+NOT SET 
+Underwater/Awash Rock 
+Point 
+If value of sounding > 30 and exposition of 
+sounding ≠ 2 (shoaler than range of the 
+surrounding depth area) 
+4 
+Underwater/Awash Rock 
+Point 
+Covered by a surface Obstruction feature 
+2 
+Underwater/Awash Rock 
+Point 
+ 
+NOT SET 
+Vegetation 
+Point/Curve/Surface 
+If visual prominence = 1 (visually conspicuous) 
+NOT SET 
+Vegetation 
+Point/Curve/Surface 
+ 
+1 
+Vessel Traffic Service 
+Area 
+Surface 
+ 
+3 
+Virtual AIS Aid to 
+Navigation 
+Point 
+ 
+3 (see Notes 2, & 4 
+above) 
+Water Turbulence 
+Point/Curve/Surface 
+ 
+3 
+Waterfall 
+Point/Curve 
+If visual prominence = 1 (visually conspicuous) 
+NOT SET 
+Waterfall 
+Point/Curve 
+ 
+1 
+Weed/Kelp 
+Point/Surface 
+ 
+3 
+Wind Turbine 
+Point 
+On land and if visual prominence = 2 (not 
+visually conspicuous) or 3 (prominent) 
+1 
+Wind Turbine 
+Point 
+Covered by a surface Offshore Production Area 
+3 
+Wind Turbine 
+Point 
+ 
+4 
+Wreck 
+Point/Surface 
+If category of wreck = 1 or (value of sounding > 
+30 and exposition of sounding ≠ 2 (shoaler than 
+range of the surrounding depth area)) 
+3 

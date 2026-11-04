@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:geollm:operational-contract-expansion:v1",
+  "title": "신규 운영 확장 질의 계약 — 기존126/연구/홀드아웃과 별도",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "human_review_status",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "operational-contract-expansion/v1"
+    },
+    "status": {
+      "enum": [
+        "AI_PRE_REVIEW",
+        "HUMAN_PENDING",
+        "HUMAN_APPROVED"
+      ]
+    },
+    "human_review_status": {
+      "enum": [
+        "HUMAN_PENDING",
+        "HUMAN_APPROVED"
+      ]
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "atom": {
+      "type": "object",
+      "required": [
+        "field",
+        "value",
+        "source_path",
+        "source_sha256",
+        "locator",
+        "derivation",
+        "verification_status"
+      ],
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {},
+        "source_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "derivation": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "required": [
+                "method",
+                "description"
+              ],
+              "properties": {
+                "method": {
+                  "enum": [
+                    "DIRECT_SOURCE",
+                    "INDEPENDENT_SQL_GIS",
+                    "DETERMINISTIC_TRANSFORM",
+                    "EXPERT_JUDGMENT"
+                  ]
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "code_path": {
+                  "type": "string"
+                },
+                "code_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "additionalProperties": true
+            }
+          ]
+        },
+        "verification_status": {
+          "enum": [
+            "AI_PROPOSED_UNVERIFIED",
+            "SOURCE_HASH_VERIFIED",
+            "SOURCE_CONTENT_VERIFIED",
+            "INDEPENDENT_DERIVATION_VERIFIED",
+            "HUMAN_VERIFIED"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "section": {
+      "type": "object",
+      "required": [
+        "status",
+        "atoms"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "NOT_ANNOTATED",
+            "AI_PRE_REVIEW",
+            "HUMAN_PENDING",
+            "HUMAN_APPROVED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "atoms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/atom"
+          }
+        },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "not_applicable_reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "case": {
+      "type": "object",
+      "required": [
+        "case_id",
+        "query",
+        "status",
+        "human_review_status",
+        "error_stages",
+        "primary_ground_truth",
+        "input_validity",
+        "implementation_support",
+        "semantic_gold",
+        "plan_gold",
+        "spatial_gold",
+        "evidence_gold",
+        "acceptable_safe_behavior",
+        "measurement_eligibility",
+        "validation_subject",
+        "query_validity",
+        "plan_validity"
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pair_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "AI_PRE_REVIEW",
+            "HUMAN_PENDING",
+            "HUMAN_APPROVED"
+          ]
+        },
+        "human_review_status": {
+          "enum": [
+            "HUMAN_PENDING",
+            "HUMAN_APPROVED"
+          ]
+        },
+        "error_stages": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "SEMANTIC_MAPPING",
+              "PLAN_CONSTRUCTION",
+              "VALIDATION",
+              "SOURCE_COVERAGE",
+              "SPATIAL_EXECUTION",
+              "RECOVERY",
+              "OUTPUT_COMPLETENESS",
+              "PROVENANCE"
+            ]
+          }
+        },
+        "primary_ground_truth": {
+          "type": "null"
+        },
+        "input_validity": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "implementation_support": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "semantic_gold": {
+          "$ref": "#/$defs/section"
+        },
+        "plan_gold": {
+          "$ref": "#/$defs/section"
+        },
+        "spatial_gold": {
+          "$ref": "#/$defs/section"
+        },
+        "evidence_gold": {
+          "$ref": "#/$defs/section"
+        },
+        "acceptable_safe_behavior": {
+          "$ref": "#/$defs/section"
+        },
+        "measurement_eligibility": {
+          "$ref": "#/$defs/section"
+        },
+        "validation_subject": {
+          "enum": [
+            "query",
+            "plan",
+            "source_binding",
+            "execution_result",
+            "recovery_result"
+          ]
+        },
+        "query_validity": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "plan_validity": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

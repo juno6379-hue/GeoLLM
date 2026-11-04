@@ -1,0 +1,577 @@
+{
+  "scope": "NEW20_REVIEW_DELIVERY_NOT_BENCHMARK_APPROVAL",
+  "human_review_complete": false,
+  "files": [
+    {
+      "path": "outputs/new20_oracle_20261104_v1/assemble_review.py",
+      "bytes": 24827,
+      "sha256": "4b916c8ad54831203b1c0fc8deac866dca599f4f859b209e3e84b90f798495f3"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/commit_review.py",
+      "bytes": 3414,
+      "sha256": "d66ae398848e0709f1f5a5c00801e4b0ee26fee838f1dedad0d4a70c3647bb59"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/audit_artifact_manifest.json",
+      "bytes": 2124,
+      "sha256": "0561543c297d3898e52c79ed70983ade7c5acf79b9a2c3d16c04635262c9988c"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/build_contract_audit.py",
+      "bytes": 18022,
+      "sha256": "7d814cbc6e4b1394c2e351a5064c08ef2d208d3504086a5037c168b442266d9b"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/build_p09_fixture.py",
+      "bytes": 5110,
+      "sha256": "5971fe285c349a5ee06f5999ad186e00b27c77bdccf5636fbaa62c7f7a351bc9"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/contract_audit.json",
+      "bytes": 106333,
+      "sha256": "0b6aa629486f293de9cdb1a9a6cd0275eb35d5d0443eda66cf7d0a0a26635eaa"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/contract_findings.json",
+      "bytes": 31246,
+      "sha256": "9a2935cc5d2229b62285aa2fbc5381a03a5fdd48fcb9168c505df647c438e2bd"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/crosscheck_evidence.py",
+      "bytes": 5017,
+      "sha256": "a1891a386b6ec9acd09700cf1fb2cdef2e90202eacec11c6897cb09a6bcde2fa"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/dossier_generator_smoke/A_계약검수_HUMAN_PENDING_KR.md",
+      "bytes": 11202,
+      "sha256": "5b9e5c583dbb321effe2d2f3b752a7aff37c09831341a20d1201a5e74ecd1fd7"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/dossier_generator_smoke/B_계약검수_HUMAN_PENDING_KR.md",
+      "bytes": 11202,
+      "sha256": "8d6c16dfcdbd6002bf6826744b445c25d7454775154a2e36072f7a5ca15acf87"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/dossier_generator_smoke/CONSENSUS_계약검수_HUMAN_PENDING_KR.md",
+      "bytes": 13809,
+      "sha256": "bc73dfb2d8b11a179b480f2f1a797b3b0277e259aa8415bcc1ac8910e5d9fd5b"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/dossier_generator_smoke/공통_근거검수자료_KR.md",
+      "bytes": 124069,
+      "sha256": "cfeabc2221fb658d7486ad7faeb488bd2859472af25ee08fd904277fe6c092cd"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/evidence_crosscheck.json",
+      "bytes": 15338,
+      "sha256": "6874cab6040a2cace85465ae725f8aa73c9525c2b03c4584449ac8ff7cb0cd34"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/final_bundle_review.json",
+      "bytes": 99914,
+      "sha256": "4c2505efade024f1c4ce92d65e5cf9246cc12a399878d2d04ee25f1dc23705d5"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/final_bundle_review_before_regen.json",
+      "bytes": 1067,
+      "sha256": "2137a18bfd20b86dc6a99787436858d1799c643fba8f7c4a95deb99c66162cff"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/final_bundle_review_KR.md",
+      "bytes": 1656,
+      "sha256": "4ed11d8c26b7e0765eaac01ed7f2c03db1b26ad1a0134fa1e3b299e976d24af7"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/final_bundle_review_v2.json",
+      "bytes": 100357,
+      "sha256": "b74048acfe8ea68d7101a12b54b58c866c335e7634ee9ce0f5b1d533cfab8336"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/final_bundle_review_v2_KR.md",
+      "bytes": 1922,
+      "sha256": "4bb2c46e99f70f0ffaf53fe47d8cfe9bf0f10f8429d716bc070720027f7ec00d"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/make_korean_review_dossiers.py",
+      "bytes": 4488,
+      "sha256": "8dde291613dcb1f7f4dbb350c3827f8d19abb8da1c341afa38572ca20ef5dd3c"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/P09_fixture_verification.json",
+      "bytes": 400,
+      "sha256": "cd0a42ea1ffd94844e9d966f5717d3b565ae34819a3c5fb3677f2ab7e408b8bb"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/P09_single_target_fault_fixture.json",
+      "bytes": 4624,
+      "sha256": "abbc9eb40209c280de24fbd52fb02f26f6db3ce309b5abf46b02b9eacfdd10f4"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/README_KR.md",
+      "bytes": 3600,
+      "sha256": "9c626539dd5bb7f1d826aa57353dc23382ff01cef4e14904026e77855d59e835"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/review_final_bundle.py",
+      "bytes": 10539,
+      "sha256": "813239cb2a4b37539096edfe12782e9eeaab11b825dbaa32b717808c84045409"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/spatial_crosscheck_pre_eligibility.json",
+      "bytes": 2064,
+      "sha256": "252ec9045282bd6a3a9c845c0581b205e239256d30bc21feda81568fe219e4d2"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/계약_독립사전검토_KR.md",
+      "bytes": 24515,
+      "sha256": "c3f5f547a6f9a496bbf6b223f4734f472313ffc78a967c9477c20dc32a122fe7"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/artifact_validation.json",
+      "bytes": 266,
+      "sha256": "8af65bd95fe37457f38fba1d42ced608efce85fab5757377837f3f3c9f570a72"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/build_evidence_findings.py",
+      "bytes": 10400,
+      "sha256": "bc3910d4522fbbf2f634e415a5c3d8ef67220ff389522be0e3ba279e962857e2"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/collect_selected_raw_identity.py",
+      "bytes": 1315,
+      "sha256": "c86d752e01ef27d86e2e6d16f8c4cbc7d77c3553eec9117398ef7d1016f438dc"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/cross_review_spatial.py",
+      "bytes": 4939,
+      "sha256": "9545fcecbf494f78ebb664b33b55a2b2d772d561704d23952259824824ff5dbe"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/cross_spatial_review.json",
+      "bytes": 4138,
+      "sha256": "5fdadd8c1106331314997fe1958a9083b9eca9c82b88e4bba63cf4d348c01384"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_page_inventory.json",
+      "bytes": 4770,
+      "sha256": "94a9a7bd1be83dfddbcc95a2e93f4027b9abb5c0543fe05250bf173b64359a69"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_29.txt",
+      "bytes": 2216,
+      "sha256": "87732f9b725d7ed8952966f23cad0dc0508206c817c32c112ded64a4148276c0"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_294.txt",
+      "bytes": 2718,
+      "sha256": "24443fdddedcf0d3b2cc504ecea385a9981835e463c27e44d6ab019a81aed23c"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_298.txt",
+      "bytes": 3473,
+      "sha256": "26cd1ce096c604b73c962f7a8b19437b2afc411228dc5ebeb62addbd1ddb287b"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_304.txt",
+      "bytes": 1781,
+      "sha256": "2dc6faf64414f912da3b660649a269f36c6f0c30ffb6e10702c65a494c620bf7"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_305.txt",
+      "bytes": 1619,
+      "sha256": "77666af2d9143483751dfa104e1fd9a24e59be60f7f3185d8109550342129f79"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_306.txt",
+      "bytes": 2607,
+      "sha256": "fa2b6e33ec6684341104ee56f4ffcddbc32d6bbfb04568387ce9de33d7bb4bb2"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_307.txt",
+      "bytes": 4592,
+      "sha256": "7aa40dbf3bead6f3d7e16a16b744561d2a23bdeb5c10018dc9a7ca3ecf7642ec"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_308.txt",
+      "bytes": 5493,
+      "sha256": "c7f4404b8429cbbefceed6e66eaeba0994b66f0e6c295d41d1c1dec1d1215901"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_31.txt",
+      "bytes": 3610,
+      "sha256": "38b38e02f11c9b02f540e726c69e0afbbb43570a77787c1f50a33b6a076c993b"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_311.txt",
+      "bytes": 3127,
+      "sha256": "659662ac3be8d148890ce3312e2b46bddb6bbb9b7c644ed9c0c80267088a0af5"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_32.txt",
+      "bytes": 4780,
+      "sha256": "3cb090738a2cbf385958da4a574cc644102b10deace1a7fa34fa93b2d36c8c3d"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_323.txt",
+      "bytes": 2095,
+      "sha256": "5d424c010810026696c27ed8a3c3b091deaf5577388dd91a909d3e3e7f1b96b3"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_49.txt",
+      "bytes": 2696,
+      "sha256": "2f9bd38a94fc53e7850833f951886c857c9de0e1f7d2be14cfb0a818eb35af4e"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_51.txt",
+      "bytes": 2383,
+      "sha256": "91ba0b5ea4f4b37a901ae6bbd842a9618560f7e2f6b35563478cd19842475135"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_626.txt",
+      "bytes": 5665,
+      "sha256": "8a7f93b682ae7057ddbe9cfbe3b296fe420fb014ea41b0658817e1057234ce80"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_78.txt",
+      "bytes": 3781,
+      "sha256": "71ccc7bd4f7d636caf212e3a18118a9ae7b2a17510f179403e6b859a678eab24"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_pdf_page_790.txt",
+      "bytes": 4259,
+      "sha256": "89e4de4f24fb5da766edde648e05cccfabd631141e0a9ce7676e9079a759cc6e"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_visual-304.png",
+      "bytes": 106096,
+      "sha256": "ebd91809b5c1916f43f847e9112e3e189514cfb3557a78cdcaa4e24805c28fce"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_visual-305.png",
+      "bytes": 124865,
+      "sha256": "fd896b95e1ebb3a640c7ffed97147bcef0ed16f09b9cfa5298e7c8e1d2d7eb04"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_visual-306.png",
+      "bytes": 189971,
+      "sha256": "809ad73848129ed164c69851a73bd2943781980d1abeb3db1fe12398a7b3de87"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/dceg_visual-307.png",
+      "bytes": 306741,
+      "sha256": "83a90bc434d9632221910530a5659b01e6b6fd3af27192228a62055956b26a31"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/evidence_findings.json",
+      "bytes": 38419,
+      "sha256": "9bb7bd966cb626799e38a942ac32f36d5996b6e86bab536acf0fc154f0cad1fa"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/evidence_findings_final_v2.json",
+      "bytes": 42270,
+      "sha256": "364190c25f479a0a0600848311b7d29dc1116ea0777dce6b7ac70f1a2bcd1603"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/EVIDENCE_ORACLE_REVIEW_KR.md",
+      "bytes": 6675,
+      "sha256": "61a754845e60ba4e8cc52d1620a7695bfd639901366408bfa85155763a86ac1c"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/FINAL_V2_SOURCE_AND_SPATIAL_REVIEW_KR.md",
+      "bytes": 3830,
+      "sha256": "5455837a551d7488e15d57fb01cd1e1edc4b24799f8cddbfa8a5346907e3f6bc"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/finalize_evidence_v2.py",
+      "bytes": 2847,
+      "sha256": "3009e606e3d024865e1461f5ca4b97a3ebd1c0cccdcb236855b68216d9c43b15"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/independent_attribute_sql.py",
+      "bytes": 1562,
+      "sha256": "cd6506fb056961d042d5ff399392639830c6a517f25d22c20090dd8217093d56"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/independent_attribute_sql_receipt.json",
+      "bytes": 2121,
+      "sha256": "e9f583a94c1b133838e79e234302ae4e90af89333b70f62c7d5b671a43c24755"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/independent_claim_join.json",
+      "bytes": 4692,
+      "sha256": "73bdc72b655426788f4212a017e5c398850eccd8ed0376f86a66c999fc22fa40"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/inspect_original_standards.py",
+      "bytes": 3704,
+      "sha256": "fea9f11dba3b1d7c547acf0c850c1d243ad034053c659b448d45c52663175e1a"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/original_FC_categoryOfObstruction.xml",
+      "bytes": 10630,
+      "sha256": "c7526b685dcbc66fb3be1c86dedf85ad26f059616a9a28a6135bf2451cda1a22"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/original_fc_evidence.json",
+      "bytes": 41888,
+      "sha256": "d48023275c48c53842edeaeca2c07f44c4fdbc1291300ca9e10bf6aee6fdec61"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/original_FC_Obstruction.xml",
+      "bytes": 10898,
+      "sha256": "7d525ecc891a9b879a28b8e8e8af3edc9ca97bc3c5990c589b2cc8a3b290b2e8"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/original_FC_qualityOfVerticalMeasurement.xml",
+      "bytes": 4680,
+      "sha256": "5d844ad7b482993823e2cff79dfd0ddb5d0e5f1723081e483db678bbdf1f3789"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/original_FC_surroundingDepth.xml",
+      "bytes": 677,
+      "sha256": "20210d890128459bb5420c7b2d7a9199b5f21c0f017bf979437dd5a9673f9632"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/original_FC_valueOfSounding.xml",
+      "bytes": 672,
+      "sha256": "eb2008ae0b569b9555671007f937179957937523589c036c6adc8352d8bc69f0"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/original_FC_waterLevelEffect.xml",
+      "bytes": 3515,
+      "sha256": "8f12d4a3b66144d4956822025aaa3755b9c7f39b9ad95953b8edeb19b548d7af"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/original_FC_Wreck.xml",
+      "bytes": 9272,
+      "sha256": "b81404fc6f3d07036b538a0a7b03b34b0971bf59a481438b49a01b171c0c5eb5"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/original_selected_attribute_receipt.json",
+      "bytes": 3139,
+      "sha256": "f93cb6e77bf8aa23d9f95d6b40ea3576012ab9b4a84492659127da520a90567b"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/selected_raw_identity.json",
+      "bytes": 2082,
+      "sha256": "4471aa0cbea8862d8b0b42ff33e18ac57272a1d76c4a0fc8dcb1d4562439ce82"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/source_uri_receipt.json",
+      "bytes": 364,
+      "sha256": "c49b1404b222f28374bff6089ca043456e5cac7b9ada61da3377f98b3481f885"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/verify_raw_selected_attributes.py",
+      "bytes": 4922,
+      "sha256": "2603992fae73c659e1cd5fe27cae129fe5c68b7608fee1f2ac3fe9102571c725"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/handoff_section.md",
+      "bytes": 2241,
+      "sha256": "8252256e2387ccb24f28e587da2385e7ed0662a9185b685b13b4ef672bb78f22"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/input_preservation/case_proposals.json",
+      "bytes": 139396,
+      "sha256": "1a74690249de62ea58ebc9cfa72f811ab6076b5e4093c2889e991fd08526fa61"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/input_preservation/contract.schema.json",
+      "bytes": 7105,
+      "sha256": "76848b9b66a9217151024469a11cbdb3a773d164b85b950f53a3148f56910872"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/input_preservation/proposal_requests.json",
+      "bytes": 6909,
+      "sha256": "ad5a1945bc083b5432778807872af702e33e96d5a4b2a95cdbf0ba5549af0746"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/input_preservation/review.schema.json",
+      "bytes": 9831,
+      "sha256": "88b0daf7904e36719b6d69973119fbe2616497fb59b248891ca0e72b3780acd1"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/input_preservation.json",
+      "bytes": 1379,
+      "sha256": "e8ed644e1ed287a35c8fa1acba153d317d469a5abc4d3c700d98247ea9a2da70"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/prepare.py",
+      "bytes": 1338,
+      "sha256": "8274bb72b4187b9c8db6fdcb92e297e248a58f3c9c4f99241b066c2633876458"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/candidate_contract.json",
+      "bytes": 1055051,
+      "sha256": "cef51f650e682a57a2f08e67e9d83def1ad6319e10ff0f3eead762f01f72087f"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/case_dispositions.json",
+      "bytes": 11444,
+      "sha256": "455155b5a05d85f628a0a9e2ba270cb19be6b77c3d4dc15bd69b97c72fa756c2"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/forms/ANSWER_GRADING_A_HUMAN_PENDING.json",
+      "bytes": 703104,
+      "sha256": "16ba770d27afa246f11d471473f1499ecb3328ee465be5d1390f56a879939e84"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/forms/ANSWER_GRADING_B_HUMAN_PENDING.json",
+      "bytes": 703104,
+      "sha256": "63960bac435b18a8502084d067f9e879267432756eda53a9b853a116ef20acdc"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/forms/ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json",
+      "bytes": 705274,
+      "sha256": "2b6021e36cf658562ecf7358f936f18b81b54d5d789364be8ccc5abe07985220"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/forms/CONTRACT_REVIEW_A_HUMAN_PENDING.json",
+      "bytes": 702785,
+      "sha256": "6d39a7a8bc635c4b31905abf2deddbe73e32f1128044317336942277a4181df4"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/forms/CONTRACT_REVIEW_B_HUMAN_PENDING.json",
+      "bytes": 702785,
+      "sha256": "6fc39bbaa740086bfaffab854558b3ea26bee7065fb7c2f8160505c2a2290f77"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/forms/CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json",
+      "bytes": 704955,
+      "sha256": "66ad6d7a66a25a96506baf43fbdb776867a099e7aff9aa7fe638cdd2425d67d3"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/검수_진행안내_KR.md",
+      "bytes": 3623,
+      "sha256": "f8d1a58b518ea52694f320abc620722b1a94f4b7c14bd3671744e1c863b0e6f3"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/검수자 A_20문항_검수양식_KR.md",
+      "bytes": 11645,
+      "sha256": "f68e38ddcd2e606f6c2c55418c69f52c018e217ce842cd78a1ff4a9aaba75012"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/검수자 B_20문항_검수양식_KR.md",
+      "bytes": 11645,
+      "sha256": "4f3db3f6ac626830fd239132eb7c166b20c5d38bf49ba6b63ed5e414c01740c0"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/문항별_Oracle_근거_검수자료_KR.md",
+      "bytes": 136867,
+      "sha256": "56627cff47165d1d273046dea8037fea117fb2f336811642142bc92200406dda"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/합의검토_20문항_검수양식_KR.md",
+      "bytes": 14786,
+      "sha256": "2cf1c16e44b42d92673ae69564c65b811521daeb13ccc16e79d5738cc27ec1ea"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+      "bytes": 2387,
+      "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/build_eligibility.py",
+      "bytes": 12263,
+      "sha256": "87081e68bb1122ebd205d14d5afaaa9b1160131961fd30e17cbcef48ddc8c3c9"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/collect_identity_policy.py",
+      "bytes": 3924,
+      "sha256": "25a36ff6df189853124b237fa2722f68a2e9afb93765a1abbb2f789edd19c44a"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/collect_readonly_oracle.py",
+      "bytes": 8117,
+      "sha256": "5a9898770a8ce9734a4227fa45d869dbf0a487957852e0c56b36510d45f96f66"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+      "bytes": 5050514,
+      "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/derive_original_identity.py",
+      "bytes": 3435,
+      "sha256": "26d4befe10223d227d67e58a87e665c4465af980ce82f4f3c47e97427d1ee40f"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/eligibility.json",
+      "bytes": 54745,
+      "sha256": "52a50de8ee53da99d8329cc2f224c6b6b95f8690152d3fd7e3412123fdf2cf53"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/identity_policy_receipt.json",
+      "bytes": 127199,
+      "sha256": "29710c90e6798774fdee44e4b353f718baa26a33bb618e33ec317ee39ca4c9de"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/manifest.json",
+      "bytes": 1898,
+      "sha256": "b835a07f9945a512f003495cd5074d38b8b0df1e833650b97b84c2b4cfc56725"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check.json",
+      "bytes": 351153,
+      "sha256": "83737ae2d96080a48e4446c8a53c53627d3462846310d7b6feb8c0630f3ee7f6"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+      "bytes": 354099,
+      "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_crosscheck.py",
+      "bytes": 10263,
+      "sha256": "eaf5a24c4dbf337bfb4e2f2d3c3c7fa024b550370854e1789f72f914f22ed6c1"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy.json",
+      "bytes": 39070,
+      "sha256": "89536815afe6d26c445f3df483c18551b98c85ec1164ffaae39b19cbc7d5bab2"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+      "bytes": 49590,
+      "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/polygon_fixture_candidates_UNSELECTED.json",
+      "bytes": 4445035,
+      "sha256": "3785315d3a13c16b89f10ab8171914a68ffdb8ae8accf1d2ebddd2509b1d77b3"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/queries.json",
+      "bytes": 21423,
+      "sha256": "68c90500bcc3fdce4b01f20a61d173490c0ada0f1d767abf20ad2b5007881778"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/queries.sql",
+      "bytes": 16594,
+      "sha256": "de4dca948ddd9010d92b5947a67681bb035d29286bc3972df1965694efcd56bb"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/REPORT_KR.md",
+      "bytes": 10761,
+      "sha256": "3c5bd1fd0d48c047abd3f0620f79c56334ddb74a427e27052e150b3fefa3ff18"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/verification.json",
+      "bytes": 666,
+      "sha256": "4be42a2b03dfa785dff2b983527c64a6bc7e4306e33848ee4de1f49945c5e862"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/verify_package.py",
+      "bytes": 3121,
+      "sha256": "c2a1edef06fd02ee9bff190be7166632e0834998e937ba974abc81585fa99795"
+    }
+  ],
+  "case_count": 20,
+  "technical_eligible": 10,
+  "conditional": 4,
+  "hold": 6,
+  "input_queries_unchanged": true,
+  "old_gold_and_holdout_accessed": false
+}

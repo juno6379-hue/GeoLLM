@@ -1,0 +1,88 @@
+ 
+Data Classification and Encoding Guide 
+287 
+S-101 Annex A 
+December 2024 
+Edition 2.0.0 
+In the following Table, the symbol ‘/’ indicates that this attribute is not relevant for the obstruction instance and 
+therefore must not be encoded. A blank indicates that the encoder may choose a relevant value for the attribute. 
+Obstruction... 
+INT 1 
+water level 
+effect 
+quality of vertical 
+measurement 
+technique of 
+vertical 
+measurement 
+Depth unknown 
+K40 
+ 3 or 4 
+2* or <undefined> 
+/ 
+Least depth known 
+K41 
+ 3 or 4 
+1 or 6 
+ 
+Mechanically swept to the depth 
+shown 
+K42 
+3 
+6 
+18 
+Measured by diver 
+K42 
+3 
+1 or 6 
+4 
+Table 13-4 – Obstructions – Attribute encoding 
+All obstructions should be encoded using one of the above combinations of attributes. 
+*  For an obstruction where the least depth is unknown, the attribute value 2 (depth or least depth unknown) for 
+quality of vertical measurement does not apply to the depth of the seabed near the obstruction. 
+It is important when encoding obstructions to be aware of the distinction between attribute value category of 
+obstruction = 6 (foul area) and foul ground:  
+Foul areas are defined as areas of numerous uncharted dangers to navigation. When encoded on ENC, 
+Obstruction features of type surface with attribute category of obstruction = 6 (foul area) will display in the 
+ECDIS “base display” as an obstruction to navigation, with all associated alarms to indicate that it is unsafe for 
+vessels to enter or transit the area. 
+Foul ground is defined as an area over which it is safe to navigate but which should be avoided for anchoring, 
+taking the ground or ground fishing. When encoded on ENC, Foul Ground features (see clause 13.7) of type 
+surface will display in the ECDIS “other” display as a “foul area of seabed safe for navigation but not for 
+anchoring”, indicating to the Mariner that it is safe to enter or transit the area but hazardous to take the ground 
+or undertake other subsurface activities. 
+In some cases areas on the source indicated to be foul ground have been misinterpreted as foul areas, which 
+has resulted in encoding in ENC of Obstruction with category of obstruction = 6 (foul area). This encoding 
+results in the incorrect indication in the ECDIS that the area is unsafe for navigation, which is potentially 
+confusing to the Mariner. 
+Foul ground, over which it is safe to navigate but which should be avoided for anchoring, taking the ground or 
+ground fishing, should be encoded using a Foul Ground feature (see clause 13.7). Although the source may 
+depict a “Foul Area”, it should be determined whether it is in fact “Foul Ground” before encoding the appropriate 
+feature. 
+Remarks: 
+• 
+Only one of the attributes height or value of sounding must be populated, not both. 
+• 
+The minimum depth, if known, over any submerged obstruction, must be encoded using the attribute value 
+of sounding. Where value of sounding is populated with an empty (null) value, display of the obstruction 
+in ECDIS as an underwater hazard, in accordance with the Mariner’s selected safety depth, will be 
+dependent on the value populated for the ECDIS “system” attribute default clearance depth (see clauses 
+2.4.5.1 and 30.1 and 12th bullet below). 
+• 
+Where obstructions such as fish havens have a declared maximum authorised draught for vessels passing 
+over the feature, this must be populated, where known, using the attribute maximum permitted draught. 
+• 
+The attribute height must be populated for Obstruction features having attribute water level effect = 1 
+(partly submerged at high water) or 2 (always dry). 
+• 
+Obstruction features having attribute water level effect = 7 (floating) must have the attribute height 
+populated with an empty (null) value. 
+• 
+The attribute vertical length is used to populate the distance of an obstruction above the seabed; or the 
+height of a floating obstruction above the sea surface. 
+• 
+An instance of the information type Spatial Quality (see clause 25.4) may be associated to the obstruction 
+geometry, using the association Spatial Association, to indicate, where required, that the horizontal 
+position and/or the vertical uncertainty for the obstruction is of different (higher or lower) accuracy than 
+indicated by the underlying Quality of Bathymetric Data Meta feature (see clause 3.8). Where Spatial 
+Quality is associated to the obstruction and height or value of sounding is populated with an empty (null) 

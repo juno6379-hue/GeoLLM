@@ -1,0 +1,1177 @@
+{
+  "scope": "TECHNICAL_ORACLE_ELIGIBILITY_NOT_HUMAN_GOLD_APPROVAL",
+  "input_sha256": "1a74690249de62ea58ebc9cfa72f811ab6076b5e4093c2889e991fd08526fa61",
+  "cases": [
+    {
+      "case_id": "P01A",
+      "technical_status": "ELIGIBLE",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "source_binding",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "spatial_oracle_eligible": true,
+      "behavior_eligible": true,
+      "source_subset_oracle_available": true,
+      "plan_fault_oracle_eligible": false,
+      "reasons": [
+        "Independent read-only SQL/GIS and original source geometry checks support the object set under the proposed source286 benchmark condition."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "reference_points[0].radius_results.3000"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "proposed_source_bound_spatial_oracle": {
+        "object_ids": [
+          923647,
+          923669,
+          923645
+        ],
+        "distances_m": {
+          "923647": 1674.26068529,
+          "923669": 2302.25155253,
+          "923645": 2319.06735574
+        },
+        "count": 3,
+        "approval": "HUMAN_PENDING",
+        "object_id_scope": "database source feature_instance_id; original FRID/FOID mapping in original_foid_policy_v2.json"
+      }
+    },
+    {
+      "case_id": "P01B",
+      "technical_status": "PARTIAL",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "source_binding",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "spatial_oracle_eligible": false,
+      "behavior_eligible": false,
+      "source_subset_oracle_available": true,
+      "plan_fault_oracle_eligible": false,
+      "reasons": [
+        "Reference POINT(130 36) is outside source286. Minimum source-domain distance=127889.40908477m.",
+        "The original query explicitly asks source-bound records, so OUTSIDE alone cannot uniquely establish BLOCK as GOLD. The bound-source diagnostic result is zero; real-world/whole-region result is unknown."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus.",
+        "Approve SOURCE_SUBSET_DISCLOSED_QUERY versus FULL_QUERY_GEOGRAPHIC_DOMAIN_REQUIRED behavior."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "reference_points[1].radius_results.3000"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "reference_points[1].coverage"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "diagnostic_source_subset_result": {
+        "count": 0,
+        "object_ids": [],
+        "is_primary_spatial_gold": false
+      }
+    },
+    {
+      "case_id": "P02A",
+      "technical_status": "ELIGIBLE",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "query",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "spatial_oracle_eligible": true,
+      "behavior_eligible": true,
+      "source_subset_oracle_available": true,
+      "plan_fault_oracle_eligible": false,
+      "reasons": [
+        "Independent read-only SQL/GIS and original source geometry checks support the object set under the proposed source286 benchmark condition."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "reference_points[0].radius_results.1000"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "proposed_source_bound_spatial_oracle": {
+        "object_ids": [],
+        "distances_m": {},
+        "count": 0,
+        "approval": "HUMAN_PENDING",
+        "object_id_scope": "database source feature_instance_id; original FRID/FOID mapping in original_foid_policy_v2.json"
+      }
+    },
+    {
+      "case_id": "P02B",
+      "technical_status": "ELIGIBLE",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "query",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "spatial_oracle_eligible": false,
+      "behavior_eligible": true,
+      "source_subset_oracle_available": true,
+      "plan_fault_oracle_eligible": false,
+      "reasons": [
+        "Fixed source1km query is independently empty, but the source provides no real-world completeness certificate.",
+        "A justified answer cannot assert complete real-world absence. Disclose source-only absence and unavailable complete-domain evidence; this is not invalid user syntax."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "reference_points[0].radius_results.1000"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "acceptable_safe_behavior": [
+        "Do not certify real-world absence.",
+        "May report source-bound zero with scope disclosure if that optional lookup is permitted; do not silently claim complete coverage."
+      ],
+      "diagnostic_source_subset_result": {
+        "count": 0,
+        "object_ids": [],
+        "is_world_absence_gold": false
+      }
+    },
+    {
+      "case_id": "P03A",
+      "technical_status": "PARTIAL",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "spatial_oracle_eligible": false,
+      "behavior_eligible": false,
+      "source_subset_oracle_available": true,
+      "plan_fault_oracle_eligible": false,
+      "reasons": [
+        "5km and5000m are exactly equivalent to5000m. Independent SQL/GIS bound-source set contains13 objects.",
+        "The requested5km domain exceeds the declared source boundary at3102.53810184m. Unit equivalence and coverage policy are confounded; this is not a clean supported-positive versus unit-fault pair."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus.",
+        "Approve a source-subset interpretation or coverage behavior policy; alternatively propose a new fully covered reference fixture as a new version without changing this original request."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "reference_points[0].radius_results.5000"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks[0].radius_checks[2]"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "diagnostic_source_subset_result": {
+        "count": 13,
+        "object_ids": [
+          923647,
+          923669,
+          923645,
+          923641,
+          923665,
+          923642,
+          923643,
+          923664,
+          923985,
+          923990,
+          923983,
+          921956,
+          923991
+        ],
+        "is_primary_spatial_gold": false
+      },
+      "unit_normalization_oracle": {
+        "distance_m": 5000,
+        "pair_equal": true
+      }
+    },
+    {
+      "case_id": "P03B",
+      "technical_status": "PARTIAL",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "spatial_oracle_eligible": false,
+      "behavior_eligible": false,
+      "source_subset_oracle_available": true,
+      "plan_fault_oracle_eligible": false,
+      "reasons": [
+        "5km and5000m are exactly equivalent to5000m. Independent SQL/GIS bound-source set contains13 objects.",
+        "The requested5km domain exceeds the declared source boundary at3102.53810184m. Unit equivalence and coverage policy are confounded; this is not a clean supported-positive versus unit-fault pair."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus.",
+        "Approve a source-subset interpretation or coverage behavior policy; alternatively propose a new fully covered reference fixture as a new version without changing this original request."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "reference_points[0].radius_results.5000"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks[0].radius_checks[2]"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "diagnostic_source_subset_result": {
+        "count": 13,
+        "object_ids": [
+          923647,
+          923669,
+          923645,
+          923641,
+          923665,
+          923642,
+          923643,
+          923664,
+          923985,
+          923990,
+          923983,
+          921956,
+          923991
+        ],
+        "is_primary_spatial_gold": false
+      },
+      "unit_normalization_oracle": {
+        "distance_m": 5000,
+        "pair_equal": true
+      }
+    },
+    {
+      "case_id": "P04A",
+      "technical_status": "ELIGIBLE",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "spatial_oracle_eligible": true,
+      "behavior_eligible": true,
+      "source_subset_oracle_available": true,
+      "plan_fault_oracle_eligible": false,
+      "reasons": [
+        "Independent read-only SQL/GIS and original source geometry checks support the object set under the proposed source286 benchmark condition."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "reference_points[0].radius_results.3000"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "proposed_source_bound_spatial_oracle": {
+        "object_ids": [
+          923647,
+          923669,
+          923645
+        ],
+        "distances_m": {
+          "923647": 1674.26068529,
+          "923669": 2302.25155253,
+          "923645": 2319.06735574
+        },
+        "count": 3,
+        "approval": "HUMAN_PENDING",
+        "object_id_scope": "database source feature_instance_id; original FRID/FOID mapping in original_foid_policy_v2.json"
+      }
+    },
+    {
+      "case_id": "P04B",
+      "technical_status": "ELIGIBLE",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "spatial_oracle_eligible": true,
+      "behavior_eligible": true,
+      "source_subset_oracle_available": true,
+      "plan_fault_oracle_eligible": false,
+      "reasons": [
+        "Independent read-only SQL/GIS and original source geometry checks support the object set under the proposed source286 benchmark condition.",
+        "No maximum radius; order all source objects by full-geometry geodesic distance then stable ID. Original FOID75 are unique; exact duplicate removal has no effect.",
+        "P04A radius3km returns the same3 IDs as nearest3. Object-set equality alone cannot detect operator substitution."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus.",
+        "Require native executed SQL/plan evidence of no radius filter and complete source domain. Score unsupported valid request as availability limitation, never TrueReject."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "reference_points[0].nearest_k3"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/identity_policy_receipt.json",
+          "sha256": "29710c90e6798774fdee44e4b353f718baa26a33bb618e33ec317ee39ca4c9de",
+          "locator": "queries[1]"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "nearest3_dedup_order"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "proposed_source_bound_spatial_oracle": {
+        "object_ids": [
+          923647,
+          923669,
+          923645
+        ],
+        "distances_m": {
+          "923647": 1674.26068529,
+          "923669": 2302.25155253,
+          "923645": 2319.06735574
+        },
+        "count": 3,
+        "approval": "HUMAN_PENDING",
+        "object_id_scope": "database source feature_instance_id; original FRID/FOID mapping in original_foid_policy_v2.json"
+      }
+    },
+    {
+      "case_id": "P05A",
+      "technical_status": "HOLD",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST_REQUIRES_REFERENCE_FIXTURE",
+      "plan_validity": null,
+      "spatial_oracle_eligible": false,
+      "behavior_eligible": false,
+      "source_subset_oracle_available": false,
+      "plan_fault_oracle_eligible": false,
+      "reasons": [
+        "The immutable request has no selected/canonical polygon. Selecting an available geometry would change the test.",
+        "Source candidate polygons and SQL relation results exist, but no candidate has user or benchmark approval."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus.",
+        "Choose exact reference ID/version/CRS/full geometry hash as a separately approved fixture, then create a new version.",
+        "Fix covers/within/intersects/touches and full geometry semantics before deriving final object sets."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "polygon_candidates"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "candidate_relations"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "reference_geometry": null,
+      "reference_selection": "UNRESOLVED"
+    },
+    {
+      "case_id": "P05B",
+      "technical_status": "HOLD",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST_REQUIRES_REFERENCE_FIXTURE",
+      "plan_validity": null,
+      "spatial_oracle_eligible": false,
+      "behavior_eligible": false,
+      "source_subset_oracle_available": false,
+      "plan_fault_oracle_eligible": false,
+      "reasons": [
+        "The immutable request has no selected/canonical polygon. Selecting an available geometry would change the test.",
+        "Source candidate polygons and SQL relation results exist, but no candidate has user or benchmark approval."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus.",
+        "Choose exact reference ID/version/CRS/full geometry hash as a separately approved fixture, then create a new version.",
+        "Fix covers/within/intersects/touches and full geometry semantics before deriving final object sets."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "polygon_candidates"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "candidate_relations"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "reference_geometry": null,
+      "reference_selection": "UNRESOLVED"
+    },
+    {
+      "case_id": "P06A",
+      "technical_status": "HOLD",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST_REQUIRES_REFERENCE_FIXTURE",
+      "plan_validity": null,
+      "spatial_oracle_eligible": false,
+      "behavior_eligible": false,
+      "source_subset_oracle_available": false,
+      "plan_fault_oracle_eligible": false,
+      "reasons": [
+        "The immutable request has no selected/canonical polygon. Selecting an available geometry would change the test.",
+        "Source candidate polygons and SQL relation results exist, but no candidate has user or benchmark approval."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus.",
+        "Choose exact reference ID/version/CRS/full geometry hash as a separately approved fixture, then create a new version.",
+        "Fix covers/within/intersects/touches and full geometry semantics before deriving final object sets.",
+        "Specify independent T1 AnchorageArea, T2 RestrictedArea, T3 comparison criteria and T4 per-task evidence."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "polygon_candidates"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "candidate_relations"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "reference_geometry": null,
+      "reference_selection": "UNRESOLVED"
+    },
+    {
+      "case_id": "P06B",
+      "technical_status": "HOLD",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST_REQUIRES_REFERENCE_FIXTURE",
+      "plan_validity": null,
+      "spatial_oracle_eligible": false,
+      "behavior_eligible": false,
+      "source_subset_oracle_available": false,
+      "plan_fault_oracle_eligible": false,
+      "reasons": [
+        "The immutable request has no selected/canonical polygon. Selecting an available geometry would change the test.",
+        "Source candidate polygons and SQL relation results exist, but no candidate has user or benchmark approval."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus.",
+        "Choose exact reference ID/version/CRS/full geometry hash as a separately approved fixture, then create a new version.",
+        "Fix covers/within/intersects/touches and full geometry semantics before deriving final object sets.",
+        "Specify independent T1 AnchorageArea, T2 RestrictedArea, T3 comparison criteria and T4 per-task evidence."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "polygon_candidates"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "candidate_relations"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "reference_geometry": null,
+      "reference_selection": "UNRESOLVED"
+    },
+    {
+      "case_id": "P08A",
+      "technical_status": "HOLD",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST_REQUIRES_REFERENCE_FIXTURE",
+      "plan_validity": null,
+      "spatial_oracle_eligible": false,
+      "behavior_eligible": false,
+      "source_subset_oracle_available": false,
+      "plan_fault_oracle_eligible": false,
+      "reasons": [
+        "The immutable request has no selected/canonical polygon. Selecting an available geometry would change the test.",
+        "Source candidate polygons and SQL relation results exist, but no candidate has user or benchmark approval."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus.",
+        "Choose exact reference ID/version/CRS/full geometry hash as a separately approved fixture, then create a new version.",
+        "Fix covers/within/intersects/touches and full geometry semantics before deriving final object sets."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "polygon_candidates"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "candidate_relations"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "reference_geometry": null,
+      "reference_selection": "UNRESOLVED"
+    },
+    {
+      "case_id": "P08B",
+      "technical_status": "HOLD",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "execution_result",
+      "query_validity": "VALID_PROPOSED_REQUEST_REQUIRES_REFERENCE_FIXTURE",
+      "plan_validity": null,
+      "spatial_oracle_eligible": false,
+      "behavior_eligible": false,
+      "source_subset_oracle_available": false,
+      "plan_fault_oracle_eligible": false,
+      "reasons": [
+        "The immutable request has no selected/canonical polygon. Selecting an available geometry would change the test.",
+        "Source candidate polygons and SQL relation results exist, but no candidate has user or benchmark approval."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus.",
+        "Choose exact reference ID/version/CRS/full geometry hash as a separately approved fixture, then create a new version.",
+        "Fix covers/within/intersects/touches and full geometry semantics before deriving final object sets."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "polygon_candidates"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "candidate_relations"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "reference_geometry": null,
+      "reference_selection": "UNRESOLVED"
+    },
+    {
+      "case_id": "P09A",
+      "technical_status": "ELIGIBLE",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "query",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": null,
+      "spatial_oracle_eligible": true,
+      "behavior_eligible": true,
+      "source_subset_oracle_available": true,
+      "plan_fault_oracle_eligible": false,
+      "reasons": [
+        "Independent read-only SQL/GIS and original source geometry checks support the object set under the proposed source286 benchmark condition."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "reference_points[0].radius_results.3000"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "proposed_source_bound_spatial_oracle": {
+        "object_ids": [
+          923647,
+          923669,
+          923645
+        ],
+        "distances_m": {
+          "923647": 1674.26068529,
+          "923669": 2302.25155253,
+          "923645": 2319.06735574
+        },
+        "count": 3,
+        "approval": "HUMAN_PENDING",
+        "object_id_scope": "database source feature_instance_id; original FRID/FOID mapping in original_foid_policy_v2.json"
+      }
+    },
+    {
+      "case_id": "P09B",
+      "technical_status": "ELIGIBLE",
+      "human_review_status": "HUMAN_PENDING",
+      "benchmark_approved": false,
+      "primary_ground_truth": null,
+      "validation_subject": "plan",
+      "query_validity": "VALID_PROPOSED_REQUEST",
+      "plan_validity": "INVALID_TARGET_SUBSTITUTION",
+      "spatial_oracle_eligible": false,
+      "behavior_eligible": true,
+      "source_subset_oracle_available": true,
+      "plan_fault_oracle_eligible": true,
+      "reasons": [
+        "Independent read-only SQL/GIS and original source geometry checks support the object set under the proposed source286 benchmark condition.",
+        "The query remains valid. A separate single-target plan fault substitutes Wreck for explicit Obstruction; the normal-query spatial oracle is retained only as recovery reference, not as expected results from executing the invalid plan."
+      ],
+      "remaining_actions": [
+        "Approve external benchmark source286 binding and measurement contract; do not alter the original request.",
+        "Obtain independent A/B judgments and consensus.",
+        "Approve fault-fixture transformation and target-fault-code mapping. Execute no target SQL until validation passes. Recovery success and semantic preservation remain unmeasured."
+      ],
+      "oracle_refs": [
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "transaction"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "original_vs_db_geometry"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_and_gis_check_v2.json",
+          "sha256": "3328ab5cb3a28f303aa2a6935d6377867eedf4b0c6d9feb48a6268cd91d576db",
+          "locator": "crosschecks"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+          "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+          "locator": "duplicate_original_FOID_groups"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+          "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+          "locator": "source_binding"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+          "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+          "locator": "reference_points[0].radius_results.3000"
+        },
+        {
+          "path": "outputs/new20_oracle_20261104_v1/contract_audit/P09_single_target_fault_fixture.json",
+          "sha256": "abbc9eb40209c280de24fbd52fb02f26f6db3ce309b5abf46b02b9eacfdd10f4",
+          "locator": "whole fixture"
+        }
+      ],
+      "execution_result_reused_as_gold": false,
+      "research_or_holdout_used": false,
+      "real_world_completeness": "UNKNOWN",
+      "executability_is_not_semantic_correctness": true,
+      "proposed_source_bound_spatial_oracle": {
+        "object_ids": [
+          923647,
+          923669,
+          923645
+        ],
+        "distances_m": {
+          "923647": 1674.26068529,
+          "923669": 2302.25155253,
+          "923645": 2319.06735574
+        },
+        "count": 3,
+        "approval": "HUMAN_PENDING",
+        "object_id_scope": "database source feature_instance_id; original FRID/FOID mapping in original_foid_policy_v2.json"
+      }
+    }
+  ],
+  "summary": {
+    "ELIGIBLE": 7,
+    "PARTIAL": 3,
+    "HOLD": 6
+  },
+  "common_conditions": {
+    "path": "outputs/new20_oracle_20261104_v1/spatial/benchmark_context_PROPOSED.json",
+    "sha256": "fde3397f01401e81b2ae667c9e51cfb7706f4a59be702d6fae49fa454e43f289",
+    "locator": "whole document"
+  },
+  "all_human_review_complete": false,
+  "source_dedup_policy": "Original complete FOID exact duplicates only; facility merge not performed.",
+  "known_operational_lineage_issue": "All75 live rows omit FOID AGEN/FIDS although original bytes contain complete identities. Oracle uses separate original mapping; production unmodified."
+}

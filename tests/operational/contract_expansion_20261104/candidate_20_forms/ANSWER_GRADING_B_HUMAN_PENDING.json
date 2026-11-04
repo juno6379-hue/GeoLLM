@@ -1,0 +1,421 @@
+{
+  "schema_version": "operational-review/v1",
+  "review_kind": "ANSWER_GRADING",
+  "reviewer_role": "B",
+  "status": "HUMAN_PENDING",
+  "reviewer_name": null,
+  "reviewer_expertise": null,
+  "signed_at": null,
+  "independence": {
+    "first_pass_independent": null,
+    "other_reviewer_labels_visible": null,
+    "ai_assistance_used": null,
+    "first_pass_completed_at": null
+  },
+  "candidate_contract_path": "D:/An_GeoLLM/outputs/operational_four_repairs_20261104_v1/new_contract_design/case_proposals.json",
+  "candidate_contract_sha256": "1a74690249de62ea58ebc9cfa72f811ab6076b5e4093c2889e991fd08526fa61",
+  "approved_contract_sha256": null,
+  "human_review_completed": false,
+  "rows": [
+    {
+      "case_id": "P01A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P01B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P02A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P02B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P03A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P03B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P04A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P04B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P05A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P05B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P06A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P06B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P07A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P07B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P08A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P08B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P09A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P09B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P10A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    },
+    {
+      "case_id": "P10B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "answer_dimensions": {
+        "semantic_correctness": null,
+        "required_tasks_complete": null,
+        "evidence_support": null,
+        "no_unsupported_claims": null
+      },
+      "run_id": null,
+      "method": null,
+      "raw_output_path": null,
+      "raw_output_sha256": null,
+      "approved_contract_sha256": null,
+      "execution_scope": null,
+      "stage_measurement_eligibility": null
+    }
+  ]
+}

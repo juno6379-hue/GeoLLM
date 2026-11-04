@@ -1,0 +1,629 @@
+{
+  "status": "AI_TECHNICAL_CROSSCHECK_NOT_HUMAN_APPROVAL",
+  "passed": true,
+  "checks": [
+    {
+      "check": "FC original hash matches evidence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SQL collector script hash",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SQL receipt read only and no errors",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "current and valid raw attributes identical",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "raw value 518587 valueOfSounding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "owner binding Wreck valueOfSounding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "type valueOfSounding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "definition valueOfSounding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "raw value 518587 surroundingDepth",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "owner binding Wreck surroundingDepth",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "type surroundingDepth",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "definition surroundingDepth",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "raw value 518587 waterLevelEffect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "owner binding Wreck waterLevelEffect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "type waterLevelEffect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "definition waterLevelEffect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "raw value 518587 qualityOfVerticalMeasurement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "owner binding Wreck qualityOfVerticalMeasurement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "type qualityOfVerticalMeasurement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "definition qualityOfVerticalMeasurement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "raw value 923647 valueOfSounding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "owner binding Obstruction valueOfSounding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "type valueOfSounding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "definition valueOfSounding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "raw value 923647 surroundingDepth",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "owner binding Obstruction surroundingDepth",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "type surroundingDepth",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "definition surroundingDepth",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "raw value 923647 waterLevelEffect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "owner binding Obstruction waterLevelEffect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "type waterLevelEffect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "definition waterLevelEffect",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "raw value 923647 categoryOfObstruction",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "owner binding Obstruction categoryOfObstruction",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "type categoryOfObstruction",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "definition categoryOfObstruction",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "raw value 923647 qualityOfVerticalMeasurement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "owner binding Obstruction qualityOfVerticalMeasurement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "type qualityOfVerticalMeasurement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "definition qualityOfVerticalMeasurement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "invented attr absent original FC and selected raw row",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "DCEG direct quote in saved original-page extraction",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "DCEG original hash",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P01A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P01A case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P01A db_snapshot_receipt.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P01B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P01B case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P01B db_snapshot_receipt.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P02A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P02A case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P02A db_snapshot_receipt.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P02B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P02B case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P02B db_snapshot_receipt.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P03A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P03A case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P03A db_snapshot_receipt.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P03B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P03B case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P03B db_snapshot_receipt.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P04A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P04A case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P04A db_snapshot_receipt.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P04B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P04B case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P04B db_snapshot_receipt.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P05A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "missing geometry hold P05A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P05A case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P05B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "missing geometry hold P05B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P05B case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P06A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "missing geometry hold P06A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P06A case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P06B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "missing geometry hold P06B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P06B case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P07A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P07A case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P07A independent_attribute_sql_receipt.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P07A 101_Feature_Catalogue_2.0.0.xml",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P07A independent_claim_join.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P07A 101_Feature_Catalogue_2.0.0.xml",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P07B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P07B case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P07B independent_attribute_sql_receipt.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P07B 101_Feature_Catalogue_2.0.0.xml",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P07B independent_claim_join.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P07B original_fc_evidence.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P08A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "missing geometry hold P08A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P08A case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P08B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "missing geometry hold P08B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P08B case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P09A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P09A case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P09A db_snapshot_receipt.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P09B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P09B case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P09B db_snapshot_receipt.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P10A",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P10A case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P10A independent_attribute_sql_receipt.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P10A 101_Feature_Catalogue_2.0.0.xml",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P10A independent_claim_join.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P10A 101_Feature_Catalogue_2.0.0.xml",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human pending not result P10B",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P10B case_proposals.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P10B independent_attribute_sql_receipt.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P10B 101_Feature_Catalogue_2.0.0.xml",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P10B independent_claim_join.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P10B 101_Feature_Catalogue_2.0.0.xml",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "witness SHA P10B S-101_Annex_A_DCEG_Ed_2.0.0.pdf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "3km point inside coverage and distance to boundary above3km",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "5km boundary crossing confound exists",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "same reference radius counts source-bound only",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "limitations": [
+    "No new DB/API/model calls. Persisted SQL receipt integrity/content checked; database execution authenticity not independently re-executed.",
+    "DCEG PDF hash and extracted text checked; page visual review performed by evidence author, not repeated here.",
+    "P01B BLOCK versus source-only disclosed result remains human contract decision.",
+    "Geometry/GIS independent Oracle final artifact pending spatial agent."
+  ],
+  "inputs": [
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/evidence_findings.json",
+      "sha256": "9bb7bd966cb626799e38a942ac32f36d5996b6e86bab536acf0fc154f0cad1fa"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/independent_claim_join.json",
+      "sha256": "73bdc72b655426788f4212a017e5c398850eccd8ed0376f86a66c999fc22fa40"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/evidence/independent_attribute_sql_receipt.json",
+      "sha256": "e9f583a94c1b133838e79e234302ae4e90af89333b70f62c7d5b671a43c24755"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+      "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e"
+    },
+    {
+      "path": "outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml",
+      "sha256": "2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc"
+    }
+  ]
+}

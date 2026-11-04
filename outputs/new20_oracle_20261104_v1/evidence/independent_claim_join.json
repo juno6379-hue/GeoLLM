@@ -1,0 +1,140 @@
+{
+  "source_scope": "SELECTED_RAW_RECORDS_AND_ORIGINAL_STANDARD_NOT_EXECUTOR_OUTPUT",
+  "attribute_checks": [
+    {
+      "feature_id": 518587,
+      "owner": "Wreck",
+      "attribute": "valueOfSounding",
+      "raw_value": "16.5",
+      "owner_bound": true,
+      "value_type": "real",
+      "normalized_decimal": "16.5",
+      "definition": "The value of the measurement of a sounding relative to the chart datum.",
+      "uom": "metre \n\t\t\t\t m"
+    },
+    {
+      "feature_id": 518587,
+      "owner": "Wreck",
+      "attribute": "surroundingDepth",
+      "raw_value": "0",
+      "owner_bound": true,
+      "value_type": "real",
+      "normalized_decimal": "0",
+      "definition": "The depth value determined for seabed around an underwater hazard, based on the depth of the surrounding area.",
+      "uom": "metre \n\t\t\t\t m"
+    },
+    {
+      "feature_id": 518587,
+      "owner": "Wreck",
+      "attribute": "waterLevelEffect",
+      "raw_value": "3",
+      "owner_bound": true,
+      "value_type": "enumeration",
+      "label": "Always Under Water/Submerged",
+      "definition": "The effect of the surrounding water on an object.",
+      "uom": null
+    },
+    {
+      "feature_id": 518587,
+      "owner": "Wreck",
+      "attribute": "qualityOfVerticalMeasurement",
+      "raw_value": "6",
+      "owner_bound": true,
+      "value_type": "enumeration",
+      "label": "Least Depth Known",
+      "definition": "The reliability of the value of a sounding.",
+      "uom": null
+    },
+    {
+      "feature_id": 923647,
+      "owner": "Obstruction",
+      "attribute": "valueOfSounding",
+      "raw_value": "6.3",
+      "owner_bound": true,
+      "value_type": "real",
+      "normalized_decimal": "6.3",
+      "definition": "The value of the measurement of a sounding relative to the chart datum.",
+      "uom": "metre \n\t\t\t\t m"
+    },
+    {
+      "feature_id": 923647,
+      "owner": "Obstruction",
+      "attribute": "surroundingDepth",
+      "raw_value": "5",
+      "owner_bound": true,
+      "value_type": "real",
+      "normalized_decimal": "5",
+      "definition": "The depth value determined for seabed around an underwater hazard, based on the depth of the surrounding area.",
+      "uom": "metre \n\t\t\t\t m"
+    },
+    {
+      "feature_id": 923647,
+      "owner": "Obstruction",
+      "attribute": "waterLevelEffect",
+      "raw_value": "3",
+      "owner_bound": true,
+      "value_type": "enumeration",
+      "label": "Always Under Water/Submerged",
+      "definition": "The effect of the surrounding water on an object.",
+      "uom": null
+    },
+    {
+      "feature_id": 923647,
+      "owner": "Obstruction",
+      "attribute": "categoryOfObstruction",
+      "raw_value": "6",
+      "owner_bound": true,
+      "value_type": "enumeration",
+      "label": "Foul Area",
+      "definition": "Classification of objects that impede movement.",
+      "uom": null
+    },
+    {
+      "feature_id": 923647,
+      "owner": "Obstruction",
+      "attribute": "qualityOfVerticalMeasurement",
+      "raw_value": "6",
+      "owner_bound": true,
+      "value_type": "enumeration",
+      "label": "Least Depth Known",
+      "definition": "The reliability of the value of a sounding.",
+      "uom": null
+    }
+  ],
+  "unknown_attribute": {
+    "name": "inventedDepthAttribute",
+    "absent_actual_518587": true,
+    "absent_original_FC_attributes": true,
+    "absent_Wreck_owner": true
+  },
+  "dceg": {
+    "source": {
+      "path": "Dataset/S-101_Annex_A_DCEG_Ed_2.0.0.pdf",
+      "sha256": "7168ea98269736b0713c27d661177dc9c65f5c3dd038e0f33b481bec31c5645e",
+      "locator": "PDF pages 304–307 (1-based); printed pp.284–287; §13.6/13.6.1, Table13-4, Remarks bullet2"
+    },
+    "quote": "The minimum depth, if known, over any submerged obstruction, must be encoded using the attribute value of sounding.",
+    "quote_match": "EXACT_AFTER_WHITESPACE_NORMALIZATION",
+    "visual_pages_reviewed": [
+      304,
+      305,
+      306,
+      307
+    ],
+    "actual_value": "6.3",
+    "actual_feature": 923647,
+    "meaning": "Stored valueOfSounding for this Obstruction, not current tide-adjusted depth",
+    "supporting_codes": {
+      "waterLevelEffect": "3",
+      "qualityOfVerticalMeasurement": "6"
+    },
+    "does_not_establish": [
+      "survey technique",
+      "current depth",
+      "navigational safety",
+      "full DCEG conformity",
+      "actual survey accuracy"
+    ],
+    "source_date_note": "PDF header/footer month strings are not treated as a separately verified publication date; original file hash/version retained."
+  }
+}

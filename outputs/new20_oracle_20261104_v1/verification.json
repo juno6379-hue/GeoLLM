@@ -1,0 +1,18 @@
+{
+  "valid": true,
+  "case_count": 20,
+  "original_requests_unchanged": true,
+  "forms": [
+    "ANSWER_GRADING_A_HUMAN_PENDING.json",
+    "ANSWER_GRADING_B_HUMAN_PENDING.json",
+    "ANSWER_GRADING_CONSENSUS_HUMAN_PENDING.json",
+    "CONTRACT_REVIEW_A_HUMAN_PENDING.json",
+    "CONTRACT_REVIEW_B_HUMAN_PENDING.json",
+    "CONTRACT_REVIEW_CONSENSUS_HUMAN_PENDING.json"
+  ],
+  "errors": [],
+  "human_review_completed": false,
+  "research_or_holdout_accessed": false,
+  "verification_scope": "PACKAGE_COMPLETENESS_HASH_AND_REVIEW_SEPARATION_NOT_MODEL_ACCURACY",
+  "contract_sha256": "cef51f650e682a57a2f08e67e9d83def1ad6319e10ff0f3eead762f01f72087f"
+}

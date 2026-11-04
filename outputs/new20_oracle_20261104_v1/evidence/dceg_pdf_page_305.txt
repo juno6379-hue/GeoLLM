@@ -1,0 +1,104 @@
+ 
+Data Classification and Encoding Guide 
+285 
+S-101 Annex A 
+December 2024 
+Edition 2.0.0 
+interoperability identifier 
+ 
+MRN (see clause 27.114) 
+URN 
+0,1 
+maximum permitted draught 
+ 
+ 
+RE 
+0,1 
+nature of surface 
+(NATSUR) 
+1 : mud 
+ 
+2 : clay 
+3 : silt 
+4 : sand 
+5 : stone 
+6 : gravel 
+7 : pebbles 
+8 : cobbles 
+9 : rock 
+11 : lava 
+14 : coral 
+17 : shells 
+18 : boulder 
+EN 
+0,* 
+product 
+(PRODCT) 
+1 : oil 
+2 : gas 
+3 : water 
+8 : drinking water 
+23 : electricity 
+EN 
+0,* 
+quality of vertical measurement 
+(QUASOU) 
+1 : depth known 
+2 : depth or least depth 
+unknown 
+3 : doubtful sounding 
+4 : unreliable sounding 
+6 : least depth known 
+7 : least depth unknown, 
+safe clearance at value 
+shown 
+8 : value reported (not 
+surveyed) 
+9 : value reported (not 
+confirmed) 
+EN 
+0,* 
+reported date 
+(SORDAT) 
+See clause 2.4.8 
+TD 
+0,1 
+status 
+(STATUS) 
+1 : permanent 
+4 : not in use 
+5 : periodic/intermittent 
+7 : temporary 
+8 : private 
+13 : historic 
+18 : existence doubtful 
+28 : buoyed 
+EN 
+0,* 
+technique of vertical measurement 
+(TECSOU) 
+1 : found by echo sounder 
+2 : found by side scan sonar 
+3 : found by multi beam 
+4 : found by diver 
+5 : found by lead line 
+8 : swept by vertical 
+acoustic system 
+9 : found by 
+electromagnetic sensor 
+10 : photogrammetry 
+11 : satellite imagery 
+12 : found by levelling 
+13 : swept by side scan 
+sonar 
+15 : found by LIDAR 
+16 : synthetic aperture radar 
+17 : hyperspectral imagery 
+18 : mechanically swept 
+EN 
+0,* 
+value of sounding 
+(VALSOU) 
+ 
+RE 
+0,1  † 

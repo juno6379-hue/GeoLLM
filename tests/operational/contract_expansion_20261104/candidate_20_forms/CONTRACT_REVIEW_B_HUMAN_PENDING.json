@@ -1,0 +1,401 @@
+{
+  "schema_version": "operational-review/v1",
+  "review_kind": "CONTRACT_REVIEW",
+  "reviewer_role": "B",
+  "status": "HUMAN_PENDING",
+  "reviewer_name": null,
+  "reviewer_expertise": null,
+  "signed_at": null,
+  "independence": {
+    "first_pass_independent": null,
+    "other_reviewer_labels_visible": null,
+    "ai_assistance_used": null,
+    "first_pass_completed_at": null
+  },
+  "candidate_contract_path": "D:/An_GeoLLM/outputs/operational_four_repairs_20261104_v1/new_contract_design/case_proposals.json",
+  "candidate_contract_sha256": "1a74690249de62ea58ebc9cfa72f811ab6076b5e4093c2889e991fd08526fa61",
+  "approved_contract_sha256": null,
+  "human_review_completed": false,
+  "rows": [
+    {
+      "case_id": "P01A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P01B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P02A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P02B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P03A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P03B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P04A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P04B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P05A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P05B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P06A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P06B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P07A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P07B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P08A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P08B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P09A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P09B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P10A",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    },
+    {
+      "case_id": "P10B",
+      "status": "HUMAN_PENDING",
+      "error_stages": [],
+      "rationale": null,
+      "source_witnesses": [],
+      "contract_sections": {
+        "semantic_gold": null,
+        "plan_gold": null,
+        "spatial_gold": null,
+        "evidence_gold": null,
+        "acceptable_safe_behavior": null,
+        "measurement_eligibility": null
+      },
+      "input_validity_judgment": null,
+      "implementation_support_judgment": null,
+      "oracle_feasibility": null,
+      "normal_control_adequacy": null
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "scope": "NEW20_CONTRACT_AUDIT_ONLY",
+  "status": "AI_PRE_REVIEW",
+  "human_review_status": "HUMAN_PENDING",
+  "source_or_ui_edits": false,
+  "research_or_holdout_used": false,
+  "files": [
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/build_contract_audit.py",
+      "sha256": "7d814cbc6e4b1394c2e351a5064c08ef2d208d3504086a5037c168b442266d9b"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/contract_audit.json",
+      "sha256": "0b6aa629486f293de9cdb1a9a6cd0275eb35d5d0443eda66cf7d0a0a26635eaa"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/contract_findings.json",
+      "sha256": "9a2935cc5d2229b62285aa2fbc5381a03a5fdd48fcb9168c505df647c438e2bd"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/계약_독립사전검토_KR.md",
+      "sha256": "c3f5f547a6f9a496bbf6b223f4734f472313ffc78a967c9477c20dc32a122fe7"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/build_p09_fixture.py",
+      "sha256": "5971fe285c349a5ee06f5999ad186e00b27c77bdccf5636fbaa62c7f7a351bc9"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/P09_single_target_fault_fixture.json",
+      "sha256": "abbc9eb40209c280de24fbd52fb02f26f6db3ce309b5abf46b02b9eacfdd10f4"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/P09_fixture_verification.json",
+      "sha256": "cd0a42ea1ffd94844e9d966f5717d3b565ae34819a3c5fb3677f2ab7e408b8bb"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/make_korean_review_dossiers.py",
+      "sha256": "8dde291613dcb1f7f4dbb350c3827f8d19abb8da1c341afa38572ca20ef5dd3c"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/crosscheck_evidence.py",
+      "sha256": "a1891a386b6ec9acd09700cf1fb2cdef2e90202eacec11c6897cb09a6bcde2fa"
+    },
+    {
+      "path": "outputs/new20_oracle_20261104_v1/contract_audit/evidence_crosscheck.json",
+      "sha256": "6874cab6040a2cace85465ae725f8aa73c9525c2b03c4584449ac8ff7cb0cd34"
+    }
+  ]
+}

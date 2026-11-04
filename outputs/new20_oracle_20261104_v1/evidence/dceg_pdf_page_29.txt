@@ -1,0 +1,92 @@
+ 
+Data Classification and Encoding Guide 
+9 
+S-101 Annex A 
+December 2024 
+Edition 2.0.0 
+ 
+Feature 
+ 
+Mandatory Attributes 
+Ferry Route 
+category of ferry 
+Fishery Zone 
+nationality * 
+Fog Signal 
+category of fog signal 
+Gate 
+if navigable at optimum display scale for the data:  horizontal clearance open 
+Harbour Facility 
+category of harbour facility 
+Ice Area 
+category of ice 
+Information Area 
+at least one of:  information *;  pictorial representation * 
+Installation Buoy 
+buoy shape;  colour 
+Island Group 
+feature name 
+Isolated Danger Beacon 
+beacon shape;  colour 
+Isolated Danger Buoy 
+buoy shape;  colour 
+Land Elevation 
+elevation * 
+Land Region 
+at least one of:  category of land region;  feature name 
+Landmark 
+category of landmark;  visual prominence 
+Lateral Beacon 
+beacon shape;  category of lateral mark;  colour 
+Lateral Buoy 
+buoy shape;  category of lateral mark;  colour 
+Light All Around 
+colour;  rhythm of light 
+Light Float 
+colour 
+Light Sectored 
+sector characteristics 
+Light Vessel 
+colour 
+Local Magnetic Anomaly 
+value of local magnetic anomaly 
+Magnetic Variation 
+reference year for magnetic variation;  value of annual change in magnetic 
+variation;   value of magnetic variation * 
+Marine Farm/Culture 
+water level effect 
+at least one of:  height;  value of sounding 
+Mooring Buoy 
+buoy shape 
+Navigation Line 
+category of navigation line;  orientation 
+Obstruction 
+water level effect;  surrounding depth 
+one of:  height;  value of sounding 
+Offshore Platform 
+water level effect 
+Pipeline Overhead 
+over navigable water:  vertical clearance fixed 
+other cases:  none 
+Precautionary Area 
+information 
+Production Area 
+category of production area 
+Pylon/Bridge Support 
+category of pylon 
+Radar Line 
+orientation value 
+Radar Transponder Beacon 
+category of radar transponder beacon 
+Radio Calling-In Point 
+orientation value (point features only);  traffic flow 
+Recommended Route 
+Centreline 
+based on fixed marks 
+Recommended Track 
+based on fixed marks;  orientation value;  traffic flow 
+Recommended Traffic Lane 
+Part 
+orientation value * 
+Restricted Area 
+restriction * 

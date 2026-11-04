@@ -1,0 +1,77 @@
+<ns0:S100_FC_SimpleAttribute xmlns:ns0="http://www.iho.int/S100FC/5.2">
+			<ns0:name>Water Level Effect</ns0:name>
+			<ns0:definition>The effect of the surrounding water on an object.</ns0:definition>
+			<ns0:code>waterLevelEffect</ns0:code>
+			<ns0:alias>WATLEV</ns0:alias>
+			<ns0:definitionReference>
+				<ns0:sourceIdentifier>197</ns0:sourceIdentifier>
+				<ns0:definitionSource ref="IHOREG" />
+			</ns0:definitionReference>
+			<ns0:valueType>enumeration</ns0:valueType>
+			<ns0:listedValues>
+				<ns0:listedValue>
+					<ns0:label>Partly Submerged at High Water</ns0:label>
+					<ns0:definition>Partially covered and partially dry at high water.</ns0:definition>
+					<ns0:code>1</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1226</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Always Dry</ns0:label>
+					<ns0:definition>Not covered at high water under average meteorological conditions.</ns0:definition>
+					<ns0:code>2</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1227</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Always Under Water/Submerged</ns0:label>
+					<ns0:definition>Remains covered by water at all times under average meteorological conditions.</ns0:definition>
+					<ns0:code>3</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1228</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Covers and Uncovers</ns0:label>
+					<ns0:definition>Expression intended to indicate an area of a reef or other projection from the bottom of a body of water which periodically extends above and is submerged below the surface. Also referred to as dries or uncovers.</ns0:definition>
+					<ns0:code>4</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1229</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Awash</ns0:label>
+					<ns0:definition>Flush with, or washed by the waves at low water under average meteorological conditions.</ns0:definition>
+					<ns0:code>5</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1230</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Subject to Inundation or Flooding</ns0:label>
+					<ns0:definition>An area periodically covered by flood water, excluding tidal waters.</ns0:definition>
+					<ns0:code>6</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1231</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+				<ns0:listedValue>
+					<ns0:label>Floating</ns0:label>
+					<ns0:definition>Resting or moving on the surface of a liquid without sinking.</ns0:definition>
+					<ns0:code>7</ns0:code>
+					<ns0:definitionReference>
+						<ns0:sourceIdentifier>1232</ns0:sourceIdentifier>
+						<ns0:definitionSource ref="IHOREG" />
+					</ns0:definitionReference>
+				</ns0:listedValue>
+			</ns0:listedValues>
+		</ns0:S100_FC_SimpleAttribute>
+		

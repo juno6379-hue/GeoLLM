@@ -1,0 +1,303 @@
+[
+  {
+    "label": "transaction",
+    "sql": "SELECT txid_current_snapshot()::text AS snapshot, transaction_timestamp()::text AS transaction_time, current_setting('transaction_read_only') AS readonly, current_setting('transaction_isolation') AS isolation, PostGIS_Full_Version() AS postgis_version",
+    "parameters": [],
+    "row_count": 1,
+    "rows_sha256": "ff3efbb17bb1f1780a21e6d35c5ca856d9e3ad296e480c57950cefeab198cdc8"
+  },
+  {
+    "label": "dataset_lineage",
+    "sql": "SELECT dataset_id,dataset_name,source_sha256 FROM public.s101_dataset WHERE dataset_id=%s",
+    "parameters": [
+      286
+    ],
+    "row_count": 1,
+    "rows_sha256": "148bb10147a38e926879dabd3228c83ea8a718be72fb03e0c9b9287f77fcad96"
+  },
+  {
+    "label": "original_coverage_rows",
+    "sql": "SELECT feature_instance_id,dataset_id,dataset_version_id,feature_record_id,feature_type_name,ST_SRID(geometry) AS srid,ST_IsValid(geometry) AS valid,ST_IsEmpty(geometry) AS empty,ST_AsGeoJSON(geometry,15)::jsonb AS geometry,encode(ST_AsEWKB(geometry),'hex') AS ewkb_hex,attributes FROM projection.s101_feature_current WHERE dataset_id=%s AND feature_type_name='DataCoverage' ORDER BY feature_instance_id",
+    "parameters": [
+      286
+    ],
+    "row_count": 1,
+    "rows_sha256": "6b5798bcd3a26e07b8c9d3c85a98e3af41c3b23d495f6912b6b046353a5db958"
+  },
+  {
+    "label": "all_source_obstructions",
+    "sql": "SELECT feature_instance_id,dataset_id,dataset_version_id,feature_record_id,feature_type_name,feature_type_code,ST_SRID(geometry) AS srid,ST_IsValid(geometry) AS valid,ST_IsEmpty(geometry) AS empty,GeometryType(geometry) AS geometry_type,ST_AsGeoJSON(geometry,15)::jsonb AS geometry,encode(ST_AsEWKB(geometry),'hex') AS ewkb_hex,attributes FROM projection.s101_feature_current WHERE dataset_id=%s AND feature_type_name='Obstruction' ORDER BY feature_instance_id",
+    "parameters": [
+      286
+    ],
+    "row_count": 75,
+    "rows_sha256": "8e339dc5daa975e6700ea151bfeb47abe7d2b98038d7c97bd45be658a5b39711"
+  },
+  {
+    "label": "source_feature_inventory",
+    "sql": "SELECT feature_type_name,GeometryType(geometry) AS geometry_type,count(*) AS rows FROM projection.s101_feature_current WHERE dataset_id=%s GROUP BY feature_type_name,GeometryType(geometry) ORDER BY feature_type_name,geometry_type",
+    "parameters": [
+      286
+    ],
+    "row_count": 82,
+    "rows_sha256": "8a6d6b79b7e7022a617fc85572579c4f14de679956c0e781c4702838c941f372"
+  },
+  {
+    "label": "unselected_polygon_candidates",
+    "sql": "SELECT feature_instance_id,dataset_id,dataset_version_id,feature_record_id,feature_type_name,ST_SRID(geometry) AS srid,ST_IsValid(geometry) AS valid,ST_AsGeoJSON(geometry,15)::jsonb AS geometry,encode(ST_AsEWKB(geometry),'hex') AS ewkb_hex,attributes FROM projection.s101_feature_current WHERE dataset_id=%s AND feature_type_name IN ('HarbourAreaAdministrative','AnchorageArea','RestrictedArea','RestrictedAreaNavigational','RestrictedAreaRegulatory') ORDER BY feature_type_name,feature_instance_id LIMIT 100",
+    "parameters": [
+      286
+    ],
+    "row_count": 13,
+    "rows_sha256": "d9293933d074e5cca0a523ebcb760d408e051bd8310923c15d00f667142931d1"
+  },
+  {
+    "label": "distances_origin_0",
+    "sql": "WITH reference AS (SELECT ST_GeomFromText(%s,4326)::geography AS geom) SELECT f.feature_instance_id,ST_Distance(f.geometry::geography,r.geom,true) AS distance_m FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name='Obstruction' AND f.geometry IS NOT NULL ORDER BY distance_m,f.feature_instance_id",
+    "parameters": [
+      "POINT(128.9226361111128 35.02796666666533)",
+      286
+    ],
+    "row_count": 75,
+    "rows_sha256": "d9ba800caec0d4866b2bbc77eace25d583f0298cc7c3b60a41afba40e3f36ed1"
+  },
+  {
+    "label": "coverage_origin_0",
+    "sql": "WITH reference AS (SELECT ST_GeomFromText(%s,4326) AS geom) SELECT f.feature_instance_id,ST_Covers(f.geometry,r.geom) AS reference_covered,ST_Distance(ST_Boundary(f.geometry)::geography,r.geom::geography,true) AS boundary_distance_m,ST_Distance(f.geometry::geography,r.geom::geography,true) AS domain_distance_m FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name='DataCoverage' ORDER BY f.feature_instance_id",
+    "parameters": [
+      "POINT(128.9226361111128 35.02796666666533)",
+      286
+    ],
+    "row_count": 1,
+    "rows_sha256": "7552a5aaae85f1bad567076d545eab6d2d8911ebfabbaedeac645811ec8c02c7"
+  },
+  {
+    "label": "dwithin_0_1000",
+    "sql": "WITH reference AS (SELECT ST_GeomFromText(%s,4326)::geography AS geom) SELECT f.feature_instance_id,ST_Distance(f.geometry::geography,r.geom,true) AS distance_m FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name='Obstruction' AND f.geometry IS NOT NULL AND ST_DWithin(f.geometry::geography,r.geom,%s,true) ORDER BY distance_m,f.feature_instance_id",
+    "parameters": [
+      "POINT(128.9226361111128 35.02796666666533)",
+      286,
+      1000
+    ],
+    "row_count": 0,
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "label": "dwithin_0_3000",
+    "sql": "WITH reference AS (SELECT ST_GeomFromText(%s,4326)::geography AS geom) SELECT f.feature_instance_id,ST_Distance(f.geometry::geography,r.geom,true) AS distance_m FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name='Obstruction' AND f.geometry IS NOT NULL AND ST_DWithin(f.geometry::geography,r.geom,%s,true) ORDER BY distance_m,f.feature_instance_id",
+    "parameters": [
+      "POINT(128.9226361111128 35.02796666666533)",
+      286,
+      3000
+    ],
+    "row_count": 3,
+    "rows_sha256": "d3fcf5c528262f7284d1df2fb4b131bfb1b476a960e11e8bb1efef7ef58ed6c0"
+  },
+  {
+    "label": "dwithin_0_5000",
+    "sql": "WITH reference AS (SELECT ST_GeomFromText(%s,4326)::geography AS geom) SELECT f.feature_instance_id,ST_Distance(f.geometry::geography,r.geom,true) AS distance_m FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name='Obstruction' AND f.geometry IS NOT NULL AND ST_DWithin(f.geometry::geography,r.geom,%s,true) ORDER BY distance_m,f.feature_instance_id",
+    "parameters": [
+      "POINT(128.9226361111128 35.02796666666533)",
+      286,
+      5000
+    ],
+    "row_count": 13,
+    "rows_sha256": "7b10459a1ce508e2b6f5cf0de3381605db49586370c59df845bfb1bad5dff548"
+  },
+  {
+    "label": "distances_origin_1",
+    "sql": "WITH reference AS (SELECT ST_GeomFromText(%s,4326)::geography AS geom) SELECT f.feature_instance_id,ST_Distance(f.geometry::geography,r.geom,true) AS distance_m FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name='Obstruction' AND f.geometry IS NOT NULL ORDER BY distance_m,f.feature_instance_id",
+    "parameters": [
+      "POINT(130 36)",
+      286
+    ],
+    "row_count": 75,
+    "rows_sha256": "5984dff828d2e7053bbe814f673a5b619ede285c7ba42bdc7e61a92a264b04e4"
+  },
+  {
+    "label": "coverage_origin_1",
+    "sql": "WITH reference AS (SELECT ST_GeomFromText(%s,4326) AS geom) SELECT f.feature_instance_id,ST_Covers(f.geometry,r.geom) AS reference_covered,ST_Distance(ST_Boundary(f.geometry)::geography,r.geom::geography,true) AS boundary_distance_m,ST_Distance(f.geometry::geography,r.geom::geography,true) AS domain_distance_m FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name='DataCoverage' ORDER BY f.feature_instance_id",
+    "parameters": [
+      "POINT(130 36)",
+      286
+    ],
+    "row_count": 1,
+    "rows_sha256": "83dff5d6decf4c007214b2f76a468020ea8210409b93466270049f24336d3f6e"
+  },
+  {
+    "label": "dwithin_1_1000",
+    "sql": "WITH reference AS (SELECT ST_GeomFromText(%s,4326)::geography AS geom) SELECT f.feature_instance_id,ST_Distance(f.geometry::geography,r.geom,true) AS distance_m FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name='Obstruction' AND f.geometry IS NOT NULL AND ST_DWithin(f.geometry::geography,r.geom,%s,true) ORDER BY distance_m,f.feature_instance_id",
+    "parameters": [
+      "POINT(130 36)",
+      286,
+      1000
+    ],
+    "row_count": 0,
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "label": "dwithin_1_3000",
+    "sql": "WITH reference AS (SELECT ST_GeomFromText(%s,4326)::geography AS geom) SELECT f.feature_instance_id,ST_Distance(f.geometry::geography,r.geom,true) AS distance_m FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name='Obstruction' AND f.geometry IS NOT NULL AND ST_DWithin(f.geometry::geography,r.geom,%s,true) ORDER BY distance_m,f.feature_instance_id",
+    "parameters": [
+      "POINT(130 36)",
+      286,
+      3000
+    ],
+    "row_count": 0,
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "label": "dwithin_1_5000",
+    "sql": "WITH reference AS (SELECT ST_GeomFromText(%s,4326)::geography AS geom) SELECT f.feature_instance_id,ST_Distance(f.geometry::geography,r.geom,true) AS distance_m FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name='Obstruction' AND f.geometry IS NOT NULL AND ST_DWithin(f.geometry::geography,r.geom,%s,true) ORDER BY distance_m,f.feature_instance_id",
+    "parameters": [
+      "POINT(130 36)",
+      286,
+      5000
+    ],
+    "row_count": 0,
+    "rows_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "label": "candidate_relations_923208",
+    "sql": "WITH reference AS (SELECT geometry FROM projection.s101_feature_current WHERE feature_instance_id=%s AND dataset_id=%s) SELECT f.feature_instance_id,f.feature_type_name,ST_Covers(r.geometry,f.geometry) AS covered_by_reference,ST_Within(f.geometry,r.geometry) AS within_reference,ST_Intersects(f.geometry,r.geometry) AS intersects_reference,ST_Touches(f.geometry,r.geometry) AS touches_reference FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name IN ('Obstruction','Wreck','AnchorageArea','RestrictedArea','RestrictedAreaNavigational','RestrictedAreaRegulatory') ORDER BY f.feature_type_name,f.feature_instance_id",
+    "parameters": [
+      923208,
+      286,
+      286
+    ],
+    "row_count": 98,
+    "rows_sha256": "df66363d81ccd24586adeb86b5afffc33a0932b5ea11b4915334a7014511a285"
+  },
+  {
+    "label": "candidate_relations_923247",
+    "sql": "WITH reference AS (SELECT geometry FROM projection.s101_feature_current WHERE feature_instance_id=%s AND dataset_id=%s) SELECT f.feature_instance_id,f.feature_type_name,ST_Covers(r.geometry,f.geometry) AS covered_by_reference,ST_Within(f.geometry,r.geometry) AS within_reference,ST_Intersects(f.geometry,r.geometry) AS intersects_reference,ST_Touches(f.geometry,r.geometry) AS touches_reference FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name IN ('Obstruction','Wreck','AnchorageArea','RestrictedArea','RestrictedAreaNavigational','RestrictedAreaRegulatory') ORDER BY f.feature_type_name,f.feature_instance_id",
+    "parameters": [
+      923247,
+      286,
+      286
+    ],
+    "row_count": 98,
+    "rows_sha256": "394c38a762d49fdc1b48a537777fc146eb0e56823fe34ae6a3ec96c660b7ef78"
+  },
+  {
+    "label": "candidate_relations_922784",
+    "sql": "WITH reference AS (SELECT geometry FROM projection.s101_feature_current WHERE feature_instance_id=%s AND dataset_id=%s) SELECT f.feature_instance_id,f.feature_type_name,ST_Covers(r.geometry,f.geometry) AS covered_by_reference,ST_Within(f.geometry,r.geometry) AS within_reference,ST_Intersects(f.geometry,r.geometry) AS intersects_reference,ST_Touches(f.geometry,r.geometry) AS touches_reference FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name IN ('Obstruction','Wreck','AnchorageArea','RestrictedArea','RestrictedAreaNavigational','RestrictedAreaRegulatory') ORDER BY f.feature_type_name,f.feature_instance_id",
+    "parameters": [
+      922784,
+      286,
+      286
+    ],
+    "row_count": 98,
+    "rows_sha256": "edea837af498952e5f9b5b73a8cbedea73216ebee8a2d54875e2bc55327cb841"
+  },
+  {
+    "label": "candidate_relations_922856",
+    "sql": "WITH reference AS (SELECT geometry FROM projection.s101_feature_current WHERE feature_instance_id=%s AND dataset_id=%s) SELECT f.feature_instance_id,f.feature_type_name,ST_Covers(r.geometry,f.geometry) AS covered_by_reference,ST_Within(f.geometry,r.geometry) AS within_reference,ST_Intersects(f.geometry,r.geometry) AS intersects_reference,ST_Touches(f.geometry,r.geometry) AS touches_reference FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name IN ('Obstruction','Wreck','AnchorageArea','RestrictedArea','RestrictedAreaNavigational','RestrictedAreaRegulatory') ORDER BY f.feature_type_name,f.feature_instance_id",
+    "parameters": [
+      922856,
+      286,
+      286
+    ],
+    "row_count": 98,
+    "rows_sha256": "edea837af498952e5f9b5b73a8cbedea73216ebee8a2d54875e2bc55327cb841"
+  },
+  {
+    "label": "candidate_relations_923725",
+    "sql": "WITH reference AS (SELECT geometry FROM projection.s101_feature_current WHERE feature_instance_id=%s AND dataset_id=%s) SELECT f.feature_instance_id,f.feature_type_name,ST_Covers(r.geometry,f.geometry) AS covered_by_reference,ST_Within(f.geometry,r.geometry) AS within_reference,ST_Intersects(f.geometry,r.geometry) AS intersects_reference,ST_Touches(f.geometry,r.geometry) AS touches_reference FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name IN ('Obstruction','Wreck','AnchorageArea','RestrictedArea','RestrictedAreaNavigational','RestrictedAreaRegulatory') ORDER BY f.feature_type_name,f.feature_instance_id",
+    "parameters": [
+      923725,
+      286,
+      286
+    ],
+    "row_count": 98,
+    "rows_sha256": "f20cd527aebc38b5d88a7f1849bedfa9afffaf9e8748d6319556cabe71dc12e8"
+  },
+  {
+    "label": "candidate_relations_924029",
+    "sql": "WITH reference AS (SELECT geometry FROM projection.s101_feature_current WHERE feature_instance_id=%s AND dataset_id=%s) SELECT f.feature_instance_id,f.feature_type_name,ST_Covers(r.geometry,f.geometry) AS covered_by_reference,ST_Within(f.geometry,r.geometry) AS within_reference,ST_Intersects(f.geometry,r.geometry) AS intersects_reference,ST_Touches(f.geometry,r.geometry) AS touches_reference FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name IN ('Obstruction','Wreck','AnchorageArea','RestrictedArea','RestrictedAreaNavigational','RestrictedAreaRegulatory') ORDER BY f.feature_type_name,f.feature_instance_id",
+    "parameters": [
+      924029,
+      286,
+      286
+    ],
+    "row_count": 98,
+    "rows_sha256": "fc7d5656a0be6afacdb63ece31c96564fa62f1d5e10cd9bac3e010ce281ad160"
+  },
+  {
+    "label": "candidate_relations_924224",
+    "sql": "WITH reference AS (SELECT geometry FROM projection.s101_feature_current WHERE feature_instance_id=%s AND dataset_id=%s) SELECT f.feature_instance_id,f.feature_type_name,ST_Covers(r.geometry,f.geometry) AS covered_by_reference,ST_Within(f.geometry,r.geometry) AS within_reference,ST_Intersects(f.geometry,r.geometry) AS intersects_reference,ST_Touches(f.geometry,r.geometry) AS touches_reference FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name IN ('Obstruction','Wreck','AnchorageArea','RestrictedArea','RestrictedAreaNavigational','RestrictedAreaRegulatory') ORDER BY f.feature_type_name,f.feature_instance_id",
+    "parameters": [
+      924224,
+      286,
+      286
+    ],
+    "row_count": 98,
+    "rows_sha256": "a9f096babd3cb289da11c3c34357e31b1d44e952401a783a0a283e78b2e90ef4"
+  },
+  {
+    "label": "candidate_relations_924243",
+    "sql": "WITH reference AS (SELECT geometry FROM projection.s101_feature_current WHERE feature_instance_id=%s AND dataset_id=%s) SELECT f.feature_instance_id,f.feature_type_name,ST_Covers(r.geometry,f.geometry) AS covered_by_reference,ST_Within(f.geometry,r.geometry) AS within_reference,ST_Intersects(f.geometry,r.geometry) AS intersects_reference,ST_Touches(f.geometry,r.geometry) AS touches_reference FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name IN ('Obstruction','Wreck','AnchorageArea','RestrictedArea','RestrictedAreaNavigational','RestrictedAreaRegulatory') ORDER BY f.feature_type_name,f.feature_instance_id",
+    "parameters": [
+      924243,
+      286,
+      286
+    ],
+    "row_count": 98,
+    "rows_sha256": "9e108f98a4c856db7a7d22e72988a8234412c261ee233e960193ff607a46aa05"
+  },
+  {
+    "label": "candidate_relations_924030",
+    "sql": "WITH reference AS (SELECT geometry FROM projection.s101_feature_current WHERE feature_instance_id=%s AND dataset_id=%s) SELECT f.feature_instance_id,f.feature_type_name,ST_Covers(r.geometry,f.geometry) AS covered_by_reference,ST_Within(f.geometry,r.geometry) AS within_reference,ST_Intersects(f.geometry,r.geometry) AS intersects_reference,ST_Touches(f.geometry,r.geometry) AS touches_reference FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name IN ('Obstruction','Wreck','AnchorageArea','RestrictedArea','RestrictedAreaNavigational','RestrictedAreaRegulatory') ORDER BY f.feature_type_name,f.feature_instance_id",
+    "parameters": [
+      924030,
+      286,
+      286
+    ],
+    "row_count": 98,
+    "rows_sha256": "fc7d5656a0be6afacdb63ece31c96564fa62f1d5e10cd9bac3e010ce281ad160"
+  },
+  {
+    "label": "candidate_relations_924165",
+    "sql": "WITH reference AS (SELECT geometry FROM projection.s101_feature_current WHERE feature_instance_id=%s AND dataset_id=%s) SELECT f.feature_instance_id,f.feature_type_name,ST_Covers(r.geometry,f.geometry) AS covered_by_reference,ST_Within(f.geometry,r.geometry) AS within_reference,ST_Intersects(f.geometry,r.geometry) AS intersects_reference,ST_Touches(f.geometry,r.geometry) AS touches_reference FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name IN ('Obstruction','Wreck','AnchorageArea','RestrictedArea','RestrictedAreaNavigational','RestrictedAreaRegulatory') ORDER BY f.feature_type_name,f.feature_instance_id",
+    "parameters": [
+      924165,
+      286,
+      286
+    ],
+    "row_count": 98,
+    "rows_sha256": "6046925891c133728ba6fc807491f17b15374fe50def663d36f20ea64f5793c4"
+  },
+  {
+    "label": "candidate_relations_924166",
+    "sql": "WITH reference AS (SELECT geometry FROM projection.s101_feature_current WHERE feature_instance_id=%s AND dataset_id=%s) SELECT f.feature_instance_id,f.feature_type_name,ST_Covers(r.geometry,f.geometry) AS covered_by_reference,ST_Within(f.geometry,r.geometry) AS within_reference,ST_Intersects(f.geometry,r.geometry) AS intersects_reference,ST_Touches(f.geometry,r.geometry) AS touches_reference FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name IN ('Obstruction','Wreck','AnchorageArea','RestrictedArea','RestrictedAreaNavigational','RestrictedAreaRegulatory') ORDER BY f.feature_type_name,f.feature_instance_id",
+    "parameters": [
+      924166,
+      286,
+      286
+    ],
+    "row_count": 98,
+    "rows_sha256": "f20cd527aebc38b5d88a7f1849bedfa9afffaf9e8748d6319556cabe71dc12e8"
+  },
+  {
+    "label": "candidate_relations_924204",
+    "sql": "WITH reference AS (SELECT geometry FROM projection.s101_feature_current WHERE feature_instance_id=%s AND dataset_id=%s) SELECT f.feature_instance_id,f.feature_type_name,ST_Covers(r.geometry,f.geometry) AS covered_by_reference,ST_Within(f.geometry,r.geometry) AS within_reference,ST_Intersects(f.geometry,r.geometry) AS intersects_reference,ST_Touches(f.geometry,r.geometry) AS touches_reference FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name IN ('Obstruction','Wreck','AnchorageArea','RestrictedArea','RestrictedAreaNavigational','RestrictedAreaRegulatory') ORDER BY f.feature_type_name,f.feature_instance_id",
+    "parameters": [
+      924204,
+      286,
+      286
+    ],
+    "row_count": 98,
+    "rows_sha256": "0d693b76123517a51a020c7ee50612b7a5d6e97ad4a45fe3231d993eb9dff09f"
+  },
+  {
+    "label": "candidate_relations_924251",
+    "sql": "WITH reference AS (SELECT geometry FROM projection.s101_feature_current WHERE feature_instance_id=%s AND dataset_id=%s) SELECT f.feature_instance_id,f.feature_type_name,ST_Covers(r.geometry,f.geometry) AS covered_by_reference,ST_Within(f.geometry,r.geometry) AS within_reference,ST_Intersects(f.geometry,r.geometry) AS intersects_reference,ST_Touches(f.geometry,r.geometry) AS touches_reference FROM projection.s101_feature_current f CROSS JOIN reference r WHERE f.dataset_id=%s AND f.feature_type_name IN ('Obstruction','Wreck','AnchorageArea','RestrictedArea','RestrictedAreaNavigational','RestrictedAreaRegulatory') ORDER BY f.feature_type_name,f.feature_instance_id",
+    "parameters": [
+      924251,
+      286,
+      286
+    ],
+    "row_count": 98,
+    "rows_sha256": "7e281da11f2e2c7ef265d00331fb601586ba7caa8bbd807db318fdbc93695e10"
+  }
+]

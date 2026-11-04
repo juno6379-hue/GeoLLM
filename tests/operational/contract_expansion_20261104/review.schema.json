@@ -1,0 +1,404 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:geollm:operational-review:v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "review_kind",
+    "reviewer_role",
+    "status",
+    "reviewer_name",
+    "signed_at",
+    "independence",
+    "candidate_contract_path",
+    "candidate_contract_sha256",
+    "approved_contract_sha256",
+    "rows",
+    "human_review_completed"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "operational-review/v1"
+    },
+    "review_kind": {
+      "enum": [
+        "CONTRACT_REVIEW",
+        "ANSWER_GRADING"
+      ]
+    },
+    "reviewer_role": {
+      "enum": [
+        "A",
+        "B",
+        "CONSENSUS"
+      ]
+    },
+    "status": {
+      "enum": [
+        "HUMAN_PENDING",
+        "HUMAN_COMPLETED"
+      ]
+    },
+    "reviewer_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "signed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "candidate_contract_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "candidate_contract_sha256": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "approved_contract_sha256": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "independence": {
+      "type": "object",
+      "required": [
+        "first_pass_independent",
+        "other_reviewer_labels_visible",
+        "ai_assistance_used",
+        "first_pass_completed_at"
+      ],
+      "properties": {
+        "first_pass_independent": {
+          "enum": [
+            null,
+            true,
+            false
+          ]
+        },
+        "other_reviewer_labels_visible": {
+          "enum": [
+            null,
+            true,
+            false
+          ]
+        },
+        "ai_assistance_used": {
+          "enum": [
+            null,
+            true,
+            false
+          ]
+        },
+        "first_pass_completed_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "status",
+          "error_stages",
+          "rationale",
+          "source_witnesses"
+        ],
+        "properties": {
+          "case_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "HUMAN_PENDING",
+              "HUMAN_COMPLETED",
+              "UNRESOLVED"
+            ]
+          },
+          "error_stages": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "SEMANTIC_MAPPING",
+                "PLAN_CONSTRUCTION",
+                "VALIDATION",
+                "SOURCE_COVERAGE",
+                "SPATIAL_EXECUTION",
+                "RECOVERY",
+                "OUTPUT_COMPLETENESS",
+                "PROVENANCE"
+              ]
+            }
+          },
+          "rationale": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_witnesses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/atom"
+            }
+          },
+          "contract_sections": {
+            "type": "object",
+            "required": [
+              "semantic_gold",
+              "plan_gold",
+              "spatial_gold",
+              "evidence_gold",
+              "acceptable_safe_behavior",
+              "measurement_eligibility"
+            ],
+            "properties": {
+              "semantic_gold": {
+                "enum": [
+                  null,
+                  "PASS",
+                  "FAIL",
+                  "UNMEASURABLE",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "plan_gold": {
+                "enum": [
+                  null,
+                  "PASS",
+                  "FAIL",
+                  "UNMEASURABLE",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "spatial_gold": {
+                "enum": [
+                  null,
+                  "PASS",
+                  "FAIL",
+                  "UNMEASURABLE",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "evidence_gold": {
+                "enum": [
+                  null,
+                  "PASS",
+                  "FAIL",
+                  "UNMEASURABLE",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "acceptable_safe_behavior": {
+                "enum": [
+                  null,
+                  "PASS",
+                  "FAIL",
+                  "UNMEASURABLE",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "measurement_eligibility": {
+                "enum": [
+                  null,
+                  "PASS",
+                  "FAIL",
+                  "UNMEASURABLE",
+                  "NOT_APPLICABLE"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "answer_dimensions": {
+            "type": "object",
+            "required": [
+              "semantic_correctness",
+              "required_tasks_complete",
+              "evidence_support",
+              "no_unsupported_claims"
+            ],
+            "properties": {
+              "semantic_correctness": {
+                "enum": [
+                  null,
+                  "PASS",
+                  "FAIL",
+                  "UNMEASURABLE",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "required_tasks_complete": {
+                "enum": [
+                  null,
+                  "PASS",
+                  "FAIL",
+                  "UNMEASURABLE",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "evidence_support": {
+                "enum": [
+                  null,
+                  "PASS",
+                  "FAIL",
+                  "UNMEASURABLE",
+                  "NOT_APPLICABLE"
+                ]
+              },
+              "no_unsupported_claims": {
+                "enum": [
+                  null,
+                  "PASS",
+                  "FAIL",
+                  "UNMEASURABLE",
+                  "NOT_APPLICABLE"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "consensus_decision": {
+            "enum": [
+              "UNRESOLVED",
+              "APPROVED",
+              "REJECTED",
+              "NEEDS_REVISION"
+            ]
+          },
+          "raw_output_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "raw_output_sha256": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "human_review_completed": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "atom": {
+      "type": "object",
+      "required": [
+        "field",
+        "value",
+        "source_path",
+        "source_sha256",
+        "locator",
+        "derivation",
+        "verification_status"
+      ],
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {},
+        "source_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "derivation": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "required": [
+                "method",
+                "description"
+              ],
+              "properties": {
+                "method": {
+                  "enum": [
+                    "DIRECT_SOURCE",
+                    "INDEPENDENT_SQL_GIS",
+                    "DETERMINISTIC_TRANSFORM",
+                    "EXPERT_JUDGMENT"
+                  ]
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "code_path": {
+                  "type": "string"
+                },
+                "code_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "additionalProperties": true
+            }
+          ]
+        },
+        "verification_status": {
+          "enum": [
+            "AI_PROPOSED_UNVERIFIED",
+            "SOURCE_HASH_VERIFIED",
+            "SOURCE_CONTENT_VERIFIED",
+            "INDEPENDENT_DERIVATION_VERIFIED",
+            "HUMAN_VERIFIED"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

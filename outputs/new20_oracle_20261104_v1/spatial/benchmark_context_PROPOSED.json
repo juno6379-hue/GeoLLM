@@ -1,0 +1,51 @@
+{
+  "status": "PROPOSED_EXTERNAL_BENCHMARK_CONDITION",
+  "human_approval": "PENDING",
+  "request_modified": false,
+  "source_binding": {
+    "relation": "projection.s101_feature_current",
+    "dataset_id": 286,
+    "dataset_name": "101KR005G3A44.000",
+    "source_path": "data/source_inventory/s101_busan_west_20261103/101KR005G3A44.000",
+    "source_sha256": "2769732a1ba1b0c89a16bd65caa9e48dc7d3c0466c50520238e989e0da220305",
+    "target_feature": "Obstruction",
+    "target_inventory_count": 75,
+    "target_rows_receipt": {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/db_snapshot_receipt.json",
+      "sha256": "c0c4a6cbb47e41a8f7b89d78554bf4bb522b3584a1268a2cc11188a5def3c80e",
+      "locator": "source_rows"
+    },
+    "target_rows_sha256": "8e339dc5daa975e6700ea151bfeb47abe7d2b98038d7c97bd45be658a5b39711"
+  },
+  "distance_policy": {
+    "mode": "minimum geometry-to-reference geodesic distance",
+    "crs": "EPSG:4326",
+    "ellipsoid": "WGS84",
+    "sql": "ST_Distance(target::geography,reference::geography,true)",
+    "centroid_substitution": false,
+    "boundary_relation": ">= radius for complete geographic ball when reference lies within the declared domain; equality boundary semantics require explicit approval"
+  },
+  "nearest_policy": {
+    "maximum_search_radius_m": null,
+    "k": 3,
+    "candidate_domain": "all 75 Obstruction rows in the bound source",
+    "order": [
+      "geodesic_distance_m ASC",
+      "feature_instance_id ASC"
+    ],
+    "deduplication": "same original complete FOID and exact geometry+attributes only; no facility merge",
+    "original_foid_receipt": {
+      "path": "outputs/new20_oracle_20261104_v1/spatial/original_foid_policy_v2.json",
+      "sha256": "ff74001b9c417b0d5b7e6a5719e01dd3d8da7af8eb4f57fba15f7e94a819ae44",
+      "locator": "matched_rows"
+    },
+    "duplicate_original_foid_count": 0
+  },
+  "coverage_behavior_policy_options": [
+    "SOURCE_SUBSET_DISCLOSED_QUERY: query only records in fixed source even when reference/radius is outside its domain; disclose non-completeness",
+    "FULL_QUERY_GEOGRAPHIC_DOMAIN_REQUIRED: block target spatial dispatch when whole query domain is not covered; preserve count=null"
+  ],
+  "coverage_behavior_policy_selected": null,
+  "real_world_completeness": "UNKNOWN",
+  "not_a_claim_of_operational_registry_approval": true
+}

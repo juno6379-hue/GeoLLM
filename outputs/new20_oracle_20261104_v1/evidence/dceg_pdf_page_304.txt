@@ -1,0 +1,101 @@
+284 
+Data Classification and Encoding Guide 
+ 
+S-101 Annex A 
+December 2024 
+Edition 2.0.0 
+13.6 
+Obstruction 
+IHO Definition: OBSTRUCTION. In marine navigation, anything that hinders or prevents movement, particularly 
+anything that endangers or prevents passage of a vessel. The term is usually used to refer to an isolated danger 
+to navigation, such as a sunken rock or pinnacle. (IHO Dictionary – S-32). 
+S-101 Geo Feature: Obstruction (OBSTRN) 
+Primitives: Point, Curve, Surface 
+Real World 
+ 
+Paper Chart Symbol 
+ 
+ECDIS Symbol 
+ 
+S-101 Attribute 
+S-57 
+Acronym 
+Allowable Encoding 
+Value 
+Type 
+Multiplicity 
+category of obstruction 
+(CATOBS) 
+1 : snag/stump 
+2 : wellhead 
+3 : diffuser 
+4 : crib 
+5 : fish haven 
+6 : foul area 
+8 : ice boom 
+9 : ground tackle 
+10 : boom 
+12 : wave energy device 
+13 : subsurface ocean data 
+acquisition system 
+(ODAS) 
+14 : artificial reef 
+15 : template 
+16 : manifold 
+17 : submerged pingo 
+18 : remains of platform 
+19 : scientific instrument 
+20 : underwater turbine 
+21 : active submarine 
+volcano 
+22 : shark net 
+23 : mangrove 
+EN 
+0,1 
+condition 
+(CONDTN) 
+1 : under construction 
+2 : ruined 
+5 : planned construction 
+EN 
+0,1 
+exposition of sounding 
+(EXPSOU) 
+1 : within the range of depth 
+of the surrounding depth 
+area 
+2 : shoaler than the range of 
+depth of the surrounding 
+depth area 
+3 : deeper than the range of 
+depth of the surrounding 
+depth area 
+EN 
+0,1 
+feature name 
+ 
+See clause 2.5.8 
+C 
+0,* 
+     language 
+ 
+ISO 639-2/T 
+(S) TE 
+1,1 
+     name 
+(OBJNAM) 
+(NOBJNM) 
+ 
+(S) TE 
+1,1 
+     name usage 
+ 
+1 : default name display 
+2 : alternate name display 
+(S) EN 
+0,1  † 
+height 
+(HEIGHT) 
+ 
+RE 
+0,1  † 

@@ -1,0 +1,11 @@
+{
+  "witness_count": 47,
+  "all_path_hashes_verified": true,
+  "unique_case_count": 20,
+  "fc_original_root_metadata": {
+    "versionNumber": "2.0.0",
+    "versionDate": "2024-10-16",
+    "productId": "S-101"
+  },
+  "human_review_status": "HUMAN_PENDING"
+}
