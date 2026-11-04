@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "path": "outputs/new20_rq_results_20261104_v1/.gitattributes",
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992"
+    },
+    {
+      "path": "outputs/new20_rq_results_20261104_v1/derive_results.py",
+      "sha256": "8305155f8583b4f795cb19247ef8ece90507e323a7e9853dfe590fa37d3755ee"
+    },
+    {
+      "path": "outputs/new20_rq_results_20261104_v1/handoff_section.md",
+      "sha256": "adb8914661a20a7873aa6a40b7916ed8951f69568a224c528ae4f234302e0429"
+    },
+    {
+      "path": "outputs/new20_rq_results_20261104_v1/metrics.json",
+      "sha256": "0ed89c1c6c00c858321dd785585b748d9af0881612feb63ec14445754d72f018"
+    },
+    {
+      "path": "outputs/new20_rq_results_20261104_v1/seal_results.py",
+      "sha256": "13d2ea4dbb8a1279c6c6285492c4925dc49abbb5dd5f6c9ae74a2915ed4148bd"
+    },
+    {
+      "path": "outputs/new20_rq_results_20261104_v1/verification.json",
+      "sha256": "23e5f3dff7fa44a1ba8ceec27154f67d70f0e184a403c9886950952603cb7050"
+    },
+    {
+      "path": "outputs/new20_rq_results_20261104_v1/논문_RQ1_RQ5_실측결과_KR.md",
+      "sha256": "b82a76e2e8b3fc764919ff25c208d753bf37271b34658de4db9faff513c63b53"
+    },
+    {
+      "path": "outputs/new20_rq_results_20261104_v1/첨부_요구문_원본.txt",
+      "sha256": "14bd7c14395a31a3dc11a630ddf70853e023a4c0e278ef294070b7d11375ae6e"
+    }
+  ]
+}

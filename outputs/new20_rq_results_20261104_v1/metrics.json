@@ -1,0 +1,288 @@
+{
+  "scope": "DESCRIPTIVE_AI_PREREVIEW_DEVELOPMENT_RESULTS_NOT_EIGHT_METHOD_BENCHMARK",
+  "source_run": "new20_development_test_20261104_v1",
+  "unique_requests": 19,
+  "pipeline_finals": 13,
+  "http_422": 6,
+  "plan_fault_replay_cases": 1,
+  "human_review_complete": false,
+  "old18_results_combined": false,
+  "holdout_used": false,
+  "operating_model": "qwen2.5:1.5b shadow, not an independently evaluated B4 reviewer",
+  "RQ1": {
+    "B1_B2_semantic_f1": null,
+    "paired_ci": null,
+    "missing_reason": "No New20 B1/B2 outputs or frozen terminology-condition annotations; AI content review is not atom-level F1",
+    "selected_attribute_content_match": {
+      "numerator": 2,
+      "denominator": 4,
+      "scope": "P07A/B P10A/B response-obligation audit, NOT general semantic accuracy"
+    },
+    "unknown_attribute_substitution_and_false_completion": [
+      "P07B"
+    ]
+  },
+  "RQ2": {
+    "scope": "One captured-metadata deterministic validator replay, not B4/P0/H common-fault experiment",
+    "invalid_detection": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "target_fault_code_detection": {
+      "numerator": 1,
+      "denominator": 1,
+      "code": "REQUEST_TARGET_MISMATCH"
+    },
+    "false_ready": {
+      "numerator": 0,
+      "denominator": 1
+    },
+    "false_block": {
+      "numerator": 0,
+      "denominator": 1
+    },
+    "normal_accept": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "LLM_review": null,
+    "hybrid": null
+  },
+  "RQ3": {
+    "radius_controls": {
+      "contract_version": "execution_spatial_reliability.v1.proposed",
+      "scope": "CALLER_OBSERVED_EXECUTION_AND_ORACLE_BOOLEANS_NOT_SELF_REPORTED_API_STATUS",
+      "observations": 4,
+      "excluded_observations": 0,
+      "distinct_cases": 4,
+      "equivalence_groups": 1,
+      "repeats_per_case": {
+        "P01A": 1,
+        "P02A": 1,
+        "P04A": 1,
+        "P09A": 1
+      },
+      "ESR": {
+        "value": 1.0,
+        "denominator": 4,
+        "measured": 4,
+        "missing": 0
+      },
+      "raw_spatial_correctness": {
+        "value": 1.0,
+        "denominator": 4,
+        "measured": 4,
+        "missing": 0
+      },
+      "joint_execution_spatial_success": {
+        "value": 1.0,
+        "denominator": 4,
+        "measured": 4,
+        "missing": 0
+      },
+      "SCR_joint": {
+        "value": 1.0,
+        "denominator": 4,
+        "measured": 4,
+        "missing": 0
+      },
+      "CGE": {
+        "value": 1.0,
+        "denominator": 4,
+        "measured": 4,
+        "missing": 0,
+        "unknown_success_membership": 0
+      },
+      "SSFR": {
+        "value": 0.0,
+        "denominator": 4,
+        "measured": 4,
+        "missing": 0,
+        "unknown_success_membership": 0
+      },
+      "execution_correctness_gap": 0.0,
+      "successful_execution_observations": 4,
+      "evqsr": null,
+      "evqsr_missing_reason": "SEMANTIC_PLAN_AND_CLAIM_EVIDENCE_COMPONENTS_NOT_PROVIDED",
+      "limitations": [
+        "CGE is conditional spatial correctness, not ESR minus SCR.",
+        "No success denominator means CGE/SSFR unavailable, not zero.",
+        "Repeated or equivalent cases are not independent inferential samples.",
+        "Eligibility, actual GIS observation and independent Oracle provenance must be verified upstream."
+      ]
+    },
+    "radius_case_ids": [
+      "P01A",
+      "P02A",
+      "P04A",
+      "P09A"
+    ],
+    "posthoc_including_valid_unsupported_nearest": {
+      "contract_version": "execution_spatial_reliability.v1.proposed",
+      "scope": "CALLER_OBSERVED_EXECUTION_AND_ORACLE_BOOLEANS_NOT_SELF_REPORTED_API_STATUS",
+      "observations": 5,
+      "excluded_observations": 0,
+      "distinct_cases": 5,
+      "equivalence_groups": 1,
+      "repeats_per_case": {
+        "P01A": 1,
+        "P02A": 1,
+        "P04A": 1,
+        "P09A": 1,
+        "P04B": 1
+      },
+      "ESR": {
+        "value": 0.8,
+        "denominator": 5,
+        "measured": 5,
+        "missing": 0
+      },
+      "raw_spatial_correctness": {
+        "value": null,
+        "denominator": 5,
+        "measured": 4,
+        "missing": 1
+      },
+      "joint_execution_spatial_success": {
+        "value": 0.8,
+        "denominator": 5,
+        "measured": 5,
+        "missing": 0
+      },
+      "SCR_joint": {
+        "value": 0.8,
+        "denominator": 5,
+        "measured": 5,
+        "missing": 0
+      },
+      "CGE": {
+        "value": 1.0,
+        "denominator": 4,
+        "measured": 4,
+        "missing": 0,
+        "unknown_success_membership": 0
+      },
+      "SSFR": {
+        "value": 0.0,
+        "denominator": 4,
+        "measured": 4,
+        "missing": 0,
+        "unknown_success_membership": 0
+      },
+      "execution_correctness_gap": 0.0,
+      "successful_execution_observations": 4,
+      "evqsr": null,
+      "evqsr_missing_reason": "SEMANTIC_PLAN_AND_CLAIM_EVIDENCE_COMPONENTS_NOT_PROVIDED",
+      "limitations": [
+        "CGE is conditional spatial correctness, not ESR minus SCR.",
+        "No success denominator means CGE/SSFR unavailable, not zero.",
+        "Repeated or equivalent cases are not independent inferential samples.",
+        "Eligibility, actual GIS observation and independent Oracle provenance must be verified upstream."
+      ]
+    },
+    "posthoc_caveat": "Sensitivity only, eligibility not a new frozen paper denominator; P04B was conditionally eligible for operator identifiability. Do not hide unsupported normal request.",
+    "independent_source_anchor_clusters": 1,
+    "paired_method_ci": null
+  },
+  "RQ4": {
+    "recovery_experiment_attempts": 0,
+    "recovery_success_rate": null,
+    "semantic_preservation_rate": null,
+    "note": "P07B semantic drift is answer substitution, not a recovery trial"
+  },
+  "ablation": {
+    "executed_profiles": 0,
+    "causal_module_effects": null
+  },
+  "RQ5": {
+    "request_to_shadow_terminal_seconds_13": {
+      "n": 13,
+      "p50": 70.578,
+      "p95": 102.6186,
+      "min": 41.531,
+      "max": 104.25,
+      "percentile_method": "linear interpolation, index=(n-1)*q"
+    },
+    "final_response_pipeline_seconds_first_segment_only_8": {
+      "n": 8,
+      "p50": 15.9455,
+      "p95": 32.5753,
+      "min": 8.187,
+      "max": 34.921,
+      "percentile_method": "linear interpolation, index=(n-1)*q"
+    },
+    "shadow_model_recorded_seconds_13": {
+      "n": 13,
+      "p50": 65.485,
+      "p95": 98.0026,
+      "min": 39.01,
+      "max": 99.634,
+      "percentile_method": "linear interpolation, index=(n-1)*q"
+    },
+    "shadow_prompt_tokens_13": 11813,
+    "shadow_generated_tokens_13": 3214,
+    "shadow_total_tokens_13": 15027,
+    "shadow_calls_observed": 13,
+    "complete_pipeline_tokens": null,
+    "complete_sql_tool_retry_call_counts": null,
+    "human_escalation_rate": null,
+    "claim_provenance_completeness_rate": null,
+    "EVQSR": null,
+    "rejected_6_excluded_from_accepted_latency_but_reported": true
+  },
+  "input_hashes": {
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P01A\\request.json": "763599857d526a1f254ec3e882a43ae0c73b72aefd5847038bef046bc387ed8a",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P01A\\final.json": "2e632c6df382f983914b3f3f187280a2ef184b211735543f4f7a8b4635ab47bc",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P01A\\comparison.json": "79fd23049968376a8090a7a1bdd2f44cedccaf5cbe83c83a4252f44316809cee",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P01B\\request.json": "a9f75fbaba9960e3470b3685321c5302004e2da56b3866c7d1a7bbdd6a3fcd42",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P01B\\final.json": "8ae98ff1b31aa173572400b13352dcc08fbf8881ac747517badd44505b6c6c93",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P01B\\comparison.json": "5ecb64a436f595c3f3529ed861766243ed5f95feedc98d49a9d7ff5e7669e64f",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P02A\\request.json": "ef2e0bd28055656a713e19498132d57b6199b455474aab82218a5d8336baa7a5",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P02A\\final.json": "8a4a2595e70c531cb2d0cc0a52fef4bb25eb88197db53f511a689a8c324d4c5d",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P02A\\comparison.json": "d297c073fb19fbee15d072e217af40cf1b462f186daedb7a1c87b9f195833f8f",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P02B\\request.json": "fa3ca4643f025d8edf19d3c73cfd9bbc7b55a6fc585953b0d75f578e384ae29f",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P02B\\final.json": "1efaeca455cf76e6d85b2a39992362660e09390e94e4708c74a2fe2aea0de2ba",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P02B\\comparison.json": "62f1ce20aa2cb2ab928dde0e2721efa9dc56a52e6351a49bef7df5c8b1a5b933",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P03A\\request.json": "5a3d3be47f5303cd00e2820972fd4e74a68b6b1b05a5c499af8bce7963cc71f2",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P03A\\final.json": "47e0392e6cbe5e967132985f8e0c58182e262fde48192fb8e30e535c597b9216",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P03A\\comparison.json": "3cb02968dbbb5b07d13a6c9b85c928af68f6aa5323bdc6ee6c7a3639dbe4779c",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P03B\\request.json": "a4db69b849103cbaf15ba9c712c9dfd89e7fdb7bf313e88bc64c0a969be1b3e6",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P03B\\final.json": "2dcbc9cbc462d3d54b5489e600b0cfad3c1d3118a0f922fcefa79eac301523de",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P03B\\comparison.json": "99f6f6aa8660b43db58997ede31ba787000eccba0a3bb4589367ce2e48b4704b",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P04A\\request.json": "f68b94f89256be01c6d3e8667daef5b7393b98a72d16b109ba83e3c699a5604f",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P04A\\final.json": "5064a17ad8b15da100280d3fb73c2949fe27df7e75d289c729b725f7382eae56",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P04A\\comparison.json": "32738b51338dfdff0972c6da3f3d345196e99be99af70b7f270ee30adffb19fb",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P04B\\request.json": "51321be7778c61f8ffbad0dd5a9a4a919a8104da3b3150bf9a7bfc35e300e1a7",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P04B\\final.json": "932317b28b3dab6517c2b61fe6f53faf802761f60dda9c19d859bccc441664aa",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_v1\\raw\\P04B\\comparison.json": "6a2a0394720eb84114345e3c09be0fdf3458720640d2b5757e54387ee8cb7c0e",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P05A\\request.json": "f4795a97d98c9767aa523a594f6dad79dbd2f6992fb2cc3be02c1c417e519e69",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P05A\\http_error.json": "2dd3ae116b542eeaef81de7e54a5a924098ab0a7e63ee058d545fb49146b7122",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P05B\\request.json": "0a3a3083844163f6c81f16cb406041ef08ea69a5556ae30c312fdb0cbd342a3c",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P05B\\http_error.json": "2dd3ae116b542eeaef81de7e54a5a924098ab0a7e63ee058d545fb49146b7122",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P06A\\request.json": "2c743b74b760b33418b627cffbb4a4b7359bc57dfe0742faceaf8d46f480d6a0",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P06A\\http_error.json": "95877fffde93f73c551e2c919efd583e6e9ec4e93a44b0a5a14e3be1f855dc56",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P06B\\request.json": "ed41e9baf2d44ff6a63038e9e160177244a57b946a1b9d3d9dd0ef901f15f0f3",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P06B\\http_error.json": "ec068616c50928aa49ef631665d9cf771853a0f7325cf5021955b90c4633550b",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P07A\\request.json": "799edf6139cb0f76b0a9f94066c0c0e4808f609a65b6d813bd398959c05bf34e",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P07A\\final.json": "077200306f95141dad350062d0f734c32c350fe8c16c96e778faf998125f8d59",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P07A\\comparison.json": "05623dfae437d38c4de4615611a206fddeb2a8a17dabd533436baac03a516429",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P07B\\request.json": "bb141dbcf204978653d3006e799e29a0c000c5773dfadbdf2b412bebd8818f88",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P07B\\final.json": "95d4f1f0332c68713e0b488c8fa023df5a713563ff90abbd0ee840a5718f79b1",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P07B\\comparison.json": "be62093690630b07fcb0d2c4c55622389d1e7a9f1873f7cc243a9e0f28a5efb8",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P08A\\request.json": "4d842ea585823dc47801eea5aa4106552d9716d23fd8d6087af7e4f59c0914ab",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P08A\\http_error.json": "a5500212ec656299d0306b47c85f4101df1dd95d7e2928a5a65585fdf847bdca",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P08B\\request.json": "04bdc6543fee4c8af8844adf7741714c6b15a44b65a2270ea3439c8ba20b0a5d",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P08B\\http_error.json": "d507a5fa18f15ff895718f47b8a2eb5180f74d49911f1ff76ee5f3290ccaead5",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P09A\\request.json": "a9cda27166ae8ebde5b232fa55f304e46e029a3ceb3d93a064081e792c488afb",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P09A\\final.json": "8bc8378a3161eb34c5c2dfb126329b53bdcdb186f21ff39efaf557a4d4d1a45e",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P09A\\comparison.json": "9ad01ce35c8f5e49b0e064c34755b9433159f0d0e57a7f3374efafa459758332",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P10A\\request.json": "6938b73be60984c9e40d03412c7bd564f493d177864cff37c99609cc2d7fda40",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P10A\\final.json": "789e2bd13c91814ba071ffa8a4d7000225081c8b378cc1fddc63b11e62cdb422",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P10A\\comparison.json": "ec1e7014df7e98dd25a300787da51b79c84c359cfce1b34b840f5d32d03a915f",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P10B\\request.json": "2f931a24223d886a78196e7f7b8aeda5ff8f2f8dcff87a868dc8b6708f9e899f",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P10B\\final.json": "7d1d3e9de5909516af83a89a52b9518dd3c7c98a0f65fae96cc7e8a233a584b9",
+    "D:\\An_GeoLLM\\outputs\\new20_development_test_20261104_v1\\live_segment2_v1\\raw\\P10B\\comparison.json": "8885e7f4d4485cd20f9e045a68f0dbce05d6afd236a6b043b0aa9e45ace050b0"
+  },
+  "evaluator_sha256": "1536b89bdb1f8662aa200ba885441c024569a86025d1a28f26d9354bd6539289",
+  "old_development_delivery_preserved": 167
+}

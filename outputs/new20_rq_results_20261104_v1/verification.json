@@ -1,0 +1,10 @@
+{
+  "source_attachment_sha256": "14bd7c14395a31a3dc11a630ddf70853e023a4c0e278ef294070b7d11375ae6e",
+  "observed_input_files_verified": 51,
+  "tables_9_to_14_present": true,
+  "metrics_match_report": true,
+  "model_api_db_calls": 0,
+  "old18_combined": false,
+  "human_approval_claimed": false,
+  "holdout_used": false
+}
