@@ -2,13 +2,15 @@
 
 ## 2026-11-05 새 전체 K1/K5 준비 및 사용자 지정 E: 저장공간 — 최신 진행
 
-- 사용자 승인: 새 원천/코드 freeze → K1 전체 → K5 → 신규296 실제 인간 채점 → 최종freeze 뒤 holdout. [실행계약](../../research/marine_geollm_scie/protocol/priority_execution_20261105_KR.md) 참조. 새 K1 모델 수집을 UTC 2026-11-05 04:12에 시작했다. K5는 아직 미실행이다.
+- 사용자 승인: 새 원천/코드 freeze → K1 전체 → K5 → 신규K1 296 + K5 1,480 = 1,776답변 실제 인간 채점 → 최종freeze 뒤 holdout. [실행계약](../../research/marine_geollm_scie/protocol/priority_execution_20261105_KR.md) 참조. 새 K1 모델 수집을 UTC 2026-11-05 04:12에 시작했다. K5는 아직 미실행이다.
 - 사용자 최신 지정 저장소는 E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v1 및 E:/Marine_GeoLLM_ResearchSnapshots/20261105_priority_v1. E: NTFS/초기 여유1852GiB, host 읽기/쓰기 및 Docker mount 실제 확인. 기존 C:/D: 원본은 이동/삭제하지 않는다. storage_selection.json은 E: preparation에 보존.
 - 기존 연구DB 두 개의 6관계 실제 재추출SHA 확인 후 새 clone scie_priority_legacy_v1/scie_priority_new19_v1만 생성. 원본DB 사후6관계도 불변. clone에 원천286 전체75+항만13을 추가한다. 준비 v1의 legacy에 New19-only Wreck518587 한 행도 들어간 문제는 옛부모부재확인 후 새clone에서만 제거하고25357로재추출, 원receipt/CSV보존 및 preparation_metadata_v3.json으로명시했다. New19는90행.
 - 새 외부E: 입력은 path/SHA/원문계약 검증 후 단일readonly mount; fault/recovery/RQ3의 기존DB기본접속 누락도 새profile DB명시전달로수정. 원천범위·Oracle·준비gate 추가 교차검증 중이며 새 source/실험 완료로표현하지않는다. 운영코드/서비스는이번연구준비에서수정하지않는다.
 - 실제 완료: freeze_v1 legacy25357/New1990의6관계/source pin/고정model digest검증, snapshot-bound Oracle두개PASS, native공간6×2PASS(최근접3/다각형1/복합2/등대3 및범위밖·영역누락4flagsfalse/countnull), 새fault69독립Oracle4/5/4불변·정상공간30실행/확인대기6미실행. SQL8 사전진단은 정상2정답/오류주입6공간오답이며방법성과가아니다.
 - **현재실행**: E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v1/k1_v1/status.json, supervisor PID40840/시작자식39204, legacy18_graph부터진행. 소스·계약·입력·모델·예산동결, 추가Ollama/운영API/연구DB호출및중복worker금지. source snapshots E:/Marine_GeoLLM_ResearchSnapshots/20261105_priority_v1/freeze_v1/{legacy,new19}.
 - 다음: K1 전체757+SQL8 수집/원본gate → 새주석/검산 → 동일계약K5. 실제인간새답변채점미수령, holdout본문미사용. 새push요청없음.
+- 인간 채점 범위 추가 확정: 사용자는 새 K1 296개와 K5 5회 1,480개 모두를 선택했다(총1,776개). E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v1/postprocess/review_scope.json에 기록. AAA·BBB 각각의 최초 판정 및 별도 합의 양식을 준비하며, 의미정확성/필수작업완료/근거지지/근거없는주장없음을 각각 채점한다. K1 라벨을 K5에 복사하지 않는다. 현재 실제 신규 인간 채점은 미수령이며 scope 승인은 답변 채점 완료가 아니다.
+- 후속 제어기 E: 외부 continue_after_k1.py는 2026-11-05 KST13:57에 PID37412로 시작, 실제 PID와 WAITING_CURRENT_K1 상태 확인. K1 실제757+SQL8/hash/공유계획gate 후 K5를 시작하고 K5 실제5회gate 후 1,776개 원문/hash 연결 빈 양식을 생성한다. continuation_status.json/human_command_v1.json 및 postprocess/README_KR.md 참조. 제어기15개·생성기43개 별도회귀 통과(모델성과 아님), runtime295개 의존SHA 검증, 최종부모3파일SHA 일치. 생성기1776 결합 사전검사는 메모리합성이며 실제E 입출력은3파일; 실제새1776 바인딩은 아직 미완료다. 이전대규모합성회귀는 중단보존. E:뿐 아니라 D: 읽기·호스트 프로세스 조회도 지연돼 단일 디스크/모델 원인으로 단정하지 않는다. K1 동결소스와 실행원본은 변경하지 않았다. 중단 sentinel은 후속단계진입을 막고 원본을 보존한다. 실제인간라벨/새RQ주석 대기에서 끝나며 holdout을 자동실행하지 않는다.
 
 ## 2026-11-05 공간 실행·P0 누락·복구·ablation 수정 및 운영 재검증 — 최신 인계
 
