@@ -178,12 +178,22 @@ class AblationController:
         from services.orchestrator import execution_validator as native
         adapter = binding_adapter or native.schema_binding_adapter
         current = qec.model_copy(deep=True)
-        binding = adapter.build_bindings(current.route_plan, current.slots.model_dump())
-        current.data_bindings = binding.data_bindings
-        current.tool_bindings = binding.tool_bindings
+        operation = current.route_plan.get('analysis_type')
+        if operation in getattr(native, 'LOOKUP_OPERATIONS', ()):
+            # FC definition/attribute source resolution used to disappear with
+            # the decision function. Keep the exact production binding stage;
+            # it resolves evidence but never grants native execution approval.
+            current, blockers, warnings = native.prepare_lookup_bindings(current, adapter)
+            current.blockers, current.warnings = list(blockers), list(warnings)
+            binding_stage = 'prepare_lookup_bindings'
+        else:
+            binding = adapter.build_bindings(current.route_plan, current.slots.model_dump())
+            current.data_bindings = binding.data_bindings
+            current.tool_bindings = binding.tool_bindings
+            current.blockers = list(binding.blockers)
+            current.warnings = list(binding.warnings)
+            binding_stage = 'schema_binding_adapter.build_bindings'
         # Source/schema binding remains a common floor. Never invent data/tool bindings.
-        current.blockers = list(binding.blockers)
-        current.warnings = list(binding.warnings)
         current.readiness = PlanStatus.BLOCKED_CONFIG if current.blockers else PlanStatus.EXECUTION_READY
         current.provenance.pop('execution_validation', None)
         current.provenance.pop('execution_scope_validation', None)
@@ -191,6 +201,7 @@ class AblationController:
             'authority': AUTHORITY, 'profile': self.config['configuration_id'],
             'input_hash': native._input_hash(current), 'production_authority': False,
             'retained_floor': 'source/schema bindings + isolated read-only DB',
+            'binding_stage': binding_stage,
             'native_validator_called': False}
         current.route_plan.update(execution_ready=not current.blockers,
                                   status=current.readiness.value, route_plan_status=current.readiness.value)

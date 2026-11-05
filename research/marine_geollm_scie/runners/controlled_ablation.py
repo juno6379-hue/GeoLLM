@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 from .ablation_profiles import PROFILE_MODULE, configuration
+from ..evaluation.ablation_identifiability import paired_intervention_coverage
 
 
 def digest(path):
@@ -85,7 +86,10 @@ def execute(output, *, launcher=None):
         raise ValueError('No reuse/resume: prepare a fresh ablation run')
     def save():
         manifest_path.write_text(json.dumps(manifest, indent=2), encoding='utf-8')
-    manifest['status'] = 'RUNNING'; manifest['completed_profiles'] = []; save()
+    manifest['status'] = 'RUNNING'; manifest['completed_profiles'] = []
+    manifest['paired_intervention_coverage'] = {}
+    reference_observations = None
+    save()
     try:
         for name, item in manifest['profiles'].items():
             if digest(item['path']) != item['sha256'] or digest(manifest['benchmark']) != manifest['frozen']['benchmark_sha256']:
@@ -108,11 +112,22 @@ def execute(output, *, launcher=None):
                 manifest['common_source_hashes'] = hashes
             elif hashes != manifest['common_source_hashes']:
                 raise RuntimeError('Production source changed between ablation profiles')
+            if name == 'full_p1':
+                reference_observations = observations
+            else:
+                if reference_observations is None:
+                    raise RuntimeError('Full reference profile must be collected first')
+                manifest['paired_intervention_coverage'][name] = paired_intervention_coverage(
+                    reference_observations, observations, PROFILE_MODULE[name])
             manifest['completed_profiles'].append({'configuration_id': name, 'observations': len(observations),
                 'raw_sha256': digest(destination / 'production_rows.jsonl'),
                 'graph_manifest_sha256': digest(destination / 'model_graph_manifest.json'),
                 'disabled_hook_not_reached': sum(not x['ablation_receipt']['disabled_component_reached'] for x in observations) if name != 'full_p1' else None})
             save()
+        manifest['component_effect_evaluation_ready'] = all(
+            x['effect_evaluation_ready'] for x in manifest['paired_intervention_coverage'].values())
+        manifest['unidentified_components'] = [PROFILE_MODULE[name] for name, item in
+            manifest['paired_intervention_coverage'].items() if not item['effect_evaluation_ready']]
         manifest['status'] = 'COLLECTED_PENDING_PAIRED_EVALUATION'; save()
     except Exception as exc:
         manifest.update(status='FAILED_PRESERVED', error_type=type(exc).__name__, error=str(exc)); save()

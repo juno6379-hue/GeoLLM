@@ -14,7 +14,7 @@ SCOPES = {
     'ontology': 'QueryNormalizer synonym/derived normalization, semantic-slot enrichment and FeatureResolver alias mapping; native FC exact feature remains',
     'bounded_kg': 'bounded BFS expansion and graph-path consistency check; direct one-hop seed bindings, raw documents, source catalogue and schema binding remain',
     'qec': 'merge_slot_patch empty-value protection, revision increment and approval invalidation; typed transport schema remains',
-    'validator': 'validate_execution_context decision and readiness receipt; independent research read-only floor and source/schema binding remain',
+    'validator': 'validate_execution_context decision and readiness receipt; common prepare_lookup_bindings (including FC attribute provenance), source/schema binding and isolated read-only floor remain',
     'post_validation_recovery': 'graph validate_node and final output-obligation audit; no automatic production recovery loop exists at this freeze',
 }
 LIMITATIONS = [
@@ -31,7 +31,7 @@ def configuration(name: str) -> dict:
         raise ValueError('Unknown ablation profile: ' + str(name))
     disabled = PROFILE_MODULE[name]
     return {
-        'version': 'production_graph_scoped_ablation.v1',
+        'version': 'production_graph_scoped_ablation.v2',
         'configuration_id': name,
         'execution_kind': 'MODULE_ABLATION',
         'modules': {key: key != disabled for key in MODULES},
@@ -43,7 +43,7 @@ def configuration(name: str) -> dict:
 
 def validate_configuration(payload: dict) -> dict:
     expected = configuration(payload.get('configuration_id'))
-    for key in ('execution_kind', 'modules', 'disabled_component', 'intervention_scope'):
+    for key in ('version', 'execution_kind', 'modules', 'disabled_component', 'intervention_scope'):
         if payload.get(key) != expected[key]:
             raise ValueError('Ablation configuration mismatch: ' + key)
     return expected

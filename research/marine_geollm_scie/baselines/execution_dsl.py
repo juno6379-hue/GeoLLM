@@ -12,7 +12,7 @@ import time
 
 TOOLS = [
     {'tool_id': 'catalogue.search', 'arguments': {'term': 'exact S-101 feature code/name/alias'},
-     'returns': 'source feature definitions and attribute bindings'},
+     'returns': 'FC class definitions and allowed attribute bindings ONLY; no located instances, measured values, distances or spatial absence'},
     {'tool_id': 'documents.search', 'arguments': {'term': 'literal text fragment'},
      'returns': 'up to 5 stored document chunks, source locators; lexical retrieval only'},
     {'tool_id': 'places.resolve', 'arguments': {'name': 'exact place name'},
@@ -127,6 +127,8 @@ class Executor:
                         'claim_source_links': [{'feature_code': r['code'], 'definition_locator': r['locator'], 'source_sha256': xml_hash} for r in records]}}
                 if len(records) == 1: document['definition_quote'] = records[0]['definition']
             return {'rows': features, 'document_answer': document, 'source_sha256': self.catalogue_sha256,
+                'execution_scope': 'CATALOGUE_SCHEMA_ONLY', 'spatial_predicate_execution': False,
+                'instance_values_provided': False,
                 'postcondition': 'SOURCE_RECORDS_RETURNED' if features else 'SOURCE_SEARCH_EMPTY'}
         if tool_id == 'documents.search':
             rows = self.db.query(DOCUMENT_SQL, {'term': self._text(args.get('term'))})

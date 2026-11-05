@@ -6,7 +6,7 @@ syntax, not an execution approval or a semantic correctness oracle.
 import copy
 from .plan_comparison import PLAN_SCHEMA
 
-VERSION = 'typed_tool_plan_v2'
+VERSION = 'typed_tool_plan_v3'
 
 
 def tool(tool_id, arguments):
@@ -56,13 +56,27 @@ TOOL_PLAN_SCHEMA['properties']['tool_calls']['items'] = {'oneOf': TOOL_SCHEMAS}
 
 TOOL_INSTRUCTIONS = '''These are optional tool interfaces, not example argument values or a required call sequence.
 Choose only the tool needed by the request. source is ONE enum string, never a list.
+Separate class knowledge from geographic instances before selecting tools:
+catalogue.search returns FC class definitions, permitted attributes and enumeration values ONLY.
+It never returns objects at a location, measured instance attributes, distance, absence, or navigation safety.
+documents.search returns source passages ONLY; places.resolve returns reference candidates ONLY.
+For a request to FIND spatial objects (radius, nearest, inside, intersection or boundary contact),
+plan spatial.query with the requested predicate and source. Catalogue/document lookup cannot replace it.
+For a definition-only request, use catalogue.search; do not add an unsolicited spatial search.
+For a search AND explanation/comparison request, keep each requested subtask distinct.
+One successful catalogue call does not complete a spatial or composite request.
+When an actual instance value is requested for an explicitly selected object, use features.lookup;
+an FC allowed value or category is not an observed value of that object.
 All spatial arguments belong in the individual call; top-level slots are not inherited.
 reference_geometry contains supplied WKT; geometry_ref contains a supplied registry key. Never exchange them.
+An available reference candidate is not a user selection. Never choose the first of multiple candidates.
+An area/port boundary is a polygon, not its centroid or a representative point with an invented radius.
 No geometry or CRS may be invented. If a required input is absent, clarify and list missing_inputs; no calls.
 Use exact feature codes available in public evidence; do not copy schema descriptions as values.
 Operator to analysis_type: dwithin=feature_search_by_radius; within/covers=feature_within_area;
 intersects/touches=feature_search_by_area; nearest=nearest_feature. nearest radius_m is null.
 For nearest, explicit integer k is 1..100; omission means 1. Do not silently change a requested k.
+Nearest is distance ranking over the declared source scope, not a radius query. Do not invent a maximum radius.
 within excludes boundary; covers includes boundary. No automatic result chaining is supported.
 touches requires shared boundary without shared interiors; it is not intersects.
 features.lookup copies the explicitly selected feature_id and source; feature is the exact requested FC code.

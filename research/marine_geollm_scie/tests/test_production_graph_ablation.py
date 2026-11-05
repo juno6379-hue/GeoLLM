@@ -253,6 +253,45 @@ def test_schema_failure_remains_floor_and_environment_change_fails_closed(monkey
         c._research_authorized(result)
 
 
+def test_fc_attribute_binding_survives_removal_with_same_native_source_and_no_native_approval(monkeypatch):
+    from shared.schemas.agent import QueryExecutionContext
+    from services.orchestrator import execution_validator as native
+    c = controller(monkeypatch, 'without_native_validator')
+    def generic_must_not_be_used(*args):
+        raise AssertionError('Special FC binding must not fall through generic schema binding')
+    binder = SimpleNamespace(tool_registry={'tools': {'catalogue.attribute_lookup': {
+        'operation': 'public_catalogue_attribute_lookup', 'source': 'data/s101_feature_catalogue_v2_parsed.json'}}},
+        build_bindings=generic_must_not_be_used)
+    qec = QueryExecutionContext(original_query='Explain colour attribute codes of LightAllAround.',
+        route_plan={'analysis_type': 'public_catalogue_attribute_lookup'})
+    full = native.validate_execution_context(qec, binding_adapter=binder)
+    assert native.is_execution_authorized(full)
+    removed = c._without_validator(qec, binding_adapter=binder)
+    assert removed.data_bindings == full.data_bindings
+    assert removed.tool_bindings == full.tool_bindings
+    assert removed.provenance['catalogue_attribute'] == full.provenance['catalogue_attribute']
+    assert removed.provenance['catalogue_attribute']['attribute_code'] == 'colour'
+    assert removed.provenance['catalogue_attribute']['locators']
+    assert removed.provenance['research_ablation_authorization']['binding_stage'] == 'prepare_lookup_bindings'
+    assert 'execution_validation' not in removed.provenance
+    assert not native.is_execution_authorized(removed)
+    assert c._research_authorized(removed)
+    assert qec.data_bindings == [] and qec.provenance == {}
+
+
+def test_removed_validator_still_rejects_missing_fc_source_binding(monkeypatch):
+    from shared.schemas.agent import QueryExecutionContext
+    from services.orchestrator import execution_validator as native
+    c = controller(monkeypatch, 'without_native_validator')
+    binder = SimpleNamespace(tool_registry={'tools': {}})
+    qec = QueryExecutionContext(original_query='Explain colour attribute codes of LightAllAround.',
+        route_plan={'analysis_type': 'public_catalogue_attribute_lookup'})
+    removed = c._without_validator(qec, binding_adapter=binder)
+    assert removed.blockers and not removed.data_bindings
+    assert not c._research_authorized(removed)
+    assert not native.is_execution_authorized(removed)
+
+
 def test_graph_builder_uses_intercepted_nodes_not_an_alternative_pipeline(monkeypatch):
     c = controller(monkeypatch, 'without_postvalidation')
     # Exercise the real adapter configuration/rebuild protocol without importing

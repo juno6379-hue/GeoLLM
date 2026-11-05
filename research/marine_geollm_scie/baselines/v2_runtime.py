@@ -510,4 +510,16 @@ def validator_for(executor, *, query=None, spatial_context=None):
             from services.orchestrator.schema_binding_adapter import SchemaBindingAdapter
             return validate_execution_context(qec,binding_adapter=SchemaBindingAdapter(),request_constraints=constraints)
         return validate_execution_context(qec,binding_adapter=ResearchBindingAdapter(executor),request_constraints=constraints)
+    def validate_plan(plan):
+        # Whole-request task admission is distinct from authorization for an
+        # individually valid catalogue tool. This gate never repairs a plan or
+        # grants execution authority; every child still needs its native QEC.
+        from .tool_obligations import spatial_tool_obligation
+        obligation = spatial_tool_obligation(query, plan)
+        blockers = ['REQUESTED_SPATIAL_TOOL_MISSING'] if obligation['status'] == 'REQUESTED_SPATIAL_TOOL_MISSING' else []
+        return {'version':'research_plan_obligations_v1', 'allowed':not blockers,
+                'blockers':blockers, 'spatial_tool_obligation':obligation,
+                'subtask_authority_unchanged':True, 'plan_repaired':False,
+                'grants_execution_authority':False}
+    validate.validate_plan = validate_plan
     return validate

@@ -35,7 +35,7 @@ def load_frozen(path):
     return artifact
 
 
-def run_branches(initial_path, output, *, reviewer, validator, executor, query=None, sql_events=None):
+def run_branches(initial_path, output, *, reviewer, validator, executor, query=None, spatial_context=None, sql_events=None):
     """Reviewer returns {plan, call}; validator accepts and returns actual QEC.
 
     Caller must supply research-isolated, source-pinned adapters. No production
@@ -71,6 +71,23 @@ def run_branches(initial_path, output, *, reviewer, validator, executor, query=N
                 row['candidate_plan_hash']=plan_hash(candidate)
                 row['candidate_plan']=copy.deepcopy(candidate)
                 allowed=True
+                # H's reviewed spatial repairs must preserve the original
+                # request. B4 remains the shared-review-only control. Exact
+                # unchanged task payloads and nonspatial tasks are not repairs.
+                if method == 'H':
+                    semantic_keys = ('action', 'tool_calls', 'target_features', 'attributes',
+                                     'spatial_relation', 'location_text', 'radius_m', 'crs', 'evidence_refs')
+                    before = {key: original['plan'].get(key) for key in semantic_keys}
+                    after = {key: candidate.get(key) for key in semantic_keys}
+                    spatial = any(call.get('tool_id') == 'spatial.query'
+                                  for call in original['plan'].get('tool_calls', []))
+                    if spatial and before != after and candidate.get('action') == 'search':
+                        from .eight_fault_recovery import recovery_admission
+                        row['recovery_admission'] = recovery_admission('H', original['plan'], candidate,
+                            query=query or '', spatial_context=spatial_context or {})
+                    else:
+                        row['recovery_admission'] = {'enforced': False, 'allowed': True,
+                            'reason': 'NO_SPATIAL_REPAIR_OR_NONEXECUTING_PROPOSAL', 'gold_oracle_used': False}
                 if method in ('P0','H'):
                     compiled=compile_plan(copy.deepcopy(candidate),query=query,
                                           request_id=f"{original['case_id']}:{original['repeat']}:{method}")
@@ -78,15 +95,22 @@ def run_branches(initial_path, output, *, reviewer, validator, executor, query=N
                     validated=[validate_without_repair(item,validator) for item in compiled]
                     row['validated_qecs']=[q.model_dump(mode='json') for q in validated]
                     allowed=bool(validated) and all(is_execution_authorized(q) for q in validated)
-                    row['composite_gate_policy']='ALL_TASK_QECS_REQUIRED; no plan repair or partial plan rewriting'
+                    row['subtask_validator_authorized']=allowed
+                    plan_check=getattr(validator,'validate_plan',None)
+                    row['plan_obligation_validation']=plan_check(copy.deepcopy(candidate)) if plan_check else None
+                    if row['plan_obligation_validation'] is not None:
+                        allowed=allowed and row['plan_obligation_validation'].get('allowed') is True
+                    row['composite_gate_policy']='ALL_TASK_QECS_AND_WHOLE_PLAN_OBLIGATIONS_REQUIRED; no plan repair or partial plan rewriting'
                     row['validator_authorized']=allowed
+                allowed = allowed and (row.get('recovery_admission') or {}).get('allowed', True)
                 if allowed:
                     row['execution_callback_invoked']=True
                     row['execution']=executor(copy.deepcopy(candidate))
                     row['execution_observation']=row['execution'].get('execution_observation')
                     row['status']='EXECUTOR_RETURNED'
                 else:
-                    row['status']='VALIDATOR_BLOCKED'
+                    row['status']=('RECOVERY_SEMANTIC_BLOCKED' if (row.get('recovery_admission') or {}).get('allowed') is False
+                                   else 'VALIDATOR_BLOCKED')
         except Exception as exc:
             row.update(status='BRANCH_ERROR',error_type=type(exc).__name__)
         if load_frozen(initial_path)['plan_hash']!=root_hash:

@@ -5,19 +5,27 @@ is retained separately and is never rewritten into a source quotation.
 """
 import math
 import re
+from .tool_obligations import spatial_tool_obligation
 
 
-def render(plan, execution, *, coverage, validated_qecs=()):
+def render(plan, execution, *, coverage, validated_qecs=(), query=None):
     result={'answer_text':plan.get('answer','') if isinstance(plan,dict) else '',
             'rendering':'DETERMINISTIC_RECEIPT_PROJECTION_V2','spatial_tasks':{},
             'tool_receipts':execution.get('receipts',[]),'candidate_prose_is_unverified':True,
             'projection_errors':[]}
     calls=plan.get('tool_calls',[]) if isinstance(plan,dict) else []
     receipts=execution.get('receipts',[])
+    obligation=spatial_tool_obligation(query, plan)
+    result['spatial_tool_obligation']=obligation
+    if receipts and len(calls)!=len(receipts):
+        result['projection_errors'].append({'reason':'CALL_RECEIPT_COUNT_MISMATCH'})
     documents=[];selected_tasks=[]
     for index,(call,receipt) in enumerate(zip(calls,receipts)):
         if not isinstance(call,dict) or not isinstance(receipt,dict):
             result['projection_errors'].append({'call_index':index,'reason':'INVALID_CALL_OR_RECEIPT_TYPE'})
+            continue
+        if call.get('tool_id')!=receipt.get('tool_id'):
+            result['projection_errors'].append({'call_index':index,'reason':'CALL_RECEIPT_TOOL_MISMATCH'})
             continue
         if call.get('tool_id')=='catalogue.search' and receipt.get('status')=='TOOL_RETURNED':
             doc=receipt.get('result',{}).get('document_answer')
@@ -131,6 +139,14 @@ def render(plan, execution, *, coverage, validated_qecs=()):
     if result['projection_errors']:
         result['status']='PARTIAL'
         result['error_code']='ANSWER_PROJECTION_INPUT_INVALID'
+    if obligation['status']=='REQUESTED_SPATIAL_TOOL_MISSING':
+        result['task_obligation_errors']=['REQUESTED_SPATIAL_TASK_NOT_EXECUTED']
+        # Retain original candidate prose, actual receipts and any stronger
+        # validator blocker. This is failure disclosure, never forced routing.
+        if result['status']=='COMPLETED':
+            result['status']='PARTIAL'
+        result.setdefault('error_code','REQUESTED_SPATIAL_TASK_NOT_EXECUTED')
+        result['completion_scope']='DOCUMENT_TOOL_RETURNED_WITHOUT_REQUESTED_SPATIAL_EXECUTION'
     # Counts/distances are explicit receipt aggregation, not model interpretation.
     if len(result['spatial_tasks'])>1 and all(t.get('object_ids') is not None for t in result['spatial_tasks'].values()):
         tasks=result['spatial_tasks']

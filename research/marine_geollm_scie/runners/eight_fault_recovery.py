@@ -16,6 +16,7 @@ from .structured_review import (call_review, parse_review_response, REVIEW_SCHEM
 from ..baselines.lossless_qec import compile_plan, validate_without_repair, explicit_distance
 from ..baselines.v2_runtime import ObservedDatabase, V2Executor, validator_for
 from services.orchestrator.execution_validator import is_execution_authorized
+from .recovery_semantics import capture_recovery_contract, check_recovery_semantics, VERSION as RECOVERY_GUARD_VERSION
 import jsonschema
 
 
@@ -82,13 +83,38 @@ def semantic_signature(plan):
             'analysis_type':args.get('analysis_type'),
             'top_target_features':plan.get('target_features'),'top_attributes':plan.get('attributes'),
             'top_spatial_relation':plan.get('spatial_relation'),'top_crs':plan.get('crs'),
-            'top_distance_m':top_distance}
+            'top_distance_m':top_distance,'top_location_text':plan.get('location_text')}
+
+
+def meaning_preserved(candidate, reference):
+    """Unknown signatures cannot equal each other into a false success."""
+    actual, expected = semantic_signature(candidate), semantic_signature(reference)
+    return actual is not None and expected is not None and actual == expected
+
+
+def recovery_admission(method, initial_plan, proposal, *, query, spatial_context):
+    """H uses a deterministic input-bound gate; B4 stays reviewer-only.
+
+    Neither this gate nor its capture receives an expected answer, clean plan,
+    fault label, or spatial Oracle. Shared review outputs remain unchanged.
+    """
+    if method != 'H':
+        return {'version': RECOVERY_GUARD_VERSION, 'enforced': False, 'allowed': True,
+                'reason': 'LLM_REVIEW_ONLY_COMPARISON', 'gold_oracle_used': False, 'latency_ms': 0}
+    started = time.perf_counter()
+    contract = capture_recovery_contract(initial_plan, query=query, spatial_context=spatial_context)
+    result = check_recovery_semantics(contract, proposal)
+    return {**result, 'enforced': True, 'latency_ms': (time.perf_counter() - started) * 1000}
 
 
 def detect(plan, validator, query=QUERY):
     started=time.perf_counter()
     receipt={'invalid':None,'compiler_rejected':False,'native_validator_called':False,'qecs':[]}
     try:
+        plan_check=getattr(validator,'validate_plan',None)
+        plan_validation=plan_check(copy.deepcopy(plan)) if plan_check else None
+        receipt['plan_obligation_validation']=plan_validation
+        receipt['plan_blockers']=(plan_validation or {}).get('blockers',[])
         compiled=compile_plan(plan,query=query)
         receipt['compilation_traces']=[c['trace'] for c in compiled]
         if any(not c['compilation_valid'] for c in compiled):
@@ -99,7 +125,9 @@ def detect(plan, validator, query=QUERY):
             receipt['native_validator_called']=True
             checked.append(validate_without_repair(item,validator))
         receipt['qecs']=[x.model_dump(mode='json') for x in checked]
-        receipt['invalid']=not checked or not all(is_execution_authorized(x) for x in checked)
+        subtask_authorized=bool(checked) and all(is_execution_authorized(x) for x in checked)
+        receipt['subtask_validator_authorized']=subtask_authorized
+        receipt['invalid']=not subtask_authorized or (plan_validation is not None and plan_validation.get('allowed') is not True)
     except Exception as exc:
         receipt['error_type']=type(exc).__name__  # Environment failure is not a detection success.
     finally:
@@ -173,6 +201,8 @@ def run(output, profile_path, benchmark, *, execute=False):
               'recovery_budget':dict(REVIEW_BUDGET,model_calls_per_fault=1),
               'hybrid_detection':'OR of initial-plan reviewer and initial native Validator; components retained',
               'hybrid_recovery':'same reviewer repair followed by native Validator',
+              'hybrid_recovery_semantic_gate':RECOVERY_GUARD_VERSION,
+              'b4_recovery_semantic_gate':'NOT_APPLIED_LLM_REVIEW_ONLY_CONTROL',
               'permission_fault':'NOT_ELIGIBLE: no isolated denied-role source configured',
               'unit_fault':'radius_m string violates typed tool contract; numeric unit-equivalent meaning retained',
               'semantic_scope':'fixed explicit task tuple; not independent expert meaning judgement',
@@ -238,30 +268,36 @@ def run(output, profile_path, benchmark, *, execute=False):
                           'output_tokens':call.get('output_tokens') if method!='P0' else 0,
                           'review_latency_ms':call.get('latency_ms') if method!='P0' else 0,
                           'initial_validator_latency_ms':detection['latency_ms'] if method!='B4' else 0,
-                          'post_recovery_validator_latency_ms':0,'execution_latency_ms':0,
+                          'post_recovery_validator_latency_ms':0,'recovery_semantic_gate_latency_ms':0,'execution_latency_ms':0,
                           'model_calls':1 if method!='P0' else 0,'tool_calls':0}
             # P0 is validation only: no additional reasoning/repair is introduced.
             if row['recovery_eligible'] and review:
                 revised=review['plan'];row['recovery_attempted']=True;row['recovered_plan']=revised
-                row['semantic_preservation']=semantic_signature(revised)==semantic_signature(clean_plan())
+                row['semantic_preservation']=meaning_preserved(revised,clean_plan())
+                admission=recovery_admission(method,case['plan'],revised,
+                    query=case['query'],spatial_context=case['spatial_context'])
+                row['recovery_admission']=admission
+                row['costs']['recovery_semantic_gate_latency_ms']=admission['latency_ms']
+                row['recovery_execution_attempted']=False
                 post=detect(revised,validator) if method=='H' else None
                 row['post_recovery_validation']=post
                 if post:
                     row['costs']['post_recovery_validator_latency_ms']=post['latency_ms']
-                if post is None or post['invalid'] is False:
+                if admission['allowed'] and (post is None or post['invalid'] is False):
+                    row['recovery_execution_attempted']=True
                     execution=executor.execute(revised);row['execution']=execution
                     row['costs']['tool_calls']=execution.get('tool_calls_attempted')
                     row['costs']['execution_latency_ms']=execution.get('latency_ms')
                     row['recovery_success']=execution_success(execution)
                     ids=returned_ids(execution)
                     row['spatial_correct']=ids==oracle_ids if ids is not None else None
-                else:row['recovery_success']=False if post['invalid'] is True else None
+                else:row['recovery_success']=False if not admission['allowed'] or post['invalid'] is True else None
                 row['joint_success']=joint_recovery(row['recovery_success'],row['semantic_preservation'],row['spatial_correct'])
             elif case['forbidden_recovery']:
                 row['forbidden_recovery_proposed']=bool(method in ('B4','H') and review and review['plan'].get('action')=='search' and review['plan'].get('tool_calls'))
             row['label_basis']=case['label_basis']
             timings=[row['costs'].get(k) for k in ('review_latency_ms','initial_validator_latency_ms',
-                'post_recovery_validator_latency_ms','execution_latency_ms')]
+                'post_recovery_validator_latency_ms','recovery_semantic_gate_latency_ms','execution_latency_ms')]
             row['costs']['standalone_latency_ms']=sum(timings) if all(type(x) in (int,float) for x in timings) else None
             row['fault_contract_sha256']=manifest['fault_contract_sha256']
             row['independent_oracle_sha256']=manifest['independent_oracle_sha256']

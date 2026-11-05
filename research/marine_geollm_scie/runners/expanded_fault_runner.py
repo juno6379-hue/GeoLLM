@@ -58,6 +58,7 @@ def call_review(query,context,plan,*,model,seed):
 def raw_native_codes(detection):
     if detection.get('invalid') is None:return None
     codes=set()
+    codes.update(code for code in detection.get('plan_blockers',[]) if isinstance(code,str))
     for trace in detection.get('compilation_traces',[]):codes.update(trace.get('errors',[]))
     for qec in detection.get('qecs',[]):
         for blocker in qec.get('blockers',[]):
@@ -112,6 +113,8 @@ def run(contract_dir,profile_path,benchmark,output,*,execute=False):
     bridge=snapshot_bridge(contract['snapshot_manifest'],profile['snapshot_manifest'])
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     manifest={'version':VERSION,'status':'PREPARED','rows':0,'expected_rows':len(contract['cases'])*3,
+        'recovery_admission_version':old.RECOVERY_GUARD_VERSION,
+        'recovery_admission_scope':'H only; B4 reviewer-only control unchanged; no clean-plan/GOLD admission inputs',
         'contract_manifest_sha256':hashlib.sha256((Path(contract_dir)/'manifest.json').read_bytes()).hexdigest(),
         'execution_identity':profile['execution_identity'],'snapshot_bridge':bridge,'scientific_completion':False,'holdout_used':False}
     def state():(output/'manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
@@ -157,14 +160,19 @@ def run(contract_dir,profile_path,benchmark,output,*,execute=False):
                 human_escalation_reason='NO_HUMAN_REVIEW_DISPATCH_EVENT_IN_THIS_RUNNER')
             if row['recovery_eligible'] and review:
                 revised=review['plan'];row.update(recovery_attempted=True,recovered_plan=revised,
-                    semantic_preservation=old.semantic_signature(revised)==old.semantic_signature(case['clean_plan']) and revised.get('evidence_refs')==case['clean_plan'].get('evidence_refs'))
+                    semantic_preservation=old.meaning_preserved(revised,case['clean_plan']) and revised.get('evidence_refs')==case['clean_plan'].get('evidence_refs'))
+                admission=old.recovery_admission(method,case['plan'],revised,
+                    query=case['query'],spatial_context=case['spatial_context'])
+                row['recovery_admission']=admission
+                row['recovery_execution_attempted']=False
                 post=old.detect(revised,validator,query=case['query']) if method=='H' else None
                 row['post_recovery_validation']=post
-                if post is None or post['invalid'] is False:
+                if admission['allowed'] and (post is None or post['invalid'] is False):
+                    row['recovery_execution_attempted']=True
                     execution=executor.execute(revised);row['execution']=execution
                     row['recovery_success']=old.execution_success(execution)
                     actual=old.returned_ids(execution);row['spatial_correct']=actual==ids if actual is not None else None
-                else:row['recovery_success']=False if post['invalid'] is True else None
+                else:row['recovery_success']=False if not admission['allowed'] or post['invalid'] is True else None
                 row['joint_success']=old.joint_recovery(row['recovery_success'],row['semantic_preservation'],row['spatial_correct'])
             row['recovery_attempt_count']=1 if row['recovery_attempted'] else 0
             row['first_repair_joint_success']=row['joint_success'] if row['recovery_attempted'] else None
@@ -172,6 +180,7 @@ def run(contract_dir,profile_path,benchmark,output,*,execute=False):
             row['costs']={'model_calls':0 if method=='P0' else 1,'review_shared_B4_H':True,
                 'input_tokens':0 if method=='P0' else call.get('input_tokens'),'output_tokens':0 if method=='P0' else call.get('output_tokens'),
                 'review_latency_ms':0 if method=='P0' else call.get('latency_ms'),
+                'recovery_semantic_gate_latency_ms':(row.get('recovery_admission') or {}).get('latency_ms',0),
                 'tool_calls':(row.get('execution') or {}).get('tool_calls_attempted',0)}
             save_new(directory/(method+'.json'),row)
             with (output/'rows.jsonl').open('a',encoding='utf8') as stream:stream.write(json.dumps(row,ensure_ascii=False)+'\n')

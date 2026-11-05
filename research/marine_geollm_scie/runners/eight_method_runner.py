@@ -154,7 +154,7 @@ def project_branch_answer(branch, coverage, *, renderer=render):
     """
     try:
         branch['emitted_answer']=renderer(branch.get('candidate_plan') or {},branch.get('execution') or {},
-            coverage=coverage,validated_qecs=branch.get('validated_qecs',[]))
+            coverage=coverage,validated_qecs=branch.get('validated_qecs',[]),query=branch.get('query'))
     except Exception as exc:
         branch['execution_status_before_projection']=branch.get('status')
         branch['status']='ANSWER_PROJECTION_ERROR'
@@ -347,6 +347,7 @@ def run(output,profile_path,benchmark,*,execute=False,inputs=None,p1_rows=None):
                     model=model,seed=seed,artifact=directory/'review_call_raw.json',calls=review_calls)
             branch_rows=run_branches(initial,directory/'paired',reviewer=reviewer,validator=validator,
                                     executor=executor.execute,query=case['query'],
+                                    spatial_context=case.get('spatial_context') or {},
                                     sql_events=(lambda:executor.db.events) if hasattr(getattr(executor,'db',None),'events') else None)
             review_path=directory/'review_call_raw.json'
             for branch in branch_rows:

@@ -44,3 +44,39 @@ def test_review_failure_is_preserved_without_dropping_other_branches(tmp_path,mo
     def failed(plan):raise TimeoutError()
     rows=run_branches(p,tmp_path/'out',reviewer=failed,validator=lambda q:q,executor=lambda p:{})
     assert [r['status'] for r in rows]==['EXECUTOR_RETURNED','REVIEW_ERROR','VALIDATOR_BLOCKED','REVIEW_ERROR']
+
+
+def test_h_shared_review_repair_is_rejected_before_execution_when_reference_drifts(tmp_path, monkeypatch):
+    import copy
+    from services.orchestrator import execution_validator
+    from research.marine_geollm_scie.runners.eight_fault_recovery import clean_plan, QUERY, CONTEXT
+    monkeypatch.setattr(execution_validator,'is_execution_authorized',lambda q:True)
+    initial=tmp_path/'initial.json'
+    freeze_initial(initial,case_id='x',repeat=0,plan=clean_plan(),generation={})
+    proposal=clean_plan();proposal['tool_calls'][0]['arguments']['reference_geometry']='POINT(130 36)'
+    executions=[]
+    rows=run_branches(initial,tmp_path/'out',reviewer=lambda p:{'plan':copy.deepcopy(proposal),'call':{}},
+        validator=lambda q:q,executor=lambda p:executions.append(p) or {},query=QUERY,spatial_context=CONTEXT)
+    by_method={r['method']:r for r in rows}
+    assert len(executions)==3  # B3, B4, P0; H's added gate is explicit
+    assert by_method['H']['status']=='RECOVERY_SEMANTIC_BLOCKED'
+    assert by_method['H']['execution_callback_invoked'] is False
+    assert by_method['B4']['execution_callback_invoked'] is True
+    assert by_method['H']['candidate_plan_hash']==by_method['B4']['candidate_plan_hash']
+    assert by_method['H']['candidate_plan']==by_method['B4']['candidate_plan']==proposal
+    assert by_method['H']['recovery_admission']['gold_oracle_used'] is False
+
+
+def test_unchanged_composite_task_does_not_trigger_unsupported_single_repair_gate(tmp_path, monkeypatch):
+    import copy
+    from services.orchestrator import execution_validator
+    from research.marine_geollm_scie.runners.eight_fault_recovery import clean_plan
+    monkeypatch.setattr(execution_validator,'is_execution_authorized',lambda q:True)
+    plan=clean_plan();plan['tool_calls']*=2
+    initial=tmp_path/'initial.json';freeze_initial(initial,case_id='x',repeat=0,plan=plan,generation={})
+    proposal=copy.deepcopy(plan);proposal['answer']='Only prose changed'
+    rows=run_branches(initial,tmp_path/'out',reviewer=lambda p:{'plan':proposal,'call':{}},
+        validator=lambda q:q,executor=lambda p:{})
+    h=next(r for r in rows if r['method']=='H')
+    assert h['execution_callback_invoked'] is True
+    assert h['recovery_admission']['enforced'] is False

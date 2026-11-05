@@ -103,3 +103,41 @@ def test_old_rows_are_not_reinterpreted_as_nonempty_measurement():
     assert measurement['status']=='LEGACY_PROTOCOL_NOT_NONEMPTY_VERIFIED'
     assert '미측정(구계약)' in '\n'.join(recovery_measurement_lines(measurement))
     assert rows[0]['joint_success'] is True
+
+
+def test_actual_runner_h_blocks_drift_before_executor_even_when_validator_accepts(tmp_path, monkeypatch):
+    import copy
+    profile={'benchmark_sha256':'fixture_gold','execution_identity':{'source_snapshot_sha256':'fixture_snapshot'},
+             'catalogue':{'path':'fixture','sha256':'fixture'},'model':'fixture',
+             'snapshot_manifest':{'path':'fixture_manifest','sha256':'fixture'},
+             'coverage':{'s101':{'source_sha256':'fixture'}}}
+    path=tmp_path/'profile.json';path.write_text(json.dumps(profile),encoding='utf8')
+    executions=[]
+    class Executor:
+        def __init__(self,*a,**k):self.db=SimpleNamespace(query=lambda *a:[{'source_id':'11'}])
+        def execute(self,plan):
+            executions.append(copy.deepcopy(plan))
+            return {'execution_observation':{'observation_complete':True,'execution_started':True,'execution_succeeded':True},
+                    'receipts':[{'tool_id':'spatial.query','status':'TOOL_RETURNED','result':{'rows':[{'source_id':'11'}]}}]}
+    case=next(c for c in runner.cohort() if c['error_type']=='semantic_distance')
+    proposal=runner.clean_plan();proposal['tool_calls'][0]['arguments']['source']='unrequested_source'
+    monkeypatch.setattr(runner,'cohort',lambda:[case])
+    monkeypatch.setattr(runner,'ensure_identity',lambda *a:None)
+    monkeypatch.setattr(runner,'model_digest',lambda *a:None)
+    monkeypatch.setattr(runner,'ObservedDatabase',lambda:None)
+    monkeypatch.setattr(runner,'V2Executor',Executor)
+    monkeypatch.setattr(runner,'validator_for',lambda *a,**k:None)
+    monkeypatch.setattr(runner,'detect',lambda *a,**k:{'invalid':False,'latency_ms':0})
+    monkeypatch.setattr(runner,'public_context',lambda *a:{})
+    monkeypatch.setattr(runner,'call_review',lambda *a,**k:({'latency_ms':0},{'invalid':True,'plan':proposal},[]))
+    out=tmp_path/'run';runner.run(out,path,tmp_path,execute=True)
+    rows=[json.loads(line) for line in (out/'rows.jsonl').read_text().splitlines()]
+    by_method={r['method']:r for r in rows}
+    assert len(executions)==2  # common control + B4; no H spatial invocation
+    assert by_method['B4']['recovery_execution_attempted'] is True
+    assert by_method['H']['recovery_execution_attempted'] is False
+    assert by_method['H']['recovery_admission']['allowed'] is False
+    assert by_method['H']['joint_success'] is False
+    assert by_method['H']['recovery_success'] is False
+    assert by_method['H']['spatial_correct'] is None
+    assert proposal==by_method['H']['recovered_plan']==by_method['B4']['recovered_plan']
