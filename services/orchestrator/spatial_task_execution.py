@@ -18,6 +18,7 @@ from shapely.geometry import box
 
 from shared.schemas.agent import ExecutionSlots, QueryExecutionContext
 from services.orchestrator.execution_validator import validate_execution_context, is_execution_authorized
+from services.orchestrator.request_constraints import capture_request_constraints
 from services.orchestrator.schema_binding_adapter import SchemaBindingAdapter
 from services.orchestrator.s101_radius_execution import (
     RadiusProblem, _registry, _spatial, _place_entries, resolve_reference,
@@ -137,6 +138,8 @@ def execute_spatial_task(state):
         return None
     spatial, subtasks, features = _spatial(state), [], []
     try:
+        # Capture before resolution. A bound candidate may not become a user selection.
+        request_constraints = capture_request_constraints(state['query'], spatial)
         if state.get('user_id') == 'blocked_user':
             raise RadiusProblem('BLOCKED_POLICY', 'ACCESS_DENIED', '이 요청에 대한 접근 권한이 없습니다.')
         if task.get('invalid_count') or not 1 <= task['k'] <= 100:
@@ -197,7 +200,8 @@ def execute_spatial_task(state):
                     continue
                 layer_id, layer = selected
                 qec = make_qec(state, task, target, layer_id, geom, label, resolution)
-                qec = validate_execution_context(qec, binding_adapter=adapter)
+                qec = validate_execution_context(qec, binding_adapter=adapter,
+                                                 request_constraints=request_constraints)
                 if not is_execution_authorized(qec):
                     subtasks.append({'target': target, 'status': 'BLOCKED', 'blockers': qec.blockers,
                         'execution_attempted': False, 'execution_started': False, 'tool_called': False, 'sql_executed': False,

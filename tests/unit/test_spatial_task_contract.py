@@ -316,6 +316,36 @@ def test_validator_denial_has_no_target_sql(task_runtime, monkeypatch):
     assert not any('WITH r AS' in sql for sql, _ in conn.statements)
 
 
+def test_original_selection_is_captured_before_resolver_and_forwarded(task_runtime, monkeypatch):
+    import json
+    conn, _ = task_runtime
+    original = state('Find Wrecks intersecting the selected polygon.')
+    original['spatial_context'] = {'geometry': POLYGON, 'crs': 'EPSG:4326'}
+    other = 'POLYGON((130 36,131 36,131 37,130 37,130 36))'
+    captured = []
+
+    def resolver(query, spatial, connection):
+        spatial['geometry'] = other
+        return wkt.loads(other), 'fixture candidate', {'status': 'CONFIRMED_INPUT'}
+
+    def validator(qec, **kwargs):
+        constraints = kwargs['request_constraints']
+        captured.append(json.loads(constraints.context_json))
+        assert constraints.query == original['query']
+        assert captured[-1]['geometry'] == POLYGON
+        return qec
+
+    monkeypatch.setattr(execution, 'resolve_boundary', resolver)
+    monkeypatch.setattr(execution, 'validate_execution_context', validator)
+    monkeypatch.setattr(execution, 'is_execution_authorized', lambda qec: False)
+    result = execution.execute_spatial_task(original)
+    assert len(captured) == 1
+    assert result['status'] == 'BLOCKED'
+    for flag in ('execution_attempted', 'execution_started', 'tool_called', 'sql_executed'):
+        assert result['search_execution'][flag] is False
+    assert not any('WITH r AS' in sql for sql, _ in conn.statements)
+
+
 def test_failed_sql_submission_preserves_attempt_and_unknown_server_execution(task_runtime):
     conn, _ = task_runtime; conn.fail_targets = {'Wreck'}
     result = execution.execute_spatial_task(state())

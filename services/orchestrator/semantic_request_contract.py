@@ -66,6 +66,29 @@ def _geometry(value):
         return None
 
 
+def _selected_area_required(qec, query):
+    """Recognize an explicit selected area, never infer it from a place name."""
+    from services.orchestrator.spatial_coverage import SPATIAL_OPERATIONS
+    operation = qec.route_plan.get('analysis_type') or qec.slots.analysis_type or qec.slots.operation
+    if operation not in SPATIAL_OPERATIONS:
+        return False
+    return bool(re.search(
+        r'\b(?:selected|chosen|drawn)\s+(?:map\s+)?(?:areas?|polygons?|regions?|boundar(?:y|ies))\b'
+        r'|(?:선택|지정|그린)\s*(?:된|한|해\s*둔)?\s*(?:지도\s*)?(?:영역|다각형|구역|경계)',
+        query, re.I))
+
+
+def _candidate_reference_geometry(qec):
+    """Read the candidate's effective shape for comparison, not selection authority."""
+    value = qec.slots.reference_geometry
+    source = 'slots.reference_geometry'
+    if value is None:
+        spatial = qec.spatial.get('spatial_context') if isinstance(qec.spatial, dict) else None
+        value = spatial.get('geometry') if isinstance(spatial, dict) else None
+        source = 'candidate.spatial.spatial_context.geometry'
+    return _geometry(value), source
+
+
 def check_semantic_request_contract(qec, query, context):
     """Read-only plan checks against an already captured request boundary."""
     blockers, checks = [], {}
@@ -96,17 +119,23 @@ def check_semantic_request_contract(qec, query, context):
             blockers.append('BLOCKED_CONFIG: EVIDENCE_BINDING_MISMATCH')
 
     candidates = context.get('reference_candidates')
-    if isinstance(candidates, list) and len(candidates) > 1:
+    candidate_count = len(candidates) if isinstance(candidates, list) else 0
+    selected_area_required = _selected_area_required(qec, query)
+    if candidate_count > 1 or selected_area_required:
         # Only an explicit request geometry constitutes a selected reference;
         # plan geometry, an available geometry_ref or a model claim does not.
         chosen = _geometry(context.get('geometry'))
-        actual = _geometry(qec.slots.reference_geometry)
+        actual, actual_source = _candidate_reference_geometry(qec)
         checks['reference_selection'] = {
-            'candidate_count': len(candidates), 'selection_source': 'request_context.geometry' if chosen is not None else None,
+            'candidate_count': candidate_count, 'selected_area_required_by_query': selected_area_required,
+            'selection_source': 'request_context.geometry' if chosen is not None else None,
             'selection_present': chosen is not None, 'candidate_geometry_present': actual is not None,
+            'candidate_geometry_source': actual_source if actual is not None else None,
+            'comparison': 'full_geometry_topological_equality',
             'selection_performed': False}
         if chosen is None:
-            blockers.append('NEEDS_USER_INPUT: AMBIGUOUS_REFERENCE_SELECTION')
+            code = 'MISSING_REFERENCE_GEOMETRY' if selected_area_required else 'AMBIGUOUS_REFERENCE_SELECTION'
+            blockers.append('NEEDS_USER_INPUT: ' + code)
         elif actual is not None and not chosen.equals(actual):
             blockers.append('BLOCKED_CONFIG: REQUEST_REFERENCE_MISMATCH')
     return blockers, checks
