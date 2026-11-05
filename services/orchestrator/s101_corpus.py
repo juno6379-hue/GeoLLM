@@ -7,6 +7,7 @@ accepted as a declared dataset scope.
 import hashlib
 import json
 from pathlib import Path
+from psycopg2 import Error as DatabaseError
 
 ROOT = Path(__file__).resolve().parents[2]
 RELATION = 'projection.s101_feature_current'
@@ -137,6 +138,9 @@ def verify_s101_corpus(cursor, binding, contract, *, root=ROOT):
                        geographic_completeness=False)
         if cell_scoped:
             receipt.update(source_dataset_ids=dataset_ids, inventory_scope='ALL_TARGET_ROWS_IN_VERIFIED_SOURCE_CELL')
+    except DatabaseError:
+        # The owning adapter must isolate/rollback SQL failure and retain SQLSTATE.
+        raise
     except Exception as exc:
         receipt.update(reason='SOURCE_IDENTITY_UNVERIFIED', error_type=type(exc).__name__)
     return receipt

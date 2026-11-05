@@ -239,6 +239,8 @@ class SchemaBindingAdapter:
         relation = "knowledge.document_chunks"
         info = self._inspect_relation(relation)
         result.inspected_relations[relation] = info
+        if self._inspection_failed(info, result):
+            return
         columns = {item["name"] for item in info.get("columns", [])}
         required_columns = {"chunk_id", "source_id", "source_sha256", "content", "metadata", "embedding"}
         if not info.get("exists") or not info.get("has_select") or not required_columns <= columns:
@@ -266,6 +268,8 @@ class SchemaBindingAdapter:
                 continue
             info = self._inspect_relation(relation)
             result.inspected_relations[relation] = info
+            if self._inspection_failed(info, result):
+                continue
             if not info.get("exists"):
                 result.blockers.append(f"BLOCKED_CONFIG: relation not found: {relation}")
                 continue
@@ -360,6 +364,8 @@ class SchemaBindingAdapter:
 
         info = self._inspect_relation(relation)
         result.inspected_relations[relation] = info
+        if self._inspection_failed(info, result):
+            return
         if not info.get("exists"):
             result.blockers.append(f"BLOCKED_CONFIG: relation not found: {relation}")
             return
@@ -395,6 +401,8 @@ class SchemaBindingAdapter:
         relation = layer.get("physical_table") or "serving.accident_s101_relation_current"
         info = self._inspect_relation(relation)
         result.inspected_relations[relation] = info
+        if self._inspection_failed(info, result):
+            return result
         if not info.get("exists"):
             result.blockers.append(f"BLOCKED_CONFIG: relation not found: {relation}")
             return result
@@ -425,6 +433,8 @@ class SchemaBindingAdapter:
         geometry_column = layer.get("geometry_column", "geom")
         info = self._inspect_relation(relation)
         result.inspected_relations[relation] = info
+        if self._inspection_failed(info, result):
+            return
         if not info.get("exists"):
             result.blockers.append(f"BLOCKED_CONFIG: relation not found: {relation}")
             return
@@ -447,6 +457,13 @@ class SchemaBindingAdapter:
                 )
             )
 
+    @staticmethod
+    def _inspection_failed(info, result):
+        if info.get('failure_kind') == 'RUNTIME_VERIFICATION_FAILURE':
+            result.blockers.append('BLOCKED_DATA: SOURCE_INSPECTION_FAILED: ' + info['reason'])
+            return True
+        return False
+
     def _inspect_relation(self, relation: str) -> Dict[str, Any]:
         url = os.getenv("S101_DB_URL") or os.getenv("POSTGIS_URL")
         if not url and self.connection is None:
@@ -460,7 +477,9 @@ class SchemaBindingAdapter:
             with connection as conn:
                 if self.connection is None:
                     conn.set_session(readonly=True)
-                with conn.cursor() as cur:
+                from services.orchestrator.verification_transaction import verification_cursor
+                guarded_cursor = verification_cursor(conn) if self.connection is not None else conn.cursor()
+                with guarded_cursor as cur:
                     cur.execute("SELECT set_config('statement_timeout', '5000', true)")
                     cur.execute("select to_regclass(%s)", (relation,))
                     exists = bool(cur.fetchone()[0])
@@ -486,8 +505,10 @@ class SchemaBindingAdapter:
                     has_select = bool(cur.fetchone()[0])
                     return {"exists": exists, "columns": columns, "count": count, "has_select": has_select}
         except Exception as exc:
-            logger.warning("Schema inspection failed", relation=relation, error=str(exc))
-            return {"exists": False, "error": f"{type(exc).__name__}: {exc}"}
+            from services.orchestrator.verification_transaction import verification_failure
+            logger.warning("Schema inspection failed", relation=relation, error_type=type(exc).__name__)
+            return {'exists': None, 'error': type(exc).__name__,
+                    **verification_failure(exc, stage='SOURCE_SCHEMA_INSPECTION')}
 
     def verify_corpus_identity(self, binding, contract):
         """Observe source identity on the executor transaction when one exists."""
@@ -510,7 +531,8 @@ class SchemaBindingAdapter:
                 return (verify_gazetteer_corpus(cursor=cursor) if gazetteer else
                         verify_s101_corpus(cursor, binding, contract))
             if self.connection is not None:
-                with self.connection.cursor() as cursor:
+                from services.orchestrator.verification_transaction import verification_cursor
+                with verification_cursor(self.connection) as cursor:
                     return verify(cursor)
             import psycopg2
             url = os.getenv('S101_DB_URL') or os.getenv('POSTGIS_URL')
@@ -523,7 +545,8 @@ class SchemaBindingAdapter:
                     return verify(cursor)
         except Exception as exc:
             # No database connection details or source contents in gate receipts.
-            return {'status': 'UNVERIFIED', 'reason': type(exc).__name__}
+            from services.orchestrator.verification_transaction import verification_failure
+            return verification_failure(exc, stage='SOURCE_CORPUS_IDENTITY')
 
 
 schema_binding_adapter = SchemaBindingAdapter()

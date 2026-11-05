@@ -152,6 +152,22 @@ def test_verifier_exception_blocks_without_leaking_details():
     assert not is_execution_authorized(result)
     assert 'BLOCKED_DATA: DATA_COVERAGE_UNVERIFIED' in result.blockers
     assert 'SECRET' not in str(result.model_dump())
+    failures = result.provenance['source_verification_failures']
+    assert failures[0]['failure_kind'] == 'RUNTIME_VERIFICATION_FAILURE'
+    assert failures[0]['exception_type'] == 'RuntimeError'
+
+
+def test_verifier_runtime_receipt_retained_without_becoming_coverage_permission():
+    qec = request(); registry, observed = setup(); bound = adapter(qec, registry, observed)
+    bound.verify_corpus_identity.return_value = {
+        'status': 'UNVERIFIED', 'reason': 'QueryCanceled', 'exception_type': 'QueryCanceled',
+        'sqlstate': '57014', 'failure_stage': 'SOURCE_CORPUS_IDENTITY',
+        'failure_kind': 'RUNTIME_VERIFICATION_FAILURE', 'private_error': 'SECRET connection'}
+    result = validate_execution_context(qec, binding_adapter=bound)
+    assert not is_execution_authorized(result)
+    assert 'BLOCKED_DATA: DATA_COVERAGE_UNVERIFIED' in result.blockers
+    assert result.provenance['source_verification_failures'][0]['sqlstate'] == '57014'
+    assert 'SECRET' not in str(result.model_dump())
 
 
 def test_adapter_source_failure_hides_connection_details(monkeypatch):
@@ -164,9 +180,14 @@ def test_adapter_source_failure_hides_connection_details(monkeypatch):
     qec = request(); registry, _ = setup()
     from unittest.mock import MagicMock
     connection = MagicMock()
+    connection.get_transaction_status.return_value = 2
+    connection.autocommit = False
     result = SchemaBindingAdapter(connection=connection).verify_corpus_identity(qec.data_bindings[0],
         registry['layers']['marine_gazetteer']['corpus_contract'])
-    assert result == {'status': 'UNVERIFIED', 'reason': 'RuntimeError'}
+    assert result == {'status': 'UNVERIFIED', 'reason': 'RuntimeError',
+        'exception_type': 'RuntimeError', 'sqlstate': None,
+        'failure_stage': 'SOURCE_CORPUS_IDENTITY', 'failure_kind': 'RUNTIME_VERIFICATION_FAILURE'}
+    assert 'SECRET' not in str(result)
 
 
 def test_adapter_preflight_uses_own_readonly_transaction(monkeypatch):

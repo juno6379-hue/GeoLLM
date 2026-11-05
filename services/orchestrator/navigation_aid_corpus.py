@@ -10,6 +10,7 @@ import json
 import math
 import re
 from pathlib import Path
+from psycopg2 import Error as DatabaseError
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_ASSET = 'Dataset/해양수산부 부산지방해양수산청_항로표지정보_20250623.csv'
@@ -122,6 +123,9 @@ def verify_navigation_aid_corpus(cursor, binding, contract, *, root=ROOT):
             source_scope={'kind': 'SOURCE_BOUND_INVENTORY', 'crs': 'EPSG:4326'},
             limitations=['source_name_policy_not_independent_physical_facility_identity',
                          'not_geographic_or_real_world_completeness'])
+    except DatabaseError:
+        # The owning adapter must isolate/rollback SQL failure and retain SQLSTATE.
+        raise
     except Exception as exc:
         receipt.update(reason='SOURCE_IDENTITY_UNVERIFIED', error_type=type(exc).__name__)
     return receipt

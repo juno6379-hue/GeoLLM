@@ -8,6 +8,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+from psycopg2 import Error as DatabaseError
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_ASSET = 'Dataset/해양수산부_공동활용체계_해양지명_20221231.csv'
@@ -61,6 +62,9 @@ def verify_gazetteer_corpus(cursor, *, root=ROOT):
         receipt.update(status='VERIFIED', row_count=len(actual), snapshot_version='sha256:' + digest,
                        content_sha256=digest, source_locator=SOURCE_ASSET,
                        verification='full_csv_membership_attributes_provenance_postgis_geometry')
+    except DatabaseError:
+        # The owning adapter must isolate/rollback SQL failure and retain SQLSTATE.
+        raise
     except Exception as exc:
         # Do not expose DB connection strings or driver exception messages.
         receipt['reason'] = 'SOURCE_IDENTITY_UNVERIFIED'

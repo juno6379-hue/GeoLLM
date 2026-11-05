@@ -171,8 +171,21 @@ def assess_source_corpus(qec, layer_registry, verifier):
             return None
         try:
             observed = verifier(binding, contract)
-        except Exception:
+        except Exception as exc:
             # A source check outage must never turn into execution permission.
+            from services.orchestrator.verification_transaction import verification_failure
+            failure = verification_failure(exc, stage='SOURCE_CORPUS_IDENTITY')
+            qec.provenance.setdefault('source_verification_failures', []).append(
+                {'dataset_id': binding.dataset_id, 'relation': binding.relation, **failure})
+            return None
+        if isinstance(observed, dict) and observed.get('failure_kind') == 'RUNTIME_VERIFICATION_FAILURE':
+            # Preserve diagnostic identity, never private connection/exception
+            # text or an execution permission. UNKNOWN remains fail closed.
+            safe = {key: observed.get(key) for key in (
+                'status', 'reason', 'exception_type', 'sqlstate', 'failure_stage',
+                'failure_kind', 'savepoint_cleanup_error_type') if key in observed}
+            qec.provenance.setdefault('source_verification_failures', []).append(
+                {'dataset_id': binding.dataset_id, 'relation': binding.relation, **safe})
             return None
         if (not isinstance(observed, dict) or observed.get('status') != 'VERIFIED'
                 or observed.get('dataset_id') != binding.dataset_id
