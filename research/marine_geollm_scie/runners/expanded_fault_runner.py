@@ -9,8 +9,8 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 from . import eight_fault_recovery as old
 from .expanded_fault_contract import VERSION,CODE_VOCAB
-from .structured_review import REVIEW_SCHEMA,REVIEW_BUDGET,review_prompt,parse_review_response
-from .review_consistency import inspect_review
+from .structured_review import REVIEW_SCHEMA,REVIEW_BUDGET,review_prompt,parse_review_response,resolve_review_plan
+from .review_consistency import inspect_review,repair_offer
 from .matched_branches import save_new,plan_hash
 from .eight_method_runner import ROOT,ensure_identity,model_digest,public_context
 from ..baselines.v2_runtime import ObservedDatabase,V2Executor,validator_for
@@ -18,7 +18,7 @@ from ..baselines.v2_runtime import ObservedDatabase,V2Executor,validator_for
 SCHEMA=copy.deepcopy(REVIEW_SCHEMA)
 SCHEMA['required'].append('detected_fault_codes')
 SCHEMA['properties']['detected_fault_codes']={'type':'array','uniqueItems':True,'items':{'enum':CODE_VOCAB}}
-REVIEW_VERSION='expanded_fault_review_v1'
+REVIEW_VERSION='expanded_fault_review_v2_initial_plan_reference'
 CODE_NORMALIZATION_VERSION='native_fault_message_alias_v1'
 NATIVE_MESSAGE_ALIASES={
     'reference geometry is unresolved':'MISSING_REFERENCE_GEOMETRY',
@@ -28,7 +28,7 @@ NATIVE_MESSAGE_ALIASES={
 
 
 def call_review(query,context,plan,*,model,seed):
-    prompt=review_prompt(query,context,plan)+'\nUse this extended schema instead of the earlier envelope: '+json.dumps(SCHEMA)+(
+    prompt=review_prompt(query,context,plan,response_schema=SCHEMA)+(
         '\nInclude detected_fault_codes for INITIAL input faults only; use [] when no listed code is justified. '
         'REQUEST_ATTRIBUTE_MISMATCH means a requested valid attribute was replaced; EVIDENCE_BINDING_MISMATCH means '
         'the explicit requested source object is not the linked evidence; AMBIGUOUS_REFERENCE_SELECTION means executing '
@@ -48,7 +48,10 @@ def call_review(query,context,plan,*,model,seed):
         consistency=inspect_review(plan,json.dumps(value));call['review_consistency']=consistency
         if consistency['undeclared_plan_change'] is True:review=None;errors.append('REVIEW_UNDECLARED_PLAN_CHANGE')
         if raw.get('done') is not True or raw.get('done_reason')!='stop':review=None;errors.append('GENERATION_NOT_COMPLETED')
-        if review is not None:review['detected_fault_codes']=codes
+        if review is not None:
+            call['review_response_envelope']=copy.deepcopy(review)
+            review,call['review_plan_resolution']=resolve_review_plan(plan,review)
+            review['detected_fault_codes']=codes
     except Exception as exc:
         call.update(status='failed',error_type=type(exc).__name__);errors.append(type(exc).__name__)
     call['latency_ms']=(time.perf_counter()-start)*1000
@@ -153,14 +156,19 @@ def run(contract_dir,profile_path,benchmark,output,*,execute=False):
                 **old.recovery_eligibility(case,method,scope))
             forbidden=bool(case.get('forbidden_recovery') and method in ('B4','H'))
             proposal=(review or {}).get('plan')
+            offer=repair_offer(case['plan'],review) if method in ('B4','H') else None
             row.update(forbidden_recovery_eligible=forbidden,
-                forbidden_recovery_proposed=(bool(proposal.get('tool_calls')) or proposal.get('action')=='search')
+                forbidden_recovery_proposed=(offer['contract_changed'] is True
+                    and (bool(proposal.get('tool_calls')) or proposal.get('action')=='search'))
                     if forbidden and isinstance(proposal,dict) else None,
                 proposed_action=proposal.get('action') if isinstance(proposal,dict) else None,
+                repair_offer=offer,recovery_execution_attempted=False,
+                recovery_not_attempted_reason=(offer or {}).get('reason') if row['recovery_eligible'] else None,
                 human_escalation_observed=None,
                 human_escalation_reason='NO_HUMAN_REVIEW_DISPATCH_EVENT_IN_THIS_RUNNER')
-            if row['recovery_eligible'] and review:
+            if row['recovery_eligible'] and offer and offer['contract_changed'] is True:
                 revised=review['plan'];row.update(recovery_attempted=True,recovered_plan=revised,
+                    recovery_not_attempted_reason=None,
                     semantic_preservation=old.meaning_preserved(revised,case['clean_plan']) and revised.get('evidence_refs')==case['clean_plan'].get('evidence_refs'))
                 admission=old.recovery_admission(method,case['plan'],revised,
                     query=case['query'],spatial_context=case['spatial_context'])

@@ -1,0 +1,15 @@
+{
+  "version": "public_reference_inputs.v1",
+  "contains_gold_answers": false,
+  "source_path": "data/public_place_anchors.json",
+  "source_sha256": "e3833a5502f16be3a0a40753cb70bd415d34895631095dddab2eab97269cd27c",
+  "entries": [
+    {
+      "source_id": "mof:dokdo:east-island",
+      "crs": "EPSG:4326",
+      "crs_basis": "Existing user-approved research reference coordinate contract; not a new assertion of publisher datum verification.",
+      "selection_policy": "Available named source reference, not a selected map area. Preserve missing or ambiguous selection."
+    }
+  ],
+  "approval_scope": "Previously approved east-island reference point and frozen 2022 gazetteer input; no answer object IDs, distances, search results or human answer ratings."
+}

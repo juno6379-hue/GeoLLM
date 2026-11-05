@@ -6,7 +6,7 @@ the proposed execution contract need an explicit initial-invalid model verdict.
 import hashlib
 import json
 
-VERSION = 'review_initial_plan_consistency_v1'
+VERSION = 'review_initial_plan_consistency_v2_reference'
 
 
 def _normal(value):
@@ -74,6 +74,15 @@ def inspect_review(initial_plan, raw_response):
     if isinstance(value.get('initial_checks'), dict):
         receipt['raw_initial_checks'] = value['initial_checks']
     proposed = value.get('plan')
+    if (isinstance(initial_plan,dict) and value.get('invalid') is False
+            and 'plan' in value and proposed is None):
+        original_contract=_normal({k:v for k,v in initial_plan.items() if k!='answer'})
+        receipt.update(plan_reference_mode='REUSE_INITIAL_NO_REPAIR',
+                       effective_plan_sha256=_hash(initial_plan),
+                       initial_contract_sha256=_hash(original_contract),
+                       proposed_contract_sha256=None,changed_contract_paths=[],
+                       undeclared_plan_change=False)
+        return receipt
     if not isinstance(initial_plan, dict) or not isinstance(proposed, dict):
         return receipt
     receipt['proposed_plan_sha256'] = _hash(proposed)
@@ -84,4 +93,33 @@ def inspect_review(initial_plan, raw_response):
                    proposed_contract_sha256=_hash(proposed_contract),
                    changed_contract_paths=changes,
                    undeclared_plan_change=bool(changes) if value.get('invalid') is False else False)
+    return receipt
+
+
+def repair_offer(initial_plan, review):
+    """Separate a declared repair from a no-change reference or copied plan.
+
+    This is structural measurement only. It cannot establish the correctness of
+    the initial verdict, the proposed repair or any executed spatial result.
+    """
+    receipt={'version':'review_repair_offer_v1','initial_plan_sha256':_hash(initial_plan),
+        'candidate_proposed':False,'candidate_plan_sha256':None,
+        'contract_changed':None,'changed_contract_paths':None,
+        'reason':'NO_USABLE_REVIEW','semantic_correctness_assessed':False,
+        'execution_approved':False}
+    if not isinstance(review,dict):
+        return receipt
+    if review.get('invalid') is False:
+        receipt.update(reason='INITIAL_PLAN_REFERENCE_NO_REPAIR',contract_changed=False,
+                       changed_contract_paths=[])
+        return receipt
+    proposed=review.get('plan')
+    if review.get('invalid') is not True or not isinstance(proposed,dict):
+        receipt['reason']='NO_DECLARED_REPAIR_CANDIDATE'
+        return receipt
+    comparison=inspect_review(initial_plan,_json({'invalid':True,'plan':proposed}))
+    changes=comparison.get('changed_contract_paths')
+    receipt.update(candidate_proposed=True,candidate_plan_sha256=_hash(proposed),
+        changed_contract_paths=changes,contract_changed=bool(changes) if changes is not None else None,
+        reason='DECLARED_CONTRACT_CHANGE' if changes else 'DECLARED_NO_CONTRACT_CHANGE')
     return receipt

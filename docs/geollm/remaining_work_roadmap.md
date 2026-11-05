@@ -1,5 +1,13 @@
 # GeoLLM 현재 상태와 다음 작업
 
+## 2026-11-05 14:32 K1 부분 원본 보존·K5 중지 및 생성/검토/공간계약 수정 — 최신
+
+- 최신 사용자 지시: 기존 K1을 보존하고 응답형식·LLM검토판정·공간도구선택 오류를 여러 에이전트로 수정/검증. 새 동결 K1을 확인한 뒤 K5 진행. 아래의 기존 자동 K5 연결 상태는 폐기되었다.
+- `E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v1/k1_v1`은 P1 18개+baseline92개 수집 상태로 사용자 요청 중단. 실제 연구worker 명령줄/부모PID 확인 후 해당 자식만 종료, supervisor/자식 종료 확인. `USER_STOP_REQUEST.json` 및 `repair_staging/preservation_v1/preserved_hashes.json`에 원333파일SHA/420동결소스검증/309소스사본 보존. 원본은 실패/미측정을 포함하여 그대로 유지한다.
+- 기존 controller는 STOPPED_PRESERVED_NO_AUTO_RESTART, BASE STOP_AFTER_K1과 K1 STOP_AFTER_STAGE 유지, K5 미실행. 실행lock은 실제 연구worker 부재 확인 후 원소유40840의3개만 보존·해제했다.
+- [수정·검증 기록](priority_generation_repairs_20261105.md). 세 연구 수정을 병렬 진행했고 실제선택과available geometry_ref를혼동하는 native 계약공백은 별도 운영 수정으로 분리한다. 기존 dirty UI/feedback/원문worker 변경은 보존.
+- 다음: 오프라인/교차감사→운영 선택계약 실제API 정상·부정→새원천/코드/profilefreeze→실제모델·SQL 개발probe→새전체K1→원본/세오류군검토gate→K5. 새K1검토 없이 수집완료만으로 K5 자동시작금지. 새 E: 루트 `20261105_priority_v2` 예정. 실제인간1776답변채점·최종holdout은미완료이며holdout본문미사용. 새push요청없음.
+
 ## 2026-11-05 새 전체 K1/K5 준비 및 사용자 지정 E: 저장공간 — 최신 진행
 
 - 사용자 승인: 새 원천/코드 freeze → K1 전체 → K5 → 신규K1 296 + K5 1,480 = 1,776답변 실제 인간 채점 → 최종freeze 뒤 holdout. [실행계약](../../research/marine_geollm_scie/protocol/priority_execution_20261105_KR.md) 참조. 새 K1 모델 수집을 UTC 2026-11-05 04:12에 시작했다. K5는 아직 미실행이다.

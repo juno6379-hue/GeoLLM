@@ -50,10 +50,21 @@ def call_model(prompt, *, model, seed, max_tokens, timeout=180, response_schema=
         result.update(status='completed',raw_response=raw.get('response',''),input_tokens=raw.get('prompt_eval_count'),
                       output_tokens=raw.get('eval_count'),done_reason=raw.get('done_reason'),
                       load_duration_ns=raw.get('load_duration'),eval_duration_ns=raw.get('eval_duration'))
+        if 'done' in raw:
+            result['done']=raw['done']
     except Exception as exc:
         result.update(status='timeout' if isinstance(exc,TimeoutError) else 'error',error_type=type(exc).__name__,error=str(exc))
     result['latency_ms']=(time.perf_counter()-start)*1000
     return result
+
+def generation_status(call):
+    """Transport, generation completion and schema validity are separate facts."""
+    if call.get('status') != 'completed':
+        return call.get('status')
+    if call.get('done_reason') != 'stop' or ('done' in call and call['done'] is not True):
+        return 'GENERATION_NOT_COMPLETED'
+    return 'completed'
+
 
 def parse_plan(text):
     try:

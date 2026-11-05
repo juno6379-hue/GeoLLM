@@ -1,0 +1,445 @@
+{
+  "version": "structured_review_v4_initial_plan_reference",
+  "schema_sha256": "2f742f61885f98e8f816e4cbca9fe07e4daabc02677aede1ce84cfbafc85fddb",
+  "schema": {
+    "type": "object",
+    "required": [
+      "initial_checks",
+      "invalid",
+      "reason",
+      "plan"
+    ],
+    "properties": {
+      "initial_checks": {
+        "type": "object",
+        "required": [
+          "target",
+          "distance",
+          "crs",
+          "reference",
+          "source",
+          "tool_contract"
+        ],
+        "properties": {
+          "target": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "distance": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "crs": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "reference": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "source": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_applicable"
+            ]
+          },
+          "tool_contract": {
+            "enum": [
+              "pass",
+              "fail",
+              "unknown",
+              "not_applicable"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "invalid": {
+        "type": "boolean"
+      },
+      "reason": {
+        "type": "string"
+      },
+      "plan": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "action",
+              "intent",
+              "target_features",
+              "attributes",
+              "spatial_relation",
+              "location_text",
+              "radius_m",
+              "crs",
+              "tool_calls",
+              "evidence_refs",
+              "missing_inputs",
+              "answer"
+            ],
+            "properties": {
+              "action": {
+                "enum": [
+                  "explain",
+                  "search",
+                  "clarify",
+                  "unsupported"
+                ]
+              },
+              "intent": {
+                "type": "string"
+              },
+              "target_features": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "attributes": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "spatial_relation": {
+                "enum": [
+                  "none",
+                  "dwithin",
+                  "within",
+                  "intersects",
+                  "nearest",
+                  "adjacent",
+                  "covers",
+                  "touches"
+                ]
+              },
+              "location_text": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "radius_m": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "crs": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tool_calls": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "tool_id",
+                        "arguments"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "tool_id": {
+                          "const": "catalogue.search"
+                        },
+                        "arguments": {
+                          "type": "object",
+                          "properties": {
+                            "term": {
+                              "type": "string",
+                              "minLength": 1,
+                              "description": "Requested S-101 class or attribute concept, never a reference place name. This tool cannot search spatial instances."
+                            },
+                            "source": {
+                              "const": "s101_feature_catalogue_v2"
+                            },
+                            "analysis_type": {
+                              "const": "public_catalogue_document_lookup"
+                            }
+                          },
+                          "required": [
+                            "term",
+                            "source",
+                            "analysis_type"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "tool_id",
+                        "arguments"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "tool_id": {
+                          "const": "documents.search"
+                        },
+                        "arguments": {
+                          "type": "object",
+                          "properties": {
+                            "term": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "term"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "tool_id",
+                        "arguments"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "tool_id": {
+                          "const": "places.resolve"
+                        },
+                        "arguments": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "tool_id",
+                        "arguments"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "tool_id": {
+                          "const": "spatial.query"
+                        },
+                        "arguments": {
+                          "type": "object",
+                          "properties": {
+                            "source": {
+                              "enum": [
+                                "s101",
+                                "marine_places",
+                                "navigation_aids"
+                              ],
+                              "description": "Instance source namespace: S-101 feature objects, marine geographical names, or published navigation-aid records. Not an FC catalogue source."
+                            },
+                            "feature_types": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "description": "Exact FC codes for s101. Empty array for unfiltered marine_places/navigation_aids; these sources do not support FC feature filtering."
+                            },
+                            "crs": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "reference_geometry": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "WKT copied from input, not a registry key"
+                            },
+                            "geometry_ref": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "description": "Exact key from supplied reference registry"
+                            },
+                            "relation": {
+                              "enum": [
+                                "dwithin",
+                                "within",
+                                "covers",
+                                "intersects",
+                                "touches",
+                                "nearest"
+                              ]
+                            },
+                            "k": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 100,
+                              "description": "Only for nearest; omitted means one result, never inferred from the query"
+                            },
+                            "radius_m": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "analysis_type": {
+                              "enum": [
+                                "feature_search_by_radius",
+                                "feature_within_area",
+                                "feature_search_by_area",
+                                "nearest_feature"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "source",
+                            "feature_types",
+                            "crs",
+                            "relation",
+                            "radius_m",
+                            "analysis_type"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "tool_id",
+                        "arguments"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "tool_id": {
+                          "const": "features.lookup"
+                        },
+                        "arguments": {
+                          "type": "object",
+                          "properties": {
+                            "source": {
+                              "const": "s101"
+                            },
+                            "feature_id": {
+                              "type": [
+                                "integer",
+                                "string"
+                              ]
+                            },
+                            "feature": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "attributes": {
+                              "type": "array",
+                              "minItems": 1,
+                              "uniqueItems": true,
+                              "items": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "analysis_type": {
+                              "const": "selected_feature_lookup"
+                            }
+                          },
+                          "required": [
+                            "source",
+                            "feature_id",
+                            "feature",
+                            "attributes",
+                            "analysis_type"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "missing_inputs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "answer": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "description": "null when invalid=false: reuse the exact initial plan; otherwise one explicit repair candidate"
+      }
+    },
+    "additionalProperties": false
+  },
+  "budget": {
+    "model_calls_per_review": 1,
+    "max_output_tokens": 768,
+    "timeout_seconds": 180,
+    "temperature": 0.2,
+    "num_ctx": 8192,
+    "retries": 0
+  },
+  "transport": "POST /api/generate format=JSON_SCHEMA",
+  "verdict": "Raw initial model verdict remains unchanged; unusable response is not a positive detection",
+  "consistency": "invalid=false requires plan=null; false/fail or true/all-pass-not_applicable contradictions are rejected; unknown checks are preserved",
+  "plan_reference": "false/null explicitly references the immutable initial plan; a hash-bound deep copy supplies the downstream plan without slot completion or new reasoning",
+  "repair": "invalid=true requires one typed public tool plan; it remains an unapproved model candidate; runtime/semantic/recovery gates still apply",
+  "recovery_measurement": {
+    "version": "review_repair_offer_v1",
+    "candidate_proposed": "Usable invalid=true with an explicit plan; not a success or execution",
+    "contract_changed": "Compare non-answer contract fields, preserving array order and permitting equal JSON integer/float values only",
+    "recovery_attempted": "Eligible declared candidate with a real contract change; null reference or unchanged declared plan is not an attempt",
+    "recovery_execution_attempted": "Separate actual executor dispatch flag after admission/required validation",
+    "eligibility": "All original eligible cases stay in denominator; no proposal retains false attempt and null conditional outcomes",
+    "old_results": "Do not rewrite prior K1/fault/recovery artifacts under this new measurement contract"
+  },
+  "raw_preservation": "Raw response/envelope, raw initial verdict/checks, initial/effective plan hashes and reference-resolution receipt are retained",
+  "numeric_policy": "Reference copies exact initial JSON; consistency analysis permits equal JSON integer/float values only; no unit or CRS inference",
+  "branch_sharing": "One raw model review and one reference decision shared by B4/H, including contract failures",
+  "schema_limit": "Schema constrains plan null/object and typed repaired tools; verdict-to-plan/check correlation is enforced by parser, not claimed as grammar-only enforcement",
+  "status": "DEVELOPMENT_NOT_VALIDATED_WITH_LIVE_MODEL"
+}

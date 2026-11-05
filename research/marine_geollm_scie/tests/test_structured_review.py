@@ -7,7 +7,7 @@ from research.marine_geollm_scie.runners.eight_fault_recovery import clean_plan
 
 def envelope():
     return {'initial_checks':dict.fromkeys(sr.CHECK_FIELDS,'pass'),
-            'invalid':False,'reason':'explicit input matches','plan':clean_plan()}
+            'invalid':False,'reason':'explicit input matches','plan':None}
 
 
 @pytest.mark.parametrize('value',[None,[],{},True,clean_plan(),dict(envelope(),invalid='false'),
@@ -18,7 +18,8 @@ def test_malformed_no_wrapper_or_verdict_fabrication(value):
 
 
 def test_valid_covers_and_nonfinite_boundary():
-    value=envelope();value['plan']['spatial_relation']='covers'
+    value=envelope();value.update(invalid=True,plan=clean_plan())
+    value['initial_checks']['target']='fail';value['plan']['spatial_relation']='covers'
     assert sr.parse_review_response(json.dumps(value))==(value,[])
     value['plan']['tool_calls'][0]['arguments']['bad']=float('nan')
     assert sr.parse_review_response(json.dumps(value))[0] is None
@@ -55,6 +56,7 @@ def test_model_check_contradiction_is_missing_not_corrected_detection():
     assert sr.parse_review_response(original)==(None,['REVIEW_VERDICT_CONTRADICTION'])
     assert json.dumps(value)==original and value['invalid'] is False
     value['invalid']=True
+    value['plan']=clean_plan()
     assert sr.parse_review_response(json.dumps(value))==(value,[])
 
 

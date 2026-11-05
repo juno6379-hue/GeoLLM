@@ -15,7 +15,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 R = ROOT / 'research/marine_geollm_scie'
-VERSION = 'priority_full_development_k5.v1'
+VERSION = 'priority_full_development_k5.v2_reviewed_k1'
 EXPECTED = {'main': 296, 'fault_recovery': 207, 'rq1_appendix': 32, 'ablation': 222}
 METHODS = ('B0', 'B1', 'B2', 'B3', 'B4', 'P0', 'H', 'P1')
 OLD = R / 'benchmark/gold_v2_immutable_20261101_v1'
@@ -160,7 +160,69 @@ def verify_collection(folder, config):
     return dict(counts=counts, total_observations=sum(counts.values()), sql_diagnostics=8, artifact_hashes=pins)
 
 
-def prepare(k1, output):
+def validate_k1_review(k1, review_path, collection):
+    """Require an explicit raw-bound engineering review, never human scoring.
+
+    Collection completion alone cannot start K5. A reviewer must inspect the
+    new K1 implementation failures and retain residual model failures. This
+    receipt is an engineering sign-off, not proof of semantic correctness.
+    """
+    k1, review_path = path(k1), path(review_path)
+    if not review_path.is_relative_to(k1.parent):
+        raise ValueError('K1 engineering review must be inside this study directory')
+    initial_review_hash = sha(review_path)
+    review = read(review_path)
+    expected_fingerprint = hashlib.sha256(json.dumps(collection['artifact_hashes'],
+        sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    if (review.get('version') != 'k1_engineering_review.v1'
+            or review.get('status') != 'APPROVED_FOR_K5'
+            or path(review.get('k1_run', '')) != k1
+            or review.get('k1_contract_sha256') != sha(k1/'contract.json')
+            or review.get('collection_artifacts_sha256') != expected_fingerprint
+            or review.get('scope') != 'IMPLEMENTATION_AND_RAW_INTEGRITY_NOT_HUMAN_ACCURACY'
+            or review.get('human_accuracy_measured') is not False
+            or review.get('holdout_read') is not False
+            or review.get('blocking_implementation_defects') != []):
+        raise ValueError('New K1 requires an exact raw-bound engineering review before K5')
+    findings = review.get('findings')
+    if not isinstance(findings, dict) or set(findings) != {'response_format', 'review_consistency', 'spatial_tool_contract'}:
+        raise ValueError('All three repaired failure families require review')
+    evidence = []
+    for finding in findings.values():
+        if (finding.get('disposition') not in {'VERIFIED', 'RESIDUAL_MODEL_LIMITATION_RECORDED'}
+                or not isinstance(finding.get('notes'), str) or not finding['notes'].strip()
+                or not isinstance(finding.get('evidence'), list) or not finding['evidence']):
+            raise ValueError('Reviewed failure family needs explicit disposition and evidence')
+        for entry in finding['evidence']:
+            artifact = path(entry['path'])
+            if not artifact.is_relative_to(k1.parent) or sha(artifact) != entry['sha256']:
+                raise ValueError('K1 engineering review evidence changed or outside this study')
+            evidence.append(artifact)
+    if not isinstance(review.get('remaining_limitations'), list):
+        raise ValueError('Remaining model and measurement limitations must be explicit')
+    if sha(review_path) != initial_review_hash:
+        raise ValueError('K1 engineering review changed during validation')
+    return [review_path, *evidence]
+
+
+def require_reviewed_k1(config):
+    """Revalidate the engineering gate at execution, not only preparation."""
+    binding = config.get('k1_engineering_review')
+    if not isinstance(binding, dict) or binding.get('scope') != 'IMPLEMENTATION_AND_RAW_INTEGRITY_NOT_HUMAN_ACCURACY':
+        raise ValueError('K5 execution requires the pinned new K1 engineering review')
+    review_path = path(binding['path'])
+    if (binding.get('sha256') != sha(review_path)
+            or config.get('frozen_hashes', {}).get(str(review_path)) != binding['sha256']):
+        raise ValueError('K1 engineering review is missing from the frozen contract or changed')
+    collection = verify_collection(path(config['k1']), config)
+    verified = validate_k1_review(config['k1'], review_path, collection)
+    for artifact in verified:
+        if config['frozen_hashes'].get(str(artifact)) != sha(artifact):
+            raise ValueError('Reviewed K1 evidence is not frozen at the verified bytes')
+    return collection
+
+
+def prepare(k1, output, review_path=None):
     k1, output = path(k1), path(output)
     if output.exists() or output.is_relative_to(k1):
         raise FileExistsError('Fresh separate repeat directory required')
@@ -208,9 +270,14 @@ def prepare(k1, output):
         raise ValueError('K5 cohort paths/inputs must exactly retain the actual K1 contract')
     files += [item for base in (path(config['faults']), path(config['rq3_contract'])) for item in base.rglob('*') if item.is_file()]
     prerequisite = verify_collection(k1, config)
+    reviewed = validate_k1_review(k1, review_path or k1/'k5_readiness_review.json', prerequisite)
+    files += reviewed
+    config['k1_engineering_review'] = {'path': str(reviewed[0]), 'sha256': sha(reviewed[0]),
+        'scope': 'IMPLEMENTATION_AND_RAW_INTEGRITY_NOT_HUMAN_ACCURACY'}
     config['frozen_hashes'] = {str(path(p)):sha(p) for p in files}
     config['k1_artifact_hashes'] = prerequisite['artifact_hashes']
     check_frozen(config)
+    require_reviewed_k1(config)
     output.mkdir(parents=True)
     write(output/'contract.json', config)
     write(output/'status.json', dict(status='PREPARED_NOT_EXECUTED', contract_sha256=sha(output/'contract.json'),
@@ -319,6 +386,7 @@ def execute(output):
     if status.get('status') != 'PREPARED_NOT_EXECUTED' or sha(output/'contract.json') != status['contract_sha256']:
         raise ValueError('No resume/reuse or changed contract')
     check_frozen(config)
+    require_reviewed_k1(config)
     locks=[]
     try:
         for name in ('rq_complete_active.lock','eight_comparison_active.lock','scie_repeat_active.lock'):
@@ -362,8 +430,9 @@ def execute(output):
 if __name__ == '__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--k1');parser.add_argument('--output',required=True)
+    parser.add_argument('--k1-review', help='Raw-bound engineering sign-off for this new K1')
     parser.add_argument('--execute',action='store_true')
     args=parser.parse_args()
-    if args.k1: prepare(args.k1,args.output)
+    if args.k1: prepare(args.k1,args.output,args.k1_review)
     if args.execute: execute(args.output)
     elif not args.k1: parser.error('--k1 is required for offline preparation')

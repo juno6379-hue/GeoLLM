@@ -37,7 +37,7 @@ def test_false_verdict_cannot_silently_replace_execution_arguments(monkeypatch, 
     before = copy.deepcopy(initial)
     raw, calls = transport(monkeypatch, review(clean_plan()))
     call, parsed, errors = sr.call_review('request', {}, initial, model='fake', seed=42)
-    assert parsed is None and errors == ['REVIEW_UNDECLARED_PLAN_CHANGE']
+    assert parsed is None and 'REVIEW_UNDECLARED_PLAN_CHANGE' in errors
     assert call['raw_response'] == raw and call['review_usable'] is False
     receipt = call['review_consistency']
     assert receipt['raw_initial_invalid'] is False and receipt['verdict_corrected'] is False
@@ -45,14 +45,14 @@ def test_false_verdict_cannot_silently_replace_execution_arguments(monkeypatch, 
     assert initial == before and len(calls) == 1
 
 
-def test_answer_only_and_json_numeric_format_changes_do_not_reject(monkeypatch):
+def test_equivalent_resynthesized_plan_is_not_a_null_reference(monkeypatch):
     initial = clean_plan(); proposed = copy.deepcopy(initial)
     proposed['answer'] = 'wording only'
     proposed['radius_m'] = 1000.0
     proposed['tool_calls'][0]['arguments']['radius_m'] = 1000.0
     transport(monkeypatch, review(proposed))
     call, parsed, errors = sr.call_review('request', {}, initial, model='fake', seed=42)
-    assert parsed is not None and not errors
+    assert parsed is None and errors==['REVIEW_ACCEPTANCE_MUST_REFERENCE_INITIAL']
     assert call['review_consistency']['changed_contract_paths'] == []
     assert call['review_consistency']['initial_contract_sha256'] == call['review_consistency']['proposed_contract_sha256']
 
@@ -106,13 +106,13 @@ def test_shared_b4_h_contract_failure_never_invokes_reviewed_execution(tmp_path,
     assert all(r['status'] == 'REVIEW_ERROR' and not r['execution_callback_invoked'] for r in branches)
     receipt = json.loads(artifact.read_text())
     assert receipt['review'] is None and receipt['call']['raw_response'] == raw
-    assert receipt['errors'] == ['REVIEW_UNDECLARED_PLAN_CHANGE']
+    assert 'REVIEW_UNDECLARED_PLAN_CHANGE' in receipt['errors']
 
 
 def test_new_protocol_and_consistency_source_are_in_fresh_freeze():
     from research.marine_geollm_scie.runners.freeze_comparison_sources import execution_files
     root = Path(__file__).resolve().parents[3]
-    protocol = root / 'research/marine_geollm_scie/protocol/structured_review_v3.json'
+    protocol = root / 'research/marine_geollm_scie/protocol/structured_review_v4.json'
     data = json.loads(protocol.read_text(encoding='utf-8'))
     assert data['version'] == sr.REVIEW_VERSION and data['schema_sha256'] == sr.SCHEMA_SHA256
     assert data['schema'] == sr.REVIEW_SCHEMA and data['budget'] == sr.REVIEW_BUDGET

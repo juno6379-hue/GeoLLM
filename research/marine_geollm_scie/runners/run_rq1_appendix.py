@@ -7,10 +7,11 @@ from pathlib import Path
 import time
 
 from .eight_method_runner import (ROOT, build_packet, call_model, parse_candidate, make_prompt,
-                                 ensure_identity, model_digest, costs, NO_SPATIAL)
+                                 ensure_identity, model_digest, costs, NO_SPATIAL, V2_PLAN_SCHEMA)
 from .study_identity import study_cases, verify_benchmark
 from .matched_branches import save_new
 from ..evaluation.rq5_costs import event_ledger
+from ..baselines.plan_comparison import generation_status
 
 METHODS=('B1','B2')
 CONDITIONS={'OFFICIAL_TERM','DOMAIN_KOREAN','COLLOQUIAL','UNREGISTERED_SYNONYM_MIXED'}
@@ -86,18 +87,25 @@ def run(profile_path, benchmark, output, *, execute=False, inputs=None):
                     save_new(directory/(method+'_prompt.json'),{'prompt':prompt,'query_sha256':hashlib.sha256(case['query'].encode()).hexdigest()})
                     try:
                         call=call_model(prompt,model=profile['model'],seed=profile.get('seed',42),
-                            max_tokens=budget['max_tokens'],timeout=budget['timeout_seconds'])
+                            max_tokens=budget['max_tokens'],timeout=budget['timeout_seconds'],
+                            response_schema=V2_PLAN_SCHEMA)
                     except Exception as exc:
                         call={'status':'error','error_type':type(exc).__name__,'raw_response':None,
                               'input_tokens':None,'output_tokens':None,'latency_ms':(time.perf_counter()-start)*1000}
                     call['event_id']=case['case_id']+':'+method+':appendix_generation:0'
                     calls=[call];save_new(directory/(method+'_call.json'),call)
-                    candidate,valid,schema_errors=parse_candidate(call.get('raw_response'))
-                    status=(call.get('status') if call.get('status')!='completed' else 'completed' if valid else 'INVALID_RESPONSE')
+                    candidate,valid,schema_errors=parse_candidate(call.get('raw_response'),schema=V2_PLAN_SCHEMA)
+                    if call.get('status')!='completed':schema_errors=[]
+                    generation_state=generation_status(call)
+                    status=(generation_state if generation_state!='completed' else 'completed' if valid else 'INVALID_RESPONSE')
+                finish_reason=calls[0].get('done_reason') if calls else None
                 row={'case_id':case['case_id'],'query':case['query'],'method':method,'repeat':0,
                     'condition':case['condition'],'terminology_subcondition':case.get('terminology_subcondition'),
                     'equivalence_group':case['equivalence_group'],'status':status,'plan':candidate,
                     'schema_valid':valid if calls and calls[0].get('status')=='completed' else None,'schema_errors':schema_errors,
+                    'generation_finish_reason':finish_reason,
+                    'generation_completion_status':generation_status(calls[0]) if calls else None,
+                    'generation_output_limit_reached':finish_reason=='length' if finish_reason in ('stop','length') else None,
                     'candidate_answer':candidate.get('answer') if isinstance(candidate,dict) else None,
                     'emitted_answer':{'answer_text':candidate.get('answer')} if isinstance(candidate,dict) else None,
                     'domain_tools_enabled':False,'domain_tools_executed':False,'execution_observation':dict(NO_SPATIAL),

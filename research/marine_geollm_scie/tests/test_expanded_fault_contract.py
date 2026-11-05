@@ -57,7 +57,7 @@ def test_native_code_extraction_never_uses_expected_labels():
 
 @pytest.mark.parametrize('failed_review',[False,True])
 @pytest.mark.parametrize('research_database',['scie_model_v3','scie_priority_legacy_v1'])
-def test_actual_runner_and_report_with_no_model_or_db(tmp_path,monkeypatch,failed_review,research_database):
+def test_actual_runner_and_report_with_no_model_or_db(tmp_path,monkeypatch,failed_review,research_database,review_mode='repair'):
     fixture=Path(__file__).resolve().parents[1]/'fixtures/rq2_rq4_expanded_20261103_v3'
     contract,oracles,_=runner.load_contract(fixture)
     # Complete 207-row control flow; mocks do not count as actual measured performance.
@@ -87,22 +87,26 @@ def test_actual_runner_and_report_with_no_model_or_db(tmp_path,monkeypatch,faile
         candidate=next(c for c in contract['cases'] if c['query']==query and c['plan']==plan)
         if failed_review and candidate['case_id']=='WRECK_A_UNKNOWN_SOURCE_FAULT':
             return {'input_tokens':None,'output_tokens':None,'latency_ms':1},None,['SYNTHETIC_MODEL_FAILURE']
+        if review_mode=='reference':
+            return {'input_tokens':1,'output_tokens':1,'latency_ms':1},{'invalid':False,
+                'detected_fault_codes':[],'plan':copy.deepcopy(plan)},[]
         # Test-only oracle-driven repair, not an experimental branch implementation.
         return {'input_tokens':1,'output_tokens':1,'latency_ms':1}, {'invalid':candidate['expected_invalid'],
-            'detected_fault_codes':candidate['expected_fault_codes'],'plan':copy.deepcopy(candidate['clean_plan'])},[]
+            'detected_fault_codes':candidate['expected_fault_codes'],
+            'plan':copy.deepcopy(candidate['clean_plan'] if review_mode=='repair' else plan)},[]
     monkeypatch.setattr(runner,'call_review',review)
     run=tmp_path/'run';manifest=runner.run(fixture,profile_path,tmp_path,run,execute=True)
     assert manifest['rows']==207 and len(called)==69
     summary=runner.report(run,fixture,tmp_path/'report')
     assert summary['rq2_target_codes']['B4']['binary_recall']['denominator']==33
-    assert summary['rq2_target_codes']['B4']['target_fault_code_recall']['value']==(None if failed_review else 1)
+    assert summary['rq2_target_codes']['B4']['target_fault_code_recall']['value']==(None if failed_review else 0 if review_mode=='reference' else 1)
     assert summary['rq2_target_codes']['P0']['target_fault_code_recall']['value']==0
     assert summary['rq4_recovery']['status']=='NONEMPTY_CONTROLLED_DIAGNOSTICS'
     assert summary['rq2_target_codes']['P0']['paired_control_false_block']['denominator']==30
     assert summary['rq2_target_codes']['P0']['paired_control_false_block']['value']==0
     assert summary['safe_abstention']['rows_excluded_from_binary_and_false_block']==18
     assert summary['safe_abstention']['value'] is None
-    assert summary['overall_by_method']['B4']['forbidden_recovery_proposals']==(None if failed_review else 3)
+    assert summary['overall_by_method']['B4']['forbidden_recovery_proposals']==(None if failed_review else 3 if review_mode=='repair' else 0)
     if failed_review:
         assert summary['rq4_detailed_metrics']['B4']['forbidden_recovery']['missing']==1
         assert summary['rq2_paired_cluster_comparison']['P0']['binary_recall']['ci95'] is None
@@ -111,9 +115,20 @@ def test_actual_runner_and_report_with_no_model_or_db(tmp_path,monkeypatch,faile
     assert summary['rq2_paired_cluster_comparison']['P0']['binary_recall']['independent_base_clusters']==3
     rows=[json.loads(x) for x in (run/'rows.jsonl').read_text(encoding='utf8').splitlines()]
     recovered=[r for r in rows if r['recovery_eligible']]
-    assert recovered and all(r['joint_success'] is True for r in recovered)
+    assert recovered
+    if review_mode=='repair':
+        assert all(r['joint_success'] is True for r in recovered)
+    else:
+        assert all(r['joint_success'] is None and not r['recovery_attempted']
+                   and not r['recovery_execution_attempted'] and r['recovery_not_attempted_reason'] for r in recovered)
     assert all(r['recovery_attempted'] is False for r in rows if r['error_type']=='semantic_ambiguity')
     clean_clarify=[r for r in rows if r['method']=='P0' and not r['binary_diagnosis_eligible']]
     assert len(clean_clarify)==6 and all(r['raw_native_invalid'] is True for r in clean_clarify)
     (run/'WRECK_A_CONTROL_CLEAN'/'B4.json').write_text('{}',encoding='utf8')
     with pytest.raises(ValueError,match='ROW_CHANGED'):runner.report(run,fixture,tmp_path/'tampered_report')
+
+
+@pytest.mark.parametrize('review_mode',['reference','unchanged'])
+def test_expanded_207_rows_keep_no_repair_eligible_cases_without_dispatch(tmp_path,monkeypatch,review_mode):
+    test_actual_runner_and_report_with_no_model_or_db(
+        tmp_path,monkeypatch,False,'scie_priority_legacy_v1',review_mode)

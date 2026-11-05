@@ -12,8 +12,8 @@ from .structured_review import REVIEW_VERSION, SCHEMA_SHA256, REVIEW_SCHEMA, REV
 from .study_identity import LEGACY_DATABASES, validate_database_identity
 
 
-EXECUTION_CONTRACT = 'research/marine_geollm_scie/protocol/eight_execution_contract_v5.json'
-REVIEW_PROTOCOL = 'research/marine_geollm_scie/protocol/structured_review_v3.json'
+EXECUTION_CONTRACT = 'research/marine_geollm_scie/protocol/eight_execution_contract_v6.json'
+REVIEW_PROTOCOL = 'research/marine_geollm_scie/protocol/structured_review_v4.json'
 
 
 def execution_contract(snapshot):
@@ -58,6 +58,13 @@ def prepare(snapshot_path, output, benchmark, research_database='scie_model_v3')
     old=ROOT/'research/marine_geollm_scie/runs/20261031_postfix_k5_v2'
     baseline=json.loads((old/'baseline_profile.json').read_text(encoding='utf-8'))
     model=json.loads((old/'model_profile.json').read_text(encoding='utf-8'))
+    if baseline.get('anchors', []) != model.get('anchors', []):
+        raise ValueError('Baseline and P1 must receive the same public anchor inputs')
+    from ..baselines.public_planning_context import verified_anchor_references
+    anchor_refs, public_reference_input = verified_anchor_references(ROOT, snapshot, baseline.get('anchors', []))
+    if set(anchor_refs) & set(refs):
+        raise ValueError('Public anchor reference collides with a registered geometry')
+    refs.update(anchor_refs)
     source_hashes={r['relation']:r['sha256'] for r in snapshot['relations']}
     coverage={
         's101':{'scope_verified':True,'bbox_epsg4326':[128.9,34.9,129.3,35.3],
@@ -69,8 +76,8 @@ def prepare(snapshot_path, output, benchmark, research_database='scie_model_v3')
             'source_sha256':source_hashes['serving.marine_gazetteer_current'],'real_world_completeness':False,
             'explanation':'Entire frozen 2022 gazetteer corpus only; not all real-world places.'}}
     common={'contains_gold_answers':False,'research_database':research_database,'snapshot_manifest':{'path':str(snapshot_path),'sha256':digest(snapshot_path)},
-        'reference_geometries':refs,'coverage':coverage,
-        'input_policy':'Same source registry supplied to every method; no per-case geometry substitution or answer injection.',
+        'reference_geometries':refs,'coverage':coverage,'public_reference_input':public_reference_input,
+        'input_policy':'Same pinned source references supplied to every method; availability is not map selection. No per-case geometry substitution or answer injection.',
         'experiment_note':'Fresh GOLD v2 eight-method K1 after reliability changes; not old K5 reuse or equal-compute comparison.'}
     common['execution_contract']={'path':contract_path.relative_to(ROOT).as_posix(),
                                   'sha256':digest(contract_path),'version':contract['version']}

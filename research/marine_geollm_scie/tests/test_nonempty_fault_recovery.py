@@ -19,7 +19,7 @@ def test_oracle_scope(ids,status,reason):
 
 @pytest.mark.parametrize('ids', [['11'], [], None])
 @pytest.mark.parametrize('research_database',['scie_model_v3','scie_priority_legacy_v1'])
-def test_runner_keeps_fault_rows_but_excludes_empty_or_missing_restoration(tmp_path,monkeypatch,ids,research_database):
+def test_runner_keeps_fault_rows_but_excludes_empty_or_missing_restoration(tmp_path,monkeypatch,ids,research_database,review_mode='repair'):
     profile={'benchmark_sha256':'fixture_gold','execution_identity':{'source_snapshot_sha256':'fixture_snapshot'},
              'catalogue':{'path':'fixture','sha256':'fixture'},'model':'fixture',
              'snapshot_manifest':{'path':'fixture_manifest','sha256':'fixture'},
@@ -44,16 +44,20 @@ def test_runner_keeps_fault_rows_but_excludes_empty_or_missing_restoration(tmp_p
     monkeypatch.setattr(runner,'validator_for',lambda *a,**k:None)
     monkeypatch.setattr(runner,'detect',lambda *a,**k:{'invalid':False,'latency_ms':0})
     monkeypatch.setattr(runner,'public_context',lambda *a:{})
-    def review(*a,**k):
+    def review(query,context,plan,**kwargs):
+        import copy
         calls.append(1)
-        return {'input_tokens':1,'output_tokens':1,'latency_ms':1},{'invalid':False,'plan':runner.clean_plan()},[]
+        candidate=runner.clean_plan() if review_mode=='repair' else copy.deepcopy(plan)
+        if review_mode=='answer_only':candidate['answer']='wording only'
+        invalid=plan!=runner.clean_plan() if review_mode=='repair' else review_mode!='reference'
+        return {'input_tokens':1,'output_tokens':1,'latency_ms':1},{'invalid':invalid,'plan':candidate},[]
     monkeypatch.setattr(runner,'call_review',review)
     folder=tmp_path/'run'
     manifest=runner.run(folder,profile_path,tmp_path,execute=True)
     rows,_=load_verified_faults(folder)
     assert manifest['status']=='COMPLETED_CONTROLLED_DIAGNOSTICS'
     assert len(rows)==27 and len(calls)==9
-    assert len(executions)==(13 if ids else 1)
+    assert len(executions)==(13 if ids and review_mode=='repair' else 1)
     report=summarize_faults(rows)
     coverage=recovery_measurement_coverage(rows)
     for method in ('B4','H'):
@@ -61,7 +65,12 @@ def test_runner_keeps_fault_rows_but_excludes_empty_or_missing_restoration(tmp_p
         assert metric['rows']==9 and metric['missing_predictions']==0
         assert coverage[method]['protocol_eligible_denominator']==6
         assert coverage[method]['nonempty_eligible_denominator']==(6 if ids else 0)
-        assert metric['joint_recovery_given_attempt']['value']==(1 if ids else None)
+        assert metric['joint_recovery_given_attempt']['value']==(1 if ids and review_mode=='repair' else None)
+    if review_mode!='repair':
+        eligible=[r for r in rows if r['recovery_eligible']]
+        assert len(eligible)==12
+        assert all(not r['recovery_attempted'] and not r['recovery_execution_attempted'] for r in eligible)
+        assert all(r['joint_success'] is None and r['recovery_not_attempted_reason'] for r in eligible)
     if not ids:
         assert all(r['recovery_success'] is None and r['spatial_correct'] is None and r['joint_success'] is None for r in rows)
         reason='RECOVERY_ORACLE_EMPTY' if ids==[] else 'RECOVERY_ORACLE_MISSING_OR_INVALID'
@@ -86,6 +95,12 @@ def test_runner_keeps_fault_rows_but_excludes_empty_or_missing_restoration(tmp_p
     assert expected in rendered
     if not ids:
         assert reason in rendered
+
+
+@pytest.mark.parametrize('review_mode',['reference','unchanged','answer_only'])
+def test_no_contract_repair_does_not_dispatch_or_inflate_recovery(tmp_path,monkeypatch,review_mode):
+    test_runner_keeps_fault_rows_but_excludes_empty_or_missing_restoration(
+        tmp_path,monkeypatch,['11'],'scie_priority_legacy_v1',review_mode)
 
 
 @pytest.mark.parametrize('ids',[[],None])

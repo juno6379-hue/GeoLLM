@@ -136,9 +136,10 @@ def execution_files(root=ROOT):
         files.update((root / folder).rglob('*.py'))
     for suffix in ('*.yaml', '*.yml'):
         files.update((root/'data').glob(suffix))
-    for name in ('structured_review_v1.json', 'structured_review_v2.json', 'structured_review_v3.json',
+    for name in ('structured_review_v1.json', 'structured_review_v2.json', 'structured_review_v3.json', 'structured_review_v4.json',
                  'eight_execution_contract_v3.json', 'eight_execution_contract_v4.json',
-                 'eight_execution_contract_v5.json',
+                 'eight_execution_contract_v5.json', 'eight_execution_contract_v6.json',
+                 'public_reference_inputs_v1.json',
                  'development_k1_rq_contract_20261103.json',
                  'development_k1_execution_20261103_KR.md',
                  'development_k1_resume_20261103_KR.md',

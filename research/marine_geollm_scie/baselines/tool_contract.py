@@ -6,7 +6,7 @@ syntax, not an execution approval or a semantic correctness oracle.
 import copy
 from .plan_comparison import PLAN_SCHEMA
 
-VERSION = 'typed_tool_plan_v3'
+VERSION = 'typed_tool_plan_v4_public_source_contract'
 
 
 def tool(tool_id, arguments):
@@ -22,8 +22,10 @@ def arguments(properties, required):
 
 TEXT = {'type': 'string', 'minLength': 1}
 SPATIAL_ARGUMENTS = arguments({
-    'source': {'enum': ['s101', 'marine_places', 'navigation_aids']},
-    'feature_types': {'type': 'array', 'items': TEXT},
+    'source': {'enum': ['s101', 'marine_places', 'navigation_aids'],
+               'description': 'Instance source namespace: S-101 feature objects, marine geographical names, or published navigation-aid records. Not an FC catalogue source.'},
+    'feature_types': {'type': 'array', 'items': TEXT,
+                      'description': 'Exact FC codes for s101. Empty array for unfiltered marine_places/navigation_aids; these sources do not support FC feature filtering.'},
     'crs': {'type': ['string', 'null']},
     'reference_geometry': {'type': ['string', 'null'], 'description': 'WKT copied from input, not a registry key'},
     'geometry_ref': {'type': ['string', 'null'], 'description': 'Exact key from supplied reference registry'},
@@ -34,7 +36,7 @@ SPATIAL_ARGUMENTS = arguments({
                               'feature_search_by_area', 'nearest_feature']},
 }, ['source', 'feature_types', 'crs', 'relation', 'radius_m', 'analysis_type'])
 TOOL_SCHEMAS = [
-    tool('catalogue.search', arguments({'term': TEXT,
+    tool('catalogue.search', arguments({'term': dict(TEXT, description='Requested S-101 class or attribute concept, never a reference place name. This tool cannot search spatial instances.'),
         'source': {'const': 's101_feature_catalogue_v2'},
         'analysis_type': {'const': 'public_catalogue_document_lookup'}},
         ['term', 'source', 'analysis_type'])),
@@ -56,6 +58,16 @@ TOOL_PLAN_SCHEMA['properties']['tool_calls']['items'] = {'oneOf': TOOL_SCHEMAS}
 
 TOOL_INSTRUCTIONS = '''These are optional tool interfaces, not example argument values or a required call sequence.
 Choose only the tool needed by the request. source is ONE enum string, never a list.
+PUBLIC TOOL/SOURCE CAPABILITIES (syntax support is not execution approval):
+- Definitions/allowed attributes: catalogue.search; source=s101_feature_catalogue_v2; term is the requested FC concept.
+- Source passage retrieval: documents.search; term is the requested document topic.
+- Unresolved place candidates: places.resolve; this does NOT execute a later spatial call or select a candidate.
+- Geographic instances/names/distances: spatial.query; source is s101, marine_places, or navigation_aids.
+- Actual attributes of an explicitly selected S-101 object: features.lookup; keep its supplied instance ID.
+marine_places contains named geographic records, not S-101 FC classes: use feature_types=[].
+navigation_aids contains published aid records; feature_types does not filter these by facility type.
+Do not equate every navigation-aid record with a Lighthouse or claim facility deduplication.
+s101 requires verified FC feature codes in feature_types; translated labels or place names are not FC codes.
 Separate class knowledge from geographic instances before selecting tools:
 catalogue.search returns FC class definitions, permitted attributes and enumeration values ONLY.
 It never returns objects at a location, measured instance attributes, distance, absence, or navigation safety.
@@ -68,6 +80,9 @@ One successful catalogue call does not complete a spatial or composite request.
 When an actual instance value is requested for an explicitly selected object, use features.lookup;
 an FC allowed value or category is not an observed value of that object.
 All spatial arguments belong in the individual call; top-level slots are not inherited.
+Copy an explicitly supplied INPUT.map.geometry WKT into the call's reference_geometry and INPUT.map.crs into crs.
+Alternatively copy an explicitly applicable reference_geometry_registry key into geometry_ref, preserving its CRS.
+Registry metadata is available input, not a selected area. A request saying selected area needs actual selected map input.
 reference_geometry contains supplied WKT; geometry_ref contains a supplied registry key. Never exchange them.
 An available reference candidate is not a user selection. Never choose the first of multiple candidates.
 An area/port boundary is a polygon, not its centroid or a representative point with an invented radius.

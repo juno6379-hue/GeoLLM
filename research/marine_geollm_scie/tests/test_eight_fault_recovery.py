@@ -78,11 +78,12 @@ def test_joint_recovery_retains_unknown():
     assert joint_recovery(True,True,True) is True
 
 
-def test_review_schema_requires_explicit_initial_verdict_and_full_plan():
+def test_review_schema_requires_explicit_initial_verdict_and_reference_or_plan():
     valid = {'initial_checks': {name: 'pass' for name in
         ('target', 'distance', 'crs', 'reference', 'source', 'tool_contract')},
-        'invalid':False,'reason':'control','plan':clean_plan()}
+        'invalid':False,'reason':'control','plan':None}
     jsonschema.validate(valid,REVIEW_SCHEMA)
+    assert parse_review_response(json.dumps(valid))==(valid,[])
     with pytest.raises(jsonschema.ValidationError):
         jsonschema.validate({k: v for k, v in valid.items() if k != 'invalid'},REVIEW_SCHEMA)
     with pytest.raises(jsonschema.ValidationError):

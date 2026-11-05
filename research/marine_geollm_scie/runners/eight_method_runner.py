@@ -10,7 +10,7 @@ import urllib.request
 from jsonschema import Draft202012Validator
 
 from ..baselines.evidence_packets import build_packet
-from ..baselines.plan_comparison import call_model,PLAN_SCHEMA
+from ..baselines.plan_comparison import call_model,PLAN_SCHEMA,generation_status
 from ..baselines.tool_contract import TOOL_PLAN_SCHEMA, TOOL_INSTRUCTIONS
 from ..baselines.v2_runtime import ObservedDatabase,V2Executor,validator_for
 from ..baselines.v2_answer_projection import render
@@ -49,11 +49,8 @@ def parse_candidate(text, *, schema=None):
 
 
 def public_context(profile,case):
-    refs={k:{n:v.get(n) for n in ('name','source_id','source_sha256','crs')}
-          for k,v in profile.get('reference_geometries',{}).items()}
-    context={k:v for k,v in (case.get('spatial_context') or {}).items() if k!='reference_geometries'}
-    return {'map':context,'reference_geometry_registry':refs,
-            'source_scope':profile.get('coverage',{})}
+    from ..baselines.public_planning_context import build_public_context
+    return build_public_context(profile,case)
 
 
 def make_prompt(case,packet,profile,*,tools):
@@ -311,31 +308,46 @@ def run(output,profile_path,benchmark,*,execute=False,inputs=None,p1_rows=None):
             packet=build_packet(case['query'],'B0' if method=='B3' else method,max_chars=6000)
             save_new(directory/(method+'_evidence.json'),packet)
             prompt=make_prompt(case,packet,profile,tools=method=='B3')
+            # Constrain every generation with its parser schema; this grants no execution authority.
+            generation_schema=TOOL_PLAN_SCHEMA if method=='B3' else V2_PLAN_SCHEMA
             call=call_model(prompt,model=model,seed=seed,max_tokens=768,timeout=180,
-                            **({'response_schema':TOOL_PLAN_SCHEMA} if method=='B3' else {}))
+                            response_schema=generation_schema)
             call['event_id']=case['case_id']+':'+('shared_generation' if method=='B3' else method+'_generation')+':0'
             shared_generation_seconds=time.perf_counter()-start
-            plan,valid,errors=parse_candidate(call.get('raw_response'),
-                                              schema=TOOL_PLAN_SCHEMA if method=='B3' else None)
+            plan,valid,errors=parse_candidate(call.get('raw_response'),schema=generation_schema)
+            generation_state=generation_status(call)
             if method!='B3':
-                row={'case_id':case['case_id'],'query':case['query'],'method':method,'status':call['status'] if valid else 'INVALID_RESPONSE',
+                # Transport failures are unmeasured schema outcomes, not malformed model answers.
+                response_status=(generation_state if generation_state!='completed' else
+                                 'completed' if valid else 'INVALID_RESPONSE')
+                row={'case_id':case['case_id'],'query':case['query'],'method':method,'status':response_status,
                      'plan':plan,'candidate_answer':plan.get('answer') if isinstance(plan,dict) else None,
-                     'schema_errors':errors,'calls':[call],'domain_tools_enabled':False,
+                     'schema_valid':valid if call['status']=='completed' else None,
+                     'schema_errors':errors if call['status']=='completed' else [],
+                     'generation_finish_reason':call.get('done_reason'),
+                     'generation_completion_status':generation_state,
+                     'generation_output_limit_reached':(call['done_reason']=='length' if call.get('done_reason') in ('stop','length') else None),
+                     'calls':[call],'domain_tools_enabled':False,
                      'emitted_answer':{'answer_text':plan.get('answer')} if isinstance(plan,dict) else None,
                      'execution_observation':copy.deepcopy(NO_SPATIAL),'costs':costs([call],{},time.perf_counter()-start,sql_events=[],telemetry_complete=True)}
                 path=directory/(method+'_raw.json');save_new(path,row);emit(row,path)
                 continue
             initial=directory/'initial_plan.json'
             # Invalid raw remains an invalid plan, never substituted with a repaired plan.
-            if not valid:
+            if not valid or generation_state!='completed':
+                failure_reason=(generation_state if generation_state!='completed' else 'INVALID_INITIAL_PLAN')
                 failure=directory/'review_not_attempted.json'
-                save_new(failure,{'reason':'INVALID_INITIAL_PLAN','initial_plan_sha256':plan_hash(plan)})
+                save_new(failure,{'reason':failure_reason,'initial_plan_sha256':plan_hash(plan)})
                 for branch in ('B3','B4','P0','H'):
-                    row={'case_id':case['case_id'],'query':case['query'],'method':branch,'status':'INVALID_INITIAL_PLAN',
+                    row={'case_id':case['case_id'],'query':case['query'],'method':branch,'status':failure_reason,
                         'plan':plan,'calls':[call],'schema_errors':errors,'initial_plan_sha256':plan_hash(plan),
+                        'schema_valid':valid if call.get('status')=='completed' else None,
+                        'generation_finish_reason':call.get('done_reason'),
+                        'generation_completion_status':generation_state,
+                        'generation_output_limit_reached':(call['done_reason']=='length' if call.get('done_reason') in ('stop','length') else None),
                         'review_artifact_sha256':digest(failure) if branch in ('B4','H') else None,
                         'lossless_compilation_verified':False,'compilation_status':'NOT_ATTEMPTED_INVALID_INITIAL',
-                        'compilation_failure_reason':'INVALID_INITIAL_PLAN',
+                        'compilation_failure_reason':failure_reason,
                         'execution_callback_invoked':False,'emitted_answer':None,
                         'execution_observation':copy.deepcopy(NO_SPATIAL),'costs':costs([call],{},shared_generation_seconds,sql_events=[],telemetry_complete=True)}
                     path=directory/(branch+'_invalid.json');save_new(path,row);emit(row,path)
@@ -353,6 +365,8 @@ def run(output,profile_path,benchmark,*,execute=False,inputs=None,p1_rows=None):
             for branch in branch_rows:
                 method=branch['method'];execution=branch.get('execution') or {}
                 branch.update(query=case['query'],initial_plan_sha256=frozen['plan_hash'],
+                    schema_valid=True,generation_finish_reason=call.get('done_reason'),
+                    generation_completion_status=generation_state,generation_output_limit_reached=False,
                     review_artifact_sha256=digest(review_path) if method in ('B4','H') and review_path.exists() else None,
                     lossless_compilation_verified=method in ('P0','H') and bool(branch.get('compilation_traces'))
                         and all(not t['errors'] for t in branch['compilation_traces']) and branch.get('error_type') is None,

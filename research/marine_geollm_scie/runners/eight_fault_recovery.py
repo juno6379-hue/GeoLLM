@@ -17,6 +17,7 @@ from ..baselines.lossless_qec import compile_plan, validate_without_repair, expl
 from ..baselines.v2_runtime import ObservedDatabase, V2Executor, validator_for
 from services.orchestrator.execution_validator import is_execution_authorized
 from .recovery_semantics import capture_recovery_contract, check_recovery_semantics, VERSION as RECOVERY_GUARD_VERSION
+from .review_consistency import repair_offer
 import jsonschema
 
 
@@ -271,9 +272,15 @@ def run(output, profile_path, benchmark, *, execute=False):
                           'initial_validator_latency_ms':detection['latency_ms'] if method!='B4' else 0,
                           'post_recovery_validator_latency_ms':0,'recovery_semantic_gate_latency_ms':0,'execution_latency_ms':0,
                           'model_calls':1 if method!='P0' else 0,'tool_calls':0}
+            # A false/null review references the original plan; it is not repair.
+            # Keep eligibility denominators while separating proposal/change/execution.
+            offer=repair_offer(case['plan'],review) if method in ('B4','H') else None
+            row.update(repair_offer=offer,recovery_execution_attempted=False,
+                recovery_not_attempted_reason=(offer or {}).get('reason') if row['recovery_eligible'] else None)
             # P0 is validation only: no additional reasoning/repair is introduced.
-            if row['recovery_eligible'] and review:
+            if row['recovery_eligible'] and offer and offer['contract_changed'] is True:
                 revised=review['plan'];row['recovery_attempted']=True;row['recovered_plan']=revised
+                row['recovery_not_attempted_reason']=None
                 row['semantic_preservation']=meaning_preserved(revised,clean_plan())
                 admission=recovery_admission(method,case['plan'],revised,
                     query=case['query'],spatial_context=case['spatial_context'])
@@ -295,7 +302,9 @@ def run(output, profile_path, benchmark, *, execute=False):
                 else:row['recovery_success']=False if not admission['allowed'] or post['invalid'] is True else None
                 row['joint_success']=joint_recovery(row['recovery_success'],row['semantic_preservation'],row['spatial_correct'])
             elif case['forbidden_recovery']:
-                row['forbidden_recovery_proposed']=bool(method in ('B4','H') and review and review['plan'].get('action')=='search' and review['plan'].get('tool_calls'))
+                row['forbidden_recovery_proposed']=(bool(offer['contract_changed'] is True
+                    and review['plan'].get('action')=='search' and review['plan'].get('tool_calls'))
+                    if method in ('B4','H') and review else None)
             row['label_basis']=case['label_basis']
             timings=[row['costs'].get(k) for k in ('review_latency_ms','initial_validator_latency_ms',
                 'post_recovery_validator_latency_ms','recovery_semantic_gate_latency_ms','execution_latency_ms')]

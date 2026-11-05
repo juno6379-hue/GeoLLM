@@ -4,6 +4,22 @@ from pathlib import Path
 import pytest
 
 from research.marine_geollm_scie.runners import repeat_priority_study as runner
+from research.marine_geollm_scie.tests.test_k5_readiness_review import write_engineering_review
+
+
+def add_reviewed_k1_fixture(config, tmp_path, monkeypatch):
+    """Keep real review validation while isolating model/DB collection work."""
+    k1 = tmp_path/'k1'; k1.mkdir()
+    runner.write(k1/'contract.json', {'version': 'priority_full_development_k1.v1'})
+    evidence = k1/'fixture_observations.jsonl'
+    evidence.write_text('{"case_id":"fixture","status":"MODEL_ERROR"}\n')
+    collection = {'artifact_hashes': {str(evidence): runner.sha(evidence)}}
+    review, record = write_engineering_review(k1, collection, evidence)
+    config.update(k1=str(k1), k1_artifact_hashes=collection['artifact_hashes'],
+        k1_engineering_review={'path': str(review), 'sha256': runner.sha(review), 'scope': record['scope']},
+        frozen_hashes={str(p): runner.sha(p) for p in (review, evidence, k1/'contract.json')})
+    monkeypatch.setattr(runner, 'verify_collection', lambda run, _: collection
+                        if run == k1 else pytest.fail('Unexpected source K1'))
 
 
 def test_exact_full_cohort_keeps_failures_and_rejects_duplicates():
@@ -67,6 +83,7 @@ def test_aggregate_1480_new_main_rows_and_does_not_claim_accuracy(tmp_path,monke
 def test_failed_execution_preserves_lock_and_does_not_restart(tmp_path,monkeypatch):
     from research.marine_geollm_scie.runners import repeat_experiment
     c=configuration(tmp_path);out=tmp_path/'run';out.mkdir()
+    add_reviewed_k1_fixture(c, tmp_path, monkeypatch)
     (tmp_path/'outputs').mkdir()
     runner.write(out/'contract.json',c)
     runner.write(out/'status.json',dict(status='PREPARED_NOT_EXECUTED',
@@ -88,6 +105,7 @@ def test_failed_execution_preserves_lock_and_does_not_restart(tmp_path,monkeypat
 
 def test_second_lock_conflict_does_not_remove_foreign_lock(tmp_path,monkeypatch):
     c=configuration(tmp_path);out=tmp_path/'run';out.mkdir()
+    add_reviewed_k1_fixture(c, tmp_path, monkeypatch)
     locks=tmp_path/'outputs';locks.mkdir()
     foreign=locks/'eight_comparison_active.lock';foreign.write_text('foreign')
     runner.write(out/'contract.json',c)
@@ -163,8 +181,13 @@ def test_k5_uses_actual_k1_derived_fault_contract_not_old_constant(tmp_path,monk
     monkeypatch.setattr(runner,'OLD',old);monkeypatch.setattr(runner,'NEW',new)
     monkeypatch.setattr(runner,'FAULTS',tmp_path/'obsolete_DO_NOT_READ')
     monkeypatch.setattr(runner,'check_frozen',lambda _:None)
-    monkeypatch.setattr(runner,'verify_collection',lambda *_:{'artifact_hashes':{}})
+    evidence=k1/'fixture_observations.jsonl';evidence.write_text('{"status":"MODEL_ERROR"}\n')
+    collection={'artifact_hashes':{str(evidence):runner.sha(evidence)}}
+    review,_=write_engineering_review(k1,collection,evidence)
+    monkeypatch.setattr(runner,'verify_collection',lambda *_:collection)
     result=runner.prepare(k1,tmp_path/'k5')
     assert result['faults']==str(faults.resolve())
     assert str(faults/'manifest.json') in result['frozen_hashes']
     assert not any('obsolete_DO_NOT_READ' in name for name in result['frozen_hashes'])
+    assert result['k1_engineering_review']['sha256']==runner.sha(review)
+    assert result['frozen_hashes'][str(evidence)]==runner.sha(evidence)

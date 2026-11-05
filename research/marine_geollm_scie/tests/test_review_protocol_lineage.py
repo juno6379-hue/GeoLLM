@@ -18,10 +18,10 @@ def fixture(tmp_path, monkeypatch):
                       for p in execution_files(tmp_path)]}
 
 
-def test_v5_declares_v3_and_both_exact_bytes_are_frozen(tmp_path, monkeypatch):
+def test_v6_declares_v4_and_both_exact_bytes_are_frozen(tmp_path, monkeypatch):
     snapshot = fixture(tmp_path, monkeypatch)
     path, contract, review = profiles.execution_contract(snapshot)
-    assert path.name == 'eight_execution_contract_v5.json'
+    assert path.name == 'eight_execution_contract_v6.json'
     assert contract['review_protocol'] == profiles.REVIEW_PROTOCOL
     assert review['version'] == profiles.REVIEW_VERSION
     assert review['sha256'] == profiles.digest(tmp_path / profiles.REVIEW_PROTOCOL)
