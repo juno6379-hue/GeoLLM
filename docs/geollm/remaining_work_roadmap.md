@@ -1,5 +1,17 @@
 # GeoLLM 현재 상태와 다음 작업
 
+## 2026-11-05 공간 실행·P0 누락·복구·ablation 수정 및 운영 재검증 — 최신 인계
+
+- 사용자 5개 우선순위에 따라 3개 에이전트와 운영/연구를 분리해 수정했다. [수정·검증 보고](priority_spatial_repairs_20261105.md), [의미 검증](semantic_validator_repairs_20261105.md), [실행 관측 연결](spatial_observation_bridge_audit_20261105.md) 참조. 기존 K1 v2/GOLD 1,675파일 SHA 불변, holdout 본문 미열람·미사용. 이전 결과를 수정 후 성능으로 바꾸지 않았다.
+- 운영 신규 공간 계약은 nearest/선택 다각형 covers·within·intersects·touches/대상별 복합검색을 실제 PostGIS로 실행한다. 항만 원천 다각형은 ID·버전 후보 선택 후 서버 재조회하며 대표점/법적 항계로 자동대체하지 않는다. 등록 원천 286의 항만구역13개 원ENC독립대조 완료. 등대는 명시 선택한 부산청 CSV314행 identity/좌표 대조, 사용 중 이름끝등대49개 source-bound 최근접만 지원; S101등화와 시설통합·실세계전체완전성 아님.
+- 실제 API api_v4: polygon Obstruction1, 항계 후보45→선택재개 정박지1(ID923247), 정상 Obstruction3km3, AnchorageArea+RestrictedArea2km 각2/0 및 비교완료. api_v5: 최근접 Obstruction3, 선택CSV등대3, Q4 11 및 실제SQL/ID/원천연결, missing area/범위밖 네flagsfalse·countnull, 혼합범위부분성공PARTIAL. 독립SQL/CSV거리·ID대조 PASS. 원천/유형미확정이나 미지원복합작업을 성공으로표시하지않는다.
+- 추가결함: YAML allowed_layers 들여쓰기로 정상반경 TEMPLATE_MISMATCH 발생→수정/실제3건회귀. 새sequence를단일QEC로읽던OBSERVATION_MISMATCH 및출력의무오판→signed child/SQL/원천/ID검사. Q4도원문/native실행관측누락수정. 항계후보응답 약46.7MB→0.45MB 참조형; 초기재개timeout원본보존후최종성공. 별도graph32.47초 cold KG/hash스택확인이나 앞선timeout단일원인으로단정금지.
+- P0 native69재검산: 오류33/33 binary+target-code, 정상30오차단0, 확인요청6별도. 누락9(속성/근거/모호성각3)검출. 새모델비교아님. ID일치가자유자연어주장전체지지증명은아님. B3계획의공간도구누락whole-plan차단; P0무손실원칙유지.
+- H 복구 admission은원질의/초기계획/신뢰된문맥만으로대상·geometry·CRS·거리·연산·원천·속성·근거변경검사. 옛H7제안에서6의미이탈거절·1동등단위허용(사후진단). B4 review-only/P0무복구유지. 일반운영P1복구루프/변경복합자동복구완성아님.
+- Ablation v2는Validator제거와FC binding제거coupling분리, Full/제거양쪽hook도달·source·계측검사. 기존QEC도달 legacy0/18/New2/19 그대로공개, 미도달을효과측정완료로처리금지.
+- 검증: 최종운영232pass, UI12pass+radiusfixture, 전체연구878pass/1Windows POSIX skip(서로중복합산금지). 원본/진단/API/Oracle/로그 outputs/priority_repairs_20261105_v1. 실제서비스최종소스재시작완료. 운영bb48af1/연구5031ea7로로컬커밋, 새push요청없으므로미푸시. 기존무관UI/feedback/원문worker수정및다른staged항목보존.
+- **다음 실행 순서/P0**: 신규 source 계약과 연구DB 실제identity를먼저맞춘새snapshot→새K1전체8방법/오류/복구/ablation→fresh판독→K5. 옛연구DB가새항만구역/등대원천과동일하다고가정금지. 신규296인간채점은빈양식이있으나실제기록미수령; 인간점수/미사용holdout완료를만들지않는다. 최종freeze+인간GOLD승인후holdout최초평가. 현재일반제외/조건부/대상별다른술어복합, 등대시설통합, 전국원천범위, 자유문장근거함의는미완료.
+
 ## 2026-11-05 K1 v2 최종 Table9–14 연결 완료 — 최신 인계
 
 - 최신 final: `research/marine_geollm_scie/runs/20261105_rq_complete_k1_v2/report_final_v1/TABLE9_14_KR.md`, manifest `ROOT_BOUND_ACTUAL_REPORT`, pending=[]/scientific_completion=false. 757+SQL8 수집, fresh RQ1 106, 일반296·ablation222 AI원문판정,14초기화검산 완료. 원 master/status는 수집원본으로보존하여 COLLECTED_PENDING...가남지만 보고상태는 별도final manifest로확인한다.
