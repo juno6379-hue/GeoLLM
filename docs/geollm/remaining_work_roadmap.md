@@ -1,5 +1,15 @@
 # GeoLLM 현재 상태와 다음 작업
 
+## 2026-11-05 새 전체 K1/K5 준비 및 사용자 지정 E: 저장공간 — 최신 진행
+
+- 사용자 승인: 새 원천/코드 freeze → K1 전체 → K5 → 신규296 실제 인간 채점 → 최종freeze 뒤 holdout. [실행계약](../../research/marine_geollm_scie/protocol/priority_execution_20261105_KR.md) 참조. 새 K1 모델 수집을 UTC 2026-11-05 04:12에 시작했다. K5는 아직 미실행이다.
+- 사용자 최신 지정 저장소는 E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v1 및 E:/Marine_GeoLLM_ResearchSnapshots/20261105_priority_v1. E: NTFS/초기 여유1852GiB, host 읽기/쓰기 및 Docker mount 실제 확인. 기존 C:/D: 원본은 이동/삭제하지 않는다. storage_selection.json은 E: preparation에 보존.
+- 기존 연구DB 두 개의 6관계 실제 재추출SHA 확인 후 새 clone scie_priority_legacy_v1/scie_priority_new19_v1만 생성. 원본DB 사후6관계도 불변. clone에 원천286 전체75+항만13을 추가한다. 준비 v1의 legacy에 New19-only Wreck518587 한 행도 들어간 문제는 옛부모부재확인 후 새clone에서만 제거하고25357로재추출, 원receipt/CSV보존 및 preparation_metadata_v3.json으로명시했다. New19는90행.
+- 새 외부E: 입력은 path/SHA/원문계약 검증 후 단일readonly mount; fault/recovery/RQ3의 기존DB기본접속 누락도 새profile DB명시전달로수정. 원천범위·Oracle·준비gate 추가 교차검증 중이며 새 source/실험 완료로표현하지않는다. 운영코드/서비스는이번연구준비에서수정하지않는다.
+- 실제 완료: freeze_v1 legacy25357/New1990의6관계/source pin/고정model digest검증, snapshot-bound Oracle두개PASS, native공간6×2PASS(최근접3/다각형1/복합2/등대3 및범위밖·영역누락4flagsfalse/countnull), 새fault69독립Oracle4/5/4불변·정상공간30실행/확인대기6미실행. SQL8 사전진단은 정상2정답/오류주입6공간오답이며방법성과가아니다.
+- **현재실행**: E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v1/k1_v1/status.json, supervisor PID40840/시작자식39204, legacy18_graph부터진행. 소스·계약·입력·모델·예산동결, 추가Ollama/운영API/연구DB호출및중복worker금지. source snapshots E:/Marine_GeoLLM_ResearchSnapshots/20261105_priority_v1/freeze_v1/{legacy,new19}.
+- 다음: K1 전체757+SQL8 수집/원본gate → 새주석/검산 → 동일계약K5. 실제인간새답변채점미수령, holdout본문미사용. 새push요청없음.
+
 ## 2026-11-05 공간 실행·P0 누락·복구·ablation 수정 및 운영 재검증 — 최신 인계
 
 - 사용자 5개 우선순위에 따라 3개 에이전트와 운영/연구를 분리해 수정했다. [수정·검증 보고](priority_spatial_repairs_20261105.md), [의미 검증](semantic_validator_repairs_20261105.md), [실행 관측 연결](spatial_observation_bridge_audit_20261105.md) 참조. 기존 K1 v2/GOLD 1,675파일 SHA 불변, holdout 본문 미열람·미사용. 이전 결과를 수정 후 성능으로 바꾸지 않았다.

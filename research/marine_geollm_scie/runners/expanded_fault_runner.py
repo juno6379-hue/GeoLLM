@@ -121,7 +121,8 @@ def run(contract_dir,profile_path,benchmark,output,*,execute=False):
     state()
     if not execute:return manifest
     model_digest(profile)
-    executor=V2Executor(ObservedDatabase(),catalogue=ROOT/profile['catalogue']['path'],catalogue_sha256=profile['catalogue']['sha256'],
+    from .study_identity import database_for_profile
+    executor=V2Executor(ObservedDatabase(database=database_for_profile(profile)),catalogue=ROOT/profile['catalogue']['path'],catalogue_sha256=profile['catalogue']['sha256'],
         anchors=profile.get('anchors',[]),coverage=profile['coverage'],reference_geometries=profile.get('reference_geometries',{}),snapshot_manifest=profile['snapshot_manifest'])
     for case in contract['cases']:
         ensure_identity(profile,Path(benchmark));model_digest(profile)

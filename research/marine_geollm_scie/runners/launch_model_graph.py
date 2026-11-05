@@ -1,5 +1,6 @@
 """고정 모델과 연구 DB만 접근하는 전체 graph 연구 실행기."""
 import argparse
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -16,8 +17,51 @@ ROOT=Path(__file__).resolve().parents[3]
 DB='scie_model_v3'
 PROXY='marine-scie-model-proxy'
 NETWORK='marine-scie-graph-isolated'
+from .study_identity import EXTERNAL_RUN_ROOT
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def validated_benchmark(profile, benchmark_path=None):
+    """External inputs are one profile-pinned, canonical answer-free file only."""
+    from .study_identity import validate_case_inputs, canonical_case_inputs
+    selected=benchmark_path or profile.get('benchmark_inputs_path')
+    benchmark=(Path(selected).resolve() if selected else ROOT/'research/marine_geollm_scie/benchmark/query_cases_v1.jsonl')
+    if ',' in str(benchmark) or 'holdout' in str(benchmark).lower():
+        raise ValueError('Invalid development benchmark path; holdout forbidden')
+    external=not benchmark.is_relative_to(ROOT.resolve())
+    pinned_path=profile.get('benchmark_inputs_path')
+    pinned_sha=profile.get('benchmark_inputs_sha256')
+    if external:
+        if not benchmark.is_relative_to(EXTERNAL_RUN_ROOT.resolve()) or benchmark.name!='common_inputs.jsonl':
+            raise ValueError('External development inputs require a dedicated research run common_inputs.jsonl')
+        if not pinned_path or not isinstance(pinned_sha,str) or len(pinned_sha)!=64:
+            raise ValueError('External development inputs require exact profile path and SHA256')
+    if pinned_path is not None and Path(pinned_path).resolve()!=benchmark:
+        raise ValueError('Profile benchmark input path mismatch')
+    if pinned_sha is not None and sha(benchmark)!=pinned_sha:
+        raise ValueError('Profile benchmark input SHA256 mismatch')
+    original_cases=None
+    if profile.get('study_contract') is None:
+        original_cases=[json.loads(x) for x in (ROOT/'research/marine_geollm_scie/benchmark/query_cases_v1.jsonl').read_text(encoding='utf-8').splitlines() if x.strip()]
+    supplied=[json.loads(x) for x in benchmark.read_text(encoding='utf-8').splitlines() if x.strip()]
+    count=validate_case_inputs(profile,supplied,original_cases)
+    if external and original_cases is not None:
+        # Exactly the established prepare_eight_profiles overlay, not arbitrary
+        # per-case context/GOLD inserted into a separately hash-pinned file.
+        canonical=copy.deepcopy(original_cases)
+        for case in canonical:
+            context=case.get('spatial_context') or {}
+            case['spatial_context']=context
+            context.update(reference_geometries=profile.get('reference_geometries',{}),
+                           source_coverage=profile.get('coverage',{}))
+        if canonical_case_inputs(supplied)!=canonical_case_inputs(canonical):
+            raise ValueError('External legacy inputs require exact original cases and declared common source overlay')
+    return benchmark,count
+
+
+def benchmark_mount_args(benchmark):
+    return ['--mount',f'type=bind,source={benchmark},target=/benchmark.jsonl,readonly']
 
 
 def graph_source_files(root):
@@ -57,20 +101,13 @@ def validate_profile(profile,snapshot):
         raise ValueError('Complete 1024-dimensional capability embedding snapshot required')
 
 def main(output,snapshot_path,profile_path,benchmark_path=None):
-    from .study_identity import database_for_profile, validate_case_inputs
+    from .study_identity import database_for_profile
     out=Path(output).resolve(); snapshot_path=Path(snapshot_path).resolve();profile_path=Path(profile_path).resolve()
     snapshot=json.loads(snapshot_path.read_text(encoding='utf-8'));profile=json.loads(profile_path.read_text(encoding='utf-8'))
     validate_profile(profile,snapshot);verify_files(snapshot,snapshot_path.parent)
     if profile.get('snapshot_manifest_sha256') != sha(snapshot_path):
         raise ValueError('Embedding profile must bind the exact snapshot manifest hash')
-    benchmark=(Path(benchmark_path).resolve() if benchmark_path else ROOT/'research/marine_geollm_scie/benchmark/query_cases_v1.jsonl')
-    if not benchmark.is_relative_to(ROOT) or 'holdout' in str(benchmark).lower():
-        raise ValueError('Development benchmark must be inside the readonly workspace; holdout forbidden')
-    original_cases=None
-    if profile.get('study_contract') is None:
-        original_cases=[json.loads(x) for x in (ROOT/'research/marine_geollm_scie/benchmark/query_cases_v1.jsonl').read_text(encoding='utf-8').splitlines() if x.strip()]
-    supplied_cases=[json.loads(x) for x in benchmark.read_text(encoding='utf-8').splitlines() if x.strip()]
-    expected_count=validate_case_inputs(profile,supplied_cases,original_cases)
+    benchmark,expected_count=validated_benchmark(profile,benchmark_path)
     for name in (PROXY,'marine-scie-model-worker'):
         if subprocess.run(['docker','inspect',name],capture_output=True).returncode == 0:
             raise RuntimeError('Research container name already in use: '+name)
@@ -127,9 +164,9 @@ def main(output,snapshot_path,profile_path,benchmark_path=None):
         env={'SCIE_MODEL_GRAPH':'1','DISABLE_LLM_API':'0','S101_DB_URL':db,'POSTGIS_URL':db,'PGOPTIONS':'-c default_transaction_read_only=on -c statement_timeout=10000','OLLAMA_BASE_URL':'http://'+PROXY+':11434','OPENAI_BASE_URL':'http://'+PROXY+':11434/v1','OPENAI_API_KEY':'research-local-ollama','LLM_MODEL':'qwen2.5:1.5b','GEOLLM_OLLAMA_MODEL':'qwen2.5:1.5b','OLLAMA_MODEL':'qwen2.5:1.5b','GEOLLM_WEB_SHADOW_MODEL':'qwen2.5:1.5b','EMBEDDING_MODEL':'bge-m3','GEOLLM_CAPABILITY_PGVECTOR':'true','HF_HUB_OFFLINE':'1','TRANSFORMERS_OFFLINE':'1','OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1','APP_DATA_DIR':'/tmp'}
         env.update(graph_condition_environment(profile))
         env.update({'SCIE_DISCOVERY_STATUS_ISOLATION':'1','SCIE_DISCOVERY_STATUS_RECEIPT_SHA256':discovery_receipt_sha})
-        cmd=['docker','run','--rm','--name','marine-scie-model-worker','--network',NETWORK,'--label','marine.scie.research=true',*common,*discovery_mounts,'--mount',f'type=bind,source={snapshot_path},target=/snapshot.json,readonly','--mount',f'type=bind,source={snapshot_path.parent},target=/research_snapshot,readonly','--tmpfs','/work/logs:rw','--tmpfs','/work/data/feedback:rw']
+        cmd=['docker','run','--rm','--name','marine-scie-model-worker','--network',NETWORK,'--label','marine.scie.research=true',*common,*discovery_mounts,*benchmark_mount_args(benchmark),'--mount',f'type=bind,source={snapshot_path},target=/snapshot.json,readonly','--mount',f'type=bind,source={snapshot_path.parent},target=/research_snapshot,readonly','--tmpfs','/work/logs:rw','--tmpfs','/work/data/feedback:rw']
         for key,value in env.items():cmd+=['--env',key+'='+value]
-        cmd += [image,'python','-m','research.marine_geollm_scie.runners.model_graph_session','--benchmark','/work/'+benchmark.relative_to(ROOT).as_posix(),'--output','/out','--profile','/model_profile.json','--snapshot','/snapshot.json']
+        cmd += [image,'python','-m','research.marine_geollm_scie.runners.model_graph_session','--benchmark','/benchmark.jsonl','--output','/out','--profile','/model_profile.json','--snapshot','/snapshot.json']
         try:
             completed=subprocess.run(cmd,capture_output=True,timeout=13000)
         except subprocess.TimeoutExpired as exc:

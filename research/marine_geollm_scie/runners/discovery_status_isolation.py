@@ -10,6 +10,7 @@ import os
 import stat
 from datetime import datetime, timezone
 from pathlib import Path
+from .study_identity import EXTERNAL_RUN_ROOT
 
 VERSION = 'research_discovery_status_isolation.v1'
 STATUS_FILES = ('outputs/graph/deferred_edges_status.jsonl',
@@ -53,14 +54,24 @@ def _json(path, value):
         stream.write('\n')
 
 
-def prepare_discovery_status_isolation(root, output):
+def _output_root(root, output):
+    """Only workspace runs or the explicitly designated research artifact root."""
     root, output = Path(root).absolute(), Path(output).absolute()
     if any(',' in str(p) or 'holdout' in str(p).lower() for p in (root, output)):
         raise ValueError('Unsafe or excluded discovery isolation path')
     runs = root / 'research/marine_geollm_scie/runs'
-    if not output.is_relative_to(runs) or output == runs:
-        raise ValueError('Discovery outputs require a dedicated research run/profile directory')
-    _regular_path(output, root, directory=True)
+    if output.is_relative_to(runs) and output != runs:
+        return root
+    external = EXTERNAL_RUN_ROOT.absolute()
+    if output.is_relative_to(external) and output != external:
+        return external
+    raise ValueError('Discovery outputs require a dedicated research run/profile directory')
+
+
+def prepare_discovery_status_isolation(root, output):
+    root, output = Path(root).absolute(), Path(output).absolute()
+    artifact_root = _output_root(root, output)
+    _regular_path(output, artifact_root, directory=True)
     _regular_path(root / 'outputs/graph', root, directory=True)
     source_pins = {}
     for relative in (*STATUS_FILES, TOUCH_FILE, *NEIGHBOURS):
@@ -104,12 +115,13 @@ def worker_mount_args(receipt):
     if receipt.get('version') != VERSION or [r.get('relative_target') for r in receipt.get('status_files', [])] != list(STATUS_FILES):
         raise ValueError('Exact discovery status leaf allowlist required')
     root, output = Path(receipt['workspace_root']), Path(receipt['output_directory'])
+    artifact_root = _output_root(root, output)
     args = []
     for row in receipt['status_files']:
         expected = output / 'discovery_status' / Path(row['relative_target']).name
         if Path(row['host_working_file']) != expected or row['container_target'] != '/work/' + row['relative_target']:
             raise ValueError('Discovery leaf mount identity mismatch')
-        _regular_path(expected, root)
+        _regular_path(expected, artifact_root)
         if _file_identity(expected) != row['working_file_identity']:
             raise ValueError('Discovery working leaf was replaced before launch')
         if sha(expected) != row['initial_sha256']:
@@ -122,7 +134,7 @@ def verify_discovery_status_isolation(root, output, receipt):
     root, output = Path(root).absolute(), Path(output).absolute()
     if receipt['workspace_root'] != str(root) or receipt['output_directory'] != str(output):
         raise ValueError('Discovery verification identity mismatch')
-    _regular_path(output / RECEIPT_NAME, root)
+    _regular_path(output / RECEIPT_NAME, _output_root(root, output))
     if json.loads((output / RECEIPT_NAME).read_text(encoding='utf-8')) != receipt:
         raise RuntimeError('Discovery isolation receipt changed')
     for relative, expected in receipt['source_pins'].items():

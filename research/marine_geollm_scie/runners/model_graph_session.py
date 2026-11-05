@@ -40,6 +40,9 @@ def current_case(out, payload):
 
 def main(benchmark,output,profile_path,snapshot_path):
     profile=json.loads(Path(profile_path).read_text());snapshot=json.loads(Path(snapshot_path).read_text())
+    pinned=profile.get('benchmark_inputs_sha256')
+    if pinned is not None and hashlib.sha256(Path(benchmark).read_bytes()).hexdigest()!=pinned:
+        raise ValueError('Worker benchmark bytes differ from pinned profile')
     require_profile(profile,snapshot)
     from .discovery_status_isolation import install_discovery_status_touch_guard
     discovery_guard = install_discovery_status_touch_guard()

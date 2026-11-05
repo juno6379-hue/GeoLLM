@@ -2,7 +2,10 @@
 import hashlib,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
-RESEARCH_DATABASES=frozenset({'scie_model_v3','scie_new20_v1'})
+EXTERNAL_RUN_ROOT=Path('E:/Marine_GeoLLM_ResearchRuns')
+LEGACY_DATABASES=frozenset({'scie_model_v3','scie_priority_legacy_v1'})
+NEW20_DATABASES=frozenset({'scie_new20_v1','scie_priority_new19_v1'})
+RESEARCH_DATABASES=LEGACY_DATABASES|NEW20_DATABASES
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def validate_database_identity(identity):
     if not isinstance(identity,dict) or identity.get('container')!='marine-scie-pilot-db' or identity.get('database') not in RESEARCH_DATABASES:
@@ -11,8 +14,10 @@ def validate_database_identity(identity):
 def database_for_profile(profile,snapshot=None):
     name=profile.get('research_database','scie_model_v3')
     validate_database_identity({'container':'marine-scie-pilot-db','database':name})
-    if name!='scie_model_v3' and not profile.get('study_contract'):
+    if name in NEW20_DATABASES and not profile.get('study_contract'):
         raise ValueError('New research database requires pinned study contract')
+    if name in LEGACY_DATABASES and profile.get('study_contract'):
+        raise ValueError('Legacy research database requires the original 18-case contract')
     if snapshot is not None and snapshot.get('db_identity')!={'container':'marine-scie-pilot-db','database':name}:
         raise ValueError('Profile/snapshot database identity mismatch')
     return name

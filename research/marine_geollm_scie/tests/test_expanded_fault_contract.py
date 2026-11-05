@@ -56,12 +56,13 @@ def test_native_code_extraction_never_uses_expected_labels():
 
 
 @pytest.mark.parametrize('failed_review',[False,True])
-def test_actual_runner_and_report_with_no_model_or_db(tmp_path,monkeypatch,failed_review):
+@pytest.mark.parametrize('research_database',['scie_model_v3','scie_priority_legacy_v1'])
+def test_actual_runner_and_report_with_no_model_or_db(tmp_path,monkeypatch,failed_review,research_database):
     fixture=Path(__file__).resolve().parents[1]/'fixtures/rq2_rq4_expanded_20261103_v3'
     contract,oracles,_=runner.load_contract(fixture)
     # Complete 207-row control flow; mocks do not count as actual measured performance.
     profile={'snapshot_manifest':contract['snapshot_manifest'],'execution_identity':{'fixture':'test'},
-             'catalogue':{'path':'unused','sha256':'unused'},'coverage':{},'model':'fixture'}
+             'catalogue':{'path':'unused','sha256':'unused'},'coverage':{},'model':'fixture','research_database':research_database}
     profile_path=tmp_path/'profile.json';profile_path.write_text(json.dumps(profile),encoding='utf8')
     class Executor:
         def __init__(self,*a,**k):pass
@@ -74,7 +75,9 @@ def test_actual_runner_and_report_with_no_model_or_db(tmp_path,monkeypatch,faile
     monkeypatch.setattr(runner,'ensure_identity',lambda *a:None)
     monkeypatch.setattr(runner,'model_digest',lambda *a:None)
     monkeypatch.setattr(runner,'V2Executor',Executor)
-    monkeypatch.setattr(runner,'ObservedDatabase',lambda:None)
+    def database(*,database):
+        assert database==research_database
+    monkeypatch.setattr(runner,'ObservedDatabase',database)
     monkeypatch.setattr(runner,'validator_for',lambda *a,**k:None)
     monkeypatch.setattr(runner,'public_context',lambda *a:{})
     monkeypatch.setattr(runner.old,'detect',lambda plan,*a,**k:{'invalid':plan.get('action')=='clarify','qecs':[]})

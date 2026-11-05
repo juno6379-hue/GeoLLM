@@ -65,6 +65,8 @@ def profile_load(path):
     pin=profile['snapshot_manifest'];manifest_path=Path(pin['path']).resolve()
     if sha(manifest_path.read_bytes())!=pin['sha256']:raise ValueError('Snapshot manifest changed')
     manifest=json.loads(manifest_path.read_text(encoding='utf8'))
+    from .study_identity import database_for_profile
+    database_for_profile(profile,manifest)
     rec=next(r for r in manifest['relations'] if r['relation']=='serving.marine_gazetteer_current')
     source=(manifest_path.parent/rec['csv_path']).resolve()
     if not source.is_relative_to(manifest_path.parent) or sha(source.read_bytes())!=rec['sha256']:
@@ -184,7 +186,8 @@ def run(contract_path,output):
     for job in jobs:
         key=(job['method'],job['case_id'],job['repeat_id'])
         if key in seen:raise ValueError('Duplicate submitted job')
-        seen.add(key);case=bycase[job['case_id']];db=FaultDatabase(case['fault'])
+        from .study_identity import database_for_profile
+        seen.add(key);case=bycase[job['case_id']];db=FaultDatabase(case['fault'],database=database_for_profile(profile))
         executor=V2Executor(db,catalogue=ROOT/profile['catalogue']['path'],catalogue_sha256=profile['catalogue']['sha256'],
             anchors=profile.get('anchors',[]),coverage=profile['coverage'],reference_geometries=profile.get('reference_geometries',{}),snapshot_manifest=profile['snapshot_manifest'])
         plan=copy.deepcopy(job['plan']);plan_sha=sha(json.dumps(plan,sort_keys=True).encode());result=executor.execute(plan)

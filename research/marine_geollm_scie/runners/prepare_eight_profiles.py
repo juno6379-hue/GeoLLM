@@ -9,6 +9,7 @@ from .binding_snapshot import ROOT, digest, verify_files
 from .freeze_v2_benchmark import verify
 from ..baselines.execution_dsl import ResearchDatabase
 from .structured_review import REVIEW_VERSION, SCHEMA_SHA256, REVIEW_SCHEMA, REVIEW_BUDGET
+from .study_identity import LEGACY_DATABASES, validate_database_identity
 
 
 EXECUTION_CONTRACT = 'research/marine_geollm_scie/protocol/eight_execution_contract_v5.json'
@@ -33,18 +34,20 @@ def execution_contract(snapshot):
     return contract_path,contract,{'path':REVIEW_PROTOCOL,'sha256':digest(review_path),'version':review['version']}
 
 
-def prepare(snapshot_path, output, benchmark):
+def prepare(snapshot_path, output, benchmark, research_database='scie_model_v3'):
     output=Path(output).resolve();snapshot_path=Path(snapshot_path).resolve();benchmark=Path(benchmark).resolve()
     if output.exists():
         raise FileExistsError('New profile directory required')
     verify(benchmark,expected_manifest_sha256='feb9ef9851553fe53c12b0733b1747d3c238fb64c7b6bffd2ae848a35e6b1c5c')
     snapshot=json.loads(snapshot_path.read_text(encoding='utf-8'));verify_files(snapshot,snapshot_path.parent)
     if snapshot.get('status')!='LOADED_VERIFIED':raise ValueError('Snapshot not verified')
+    if research_database not in LEGACY_DATABASES or validate_database_identity(snapshot.get('db_identity'))!=research_database:
+        raise ValueError('Exact isolated legacy research database snapshot required')
     contract_path,contract,review_protocol=execution_contract(snapshot)
     # User approved this reference input before comparison. Target answers are
     # absent from this query and from all generation profiles.
     boundary=json.loads((benchmark/'canonical_busan_boundary.json').read_text(encoding='utf-8'))
-    rows=ResearchDatabase().query("SELECT feature_instance_id::text AS id,encode(ST_AsEWKB(geometry),'hex') AS ewkb FROM projection.s101_feature_current,input i WHERE feature_instance_id=(i.args->>'id')::bigint",{'id':boundary['id']})
+    rows=ResearchDatabase(database=research_database).query("SELECT feature_instance_id::text AS id,encode(ST_AsEWKB(geometry),'hex') AS ewkb FROM projection.s101_feature_current,input i WHERE feature_instance_id=(i.args->>'id')::bigint",{'id':boundary['id']})
     if len(rows)!=1 or rows[0]['ewkb']!=boundary['geometry_ewkb']:
         raise ValueError('Canonical reference differs from independently verified source')
     geometry=wkb.loads(bytes.fromhex(rows[0]['ewkb'])).wkt
@@ -65,7 +68,7 @@ def prepare(snapshot_path, output, benchmark):
         'marine_places':{'scope_verified':True,'scope_type':'FULL_DECLARED_SOURCE',
             'source_sha256':source_hashes['serving.marine_gazetteer_current'],'real_world_completeness':False,
             'explanation':'Entire frozen 2022 gazetteer corpus only; not all real-world places.'}}
-    common={'contains_gold_answers':False,'snapshot_manifest':{'path':str(snapshot_path),'sha256':digest(snapshot_path)},
+    common={'contains_gold_answers':False,'research_database':research_database,'snapshot_manifest':{'path':str(snapshot_path),'sha256':digest(snapshot_path)},
         'reference_geometries':refs,'coverage':coverage,
         'input_policy':'Same source registry supplied to every method; no per-case geometry substitution or answer injection.',
         'experiment_note':'Fresh GOLD v2 eight-method K1 after reliability changes; not old K5 reuse or equal-compute comparison.'}
@@ -87,7 +90,10 @@ def prepare(snapshot_path, output, benchmark):
     def mapping_hash(value):
         return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':')).encode()).hexdigest()
     baseline['benchmark_sha256']=digest(benchmark/'manifest.json')
-    baseline['benchmark_inputs_path']=str(output/'common_inputs.jsonl')
+    for profile in (baseline,model):
+        profile['benchmark_inputs_path']=str(output/'common_inputs.jsonl')
+        profile['benchmark_inputs_sha256']=digest(output/'common_inputs.jsonl')
+    (output/'model_profile.json').write_text(json.dumps(model,ensure_ascii=False,indent=2),encoding='utf-8')
     baseline['execution_source_hashes']=sources
     baseline['p1_profile_sha256']=digest(output/'model_profile.json')
     baseline['execution_identity']={
@@ -110,4 +116,5 @@ def prepare(snapshot_path, output, benchmark):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--snapshot',required=True);p.add_argument('--output',required=True);p.add_argument('--benchmark',required=True)
-    a=p.parse_args();prepare(a.snapshot,a.output,a.benchmark)
+    p.add_argument('--database',choices=sorted(LEGACY_DATABASES),default='scie_model_v3')
+    a=p.parse_args();prepare(a.snapshot,a.output,a.benchmark,a.database)

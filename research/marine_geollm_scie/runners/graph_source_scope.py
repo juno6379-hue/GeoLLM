@@ -16,9 +16,9 @@ from ..baselines.v2_runtime import snapshot_identity_sql
 VERSION = 'p1_frozen_research_source_scope_v1'
 
 
-def finite_source_manifest(record, path):
+def finite_source_manifest(record, path, *, scope_override=None, allow_other_rows=False):
     """Prove finite CSV membership and its actual DataCoverage, not its bbox."""
-    scope=record.get('coverage') or {}
+    scope=scope_override if scope_override is not None else record.get('coverage') or {}
     if scope.get('selection')!='FINITE_SOURCE_RECORDS':return None
     from shapely import wkb, wkt
     ids=scope.get('source_dataset_ids');targets=scope.get('target_features')
@@ -39,11 +39,11 @@ def finite_source_manifest(record, path):
         raise ValueError('FINITE_SOURCE_ROWS_INVALID')
     source=[r for r in rows if r['dataset_id']==str(ids[0])]
     other=[r for r in rows if r['dataset_id']!=str(ids[0])]
-    if sorted(r['feature_instance_id'] for r in other)!=sorted(selected):
+    if not allow_other_rows and sorted(r['feature_instance_id'] for r in other)!=sorted(selected):
         raise ValueError('FINITE_SELECTED_ONLY_MEMBERSHIP_MISMATCH')
     coverage=[r for r in source if r['feature_type_name']=='DataCoverage']
     target_rows=[r for r in source if r['feature_type_name'] in targets]
-    if len(coverage)!=1 or len(target_rows)+1!=len(source) or {r['feature_type_name'] for r in target_rows}!=set(targets):
+    if len(coverage)!=1 or (not allow_other_rows and len(target_rows)+1!=len(source)) or {r['feature_type_name'] for r in target_rows}!=set(targets):
         raise ValueError('FINITE_SOURCE_TARGET_MEMBERSHIP_MISMATCH')
     row=coverage[0];binary=bytes.fromhex(row['geometry']);geometry=wkb.loads(binary)
     declared=wkt.loads(scope['source_geometry_wkt'])
@@ -59,6 +59,41 @@ def finite_source_manifest(record, path):
             'selected_only_spatial_coverage_granted':False}
 
 
+def priority_complete_source_manifests(record, path):
+    """Explicit complete source additions inside an otherwise bounded snapshot.
+
+    CSV membership alone is insufficient: native verification still checks the
+    exact ENC inventory and original source bytes in the execution transaction.
+    """
+    scopes=record.get('priority_complete_sources') or []
+    if not isinstance(scopes,list):raise ValueError('PRIORITY_COMPLETE_SOURCES_INVALID')
+    if scopes and (record.get('coverage') or {}).get('selection')!='BOUNDED_SUBSET':
+        raise ValueError('PRIORITY_COMPLETE_SOURCE_REQUIRES_BOUNDED_PARENT')
+    manifests=[]
+    for scope in scopes:
+        if not isinstance(scope,dict) or scope.get('selection')!='FINITE_SOURCE_RECORDS' or scope.get('selected_only_ids')!=[]:
+            raise ValueError('PRIORITY_COMPLETE_SOURCE_INVALID')
+        manifest=finite_source_manifest(record,path,scope_override=scope,allow_other_rows=True)
+        if any(m['source_dataset_ids']==manifest['source_dataset_ids'] for m in manifests):
+            raise ValueError('PRIORITY_COMPLETE_SOURCE_DUPLICATE')
+        manifests.append(manifest)
+    return manifests
+
+
+def native_source_member(contract, manifests):
+    """A nonempty target subset is permitted only inside an explicit full source.
+
+    This does not grant approval. original_verify must still prove every member
+    of the native inventory, its hash and its actual DataCoverage.
+    """
+    targets=contract.get('target_features')
+    if (contract.get('kind')!='s101_cell_inventory_v3' or not isinstance(targets,list)
+            or not targets or any(not isinstance(t,str) or not t for t in targets)
+            or len(targets)!=len(set(targets))):return None
+    return next((m for m in manifests if contract.get('source_dataset_ids')==m['source_dataset_ids']
+                 and set(targets).issubset(m['target_features'])),None)
+
+
 def install(snapshot, folder):
     if os.environ.get('SCIE_MODEL_GRAPH') != '1' or not Path('/.dockerenv').exists():
         raise RuntimeError('Research worker only')
@@ -66,7 +101,7 @@ def install(snapshot, folder):
     research_database=validate_database_identity(snapshot.get('db_identity'))
     from services.orchestrator.schema_binding_adapter import SchemaBindingAdapter, schema_binding_adapter
     records={r['relation']:r for r in snapshot['relations'] if r['relation'] in {
-        'projection.s101_feature_current','serving.marine_gazetteer_current'}}
+        'projection.s101_feature_current','serving.marine_gazetteer_current','serving.navigation_aid_current'}}
     catalogue_relative='data/s101_feature_catalogue_v2_parsed.json'
     catalogue_path=Path(__file__).resolve().parents[3]/catalogue_relative
     catalogue_bytes=catalogue_path.read_bytes()
@@ -74,7 +109,7 @@ def install(snapshot, folder):
     if hashlib.sha256(catalogue_bytes).hexdigest()!=expected:raise ValueError('Frozen FC catalogue required')
     target_features=[feature['code'] for feature in json.loads(catalogue_bytes)['features']]
     folder=Path(folder).resolve()
-    finite={}
+    finite={};complete={}
     for r in records.values():
         p=(folder/r['csv_path']).resolve()
         if not p.is_relative_to(folder) or hashlib.sha256(p.read_bytes()).hexdigest()!=r['sha256']:
@@ -82,6 +117,7 @@ def install(snapshot, folder):
         snapshot_identity_sql(r)
         manifest=finite_source_manifest(r,p)
         if manifest is not None:finite[r['relation']]=manifest
+        complete[r['relation']]=priority_complete_source_manifests(r,p)
     original_init=SchemaBindingAdapter.__init__
     original_verify=SchemaBindingAdapter.verify_corpus_identity
     original_build=SchemaBindingAdapter.build_bindings
@@ -92,12 +128,17 @@ def install(snapshot, folder):
             relation=layer.get('physical_table')
             if relation not in records:continue
             r=records[relation]
+            previous=layer.get('corpus_contract') or {}
+            if relation=='serving.navigation_aid_current':
+                # Preserve native CSV314/active-name policy. The wrapper adds
+                # frozen research DB identity before delegating to this proof.
+                continue
             if relation in finite:
                 # Preserve native cell selection, SQL dataset filter, original
                 # ENC/inventory proof and executor-registry equality. A selected
                 # foreign-source row never grants that source spatial coverage.
                 continue
-            previous=layer.get('corpus_contract') or {}
+            if native_source_member(previous,complete.get(relation,[])) is not None:continue
             kind='s101_exact_inventory_v1' if relation.startswith('projection.') else 'csv_exact_inventory_v1'
             layer['corpus_contract']={**previous,'kind':kind,'dataset_id':key,
                 'source_asset':str(folder/r['csv_path']),'source_sha256':r['sha256'],
@@ -116,19 +157,26 @@ def install(snapshot, folder):
     def build(adapter,*args,**kwargs):
         result=original_build(adapter,*args,**kwargs)
         for binding in result.data_bindings:
-            if binding.relation in records and binding.relation not in finite:binding.snapshot_version='sha256:'+records[binding.relation]['sha256']
+            native_contract=((adapter.layer_registry.get('layers',{}).get(binding.dataset_id) or {}).get('corpus_contract') or {})
+            if (binding.relation in records and binding.relation not in finite
+                    and binding.relation!='serving.navigation_aid_current'
+                    and native_source_member(native_contract,complete.get(binding.relation,[])) is None):
+                binding.snapshot_version='sha256:'+records[binding.relation]['sha256']
         return result
 
     def verify(adapter,binding,contract):
         r=records.get(binding.relation)
         if r is None:return original_verify(adapter,binding,contract)
         finite_manifest=finite.get(binding.relation)
+        native_manifest=native_source_member(contract,[finite_manifest] if finite_manifest is not None else complete.get(binding.relation,[]))
+        navigation=binding.relation=='serving.navigation_aid_current'
         if finite_manifest is not None:
-            if (contract.get('kind')!='s101_cell_inventory_v3'
-                    or contract.get('source_dataset_ids')!=finite_manifest['source_dataset_ids']
-                    or set(contract.get('target_features') or [])!=set(finite_manifest['target_features'])):
+            if native_manifest is None:
                 return {'status':'UNVERIFIED','reason':'FINITE_SOURCE_NOT_A_SPATIAL_MEMBER'}
-        elif contract.get('authority_scope')!='RESEARCH_FROZEN_SOURCE_ONLY' or contract.get('source_sha256')!=r['sha256']:
+        elif navigation:
+            if contract.get('kind')!='navigation_aid_csv_identity_v1':
+                return {'status':'UNVERIFIED','reason':'RESEARCH_NAVIGATION_NATIVE_CONTRACT_REQUIRED'}
+        elif native_manifest is None and (contract.get('authority_scope')!='RESEARCH_FROZEN_SOURCE_ONLY' or contract.get('source_sha256')!=r['sha256']):
             return {'status':'UNVERIFIED'}
         def check(connection):
             if connection.get_dsn_parameters().get('dbname')!=research_database:
@@ -140,7 +188,7 @@ def install(snapshot, folder):
                 if tuple(cursor.fetchone())!=('on','repeatable read'):raise ValueError('Read-only stable snapshot required')
                 cursor.execute(snapshot_identity_sql(r));row=cursor.fetchone()
                 if tuple(row)!=(r['sha256'],r['rows'],True):return {'status':'UNVERIFIED'}
-            if finite_manifest is not None:
+            if native_manifest is not None or navigation:
                 # Both source hash and native inventory are checked inside the
                 # same read-only repeatable-read execution transaction.
                 previous_connection=adapter.connection
@@ -150,10 +198,15 @@ def install(snapshot, folder):
                 finally:
                     adapter.connection=previous_connection
                 if observed.get('status')!='VERIFIED':return observed
+                if navigation:
+                    return {**observed,'research_database':research_database,
+                            'research_snapshot_sha256':r['sha256'],'research_navigation_native_identity':True,
+                            'absence_certified':False,'real_world_completeness':'UNKNOWN',
+                            'operational_registry_modified':False}
                 from shapely import wkt
-                if not wkt.loads(observed['source_scope']['geometry_wkt']).equals(wkt.loads(finite_manifest['source_geometry_wkt'])):
+                if not wkt.loads(observed['source_scope']['geometry_wkt']).equals(wkt.loads(native_manifest['source_geometry_wkt'])):
                     return {'status':'UNVERIFIED','reason':'FINITE_NATIVE_COVERAGE_MISMATCH'}
-                return {**observed,'research_finite_source':copy.deepcopy(finite_manifest),
+                return {**observed,'research_finite_source':copy.deepcopy(native_manifest),
                         'research_database':research_database,'absence_certified':False,
                         'real_world_completeness':'UNKNOWN','operational_registry_modified':False}
             receipt={'status':'VERIFIED','dataset_id':binding.dataset_id,'relation':binding.relation,
@@ -188,4 +241,5 @@ def install(snapshot, folder):
     return {'version':VERSION,'telemetry_version':TELEMETRY_VERSION,
             'relations':{k:v['sha256'] for k,v in records.items()},
             'finite_sources':finite,
+            'priority_complete_sources':complete,
             'operational_registry_modified':False,'slots_modified':False,'gold_used':False}

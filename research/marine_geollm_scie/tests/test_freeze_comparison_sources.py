@@ -3,6 +3,18 @@ import pytest
 from research.marine_geollm_scie.runners import freeze_comparison_sources as module
 
 
+def test_navigation_inventory_pins_original_non_utf8_csv_without_json_decode(tmp_path):
+    import hashlib
+    import yaml
+    source=tmp_path/'Dataset/aid.csv';source.parent.mkdir(parents=True)
+    source.write_bytes('순번,이름\n1,등대\n'.encode('cp949'))
+    registry=tmp_path/'data/spatial_layer_registry.yaml';registry.parent.mkdir()
+    registry.write_text(yaml.safe_dump({'layers':{'aid':{'corpus_contract':{
+        'kind':'navigation_aid_csv_identity_v1','source_asset':'Dataset/aid.csv',
+        'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest()}}}}),encoding='utf8')
+    assert source in module.runtime_assets(tmp_path)
+
+
 def test_execution_sources_exclude_ui_and_runtime_feedback(tmp_path):
     for name in ('services/a.py','shared/a.py','services/static/a.js',
                  'data/x.yaml','data/feedback/a.jsonl','research/marine_geollm_scie/runners/a.py'):

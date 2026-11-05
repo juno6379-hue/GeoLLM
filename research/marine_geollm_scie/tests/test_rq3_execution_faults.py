@@ -20,11 +20,14 @@ def test_fault_requires_correct_injection_point():
     with pytest.raises(ToolBlocked):mutate_sql(spatial_statement('marine_places','dwithin'),'wrong_predicate')
 
 
-def test_wrapper_retains_atomic_guard_and_metadata_unmutated(monkeypatch):
+@pytest.mark.parametrize('database',['scie_model_v3','scie_priority_legacy_v1'])
+def test_wrapper_retains_atomic_guard_and_metadata_unmutated(monkeypatch,database):
     captured=[]
-    def process(*args,**kwargs):captured.append(kwargs['input']);return SimpleNamespace(returncode=0,stdout='[]',stderr='')
+    def process(*args,**kwargs):
+        assert args[0][args[0].index('-d')+1]==database
+        captured.append(kwargs['input']);return SimpleNamespace(returncode=0,stdout='[]',stderr='')
     monkeypatch.setattr('research.marine_geollm_scie.baselines.v2_runtime.subprocess.run',process)
-    db=FaultDatabase('truncation');db.scope='metadata';db.query('SELECT 1',{})
+    db=FaultDatabase('truncation',database=database);db.scope='metadata';db.query('SELECT 1',{})
     assert not db.injections
     db.source_guard={'relation':'serving.marine_gazetteer_current','columns':[['source_id','text']], 'rows':1,'sha256':'a'*64}
     db.scope='spatial';db.query(spatial_statement('marine_places','dwithin'),{})

@@ -18,11 +18,12 @@ def test_oracle_scope(ids,status,reason):
 
 
 @pytest.mark.parametrize('ids', [['11'], [], None])
-def test_runner_keeps_fault_rows_but_excludes_empty_or_missing_restoration(tmp_path,monkeypatch,ids):
+@pytest.mark.parametrize('research_database',['scie_model_v3','scie_priority_legacy_v1'])
+def test_runner_keeps_fault_rows_but_excludes_empty_or_missing_restoration(tmp_path,monkeypatch,ids,research_database):
     profile={'benchmark_sha256':'fixture_gold','execution_identity':{'source_snapshot_sha256':'fixture_snapshot'},
              'catalogue':{'path':'fixture','sha256':'fixture'},'model':'fixture',
              'snapshot_manifest':{'path':'fixture_manifest','sha256':'fixture'},
-             'coverage':{'s101':{'source_sha256':'fixture'}}}
+             'coverage':{'s101':{'source_sha256':'fixture'}},'research_database':research_database}
     profile_path=tmp_path/'profile.json';profile_path.write_text(json.dumps(profile),encoding='utf8')
     calls=[]; executions=[]
     class FakeExecutor:
@@ -36,7 +37,9 @@ def test_runner_keeps_fault_rows_but_excludes_empty_or_missing_restoration(tmp_p
                     'tool_calls_attempted':1,'latency_ms':1}
     monkeypatch.setattr(runner,'ensure_identity',lambda *a:None)
     monkeypatch.setattr(runner,'model_digest',lambda *a:None)
-    monkeypatch.setattr(runner,'ObservedDatabase',lambda:None)
+    def database(*,database):
+        assert database==research_database
+    monkeypatch.setattr(runner,'ObservedDatabase',database)
     monkeypatch.setattr(runner,'V2Executor',FakeExecutor)
     monkeypatch.setattr(runner,'validator_for',lambda *a,**k:None)
     monkeypatch.setattr(runner,'detect',lambda *a,**k:{'invalid':False,'latency_ms':0})
@@ -124,7 +127,7 @@ def test_actual_runner_h_blocks_drift_before_executor_even_when_validator_accept
     monkeypatch.setattr(runner,'cohort',lambda:[case])
     monkeypatch.setattr(runner,'ensure_identity',lambda *a:None)
     monkeypatch.setattr(runner,'model_digest',lambda *a:None)
-    monkeypatch.setattr(runner,'ObservedDatabase',lambda:None)
+    monkeypatch.setattr(runner,'ObservedDatabase',lambda **kwargs:None)
     monkeypatch.setattr(runner,'V2Executor',Executor)
     monkeypatch.setattr(runner,'validator_for',lambda *a,**k:None)
     monkeypatch.setattr(runner,'detect',lambda *a,**k:{'invalid':False,'latency_ms':0})

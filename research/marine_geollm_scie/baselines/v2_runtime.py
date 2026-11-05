@@ -172,7 +172,12 @@ class V2Executor(Executor):
             raise ToolBlocked('RESEARCH_SNAPSHOT_MANIFEST_CHANGED')
         manifest = json.loads(raw)
         identity = {'container': getattr(self.db, 'container', None), 'database': getattr(self.db, 'database', None)}
-        if (identity.get('container') != 'marine-scie-pilot-db' or identity.get('database') not in {'scie_model_v3','scie_new20_v1'}) or manifest.get('db_identity') != identity or manifest.get('status') != 'LOADED_VERIFIED':
+        from ..runners.study_identity import validate_database_identity
+        try:
+            validate_database_identity(identity)
+        except ValueError as exc:
+            raise ToolBlocked('RESEARCH_SNAPSHOT_DATABASE_MISMATCH') from exc
+        if manifest.get('db_identity') != identity or manifest.get('status') != 'LOADED_VERIFIED':
             raise ToolBlocked('RESEARCH_SNAPSHOT_DATABASE_MISMATCH')
         records = [r for r in manifest.get('relations', []) if r['relation'] == SOURCES[source][0]]
         if len(records) != 1:
