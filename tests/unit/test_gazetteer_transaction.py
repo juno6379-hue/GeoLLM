@@ -24,7 +24,7 @@ def arrange(monkeypatch, *, reject_second=False, sql_error=False, row_count=0):
 
         def fetchall(self):
             return [dict(source_id=str(i), name='fixture', properties={}, provenance={},
-                         geojson={'type': 'Point', 'coordinates': [131.87, 37.24]}, distance_m=i)
+                         geojson={'type': 'Point', 'coordinates': [131.87, 37.24]}, distance_m=i,matched_count=row_count)
                     for i in range(row_count)]
 
     class Connection:
@@ -94,9 +94,9 @@ def test_source_result_count_does_not_claim_exhaustive_world_count(monkeypatch, 
     assert calls == ['validate', 'validate', 'search']
     structured = result['structured_result']
     assert structured['count'] == row_count
-    assert structured['total_count'] is None
+    assert structured['total_count'] == row_count
     assert structured['absence_certified'] is False
-    assert structured['possibly_truncated'] is (row_count == 100)
-    assert structured['count_scope'] == 'SOURCE_CORPUS_RETURNED_ROWS'
+    assert structured['possibly_truncated'] is False
+    assert structured['count_scope'] == 'SOURCE_CORPUS_MATCHED_ROWS'
     assert '2022-12-31' in result['answer_text']
     assert '보증하지 않습니다' in result['answer_text']

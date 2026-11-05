@@ -94,7 +94,8 @@ def test_nearest_query_requires_confirmation_for_qualified_reference(graph):
     module, _ = graph
     result = invoke(module, "테스트항 입구에서 가장 가까운 정박지를 찾아줘")
     assert result["status"] == AgentStatus.NEEDS_CLARIFICATION
-    assert result["final_dict"]["structured_result"]["analysis_type"] == "nearest_feature"
+    assert result["final_dict"]["structured_result"]["task_contract"]["operator"] == "nearest"
+    assert result["final_dict"]["search_execution"]["execution_attempted"] is False
     assert result["final_dict"]["structured_result"]["location_candidates"]
 
 

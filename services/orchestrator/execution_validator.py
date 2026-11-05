@@ -113,17 +113,21 @@ _LOOKUP_SOURCES = {
 }
 
 
-def _validate_lookup(current, adapter):
+LOOKUP_OPERATIONS = frozenset({*_LOOKUP_SOURCES, "traffic_layer_description",
+    "public_catalogue_document_lookup", "public_catalogue_attribute_lookup",
+    "definition_lookup", "terminology_relation_lookup", "local_document_lookup",
+    "resolver_registry", "metadata_discovery", "evidence_validation"})
+
+
+def prepare_lookup_bindings(current, adapter):
+    """Resolve verified source/tool bindings without granting execution authority.
+
+    Kept separate so research can remove a decision stage without also removing
+    the evidence needed by the executor. No readiness or approval is produced.
+    """
     operation = current.route_plan.get("analysis_type")
     blockers, warnings = list(current.blockers), list(current.warnings)
     current.data_bindings, current.tool_bindings = [], []
-    if not _has_document_query(current):
-        blockers.append("NEEDS_USER_INPUT: lookup query is required")
-    if operation == "accident_event_lookup" and not current.slots.filters.get("terms"):
-        # Missing user filters are known before DB discovery; an unavailable DB
-        # must not turn an unbounded request into a misleading data outage.
-        current.slots.unresolved_slots = ["accident_filters"]
-        return _finish(current, [*blockers, "NEEDS_USER_INPUT: accident filters are required"], warnings)
     if operation == "public_catalogue_document_lookup":
         from services.orchestrator.catalogue_document import resolve_catalogue_document
         entry = resolve_catalogue_document(current.original_query or "")
@@ -234,6 +238,16 @@ def _validate_lookup(current, adapter):
                 blockers.append('BLOCKED_DATA: dataset source records unavailable')
             else:
                 current.data_bindings.append(DataBinding(dataset_id=relation,relation=relation,geometry_column=''))
+    return current, blockers, warnings
+
+
+def _validate_lookup(current, adapter):
+    if not _has_document_query(current):
+        current.blockers.append("NEEDS_USER_INPUT: lookup query is required")
+    if current.route_plan.get("analysis_type") == "accident_event_lookup" and not current.slots.filters.get("terms"):
+        current.slots.unresolved_slots = ["accident_filters"]
+        return _finish(current, [*current.blockers, "NEEDS_USER_INPUT: accident filters are required"], list(current.warnings))
+    current, blockers, warnings = prepare_lookup_bindings(current, adapter)
     return _finish(current, blockers, warnings)
 
 
@@ -507,7 +521,7 @@ def validate_execution_context(qec: QueryExecutionContext, *, binding_adapter=No
     current.readiness = PlanStatus.DRAFT
     current.route_plan.update(execution_ready=False, status="DRAFT", route_plan_status="DRAFT")
     current.provenance.pop("execution_validation", None)
-    if current.route_plan.get("analysis_type") in {*_LOOKUP_SOURCES, "traffic_layer_description", "public_catalogue_document_lookup", "public_catalogue_attribute_lookup", "definition_lookup", "terminology_relation_lookup", "local_document_lookup", "resolver_registry", "metadata_discovery", "evidence_validation"}:
+    if current.route_plan.get("analysis_type") in LOOKUP_OPERATIONS:
         return _validate_lookup(current, binding_adapter or schema_binding_adapter)
     blockers: List[str] = list(current.blockers or [])
     warnings: List[str] = list(current.warnings or [])
@@ -526,7 +540,8 @@ def validate_execution_context(qec: QueryExecutionContext, *, binding_adapter=No
         identifier = slots.feature_instance_id
         if isinstance(identifier, bool) or not str(identifier).isascii() or not str(identifier).isdigit() or not 0 < int(identifier) < 2**63:
             blockers.append('NEEDS_USER_INPUT: valid selected feature ID is required')
-        if (slots.feature_instance_ref or {}).get('source_ref') != 'projection.s101_feature_valid':
+        selected_source = (slots.feature_instance_ref or {}).get('source_ref')
+        if not isinstance(selected_source, str) or selected_source not in {'projection.s101_feature_valid', 'projection.s101_feature_current'}:
             blockers.append('NEEDS_USER_INPUT: selected feature source is unresolved')
         if not current.data_bindings or not current.tool_bindings:
             blockers.append('BLOCKED_CONFIG: selected feature bindings are unavailable')

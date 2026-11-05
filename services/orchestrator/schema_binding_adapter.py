@@ -54,6 +54,11 @@ class SchemaBindingAdapter:
 
         if analysis_type in {"selected_feature_lookup", "source_attribute_search"}:
             relation = 'projection.s101_feature_valid'
+            if analysis_type == 'selected_feature_lookup':
+                relation = (slots.get('feature_instance_ref') or {}).get('source_ref')
+                if not isinstance(relation, str) or relation not in {'projection.s101_feature_valid', 'projection.s101_feature_current'}:
+                    result.blockers.append('NEEDS_USER_INPUT: selected feature source is unresolved')
+                    return result
             inspected = self._inspect_relation(relation)
             result.inspected_relations[relation] = inspected
             columns = {column['name'] for column in inspected.get('columns', [])}
@@ -222,12 +227,12 @@ class SchemaBindingAdapter:
         self._bind_tool("postgis.dwithin", "ST_DWithin", template_id, result)
 
     def _bind_feature_area(self, route_plan: Dict[str, Any], result: BindingResult) -> None:
-        self._bind_layer("GBENC_S101_feature", result)
-        self._bind_tool("gbenc.s101_feature_search_by_radius", "feature_within_area", "feature_search_by_radius", result)
+        self._bind_layer(route_plan.get('spatial_layer_id') or "GBENC_S101_feature", result)
+        self._bind_tool("postgis.spatial_predicate", "feature_search_by_area", None, result)
 
     def _bind_nearest_feature(self, route_plan: Dict[str, Any], result: BindingResult) -> None:
-        self._bind_layer("GBENC_S101_feature", result)
-        self._bind_tool("postgis.dwithin", "nearest_feature", "feature_search_by_radius", result)
+        self._bind_layer(route_plan.get('spatial_layer_id') or "GBENC_S101_feature", result)
+        self._bind_tool("postgis.nearest", "nearest_feature", "nearest_feature", result)
 
     def _bind_document_search(self, result: BindingResult) -> None:
         self._bind_tool("rag.graph_scoped_retrieve", "document_search", "graph_scoped_rag", result)
@@ -491,12 +496,17 @@ class SchemaBindingAdapter:
                      and contract.get('kind') == 'csv_exact_inventory_v1')
         s101 = (binding.relation == 'projection.s101_feature_current'
                 and contract.get('kind') in ('s101_exact_inventory_v1', 's101_target_inventory_v2', 's101_cell_inventory_v3'))
-        if not (gazetteer or s101):
+        navigation = (binding.dataset_id == 'navigation_aid_busan' and binding.relation == 'serving.navigation_aid_current'
+                      and contract.get('kind') == 'navigation_aid_csv_identity_v1')
+        if not (gazetteer or s101 or navigation):
             return {'status': 'UNVERIFIED'}
         try:
             from services.orchestrator.gazetteer_corpus import verify_gazetteer_corpus
             from services.orchestrator.s101_corpus import verify_s101_corpus
             def verify(cursor):
+                if navigation:
+                    from services.orchestrator.navigation_aid_corpus import verify_navigation_aid_corpus
+                    return verify_navigation_aid_corpus(cursor, binding, contract)
                 return (verify_gazetteer_corpus(cursor=cursor) if gazetteer else
                         verify_s101_corpus(cursor, binding, contract))
             if self.connection is not None:

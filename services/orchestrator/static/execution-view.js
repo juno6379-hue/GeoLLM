@@ -153,10 +153,11 @@ window.ExecutionView = (() => {
             const steps = result.processing_steps || [];
             for (const step of steps.filter(s => ['실행 승인','도구 실행'].includes(s.step))) line(step.step, step.detail);
             if (structured.location_candidates?.length) {
+                const polygons = structured.location_candidates.filter(c => c.place_id?.startsWith('s101-boundary:') && c.geometry_ref === c.place_id && c.place_version && c.crs === 'EPSG:4326').length;
                 const parentOnly = structured.location_candidates.some(c => c.selection_scope === 'PARENT_PLACE_ONLY' || c.qualifier_binding_verified === false);
                 const selectable = structured.location_candidates.filter(c => c.geometry && c.crs && c.selection_scope !== 'PARENT_PLACE_ONLY' && c.qualifier_binding_verified !== false).length;
                 if (parentOnly) line('세부 위치 확인', '부모 항만 위치는 입구·출구 기준점으로 선택할 수 없습니다. 세부 위치의 좌표나 근거를 지정해 주세요.');
-                line('후보 확인', selectable ? `${structured.location_candidates.length}개 후보 중 좌표·좌표계가 있는 후보 ${selectable}개를 확인할 수 있습니다. 아래 출처·위치를 확인하여 선택하세요. 후보 선택과 권위 지명 등록은 별개입니다.` : `후보 ${structured.location_candidates.length}개는 좌표가 미확정되어 선택할 수 없습니다. 경도·위도를 지정하거나 검증된 위치 근거를 추가해야 합니다.`);
+                line('후보 확인', polygons ? `원천 다각형 후보 ${polygons}개입니다. 출처와 버전을 확인하여 선택하면 서버가 실제 도형을 다시 검증합니다. 대표점 좌표로 대체하지 않습니다.` : selectable ? `${structured.location_candidates.length}개 후보 중 좌표·좌표계가 있는 후보 ${selectable}개를 확인할 수 있습니다. 아래 출처·위치를 확인하여 선택하세요. 후보 선택과 권위 지명 등록은 별개입니다.` : `후보 ${structured.location_candidates.length}개는 좌표가 미확정되어 선택할 수 없습니다. 경도·위도를 지정하거나 검증된 위치 근거를 추가해야 합니다.`);
             }
             line('현재 결과·다음 입력', locationAnalysis() || result.answer_text || result.summary || result.status);
         }
@@ -188,12 +189,18 @@ window.ExecutionView = (() => {
             const structured = result.structured_result || {};
             const steps = result.processing_steps || [];
             const approval = steps.find(s => s.step === '실행 승인');
-            paint('validation', approval?.status === 'APPROVED' ? '승인' : '미승인', approval?.detail || '실행 승인 기록 없음');
+            const sequenceVerified = structured.search_execution?.observation_version === 'target-sql-display/sequence-v1'
+                && structured.search_execution?.identity_verified === true
+                && structured.search_execution?.result_count_status === 'VERIFIED_SUBTASK_RESULT_SURFACES';
+            paint('validation', sequenceVerified && structured.search_execution?.execution_attempted === true ? '하위 과업 승인 확인' : approval?.status === 'APPROVED' ? '승인' : '미승인', approval?.detail || '실행 승인 기록 없음');
             const candidates = structured.location_candidates || [];
             const run = steps.find(s => s.step === '도구 실행');
             const agent = result.agent_name || '';
-            const selected = /Spatial/.test(agent) ? 'spatial' : /AIS|Tracking/.test(agent) ? 'ais' : /RAG|Knowledge/.test(agent) ? 'knowledge' : /Discovery/.test(agent) ? 'discovery' : /Accident|Risk|Reasoning/.test(agent) ? 'reasoning' : null;
-            if (selected) paint(selected, candidates.length ? '후보 확인 대기' : run?.status === 'NOT_RUN' ? '미실행' : structured.search_execution?.status === 'COMPLETED' ? '완료' : '기록 확인 필요', run?.detail || result.summary);
+            const selected = structured.search_execution?.scope === 'selected_instance_lookup' ? 'spatial' : /Spatial/.test(agent) ? 'spatial' : /AIS|Tracking/.test(agent) ? 'ais' : /RAG|Knowledge/.test(agent) ? 'knowledge' : /Discovery/.test(agent) ? 'discovery' : /Accident|Risk|Reasoning/.test(agent) ? 'reasoning' : null;
+            const execution = structured.search_execution || {};
+            const observedComplete = execution.status === 'COMPLETED' && (!execution.observation_version ||
+                (execution.identity_verified === true && ['execution_attempted','execution_started','tool_called','sql_executed'].every(k => execution[k] === true) && (execution.execution_succeeded === true || sequenceVerified)));
+            if (selected) paint(selected, candidates.length ? '후보 확인 대기' : run?.status === 'NOT_RUN' ? '미실행' : observedComplete ? execution.scope === 'selected_instance_lookup' ? '객체 ID 조회 완료' : '완료' : sequenceVerified && execution.status === 'PARTIAL' ? '일부 과업 완료' : execution.status === 'FAILED' ? '실행 오류' : '기록 확인 필요', run?.detail || result.summary);
             if (candidates.length) paint('discovery','후보 발견',`${candidates.length}개 위치 후보 · 분석 원천 승인과 별개`);
             paint('report','응답 완료','최종 응답 수신. 지도·보고서 도구 실행 성공을 뜻하지 않습니다.');
             explain();

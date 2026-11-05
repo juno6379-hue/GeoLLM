@@ -54,7 +54,9 @@ def _valid_debug_derived_concept(value):
 
 def _is_instant_place_navigation(query: str) -> bool:
     from services.orchestrator.dataset_answer import informational_request
-    return not informational_request(query) and is_instant_place_navigation_allowed(query)
+    from services.orchestrator.request_obligations import requests_selected_feature
+    from services.orchestrator.harbour_information import is_harbour_information_request
+    return not (informational_request(query) or requests_selected_feature(query) or is_harbour_information_request(query)) and is_instant_place_navigation_allowed(query)
 
 
 def _point_coordinates(wkt: str | None) -> list[float] | None:
@@ -247,7 +249,7 @@ class TaskCreateRequest(BaseModel):
     organization_id: str = "default_org"
     user_id: str = "default_user"
     task_id: str = None  # 기존 세션을 이어서 실행할 때 프론트엔드가 전달
-    spatial_context: dict = None  # UI에서 넘겨주는 지도 뷰포트 등 공간 정보
+    spatial_context: dict | None = None  # UI에서 넘겨주는 지도 뷰포트 등 공간 정보
 
 class TaskResponse(BaseModel):
     task_id: str
@@ -568,6 +570,7 @@ def _preserve_spatial_stream_payload(result: dict, compact: dict) -> None:
             compact["orchestrator_v2"].setdefault("query_execution_context", {}).setdefault(key, value)
     route = orch.get("route_plan") if isinstance(orch.get("route_plan"), dict) else {}
     spatial_stream_analysis_types = {
+        "spatial_task_sequence",
         "feature_search_by_radius",
         "place_lookup",
         "nearest_feature",
@@ -580,7 +583,7 @@ def _preserve_spatial_stream_payload(result: dict, compact: dict) -> None:
         or route.get("analysis_type") in spatial_stream_analysis_types
         or "location_candidates" in structured
     )
-    for key in ("task_id", "intent_comparison_id", "clarification_questions", "clarification_options", "warnings"):
+    for key in ("task_id", "request_id", "intent_comparison_id", "clarification_questions", "clarification_options", "warnings"):
         if key in result:
             compact[key] = result[key]
     if not is_radius:
@@ -599,12 +602,15 @@ def _preserve_spatial_stream_payload(result: dict, compact: dict) -> None:
         "feature_type_breakdown", "location_text", "distance_m", "original_query",
         "buffer_distance", "target_layers",
         "reference_geometry", "reference_crs", "geometry", "crs", "source_layer", "blockers",
+        "source_layers", "verified_sources",
         "offset", "target_features", "exclusions", "spatial_context",
         "place_id", "place_version", "location_resolution", "execution_permission",
         "geojson_feature_count", "map_layer_count", "evidence_bundle_counts",
         "web_rag_usage", "result_surface", "distance_policy", "user_evidence_summary",
         "result_surface_contract",
         "execution_contract",
+        "search_execution",
+        "task_contract", "subtasks", "comparison", "query_scope", "real_world_completeness", "absence_certified",
         "events", "radius_m",
         "total_traffic_count", "grid_count", "source_breakdown", "monthly_breakdown",
         "tile_layer_summary", "temporal_window", "effective_temporal_window",
@@ -614,11 +620,15 @@ def _preserve_spatial_stream_payload(result: dict, compact: dict) -> None:
     for key in ("map_layers", "features", "evidence_bundle", "spatial_result_summary", "claims", "task_results"):
         if key in result:
             compact[key] = result[key]
+    if structured.get('analysis_type') == 'spatial_task_sequence' and 'search_execution' in result:
+        compact['search_execution'] = result['search_execution']
 
 
 def _compact_final_result_for_stream(final_result):
     from services.orchestrator.processing_explanation import build_processing_steps
+    from services.orchestrator.execution_observation import attach_observed_search_execution
     result = _to_jsonable(final_result) or {}
+    result = attach_observed_search_execution(result)
     structured = result.get("structured_result") if isinstance(result.get("structured_result"), dict) else {}
     orch = result.get("orchestrator_v2") if isinstance(result.get("orchestrator_v2"), dict) else {}
     quality_metrics = structured.get("quality_metrics") or orch.get("quality_metrics")
@@ -713,6 +723,9 @@ def _terminal_result_for_stream(state_vals: dict) -> dict:
     payload = {"error_message": state_vals.get("error_message")}
     if final_result:
         from services.orchestrator.processing_explanation import build_processing_steps
+        if (final_result.get('structured_result') or {}).get('analysis_type') == 'spatial_task_sequence':
+            from services.orchestrator.execution_observation import attach_observed_search_execution
+            final_result = attach_observed_search_execution(final_result)
         final_result['processing_steps'] = build_processing_steps(final_result)
         if os.environ.get("GEOLLM_STREAM_FULL_RESULT", "").lower() in {"1", "true", "yes", "on"}:
             payload["final_result"] = final_result
@@ -737,7 +750,7 @@ def _is_place_clarification_state(state: dict) -> bool:
     status = final.get("status") or _to_jsonable(state.get("status"))
     return (
         isinstance(structured, dict)
-        and structured.get("analysis_type") in {"place_lookup", "nearest_feature"}
+        and structured.get("analysis_type") in {"place_lookup", "nearest_feature", "spatial_task_sequence"}
         and status in {"NEEDS_CLARIFICATION", "NEEDS_USER_INPUT", "BLOCKED", "COMPLETED"}
     )
 
@@ -1288,6 +1301,21 @@ def build_debug_trace(state_vals: dict) -> dict:
         "status": agent_result.status if agent_result else None,
         "provenance": agent_result.provenance if agent_result else {}
     }
+    # Fast paths have no AgentResult.tool_calls, but do have native SQL observations.
+    # Project the same observation used by processing steps; never synthesize ToolCalls.
+    from services.orchestrator.execution_observation import observed_search_execution
+    observation = observed_search_execution(final_dict)
+    if observation.get('observation_version'):
+        if ((state_vals.get('task_id') and state_vals['task_id'] != final_dict.get('task_id'))
+                or (state_vals.get('query') and state_vals['query'] != (final_dict.get('structured_result') or {}).get('original_query'))):
+            observation = {**observation, 'status':'OBSERVATION_MISMATCH', 'reason':'TRACE_REQUEST_MISMATCH',
+                           'total_count':None, 'returned_count':None}
+        spatial_exec['execution_observation'] = observation
+        spatial_exec['쿼리 결과값'] = ({'count':observation['total_count'], 'returned_count':observation['returned_count']}
+            if observation.get('status') in {'COMPLETED','PARTIAL'} and observation.get('result_count_status') in {'VERIFIED_RESULT_SURFACES','VERIFIED_LOOKUP_ROWS','VERIFIED_SUBTASK_RESULT_SURFACES'} else None)
+        spatial_exec['query_template'] = observation.get('query_template_id') or ''
+        spatial_exec['Agent'] = {'agent_name':final_dict.get('agent_name'), 'status':final_dict.get('status'),
+                                 'provenance':{'query_execution_id':observation.get('query_execution_id')}}
 
     debug_trace = {
         "1. 사용자 질의": state_vals.get("query"),

@@ -8,6 +8,16 @@ from pathlib import Path
 SOURCE_ROOT = Path(__file__).resolve().parents[2]
 
 
+def requests_selected_feature(query: str) -> bool:
+    """An instance reference is distinct from a feature-class definition."""
+    text = str(query or '').casefold()
+    reference = re.search(r'(?:선택|클릭)(?:한|된)\s*(?:이\s*|그\s*|해당\s*)?(?:객체|침선|난파선|등대|장애물|폴리곤|피처|[a-z][a-z0-9_-]*)|'
+                          r'(?:이|그|해당)\s*객체|\b(?:selected|clicked|this|that)\s+(?:map\s+)?(?:feature|object|wreck|obstruction|lighthouse|polygon)\b', text)
+    action = re.search(r'속성|값|정보|설명|근거|조회|알려|정의|무엇|\b(?:attributes?|values?|information|explain|describe|inspect|show|properties|definition|what is)\b', text)
+    legacy = re.search(r'지도|클릭|선택', text) and re.search(r'이 객체|이것|폴리곤|feature 정보|객체.*근거', text) and re.search(r'설명|정보|근거|무엇', text)
+    return bool((reference and action) or legacy)
+
+
 def required_outputs(query: str) -> list[str]:
     text = str(query or '').casefold()
     outputs = []
@@ -21,7 +31,8 @@ def required_outputs(query: str) -> list[str]:
         outputs.append("portrayal_rule_evidence")
     if re.search(r'portrayal|묘화|심볼|symbol|아이콘', text) and re.search(r'매칭|연결|대응|일치', text):
         outputs.append('portrayal_symbol_binding')
-    if re.search(r'지도|클릭|선택', text) and re.search(r'이 객체|이것|폴리곤|feature 정보|객체.*근거', text) and re.search(r'설명|정보|근거|무엇', text):
+    selected_request = requests_selected_feature(query)
+    if selected_request:
         outputs.append('selected_feature_evidence')
     if re.search(r'zip|원천|dataset|파일', text) and re.search(r'좌표|crs|변환|보완|정제', text) and re.search(r'방식|어떻게|했어|이력|과정', text):
         outputs.append('data_processing_provenance')
@@ -41,7 +52,8 @@ def required_outputs(query: str) -> list[str]:
     from services.orchestrator.request_semantics import requires_execution
     if requires_execution(query) and len(requested_feature_groups(query)) > 1:
         outputs.append('all_requested_feature_groups')
-    if lookup and attribute_explanation and not negated_explanation:
+    from services.orchestrator.selected_object_attributes import requests_selected_attributes
+    if ((lookup and attribute_explanation) or (selected_request and requests_selected_attributes(query))) and not negated_explanation:
         outputs.append('feature_attribute_explanation')
     elif requests_grounded_explanation(query) and not negated_explanation:
         outputs.append('grounded_term_explanation')
@@ -75,6 +87,9 @@ def _has_grounded_term_explanation(query: str, final: dict) -> bool:
     except (TypeError, ValueError):
         return False
     operations = {binding.operation for binding in qec.tool_bindings}
+    if 'selected_feature_lookup' in operations:
+        from services.orchestrator.selected_object_attributes import has_selected_grounded_evidence
+        return has_selected_grounded_evidence(final)
     if 'public_catalogue_document_lookup' in operations:
         from services.orchestrator.catalogue_document import resolve_catalogue_document
         expected = resolve_catalogue_document(query)
@@ -96,10 +111,38 @@ def _has_grounded_term_explanation(query: str, final: dict) -> bool:
     return False
 
 
+def _verified_sequence_targets(final: dict) -> set[str]:
+    structured = final.get('structured_result') or {}
+    if structured.get('analysis_type') != 'spatial_task_sequence':
+        return set()
+    from services.orchestrator.execution_observation import observed_search_execution
+    receipt = observed_search_execution(final)
+    if (receipt.get('status') not in {'COMPLETED', 'PARTIAL', 'FAILED'}
+            or receipt.get('identity_verified') is not True
+            or receipt.get('result_count_status') != 'VERIFIED_SUBTASK_RESULT_SURFACES'):
+        return set()
+    targets = set()
+    for child in structured.get('subtasks', []):
+        if child.get('status') == 'COMPLETED' and not child.get('truncated'):
+            targets.add(child['target'])
+            if child['target'] == 'Lighthouse' and child.get('source') == 'navigation_aid_busan':
+                targets.add('navigation_aid_busan')
+    return targets
+
+
 def _has_executed_map_output(final: dict) -> bool:
     from services.orchestrator.execution_validator import is_execution_authorized
     from shared.schemas.agent import QueryExecutionContext
     structured = final.get('structured_result') or {}
+    if structured.get('analysis_type') == 'spatial_task_sequence':
+        if not _verified_sequence_targets(final):
+            return False
+        geojson = final.get('features')
+        return (isinstance(geojson, dict) and isinstance(geojson.get('features'), list)
+                and any(isinstance(layer, dict) and layer.get('source_type') == 'geojson'
+                        and layer.get('inline_geojson') == geojson
+                        and layer.get('feature_count') == len(geojson['features'])
+                        for layer in final.get('map_layers') or []))
     qec = (final.get('orchestrator_v2') or {}).get('query_execution_context') or {}
     try:
         typed = QueryExecutionContext.model_validate(qec)
@@ -135,7 +178,9 @@ def missing_selected_feature(query: str, spatial_context: dict | None) -> bool:
     if 'selected_feature_evidence' not in required_outputs(query):
         return False
     selected = (spatial_context or {}).get('selected_feature') or {}
-    return not isinstance(selected, dict) or not (selected.get('id') or (selected.get('properties') or {}).get('feature_id'))
+    props = selected.get('properties') if isinstance(selected, dict) else {}
+    props = props if isinstance(props, dict) else {}
+    return not isinstance(selected, dict) or not (selected.get('id') or props.get('feature_id') or props.get('feature_instance_id'))
 
 
 
@@ -252,6 +297,9 @@ def audit_outputs(query: str, final: dict) -> dict:
     executed_targets = {str(row.get('target')) for row in structured.get('per_target_execution', [])
                         if isinstance(row, dict) and row.get('status') in {'SUCCESS', 'SUCCESS_EMPTY'}
                         and row.get('execution_receipt') and row.get('source_ref')}
+    if structured.get('analysis_type') == 'spatial_task_sequence':
+        # Do not accept an unauthenticated legacy receipt to bypass child proof.
+        executed_targets = _verified_sequence_targets(final)
     missing_groups = [name for name, candidates in groups.items() if not candidates.intersection(executed_targets)]
     accident_status = _accident_evidence_status(final) if 'accident_evidence' in obligations else 'UNMET'
     if accident_status == 'SOURCE_QUERY_EMPTY':
@@ -269,8 +317,7 @@ def audit_outputs(query: str, final: dict) -> dict:
         'portrayal_symbol_binding': bool(evidence('portrayal_binding').get('rule_ref') and
                                         evidence('portrayal_binding').get('symbol_ref') and
                                         evidence('portrayal_binding').get('feature_id')),
-        'selected_feature_evidence': bool(evidence('selected_feature_evidence').get('source_ref') and
-                                          evidence('selected_feature_evidence').get('feature_id')),
+        'selected_feature_evidence': False,
         'data_processing_provenance': bool(evidence('processing_lineage').get('source_hash') and
                                            evidence('processing_lineage').get('steps')),
         'traffic_aggregation': bool(structured.get('monthly_breakdown') or structured.get('traffic_analysis')),
@@ -281,6 +328,11 @@ def audit_outputs(query: str, final: dict) -> dict:
             evidence('feature_attribute_explanation').get('attributes') and
             evidence('feature_attribute_explanation').get('explanation')),
     }
+    if structured.get('analysis_type') == 'selected_feature_lookup':
+        from services.orchestrator.selected_object_attributes import has_selected_instance_evidence
+        checks['selected_feature_evidence'] = has_selected_instance_evidence(final)
+        from services.orchestrator.selected_object_attributes import has_selected_attribute_evidence
+        checks['feature_attribute_explanation'] = has_selected_attribute_evidence(final)
     report = [{'output': name, 'status': accident_status if name == 'accident_evidence' else
                'EVIDENCE_PRESENT_REVIEW_REQUIRED' if checks[name] else 'UNMET'} for name in obligations]
     final.setdefault('orchestrator_v2', {})['output_obligations'] = report

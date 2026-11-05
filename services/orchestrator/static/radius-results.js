@@ -339,6 +339,7 @@
     function isRadiusAnalysis(result) {
         const structured = result?.structured_result || {};
         return structured.analysis_type === "feature_search_by_radius"
+            || structured.analysis_type === "spatial_task_sequence"
             || structured.analysis_type === "feature_search_by_area"
             || structured.analysis_type === "traffic_search_by_time_space"
             || structured.analysis_type === "accident_spatial_history_lookup"
@@ -423,7 +424,7 @@
             section.append(element("strong", candidate.display_label || candidate.label || candidate.base_location || candidate.place_id));
             const candidateCoordinates = coordinatePairFromWkt(candidate.geometry);
             const candidateCoordinateText = coordinateTextFromPair(candidateCoordinates);
-            section.append(element("div", candidateCoordinateText || `${candidate.geometry || "좌표 미확정"} · ${candidate.crs || "좌표계 미확정"}`, "radius-meta"));
+            section.append(element("div", candidateCoordinateText || `${candidate.geometry_ref ? "원천 다각형 · 선택 시 서버에서 도형 재확인" : candidate.geometry || "좌표 미확정"} · ${candidate.crs || "좌표계 미확정"}`, "radius-meta"));
             const candidateStatus = candidate.status === "curated" ? "로컬 등록 후보" : candidate.status === "test" ? "테스트 후보" : candidate.status;
             const candidateSource = candidate.source_ref === "local_curated_binding" ? "로컬 등록 정보" : candidate.source_ref;
             if (candidateStatus) section.append(element("div", candidateStatus, "radius-meta"));
@@ -440,9 +441,10 @@
             if (parentOnly) section.append(element("div", "부모 항만 위치만 확인된 후보입니다. 입구·출구 기준점으로 선택할 수 없습니다. 해당 세부 위치의 좌표나 근거를 지정해 주세요.", "radius-meta"));
             const button = element("button", parentOnly ? "세부 위치 미확인 — 선택 불가" : "이 위치로 조회", "location-confirm");
             button.type = "button";
-            button.disabled = parentOnly || !candidate.geometry || !candidate.crs;
+            const serverBoundary = typeof candidate.geometry_ref === "string" && candidate.geometry_ref === candidate.place_id && candidate.place_id.startsWith("s101-boundary:");
+            button.disabled = parentOnly || !(candidate.geometry || serverBoundary) || !candidate.crs;
             button.addEventListener("click", () => {
-                if (parentOnly || !candidate.geometry || !candidate.crs) return;
+                if (parentOnly || !(candidate.geometry || serverBoundary) || !candidate.crs) return;
                 button.disabled = true;
                 submit({
                     query: structured.original_query || originalQuery,
@@ -452,7 +454,7 @@
                         place_id: candidate.place_id,
                         place_version: candidate.place_version,
                         base_location: candidate.base_location || candidate.label,
-                        geometry: candidate.geometry,
+                        geometry: serverBoundary ? null : candidate.geometry,
                         crs: candidate.crs,
                         selected_place_evidence: selectedPlaceEvidence(candidate),
                         ...(structured.distance_m != null ? { buffer_distance: structured.distance_m } : {}),
@@ -536,8 +538,8 @@
         const mapLayerCount = mapLayerInfo.count ?? structured.map_layer_count ?? (Array.isArray(result.map_layers) ? result.map_layers.length : 0);
         const geojsonCount = geojsonInfo.feature_count ?? structured.geojson_feature_count ?? structured.geojson?.features?.length ?? 0;
         const rows = [
-            ["전체 위험객체 수", numberText(surface.total_hazard_count ?? structured.total_count ?? structured.count)],
-            ["nearest 반환 개수", numberText(surface.nearest_returned_count ?? structured.nearest_returned_count ?? structured.returned_count)],
+            ["원천 내 조건 일치 수", numberText(structured.search_execution?.total_count ?? surface.total_hazard_count ?? structured.total_count ?? structured.count)],
+            ["반환 개수", numberText(surface.nearest_returned_count ?? structured.nearest_returned_count ?? structured.returned_count)],
             ["feature type breakdown", compactJson(surface.feature_type_breakdown || structured.feature_type_breakdown || structured.total_counts_by_type)],
             ["source layer", compactJson(sourceLayer.physical_table || sourceLayer.layer_id || sourceLayer)],
             ["reference geometry", compactJson(surface.reference_geometry || structured.reference_geometry)],
@@ -810,13 +812,16 @@
         const { map, activeLayers, originalQuery, submit } = options;
         const structured = result.structured_result || {};
         const radiusAnalysis = isRadiusAnalysis(result);
+        const sequence = structured.analysis_type === "spatial_task_sequence";
         const status = result.status || structured.status;
+        const partialResults = sequence && status === "PARTIAL" && structured.returned_count != null;
         const needsInput = ["NEEDS_CLARIFICATION", "NEEDS_USER_INPUT"].includes(status)
             || ["NEEDS_CLARIFICATION", "NEEDS_USER_INPUT"].includes(structured.status);
         const details = document.getElementById("radiusDetails");
         reset();
         details.hidden = false;
-        if (radiusAnalysis) window.QuerySummary.renderRadius(result, originalQuery);
+        if (sequence) window.QuerySummary.show(needsInput ? "입력 확인 필요" : status === "PARTIAL" ? "일부 작업 완료" : status === "COMPLETED" ? "공간 조회 완료" : "공간 조회 미완료", result.summary || result.answer_text || "", structured.original_query || originalQuery);
+        else if (radiusAnalysis) window.QuerySummary.renderRadius(result, originalQuery);
         else window.QuerySummary.show(needsInput ? "입력 확인 필요" : status === "FAILED" ? "조회 실패" : "조회 차단", result.summary || result.answer_text || "기준 위치를 확인해 주세요.", structured.original_query || originalQuery);
         const evidence = document.getElementById("answerEvidence");
         evidence.replaceChildren();
@@ -825,7 +830,7 @@
         document.getElementById("accuracyScore").textContent = "-";
         document.getElementById("answerText").textContent = result.answer_text || result.summary || "";
 
-        if (needsInput || !["COMPLETED", "SUCCESS", "SUCCESS_EMPTY"].includes(status)) {
+        if (needsInput || !partialResults && !["COMPLETED", "SUCCESS", "SUCCESS_EMPTY"].includes(status)) {
             document.getElementById("answerStatus").textContent = needsInput ? "입력 확인 필요" : status === "FAILED" ? "조회 실패" : "조회 차단";
             document.getElementById("dangerCount").textContent = "-";
             const questions = result.clarification_questions || [];
@@ -833,7 +838,7 @@
             if (radiusAnalysis) renderSurface(details, result, structured);
             renderCandidates(result, originalQuery, submit);
             if (needsInput) renderCandidateMap(structured.location_candidates, options);
-            if (needsInput) renderPointForm(result, originalQuery, submit, radiusAnalysis);
+            if (needsInput && !(sequence && structured.task_contract?.requires_polygon)) renderPointForm(result, originalQuery, submit, sequence ? structured.task_contract?.operator === "dwithin" : radiusAnalysis);
             const blockers = structured.blockers || result.orchestrator_v2?.query_execution_context?.blockers || [];
             for (const blocker of blockers) evidence.append(element("div", blocker, "evidence-item"));
             if (!evidence.children.length) evidence.append(element("div", "공간 조회 결과 없음", "evidence-item"));
@@ -854,15 +859,19 @@
         const evidenceItems = result.evidence_bundle?.spatial_feature_evidence || [];
         const total = structured.total_count ?? structured.count;
         const returned = structured.returned_count;
-        document.getElementById("answerStatus").textContent = total === 0 ? "조회 완료 · 결과 없음" : "조회 완료";
-        document.getElementById("dangerCount").textContent = `${numberText(total)}건`;
-        document.getElementById("returnedCount").textContent = `표시 ${numberText(returned)}건 / 전체 ${numberText(total)}건`;
+        document.getElementById("answerStatus").textContent = partialResults ? "일부 작업 완료" : total === 0 ? "조회 완료 · 결과 없음" : "조회 완료";
+        document.getElementById("dangerCount").textContent = total == null ? "미확정" : `${numberText(total)}건`;
+        document.getElementById("returnedCount").textContent = sequence ? `반환 ${numberText(returned)}건 · ${partialResults ? "일부 대상 미완료" : "원천 한정 결과"}` : `표시 ${numberText(returned)}건 / 전체 ${numberText(total)}건`;
         document.getElementById("similarityScore").textContent = "미측정";
         document.getElementById("accuracyScore").textContent = "미측정";
         details.dataset.resultId = structured.result_id || "";
         details.dataset.queryExecutionId = structured.query_execution_id || "";
         const referenceLabel = structured.location_text || structured.location_resolution?.label || structured.location_resolution?.base_location || "선택 위치";
-        details.append(element("div", `기준점: ${referenceLabel} · 검색 반경 ${numberText(structured.distance_m)} m`, "radius-meta"));
+        details.append(element("div", sequence ? `기준: ${referenceLabel} · 연산 ${structured.task_contract?.operator || "-"}${structured.distance_m != null ? ` · 제한 거리 ${numberText(structured.distance_m)} m` : ""}` : `기준점: ${referenceLabel} · 검색 반경 ${numberText(structured.distance_m)} m`, "radius-meta"));
+        if (sequence) {
+            for (const task of structured.subtasks || []) details.append(element("div", `${task.target}: ${task.status} · 반환 ${task.returned_count ?? "미확정"} / 원천 조건 일치 ${task.count ?? "미확정"} · ${task.error_code || ""}`, "radius-meta"));
+            if (structured.comparison) details.append(element("div", `비교: ${structured.comparison.status} · 객체 수·ID·거리 범위·원천 범위 기준`, "radius-meta"));
+        }
         renderSurface(details, result, structured);
         if (structured.truncated) details.append(element("div", `가까운 순서로 ${numberText(returned)}건 표시`, "radius-meta"));
 
@@ -935,9 +944,11 @@
                     const featureCoordinateText = coordinateTextFromFeature(feature);
                     if (featureCoordinateText) popup.append(element("div", featureCoordinateText, "radius-meta"));
                     popup.append(technicalEvidence(row, row.evidence_id, row.source || row.dataset_id));
+                    window.SelectedObjectContext?.addControl(popup, feature, submit);
                     layer.bindPopup(popup, { maxWidth: 340 });
                     if (layer.on) {
                         layer.on("click", () => {
+                            window.SelectedObjectContext?.select(feature);
                             highlightFeature(id);
                             if (layer.openPopup) layer.openPopup();
                         });
@@ -962,6 +973,7 @@
         function focusFeature(id) {
             const layer = featureLayers.get(id);
             if (!layer) return;
+            if (layer.fire) layer.fire('click');
             if (layer.getLatLng) map.panTo(layer.getLatLng());
             else if (layer.getBounds) map.fitBounds(layer.getBounds(), { maxZoom: 16 });
             layer.openPopup();

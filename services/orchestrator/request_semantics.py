@@ -11,12 +11,12 @@ def requires_execution(query: str) -> bool:
     if is_hypothetical_traffic_description(query):
         return False
     text = str(query or "").casefold()
-    operator = re.search(r"\b(?:within|intersects?)\b", text)
+    operator = re.search(r"\b(?:within|intersects?|touches|covers|inside|nearest)\b", text)
     explanation = re.search(r"정의|뜻|의미|연산자|\b(?:operator|predicate|mean(?:ing)?|definition)\b", text)
     concrete_task = re.search(r"찾|조회|검색|계산|지도.*표시|\b(?:find|search|retrieve|show)\b|\d+(?:\.\d+)?\s*(?:km|m)\b|selected\s+(?:area|polygon)", text)
     if operator and explanation and not concrete_task:
         return False
-    if re.fullmatch(r"(?:within|intersects?|주변|반경)(?:\s*연산자)?(?:의)?\s*(?:정의|뜻|의미)(?:를)?\s*(?:알려줘|설명해줘)?[?.!]*", text.strip()):
+    if re.fullmatch(r"(?:within|intersects?|touches|covers|inside|nearest|주변|반경)(?:\s*연산자)?(?:의)?\s*(?:정의|뜻|의미)(?:를)?\s*(?:알려줘|설명해줘)?[?.!]*", text.strip()):
         return False
     # A noun-phrase definition is not a request for that noun's values.
     if (re.fullmatch(r"[^,;.!?]+?(?:의)?\s*(?:정의|뜻|의미)(?:를|가|는)?\s*(?:알려줘|설명해줘|무엇인가요)?[?.!]*", text.strip())
@@ -25,7 +25,7 @@ def requires_execution(query: str) -> bool:
     if re.search(r"(?:좌표|위치)(?:를|을|와|과|도|는|가)?\s*(?:알려|보여|찾|조회|표시)|(?:좌표|위치)(?:와|과)\s*속성|(?:좌표|위치)를|지도.*(?:표시|보여|이동)|\b(?:navigate|move|(?:show|display)\b.*\bmap|(?:find|show|get|retrieve|give)\b.*\b(?:coordinates?|locations?)|(?:coordinates?|locations?)\s+and\s+attributes?)\b", text):
         return True
     # Spatial relations require execution even when an explanation is also asked.
-    if re.search(r"\b(?:intersect(?:ing|s)?|within|nearest|closest)\b|교차|반경|주변|근처|\d+(?:\.\d+)?\s*(?:km|m)\b", text):
+    if re.search(r"\b(?:intersect(?:ing|s)?|touch(?:ing|es)?|covers?|inside|within|nearest|closest)\b|교차|항계|영역\s*안|경계.*접|최근접|가장\s*가까|반경|주변|근처|\d+(?:\.\d+)?\s*(?:km|m)\b", text):
         return True
     if re.search(r"정의|어떤\s*객체|속성|허용\s*값|허용\s*기하|\b(?:definition|what is|attributes?)\b", text) and not re.search(r"좌표|지도.*표시|이동|집계|계산", text):
         return False

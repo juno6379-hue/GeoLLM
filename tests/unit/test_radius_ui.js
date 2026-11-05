@@ -327,6 +327,21 @@ assert.equal(elements.get("querySummaryTitle").textContent, "결과 확인 필�
 ui.reset();
 assert.equal(elements.get("querySummary").hidden, true);
 console.log("Radius UI fixture checks passed: radius identity/counts, candidates, manual validation, pagination, exact place coordinates/provenance, generic clarification and blocked states.");
+const boundaryTask = {status: 'NEEDS_CLARIFICATION', summary: 'Select the actual polygon', structured_result: {
+    analysis_type: 'spatial_task_sequence', task_contract: {requires_polygon: true, operator: 'covers'},
+    original_query: 'Find Wrecks inside the port boundary', spatial_context: {geometry: 'POINT(129 35)'},
+    location_candidates: [{place_id: 's101-boundary:42', place_version: 'pinned', geometry_ref: 's101-boundary:42',
+        crs: 'EPSG:4326', label: 'Source polygon 42', source_records: [{id: '42'}]}]}};
+let boundarySubmission;
+assert.equal(ui.isRadius(boundaryTask), true);
+ui.render(boundaryTask, {...options, submit: value => {boundarySubmission=value;}});
+const boundaryDetails = elements.get('radiusDetails');
+assert.equal(boundaryDetails.children.some(node => node.tag === 'form'), false, 'polygon query must not ask for a point/radius');
+const boundaryButton = boundaryDetails.children.find(node => node.className === 'location-candidate').children.find(node => node.tag === 'button');
+assert.equal(boundaryButton.disabled, false);
+boundaryButton.listeners.click();
+assert.equal(boundarySubmission.spatialContext.place_id, 's101-boundary:42');
+assert.equal(boundarySubmission.spatialContext.geometry, null, 'server reloads polygon; prior point must not be reused');
 const beforeSymbol = drawnSymbols.length;
 const originalLocation = {lat: 35.075, lng: 129.075};
 ui.symbolMarker(collection.features[0], originalLocation, false);

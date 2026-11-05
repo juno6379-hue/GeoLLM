@@ -4,6 +4,7 @@ templates:
     allowed_layers:
     - GBENC_S101_feature
     - S101_cell_101KR005G3A44_Obstruction
+    - S101_cell_101KR005G3A44_PortAreas
     required_parameters:
     - base_geometry
     - distance_m

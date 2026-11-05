@@ -2075,7 +2075,8 @@ def _requested_spatial_layer_targets(query: str) -> list[dict]:
         "provenance",
         "embedding",
     ]
-    if any(term in lowered or term in text for term in provenance_terms):
+    from services.orchestrator.request_semantics import requires_execution
+    if any(term in lowered or term in text for term in provenance_terms) and not requires_execution(query):
         return []
     for target in REQUESTED_SPATIAL_LAYER_TARGETS.values():
         if any(term.lower() in lowered or term in text for term in target["terms"]):
@@ -2190,7 +2191,7 @@ def _incomplete_operation_response(state):
         else:
             status, code = "BLOCKED", "ROUTE_SAFETY_CAPABILITY_UNAVAILABLE"
             answer = "항로 입력은 확인했지만 현재 연결된 기능으로 항로 전체의 안전성을 검증하는 분석은 지원되지 않습니다. 항로 주변의 원천 수록 위험객체 조회와 안전성 판정은 구분됩니다."
-    elif re.search(r"가장\s*가까운|\b(?:nearest|closest)\b", query, re.I) and re.search(r"항만|항구|\b(?:harbou?r|port)\b", query, re.I):
+    elif re.search(r"(?:가장\s*가까운|최근접)\s*(?:항만|항구)|\b(?:nearest|closest)\s+(?:harbou?r|port)\b", query, re.I):
         status, code = "BLOCKED", "NEAREST_HARBOUR_CAPABILITY_UNAVAILABLE"
         answer = "항만의 최근접 검색 요청으로 이해했습니다. 현재 항만 지명 조회는 기준점에서 모든 후보까지 거리를 비교하는 최근접 검색을 지원하지 않아 실행하지 않았습니다. 일반 항만 위치 조회로 대신 실행한 결과를 최근접 결과로 제시하지 않습니다."
     if status is None:
@@ -2605,8 +2606,15 @@ async def parse_intent_node(state: OrchestratorState) -> OrchestratorState:
     from services.orchestrator.korean_query_analysis import analyze_query, contract_problem, guard_result
     korean_analysis = await asyncio.to_thread(analyze_query, original_query)
     from services.orchestrator.dataset_answer import informational_request
+    from services.orchestrator.spatial_task_contract import compile_spatial_task
+    spatial_task = compile_spatial_task(original_query)
+    structured_spatial_task = spatial_task and (
+        spatial_task['operator'] == 'nearest' or spatial_task['requires_polygon'] or spatial_task['comparison_required']
+        or len(spatial_task['target_features']) > 1 or spatial_task['unsupported_composition'])
+    from services.orchestrator.request_obligations import requests_selected_feature, required_outputs
+    from services.orchestrator.harbour_information import is_harbour_information_request, build_harbour_information_response
     # Pure document requests do not acquire spatial exclusion/location obligations.
-    problem = None if informational_request(original_query) else contract_problem(original_query, korean_analysis, state.get("spatial_context"))
+    problem = None if (structured_spatial_task or informational_request(original_query) or requests_selected_feature(original_query) or is_harbour_information_request(original_query)) else contract_problem(original_query, korean_analysis, state.get("spatial_context"))
     if problem:
         return guard_result(state, korean_analysis, problem)
     
@@ -2635,6 +2643,25 @@ async def parse_intent_node(state: OrchestratorState) -> OrchestratorState:
     semantic_bindings = await asyncio.to_thread(bind_semantic_slots, original_query, korean_analysis,
                                                 candidate_trace.get("capability_candidates", []))
     candidate_trace["semantic_slot_binding"] = semantic_bindings
+    if structured_spatial_task:
+        from services.orchestrator.spatial_task_execution import execute_spatial_task
+        final = await asyncio.to_thread(execute_spatial_task, state)
+        _attach_candidate_trace(state, final)
+        return {'final_dict': final, 'task_plan': final['orchestrator_v2']['route_plan'],
+                'query_execution_context': final['orchestrator_v2']['query_execution_context'],
+                'candidate_trace': candidate_trace, 'query_contract_blocked': True,
+                'status': AgentStatus(final['status']),
+                'state_history': log_transition(AgentStatus.RECEIVED, AgentStatus(final['status']), actor='SourceBoundSpatialTasks')}
+    # A selected instance must not be satisfied by a class-level catalogue hit.
+    if set(required_outputs(original_query)) & {'selected_feature_evidence', 'portrayal_symbol_binding'}:
+        from services.orchestrator.selected_feature_evidence import execute
+        outcome = await asyncio.to_thread(execute, state)
+        _attach_candidate_trace(state, outcome['final_dict'])
+        return outcome
+    harbour_response = await asyncio.to_thread(build_harbour_information_response, state)
+    if harbour_response is not None:
+        _attach_candidate_trace(state, harbour_response['final_dict'])
+        return {**harbour_response, 'candidate_trace': candidate_trace}
     from services.orchestrator.public_catalogue_attribute import build_public_catalogue_attribute_response
     catalogue_response = await asyncio.to_thread(build_public_catalogue_attribute_response, state)
     if catalogue_response is not None:
@@ -2658,12 +2685,6 @@ async def parse_intent_node(state: OrchestratorState) -> OrchestratorState:
         return {**dataset_response, 'candidate_trace': candidate_trace,
                 'status': AgentStatus(dataset_response['status']),
                 'state_history': log_transition(AgentStatus.RECEIVED, AgentStatus(dataset_response['status']), actor='DatasetSourcePassages')}
-    from services.orchestrator.request_obligations import required_outputs
-    if set(required_outputs(original_query)) & {'selected_feature_evidence', 'portrayal_symbol_binding'}:
-        from services.orchestrator.selected_feature_evidence import execute
-        outcome = await asyncio.to_thread(execute, state)
-        _attach_candidate_trace(state, outcome['final_dict'])
-        return outcome
     from services.orchestrator.marine_mapping_execution import applicable, execute
     if applicable(original_query):
         outcome = await asyncio.to_thread(execute, state)
@@ -5130,6 +5151,8 @@ async def fast_requested_spatial_layer_execute_node(state: OrchestratorState) ->
     """Execute Dataset-ingested spatial layer radius searches against PostGIS."""
     import asyncio
     from services.orchestrator.place_router import resolve_payload
+    from services.orchestrator.s101_radius_execution import _execute_stage
+    from services.orchestrator.execution_observation import attach_observed_search_execution
 
     query = " ".join(str(item or "") for item in [state.get("query", ""), state.get("normalized_query", "")])
     primary_query = str(state.get("normalized_query") or state.get("query") or "")
@@ -5199,7 +5222,8 @@ async def fast_requested_spatial_layer_execute_node(state: OrchestratorState) ->
                properties,
                provenance,
                ST_AsGeoJSON(geometry)::json AS geojson,
-               ST_Distance(geometry::geography, base.g) AS distance_m
+               ST_Distance(geometry::geography, base.g) AS distance_m,
+               count(*) OVER() AS matched_count
         FROM {relation}, base
         WHERE layer_id = %(layer_id)s
           AND geometry IS NOT NULL
@@ -5245,6 +5269,8 @@ async def fast_requested_spatial_layer_execute_node(state: OrchestratorState) ->
     rows: list[dict] = []
     query_started = False
     query_completed = False
+    matched_counts = []
+    native_calls = []
     try:
         import psycopg2
         import psycopg2.extras
@@ -5261,11 +5287,15 @@ async def fast_requested_spatial_layer_execute_node(state: OrchestratorState) ->
             qec_model = await asyncio.to_thread(validate_execution_context, qec_model, binding_adapter=SchemaBindingAdapter(connection=conn))
             if not is_execution_authorized(qec_model):
                 return execution_gate_failure(state, qec_model)
+            qec_model.plan_hash = hashlib.sha256(json.dumps({'slots':qec_model.slots.model_dump(mode='json'),
+                'plan':qec_model.route_plan},sort_keys=True,default=str).encode()).hexdigest()
+            snapshot_hash = hashlib.sha256(json.dumps(qec_model.snapshot_versions or {},sort_keys=True).encode()).hexdigest()[:12]
+            execution_id = f"{state['task_id']}:r{qec_model.revision}:{qec_model.plan_hash[:16]}:{snapshot_hash}"
             qec = qec_model.model_dump(mode="json")
             with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
                 for target in targets:
                     query_started = True
-                    cur.execute(
+                    _execute_stage(cur, qec_model, 'spatial_select',
                         sql.format(
                             relation=target["relation"],
                             name_column=target.get("name_column") or "name",
@@ -5278,10 +5308,19 @@ async def fast_requested_spatial_layer_execute_node(state: OrchestratorState) ->
                         },
                     )
                     query_completed = True
-                    for row in cur.fetchall():
+                    observed_rows = cur.fetchall()
+                    matched_counts.append(int(observed_rows[0]['matched_count']) if observed_rows else 0)
+                    native_calls.append(dict(qec_model.provenance['spatial_execution'],
+                        relation=target['relation'], dataset_id=target.get('registry_id',target['layer_id']),
+                        matched_count=matched_counts[-1], returned_count=len(observed_rows)))
+                    for row in observed_rows:
                         item = dict(row)
                         item["_target"] = target
                         rows.append(item)
+            qec_model.provenance['spatial_select_calls'] = native_calls
+            qec_model.provenance['spatial_execution'].update(query_execution_id=execution_id,
+                statement_count=len(native_calls), matched_count=sum(matched_counts))
+            qec = qec_model.model_dump(mode="json")
     except Exception as exc:
         logger.warning("Requested spatial layer execution failed", error=str(exc), query=query)
         failed = _place_lookup_update(state, {**location, "status": "BLOCKED", "error_code": "SPATIAL_SOURCE_UNAVAILABLE",
@@ -5290,6 +5329,13 @@ async def fast_requested_spatial_layer_execute_node(state: OrchestratorState) ->
                                  "execution_attempted": query_started, "execution_started": query_started,
                                  "tool_called": query_started, "sql_executed": True if query_completed else None}},
             "feature_search_by_radius")
+        failure_final = failed['final_dict']
+        failure_final.setdefault('orchestrator_v2',{})['query_execution_context'] = qec_model.model_dump(mode='json')
+        failure_final.setdefault('structured_result',{})['original_query'] = state.get('query')
+        failure_final['structured_result']['analysis_type'] = 'feature_search_by_radius'
+        failure_final['structured_result']['search_execution'] = dict(qec_model.provenance.get('spatial_execution') or {}, status='FAILED')
+        failed['query_execution_context'] = qec_model.model_dump(mode='json')
+        attach_observed_search_execution(failure_final)
         return failed
 
     rows.sort(key=lambda row: float(row.get("distance_m") or 0.0))
@@ -5319,6 +5365,9 @@ async def fast_requested_spatial_layer_execute_node(state: OrchestratorState) ->
             "feature_display_name": display_name,
             "distance_m": distance_value,
             "source": target["relation"],
+            "dataset_id": target.get('registry_id', target['layer_id']),
+            "query_execution_id": execution_id,
+            "result_id": 'result:' + execution_id,
             "provenance": provenance,
             "feature_id": feature_id,
             "id": feature_id,
@@ -5356,9 +5405,10 @@ async def fast_requested_spatial_layer_execute_node(state: OrchestratorState) ->
     if corpus_only:
         answer = "검증된 해양지명 CSV(2022-12-31) 수록 자료에서 " + answer
         answer += " 이 결과는 해당 원천에 수록된 객체만을 뜻하며, 실제 해역의 전체 지명이나 부재를 보증하지 않습니다."
-    truncated = len(rows) >= limit_per_layer or len(rows) > 200
+    total_count = sum(matched_counts)
+    truncated = total_count > len(features)
     if truncated:
-        answer += " 반환 상한이 적용될 수 있어 전체 일치 건수는 확정하지 않았습니다."
+        answer += f" 원천 내 전체 일치 {total_count}건 중 반환 상한에 따라 {len(features)}건을 표시했습니다."
     if default_distance:
         answer += " 반경을 지정하지 않아 지명 검색 기본 반경 10km를 적용했습니다. 다른 반경을 입력하면 변경할 수 있습니다."
     if location.get('place_id') == 'mof:dokdo:east-island':
@@ -5385,6 +5435,11 @@ async def fast_requested_spatial_layer_execute_node(state: OrchestratorState) ->
         "structured_result": {
             "status": "COMPLETED",
             "analysis_type": "feature_search_by_radius",
+            "original_query": state.get('query'),
+            "query_execution_id": execution_id,
+            "result_id": 'result:' + execution_id,
+            "source_layers": [{'layer_id':target.get('registry_id',target['layer_id']), 'physical_table':target['relation']} for target in targets],
+            "verified_sources": corpus_receipt.get('sources', []),
             "query_interpretation": {**interpretation, "planning_execution_authorized": False,
                                      "execution_authorized": is_execution_authorized(qec_model),
                                      "execution_authority": "ExecutionValidator", "status_scope": "FINAL_RESULT"},
@@ -5392,13 +5447,13 @@ async def fast_requested_spatial_layer_execute_node(state: OrchestratorState) ->
                                  "attempted": True, "started": True, "execution_attempted": True, "execution_started": True,
                                  "tool_called": True, "sql_executed": True},
             "coverage_validation": corpus_receipt,
-            "count_scope": "SOURCE_CORPUS_RETURNED_ROWS" if corpus_only else "RETURNED_ROWS",
+            "count_scope": "SOURCE_CORPUS_MATCHED_ROWS" if corpus_only else "MATCHED_ROWS",
             "absence_certified": False,
             "limit_per_layer": limit_per_layer,
             "possibly_truncated": truncated,
-            "count": len(features),
+            "count": total_count,
             "returned_count": len(features),
-            "total_count": None,
+            "total_count": total_count,
             "feature_ids": [feature["id"] for feature in features],
             "location_text": location_text,
             "distance_m": distance_m,
@@ -5462,6 +5517,7 @@ async def fast_requested_spatial_layer_execute_node(state: OrchestratorState) ->
         "request_id": state.get("task_id"),
     }
     _attach_candidate_trace(state, final_dict)
+    attach_observed_search_execution(final_dict)
     return {
         "final_dict": final_dict,
         "task_plan": route_plan,

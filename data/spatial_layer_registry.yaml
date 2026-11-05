@@ -1,5 +1,40 @@
 version: '2.0'
 layers:
+  S101_cell_101KR005G3A44_PortAreas:
+    corpus_contract:
+      kind: s101_cell_inventory_v3
+      source_asset: data/source_inventory/s101_busan_west_20261105/port_area_inventory.json
+      source_sha256: 4b8098718f573ef878c928c2b22271d48c074c37f206ff20d8c3b10f88b79ae0
+      snapshot_version: sha256:15df4d989124b0313699b709b521149da1307c52f5be56321fa77b1b3878f79c
+      source_dataset_ids:
+      - 286
+      target_features:
+      - AnchorageArea
+      - HarbourAreaAdministrative
+      - RestrictedArea
+      default_inventory_listing: true
+      default_nearest_inventory: true
+      allowed_operations:
+      - feature_search_by_radius
+      - feature_dwithin
+      - nearest_feature
+      - feature_search_by_area
+    zone: serving
+    layer_type: s101_feature
+    execution_status: executable
+    physical_table: projection.s101_feature_current
+    geometry_column: geometry
+    id_column: feature_instance_id
+    code_column: feature_type_code
+    name_column: feature_type_name
+    attributes_column: attributes
+    srid: 4326
+    database: S100_dev_postgis
+    supported_operations:
+    - dwithin
+    - intersects
+    - nearest
+    radius_query_template: feature_search_by_radius
   S101_cell_101KR005G3A44_Obstruction:
     corpus_contract:
       kind: s101_cell_inventory_v3
@@ -11,9 +46,12 @@ layers:
       target_features:
       - Obstruction
       default_inventory_listing: true
+      default_nearest_inventory: true
       allowed_operations:
       - feature_search_by_radius
       - feature_dwithin
+      - nearest_feature
+      - feature_search_by_area
     zone: serving
     layer_type: s101_feature
     execution_status: executable
@@ -38,7 +76,8 @@ layers:
       snapshot_version: sha256:867fa1676b632b3684415ff03a78fddb2862915d650acc8552f9f98767cb5a36
       target_features: [Wreck]
       default_inventory_listing: true
-      allowed_operations: [feature_search_by_radius, feature_dwithin]
+      default_nearest_inventory: true
+      allowed_operations: [feature_search_by_radius, feature_dwithin, nearest_feature, feature_search_by_area]
     zone: serving
     layer_type: s101_feature
     execution_status: executable
@@ -73,6 +112,12 @@ layers:
     - nearest
     - dwithin
   navigation_aid_busan:
+    corpus_contract:
+      kind: navigation_aid_csv_identity_v1
+      source_asset: Dataset/해양수산부 부산지방해양수산청_항로표지정보_20250623.csv
+      source_sha256: ed296df40e0063008df9fa8521ce666820f20fc0441add388fa8cfaf09c624e6
+      target_policy: active_name_endswith_lighthouse_source_record_v1
+      allowed_operations: [nearest_feature]
     zone: serving
     layer_type: navigation_aid
     execution_status: executable

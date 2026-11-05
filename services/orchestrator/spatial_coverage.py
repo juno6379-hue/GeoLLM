@@ -74,22 +74,25 @@ def _finite_exhaustiveness(query):
     return bool(demanding) and all(bound(clause) for clause in demanding)
 
 
-def requests_source_corpus(qec, *, registered_default=False):
+def requests_source_corpus(qec, *, registered_default=False, registered_nearest=False):
     """Determine whether a bounded inventory listing can answer this task.
 
     An exhaustive finite inventory listing is not real-world completeness.
     Explicit world-completeness/nearest requirements cannot be narrowed by slots.
     """
     operation = qec.route_plan.get('analysis_type') or qec.slots.analysis_type or qec.slots.operation
-    if operation in {'nearest_feature', 'nearest_feature_search'}:
-        return False
     if qec.slots.filters.get('require_complete_coverage') is True:
         return False
     query = qec.original_query or ''
-    if re.search(r'실세계|실제\s*(?:존재|전체|해역|바다)|전\s*해역|전세계|가장\s*가까|최근접|'
-                 r'real[- ]world|\b(?:nearest|closest)\b', query, re.I):
+    if re.search(r'실세계|실제\s*(?:존재|전체|해역|바다)|전\s*해역|전세계|real[- ]world', query, re.I):
         return False
     finite_inventory = _explicit_finite_inventory_scope(query)
+    if operation in {'nearest_feature', 'nearest_feature_search'}:
+        # The full finite inventory is ranked, never a guessed search radius.
+        # A client slot cannot enable the server's source-bound nearest policy.
+        return finite_inventory or registered_nearest
+    if re.search(r'가장\s*가까|최근접|\b(?:nearest|closest)\b', query, re.I):
+        return False  # Never downgrade nearest to a radius operation.
     if (re.search(r'전체|모든|전부|빠짐없이|누락\s*없이|without\s+omission|'
                   r'\b(?:all|every|complete)\b', query, re.I) and not _finite_exhaustiveness(query)):
         return False
@@ -99,7 +102,7 @@ def requests_source_corpus(qec, *, registered_default=False):
             and set(qec.slots.target_layers) == {'marine_gazetteer'}
             and not qec.slots.target_features):
         return True
-    if registered_default and operation in {'feature_dwithin', 'feature_search_by_radius'}:
+    if registered_default and operation in {'feature_dwithin', 'feature_search_by_radius', 'feature_search_by_area', 'feature_within_area'}:
         # A server registered finite inventory can be the default listing source.
         # The receipt/result must retain SOURCE_CORPUS and never imply absence.
         return True
@@ -122,7 +125,10 @@ def assess_source_corpus(qec, layer_registry, verifier):
         ((layers.get(binding.dataset_id) or {}).get('corpus_contract') or {}).get('kind') in ('s101_exact_inventory_v1', 's101_target_inventory_v2', 's101_cell_inventory_v3', 'csv_exact_inventory_v1')
         and ((layers.get(binding.dataset_id) or {}).get('corpus_contract') or {}).get('default_inventory_listing') is True
         for binding in qec.data_bindings)
-    if not callable(verifier) or not requests_source_corpus(qec, registered_default=default_inventory):
+    nearest_inventory = default_inventory and all(
+        ((layers.get(binding.dataset_id) or {}).get('corpus_contract') or {}).get('default_nearest_inventory') is True
+        for binding in qec.data_bindings)
+    if not callable(verifier) or not requests_source_corpus(qec, registered_default=default_inventory, registered_nearest=nearest_inventory):
         return None
     operation = qec.route_plan.get('analysis_type') or qec.slots.analysis_type or qec.slots.operation
     try:
@@ -151,7 +157,13 @@ def assess_source_corpus(qec, layer_registry, verifier):
                 and bool(qec.slots.target_features)
                 and set(qec.slots.target_features) <= set(contract.get('target_features') or [])
                 and not qec.slots.target_layers)
-        if (not (gazetteer or s101)
+        navigation = (contract.get('kind') == 'navigation_aid_csv_identity_v1'
+                      and binding.dataset_id == 'navigation_aid_busan'
+                      and binding.relation == 'serving.navigation_aid_current'
+                      and set(qec.slots.target_layers) == {'navigation_aid_busan'}
+                      and not qec.slots.target_features
+                      and (qec.slots.filters or {}).get('target_policy') == contract.get('target_policy'))
+        if (not (gazetteer or s101 or navigation)
                 or binding.relation != layer.get('physical_table')
                 or binding.geometry_column != layer.get('geometry_column')
                 or binding.srid != 4326

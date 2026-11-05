@@ -36,6 +36,10 @@ tools:
     kind: spatial_function
     function: ST_Distance
     template: nearest_feature
+  postgis.spatial_predicate:
+    kind: spatial_function
+    functions: [ST_Covers, ST_Within, ST_Intersects, ST_Touches]
+    read_only: true
   rag.graph_scoped_retrieve:
     kind: graph_rag
   traffic.dynamic_layer_search:

@@ -150,11 +150,16 @@ def check_request_constraints(qec, trusted=None):
                                      'unexpected': sorted(unexpected), 'comparison': 'subtask_subset'}
         if unexpected:
             blockers.append('BLOCKED_CONFIG: REQUEST_TARGET_MISMATCH')
-    receipt = {'version': 'explicit_request_constraints_v1', 'source': source,
+    from services.orchestrator.semantic_request_contract import check_semantic_request_contract
+    semantic_blockers, semantic_checks = check_semantic_request_contract(qec, query, context)
+    blockers.extend(semantic_blockers)
+    checks.update(semantic_checks)
+    receipt = {'version': 'explicit_request_constraints_v2', 'source': source,
                'request_sha256': _hash({'query': trusted.query, 'context': context}),
                'feature_registry_sha256': registry_hash, 'checks': checks,
                'status': 'REJECTED' if blockers else 'CHECKED' if checks else 'NOT_MEASURED',
                'limitations': ['literal_unambiguous_constraints_only', 'subtask_union_completeness_not_measured',
+                              'attribute_identity_not_instance_value', 'evidence_identity_not_factual_entailment',
                               'request_context_unavailable' if source == 'original_query_only' else 'caller_owns_request_boundary'],
                'semantic_repair_performed': False}
     return blockers, warnings, receipt

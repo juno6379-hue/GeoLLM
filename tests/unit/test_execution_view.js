@@ -69,3 +69,24 @@ test('entrance and nearby explain spatial relations without inventing execution 
  assert.match(x.text(),/항만 전체 영역이나 중심점으로 대체하지/);assert.match(x.text(),/확정된 검색 반경이 없습니다/);assert.match(x.text(),/후보의 좌표가 미확정/);assert.match(x.text(),/지도 이동·공간 검색을 실행하지 않습니다/);
  x.ui.begin('부산항 근처 3000m 지명');x.ui.handle({event:'completed',final_result:{status:'NEEDS_CLARIFICATION',error_code:'LOCATION_UNCONFIRMED',structured_result:{location_text:'부산항',distance_m:3000}}});assert.match(x.text(),/반경은 3000m/);assert.doesNotMatch(x.text(),/확정된 검색 반경이 없습니다/);
 });
+test('selected exact-ID receipt is shown as lookup rather than spatial predicate completion',()=>{
+ const x=setup();x.ui.begin('선택한 객체의 실제 속성값과 S-101 속성 정의를 설명해줘');
+ x.ui.handle({event:'completed',final_result:{status:'COMPLETED',structured_result:{search_execution:{observation_version:'target-sql-display/v1',status:'COMPLETED',scope:'selected_instance_lookup',identity_verified:true,execution_succeeded:true,execution_attempted:true,execution_started:true,tool_called:true,sql_executed:true}},processing_steps:[{step:'실행 승인',status:'APPROVED'},{step:'도구 실행',status:'RECORDED',detail:'객체 ID 조회; 공간 술어 미실행'}]}});
+ assert.equal(x.state('spatial'),'객체 ID 조회 완료');
+ assert.match(x.text(),/공간 술어 미실행/);
+});
+
+test('source polygon references remain selectable without sending full geometry',()=>{
+ const x=setup();x.ui.begin('부산항 영역 안의 정박지');
+ x.ui.handle({event:'completed',final_result:{status:'NEEDS_CLARIFICATION',structured_result:{location_candidates:[{place_id:'s101-boundary:123',geometry_ref:'s101-boundary:123',place_version:'version1',crs:'EPSG:4326'}]}}});
+ assert.match(x.text(),/원천 다각형 후보 1개/);
+ assert.doesNotMatch(x.text(),/좌표가 미확정되어 선택할 수 없습니다/);
+});
+
+test('verified child approvals and partial sequence execution stay distinct from whole approval',()=>{
+ const x=setup(); const receipt={observation_version:'target-sql-display/sequence-v1',identity_verified:true,result_count_status:'VERIFIED_SUBTASK_RESULT_SURFACES',execution_attempted:true,execution_started:true,tool_called:true,sql_executed:true,status:'COMPLETED'};
+ const show=()=>x.ui.handle({event:'completed',final_result:{agent_name:'Spatial Analysis Agent',status:receipt.status,structured_result:{search_execution:receipt},processing_steps:[{step:'실행 승인',status:'RECORDED'}]}});
+ x.ui.begin('조회'); show(); assert.equal(x.state('validation'),'하위 과업 승인 확인');assert.equal(x.state('spatial'),'완료');
+ receipt.status='PARTIAL';x.ui.begin('부분조회');show();assert.equal(x.state('spatial'),'일부 과업 완료');
+ receipt.identity_verified=false;x.ui.begin('위조기록');show();assert.equal(x.state('validation'),'미승인');assert.equal(x.state('spatial'),'기록 확인 필요');
+});

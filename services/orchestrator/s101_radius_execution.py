@@ -99,8 +99,11 @@ def _spatial(state):
 
 
 def _alias_present(text, alias):
-    suffix = r"(?=$|[\s,.;?!]|s(?=$|[\s,.;?!])|에서|으로|을|를|의|은|는|만|이내|주변|근처|기준|반경)"
-    return re.search(r"(?<![A-Za-z0-9가-힣])" + re.escape(alias) + suffix, text, re.I) is not None
+    # Preserve English identifier boundaries while accepting Korean particles
+    # attached to a complete feature name (e.g. Wreck이 / Obstruction은).
+    suffix = r"(?=$|[\s,.;?!:'\"()\[\]]|s(?=$|[\s,.;?!])|에서|으로|를|을|의|은|는|이|가|와|과|도|만|까지|주변|근처|기준|반경)"
+    flexible_alias = r"\s*".join(re.escape(part) for part in str(alias).split())
+    return re.search(r"(?<![A-Za-z0-9가-힣_])" + flexible_alias + suffix, text, re.I) is not None
 
 
 def _place_candidates(text, places, *, exact=False):
@@ -171,12 +174,6 @@ def _distance_policy(query, spatial, distance):
 def _extract_explicit_distance(query):
     from services.orchestrator.slot_evidence import radius_quantities
     return bool(radius_quantities(query or ''))
-
-
-def _alias_present(text, alias):
-    suffix = r"(?=$|[\s,.;?!]|s(?=$|[\s,.;?!])|에서|으로|를|을|만|이내|주변|근처|기준|반경|까지)"
-    flexible_alias = r"\s*".join(re.escape(part) for part in str(alias).split())
-    return re.search(r"(?<![A-Za-z0-9가-힣])" + flexible_alias + suffix, text, re.I) is not None
 
 
 def select_targets(query, spatial, profile):
@@ -412,8 +409,9 @@ def prepare_radius_request(state):
     targets, exclusions = select_targets(query, spatial, profile)
     layer_id, template_id = profile.get("layer"), profile.get("query_template")
     layers = _registry("spatial_layer_registry.yaml").get("layers") or {}
-    from services.orchestrator.s101_source_selection import select_registered_radius_source
-    selected_source = select_registered_radius_source(layers, box(*conservative_envelope(point, distance)), targets)
+    from services.orchestrator.s101_source_selection import assess_registered_radius_sources
+    source_assessment = assess_registered_radius_sources(layers, box(*conservative_envelope(point, distance)), targets)
+    selected_source = source_assessment['selected']
     if selected_source:
         layer_id, selected_layer = selected_source
         template_id = selected_layer['radius_query_template']
@@ -450,7 +448,10 @@ def prepare_radius_request(state):
         request_id=request_id, task_id=request_id, revision=state.get("execution_revision") or 1, original_query=query, normalized_query=state.get("normalized_query") or query,
         slots=slots, route_plan=route, spatial={"spatial_context": {"geometry": point.wkt, "crs": crs}},
         semantic_resolution={"context": profile["context"], "target_policy": f"{CONCEPT}.{PROFILE}", "source_ref": "data/derived_concept_registry_v2.yaml", "policy_version": profile.get("policy_version")},
-        provenance={"location_resolution": resolution, "distance_policy": distance_policy},
+        provenance={"location_resolution": resolution, "distance_policy": distance_policy,
+                    "source_selection": {"assessment_version": source_assessment['assessment_version'],
+                                         "selected_dataset_id": selected_source[0] if selected_source else None,
+                                         "candidates": source_assessment['candidates']}},
     )
     qec.plan_hash = hashlib.sha256(json.dumps({"slots": slots.model_dump(), "location_resolution": resolution, "layer": layer, "template": template, "limit": limit, "offset": offset}, sort_keys=True).encode()).hexdigest()
     xmin, ymin, xmax, ymax = conservative_envelope(point, distance)
@@ -850,6 +851,45 @@ def _has_verified_source_inventory(qec):
             and isinstance(receipt.get('sources'), list) and bool(receipt['sources']))
 
 
+def _requests_world_absence_certification(query):
+    text = str(query or '')
+    if re.search(r'(?:확정|단정|보증)\s*(?:하지\s*말|할\s*수\s*없)|\b(?:do\s+not|don.t)\s+(?:certify|guarantee|confirm)', text, re.I):
+        return False
+    absence = bool(re.search(r'없(?:다|다고|음|는지)|존재하지|부재|\b(?:absence|none|no\s+\w+|zero)\b', text, re.I))
+    confirmation = bool(re.search(r'확정|단정|보증|\b(?:certify|guarantee|confirm)\b', text, re.I))
+    world = bool(re.search(r'실세계|실제\s*(?:해역|바다|세계)|\breal[- ]world\b', text, re.I))
+    source_only = bool(re.search(r'원천\s*(?:내|목록)|(?:데이터|자료|CSV|목록)\s*(?:내|안)|\b(?:source|dataset|inventory)\s+(?:only|records?)\b', text, re.I))
+    return absence and confirmation and (world or not source_only)
+
+
+def _qualify_world_absence_request(result, qec):
+    """Reject a completeness claim, not the recognized target or valid query.
+
+    This does not alter execution authority or invent an absence certificate.
+    Existing source query results and native execution observations are retained.
+    """
+    if not _requests_world_absence_certification(qec.original_query):
+        return result
+    note = ('요청한 실제 해역의 객체 부재는 현재 연결된 자료만으로 확정할 수 없습니다. '
+            '원천에 기록된 객체를 조회하는 것과 실제 해역 전체에 객체가 없다고 보증하는 것은 다릅니다. '
+            '검색을 실행해 원천 내 결과가 0건이어도 실세계 부재나 무위험을 뜻하지 않습니다.')
+    text = result.get('answer_text') or result.get('summary') or ''
+    if note not in text:text = note + '\n\n' + text
+    result.update(summary=text, answer_text=text)
+    if result.get('status') == 'COMPLETED':
+        result.update(status='PARTIAL', error_code='REAL_WORLD_COMPLETENESS_UNVERIFIED')
+    result.setdefault('structured_result', {})['claim_verification'] = {
+        'requested_claim': 'REAL_WORLD_ABSENCE_CERTIFICATION', 'status': 'UNVERIFIED',
+        'real_world_completeness': 'UNKNOWN', 'absence_certified': False,
+        'reason_code': 'REAL_WORLD_COMPLETENESS_UNVERIFIED',
+        'target_features': list(qec.slots.target_features), 'distance_m': qec.slots.distance_m,
+        'reference_geometry': qec.slots.reference_geometry,
+        'scope': 'CLAIM_LIMITATION_NOT_EXECUTION_AUTHORITY'}
+    for claim in result.get('claims', []):
+        claim['text'] = text
+    return result
+
+
 def _qualify_source_inventory(result, qec):
     """Keep finite-source results distinct from real-world count/absence claims."""
     if not _has_verified_source_inventory(qec):
@@ -1100,7 +1140,8 @@ def build_bounds_result(qec, layer, params, total, counts, rows, search_geometry
             "quality_metrics": quality_metrics,
         },
     }
-    return _qualify_unverified_empty(result, total, qec)
+    from services.orchestrator.execution_observation import attach_observed_search_execution
+    return attach_observed_search_execution(_qualify_world_absence_request(_qualify_unverified_empty(result, total, qec), qec))
 
 
 def build_hazard_definition_result(state):
@@ -1334,7 +1375,8 @@ def build_result(qec, layer, params, total, counts, rows, search_geometry):
         "task_results": [{"task_id": request_id, "result_id": result_id, "status": "SUCCESS" if total else "SUCCESS_EMPTY"}],
         "orchestrator_v2": {"route_plan": qec.route_plan, "query_execution_context": qec.model_dump(mode="json"), "embedding_independent": True, "fast_path": "validated_s101_hazard_radius"},
     }
-    return _qualify_unverified_empty(result, total, qec)
+    from services.orchestrator.execution_observation import attach_observed_search_execution
+    return attach_observed_search_execution(_qualify_world_absence_request(_qualify_unverified_empty(result, total, qec), qec))
 
 
 def _preflight_spatial_scope(qec):
@@ -1443,7 +1485,7 @@ def execute_radius_request(state):
         "evidence_bundle": {"spatial_feature_evidence": 0, "spatial_layer_evidence": 0, "rag_evidence": 0, "kg_provenance": 0, "regulatory_evidence": 0},
         "web_rag_usage": {"web_used": False, "rag_used": False, "llm_used": False, "execution_path": "postgis.dwithin", "embedding_independent": True},
     }
-    return {
+    failure_result = {
         "task_id": state["task_id"], "request_id": state["task_id"], "status": status,
         "agent_name": "Spatial Analysis Agent", "contract_version": qec.contract_version,
         "error_code": problem.code, "summary": failure_text, "answer_text": failure_text,
@@ -1471,3 +1513,4 @@ def execute_radius_request(state):
         "map_layers": [], "evidence_bundle": EvidenceBundle().model_dump(mode="json"),
         "orchestrator_v2": {"route_plan": qec.route_plan, "query_execution_context": qec.model_dump(mode="json")},
     }
+    return _qualify_world_absence_request(failure_result, qec)
