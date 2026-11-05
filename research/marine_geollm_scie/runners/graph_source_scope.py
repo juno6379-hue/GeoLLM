@@ -178,7 +178,9 @@ def install(snapshot, folder):
                 return {'status':'UNVERIFIED','reason':'RESEARCH_NAVIGATION_NATIVE_CONTRACT_REQUIRED'}
         elif native_manifest is None and (contract.get('authority_scope')!='RESEARCH_FROZEN_SOURCE_ONLY' or contract.get('source_sha256')!=r['sha256']):
             return {'status':'UNVERIFIED'}
-        def check(connection):
+        from services.orchestrator.verification_transaction import verification_cursor, verification_failure
+        failure_stage={'value':'RESEARCH_SNAPSHOT_IDENTITY'}
+        def check_unisolated(connection):
             if connection.get_dsn_parameters().get('dbname')!=research_database:
                 raise ValueError('Database identity mismatch')
             from psycopg2.extensions import cursor as TupleCursor
@@ -187,13 +189,15 @@ def install(snapshot, folder):
                 cursor.execute("SELECT current_setting('transaction_read_only'),current_setting('transaction_isolation')")
                 if tuple(cursor.fetchone())!=('on','repeatable read'):raise ValueError('Read-only stable snapshot required')
                 cursor.execute(snapshot_identity_sql(r));row=cursor.fetchone()
-                if tuple(row)!=(r['sha256'],r['rows'],True):return {'status':'UNVERIFIED'}
+                if tuple(row)!=(r['sha256'],r['rows'],True):
+                    return {'status':'UNVERIFIED','reason':'RESEARCH_SNAPSHOT_IDENTITY_MISMATCH'}
             if native_manifest is not None or navigation:
                 # Both source hash and native inventory are checked inside the
                 # same read-only repeatable-read execution transaction.
                 previous_connection=adapter.connection
                 try:
                     adapter.connection=connection
+                    failure_stage['value']='RESEARCH_NATIVE_CORPUS_IDENTITY'
                     observed=original_verify(adapter,binding,contract)
                 finally:
                     adapter.connection=previous_connection
@@ -203,6 +207,7 @@ def install(snapshot, folder):
                             'research_snapshot_sha256':r['sha256'],'research_navigation_native_identity':True,
                             'absence_certified':False,'real_world_completeness':'UNKNOWN',
                             'operational_registry_modified':False}
+                failure_stage['value']='RESEARCH_NATIVE_COVERAGE_MATCH'
                 from shapely import wkt
                 if not wkt.loads(observed['source_scope']['geometry_wkt']).equals(wkt.loads(native_manifest['source_geometry_wkt'])):
                     return {'status':'UNVERIFIED','reason':'FINITE_NATIVE_COVERAGE_MISMATCH'}
@@ -222,17 +227,26 @@ def install(snapshot, folder):
                     'source_locator':contract['source_asset']+'#coverage',
                     'source_sha256':r['sha256'],'geometry_wkt':box(*scope['bbox_epsg4326']).wkt})
             return receipt
+        def check(connection):
+            # The borrowed executor transaction must remain usable if a source
+            # verification query fails. Isolate before any SQL, and unwind the
+            # savepoint before the outer handler returns a fail-closed receipt.
+            with verification_cursor(connection):
+                return check_unisolated(connection)
         try:
             if adapter.connection is not None:return check(adapter.connection)
             import psycopg2
             with psycopg2.connect(os.environ['S101_DB_URL'],connect_timeout=3) as connection:
                 connection.set_session(readonly=True,isolation_level='REPEATABLE READ')
                 return check(connection)
-        except Exception as exc:return {'status':'UNVERIFIED','reason':type(exc).__name__}
+        except Exception as exc:
+            return verification_failure(exc,stage=failure_stage['value'])
     def traced_verify(adapter,binding,contract):
         result=verify(adapter,binding,contract)
         adapter.research_source_checks=getattr(adapter,'research_source_checks',[])+[
-            {'relation':binding.relation,'status':result.get('status'),'reason':result.get('reason')}]
+            {'relation':binding.relation,'status':result.get('status'),'reason':result.get('reason'),
+             **{key:result[key] for key in ('exception_type','sqlstate','failure_stage','failure_kind',
+                                           'savepoint_cleanup_error_type') if key in result}}]
         return result
     SchemaBindingAdapter.__init__=init
     SchemaBindingAdapter.build_bindings=build

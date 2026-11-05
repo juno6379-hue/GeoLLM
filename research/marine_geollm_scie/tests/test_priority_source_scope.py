@@ -123,6 +123,8 @@ def test_atomic_db_identity_then_native_proof_required(tmp_path, monkeypatch, na
             if 'current_setting' in self.sql:return ('on', 'repeatable read')
             return (record['sha256'] if db_hash_ok else 'bad', record['rows'], True)
     class Connection:
+        autocommit = False
+        def get_transaction_status(self):return 2
         def get_dsn_parameters(self):return {'dbname': 'scie_priority_new19_v1'}
         def cursor(self, **kw):return Cursor()
     class Adapter:
@@ -154,3 +156,89 @@ def test_atomic_db_identity_then_native_proof_required(tmp_path, monkeypatch, na
     if expected == 'VERIFIED':
         assert result['real_world_completeness'] == 'UNKNOWN'
         assert result['absence_certified'] is False
+
+
+@pytest.mark.parametrize('failure_stage', ['snapshot', 'native', 'preexisting'])
+def test_research_identity_failure_isolated_from_next_composite_target(tmp_path, monkeypatch, failure_stage):
+    """Real install wrapper + savepoint helper; deterministic PostgreSQL state fake."""
+    import sys
+    from pathlib import Path
+    from types import ModuleType, SimpleNamespace
+    from research.marine_geollm_scie.runners import graph_source_scope as module
+    record, path = fixture(tmp_path)
+    record['csv_path'] = path.name
+    native = contract(['Obstruction']); key = 'native_obstruction'
+    class QueryCanceled(RuntimeError):
+        pgcode = '57014'
+    class InFailedSqlTransaction(RuntimeError):
+        pgcode = '25P02'
+    class Connection:
+        autocommit = False
+        def __init__(self):
+            self.state = 3 if failure_stage == 'preexisting' else 2
+            self.events = []; self.failed_once = False
+        def get_transaction_status(self):return self.state
+        def get_dsn_parameters(self):return {'dbname': 'scie_priority_new19_v1'}
+        def cursor(self, **kw):return Cursor(self)
+        def rollback(self):raise AssertionError('Borrowed transaction must not be rolled back')
+        def commit(self):raise AssertionError('Borrowed transaction must not be committed')
+    class Cursor:
+        def __init__(self, connection):self.connection = connection
+        def __enter__(self):return self
+        def __exit__(self, *args):pass
+        def execute(self, sql):
+            conn = self.connection; conn.events.append(sql); self.sql = sql
+            if sql.startswith('ROLLBACK TO SAVEPOINT '):conn.state = 2; return
+            if conn.state == 3:raise InFailedSqlTransaction('private connection text')
+            trigger = 'SELECT FROZEN_IDENTITY' if failure_stage == 'snapshot' else 'SELECT NATIVE_IDENTITY'
+            if sql == trigger and not conn.failed_once:
+                conn.failed_once = True; conn.state = 3
+                raise QueryCanceled('private connection and SQL text')
+        def fetchone(self):
+            if 'current_setting' in self.sql:return ('on', 'repeatable read')
+            return (record['sha256'], record['rows'], True)
+    connection = Connection()
+    class Adapter:
+        def __init__(self):
+            self.connection = connection
+            self.layer_registry = {'layers': {key: {'physical_table': record['relation'], 'corpus_contract': native}}}
+        def build_bindings(self):return SimpleNamespace(data_bindings=[])
+        def verify_corpus_identity(self, binding, passed_contract):
+            # A native verifier raising is also inside the research savepoint.
+            with self.connection.cursor() as cursor:cursor.execute('SELECT NATIVE_IDENTITY')
+            return {'status': 'VERIFIED', 'source_scope': {'geometry_wkt': box(128,34,130,36).wkt}}
+    adapter = Adapter()
+    fake = ModuleType('services.orchestrator.schema_binding_adapter')
+    fake.SchemaBindingAdapter = Adapter; fake.schema_binding_adapter = adapter
+    monkeypatch.setitem(sys.modules, fake.__name__, fake)
+    monkeypatch.setenv('SCIE_MODEL_GRAPH', '1')
+    old_exists = Path.exists
+    monkeypatch.setattr(Path, 'exists', lambda p: True if str(p).replace('\\','/') == '/.dockerenv' else old_exists(p))
+    monkeypatch.setattr(module, 'snapshot_identity_sql', lambda r: 'SELECT FROZEN_IDENTITY')
+    catalogue = Path(module.__file__).resolve().parents[3]/'data/s101_feature_catalogue_v2_parsed.json'
+    snapshot = {'db_identity': {'container': 'marine-scie-pilot-db', 'database': 'scie_priority_new19_v1'},
+                'relations': [record], 'files': [{'path': 'data/s101_feature_catalogue_v2_parsed.json', 'sha256': hashlib.sha256(catalogue.read_bytes()).hexdigest()}]}
+    module.install(snapshot, tmp_path)
+    binding = SimpleNamespace(relation=record['relation'], dataset_id=key)
+    first = adapter.verify_corpus_identity(binding, native)
+    assert first['status'] == 'UNVERIFIED'
+    assert 'private' not in str(first)
+    if failure_stage == 'preexisting':
+        assert first['reason'] == 'TRANSACTION_ALREADY_ABORTED'
+        assert connection.events == [] and connection.state == 3
+        return
+    assert first['reason'] == first['exception_type'] == 'QueryCanceled'
+    assert first['sqlstate'] == '57014'
+    expected_stage = 'RESEARCH_SNAPSHOT_IDENTITY' if failure_stage == 'snapshot' else 'RESEARCH_NATIVE_CORPUS_IDENTITY'
+    assert first['failure_stage'] == expected_stage
+    trace = adapter.research_source_checks[-1]
+    assert trace['reason'] == 'QueryCanceled' and trace['sqlstate'] == '57014'
+    assert trace['failure_stage'] == expected_stage
+    assert connection.state == 2
+    assert any(event.startswith('ROLLBACK TO SAVEPOINT ') for event in connection.events)
+    with connection.cursor() as cursor:cursor.execute('SELECT NEXT_TARGET_METADATA')
+    second = adapter.verify_corpus_identity(binding, native)
+    assert second['status'] == 'VERIFIED' and connection.state == 2
+    assert connection.events.count("SET LOCAL statement_timeout='30000ms'") == 2
+    assert second['real_world_completeness'] == 'UNKNOWN'
+    assert second['absence_certified'] is False

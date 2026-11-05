@@ -4,7 +4,9 @@
 
 `E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v1/k1_v1`은 사용자 요청으로 중단한 부분 원본이다. P1 18행과 baseline 92행 및 333개 원본 파일 SHA를 보존했다. 이를 새 실행의 답변으로 재사용하지 않는다. 기존 K5 자동 연결은 중단했다.
 
-새 실행 루트는 `E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v2/k1_v1`, 원천 동결 루트는 `E:/Marine_GeoLLM_ResearchSnapshots/20261105_priority_v2/freeze_v1`이다. 운영 선택 영역 권위 수정은 별도 운영 커밋과 API 검증으로 기록한다. 연구는 변경된 운영 코드까지 새로 동결하여 P1을 처음부터 실행한다.
+첫 준비 후보 `20261105_priority_v2/k1_v1` 및 `freeze_v1`은 독립 Oracle DB 재추출 timeout과 native 정상 검색의 검증 트랜잭션 오류를 발견해 보존했다. 본 K1 모델 비교는 시작하지 않았다. 별도 모델 개발 probe는 8개 생성/5개 검토 형식 계약을 통과했지만 B3 도구 선택 및 B4 의미 검토 오류는 남았다.
+
+추가 오류 격리 후 새 실행 루트는 `E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v2/k1_v2`, 원천 동결 루트는 `E:/Marine_GeoLLM_ResearchSnapshots/20261105_priority_v2/freeze_v2`이다. 운영 선택 영역 권위 및 검증 트랜잭션 수정은 별도 운영 커밋과 API/실제 DB 검증으로 기록한다. 연구는 변경된 운영 코드까지 새로 동결하여 P1을 처음부터 실행한다.
 
 ## 고정 조건
 
@@ -15,6 +17,8 @@
 - B3/B4/P0/H 원계획, B4/H 검토 공유 및 P0 무손실 QEC 조건을 유지한다. `invalid=false, plan=null`만 정확한 원계획 참조다. invalid=true의 후보, 실제 계약 변경, 복구 실행을 구분한다. 모순·잘림·의미 실패를 제외하거나 자동 교정하지 않는다.
 - 공개 기준점과 참조 후보는 모든 방법에 같은 답안 없는 입력으로 제공한다. 가능한 참조와 실제 사용자 선택은 다르다. GOLD 객체 ID·거리·정답집합을 생성 입력에 추가하지 않는다.
 - `eight_execution_contract_v6.json`, `structured_review_v4.json`, `public_reference_inputs_v1.json`과 모든 실행 소스·실제 DB 6관계·모델·입력을 동결한다. 독립 SQL Oracle과 native 정상/부정 probe를 먼저 검증한다.
+- source 검증 SQL 오류는 공유 연결의 savepoint 범위만 되돌리고 fail-closed로 남긴다. 후속 과업에 실패 트랜잭션을 전파하거나 존재하는 원천을 없다고 판정하지 않는다. 최초 오류 종류·SQLSTATE·검증 단계를 보존한다. 처음부터 실패한 caller 트랜잭션은 임의 복구하지 않는다. 해시·coverage·SQL 30초·모델 예산은 완화하지 않는다.
+- 독립 검산과 native probe는 모델 개발 probe와 동시에 실행하지 않는다. Native audit 외부 실행기 대기는 600초이며 SQL/모델 예산과 다르다. 기존 240초 timeout 및 부분 실패 원본을 보존한다. 완료 결과가 실제로 통과했는지 별도로 확인한다.
 
 ## K5 진입
 
