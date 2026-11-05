@@ -12,6 +12,7 @@ OPERATIONS = frozenset({
     'fast_accident_event_lookup_node','fast_place_lookup_node',
 })
 VERSION = 'research_request_telemetry_v1'
+INLINE_OPERATIONS = frozenset({('services.orchestrator.selected_feature_evidence','execute')})
 
 
 class ReliabilityObserver(SpatialExecutionObserver):
@@ -20,8 +21,9 @@ class ReliabilityObserver(SpatialExecutionObserver):
         self.domain_frames = set()
 
     def profile(self, frame, action, arg):
-        if action == 'call' and frame.f_globals.get('__name__') == 'services.orchestrator.graph':
-            if frame.f_code.co_name in OPERATIONS and frame not in self.domain_frames:
+        if action == 'call':
+            module=frame.f_globals.get('__name__');name=frame.f_code.co_name
+            if ((module=='services.orchestrator.graph' and name in OPERATIONS) or (module,name) in INLINE_OPERATIONS) and frame not in self.domain_frames:
                 # Async resumption produces repeated profile 'call' events.
                 self.domain_frames.add(frame)
                 self.record('domain_operation_started', frame.f_code.co_name)
@@ -38,7 +40,7 @@ class ReliabilityObserver(SpatialExecutionObserver):
         needs_review = status in {'NEEDS_HITL','WAITING_FOR_REVIEW','AWAITING_APPROVAL','PENDING_REVIEW','NEEDS_REVIEW','REQUIRES_REVIEW'}
         return {'version': VERSION, 'task_id':self.task_id, 'complete':complete,
                 'tool_calls':count('domain_operation_started'), 'sql_calls':count('sql_submitted'),
-                'tool_call_scope':'GRAPH_LOGICAL_DOMAIN_OPERATION_ENTRY; nested helpers excluded',
+                'tool_call_scope':'GRAPH_LOGICAL_DOMAIN_OPERATION_ENTRY_AND_SELECTED_OBJECT_EXECUTE; nested helpers excluded',
                 'sql_call_scope':'ALL_INSTRUMENTED_DBAPI_SUBMISSIONS; metadata included',
                 'retries':final.get('retry_count') if complete and type(final.get('retry_count')) is int else None,
                 'retry_scope':'ORCHESTRATOR_EXPLICIT_RETRY_COUNTER; model attempts separately counted',

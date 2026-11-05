@@ -1,0 +1,52 @@
+{
+  "schema_version": "new20_development_measurement/v1",
+  "version": "NEW20_ORDINARY19_INPUT_v1",
+  "files": [
+    {
+      "path": "queries.jsonl",
+      "sha256": "8fbaddcaf0c2ca9a13373a4c12fb5c548a9e17ed965fbecfda3e310666f8e313"
+    },
+    {
+      "path": "comparison_protocol.json",
+      "sha256": "36ea95059c7f12c748947945183d6181d3bd638305ee1112ca49635fa0e75e64"
+    }
+  ],
+  "case_count": 19,
+  "case_ids": [
+    "P01A",
+    "P01B",
+    "P02A",
+    "P02B",
+    "P03A",
+    "P03B",
+    "P04A",
+    "P04B",
+    "P05A",
+    "P05B",
+    "P06A",
+    "P06B",
+    "P07A",
+    "P07B",
+    "P08A",
+    "P08B",
+    "P09A",
+    "P10A",
+    "P10B"
+  ],
+  "queries_file": "queries.jsonl",
+  "protocol_file": "comparison_protocol.json",
+  "contains_gold_answers": false,
+  "methods": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "P0",
+    "H",
+    "P1"
+  ],
+  "gold_location_disclosed_to_generation": false,
+  "human_approval": false,
+  "execution_ready_is_separate_gate": true
+}

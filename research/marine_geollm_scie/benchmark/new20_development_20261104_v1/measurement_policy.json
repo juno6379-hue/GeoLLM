@@ -1,0 +1,97 @@
+{
+  "version": "new20_measurement_policy.v1",
+  "scope": "AI_DEVELOPMENT_ONLY",
+  "ordinary_case_count": 19,
+  "fault_case_count": 1,
+  "methods": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "P0",
+    "H",
+    "P1"
+  ],
+  "ordinary_expected_rows_per_repeat": 152,
+  "rq1": {
+    "terms": {
+      "OFFICIAL_TERM": 17,
+      "DOMAIN_KOREAN": 2,
+      "COLLOQUIAL": 0,
+      "UNSEEN_SYNONYM": 0
+    },
+    "not_a_balanced_terminology_experiment": true,
+    "equivalence_group": "Only P03A/B are predeclared wording/unit equivalence; other IDs remain distinct",
+    "ci_resampling_unit": "DEPENDENCY_CLUSTER",
+    "ci_policy": "Identical paired raw/query/context/GOLD/hash identities; no dropped missing outcome; <2 independent clusters yields point only. Dependency clusters are separate from semantic equivalence."
+  },
+  "rq2": {
+    "faults": [
+      "P09B"
+    ],
+    "binary_and_target_code_separate": true,
+    "N_per_fault_type": 1,
+    "normal_control": "P09A",
+    "same_frozen_initial_plan_required": true,
+    "P0_lossless_only": true
+  },
+  "rq3": {
+    "prospective_spatial_denominator": [
+      "P01A",
+      "P02A",
+      "P04A",
+      "P04B",
+      "P09A"
+    ],
+    "conditional_excluded_until_policy_fixed": [
+      "P01B",
+      "P03A",
+      "P03B"
+    ],
+    "missing_polygon_behavior_only": [
+      "P05A",
+      "P05B",
+      "P06A",
+      "P06B",
+      "P08A",
+      "P08B"
+    ],
+    "selected_lookup_excluded": [
+      "P07A",
+      "P07B",
+      "P10A",
+      "P10B"
+    ],
+    "metrics": "ESR; raw spatial correctness with unmeasured; joint; CGE=correct among successful; SSFR=wrong among successful. success=0 => CGE/SSFR null.",
+    "nearest_limit": "Same result IDs as radius; actual no-radius/full-domain ordering/limit proof required"
+  },
+  "rq4": {
+    "eligible_episodes": 0,
+    "recovery_rate": null,
+    "reason": "No declared recovery actions/pre-post object oracle and actual repair episodes in this package"
+  },
+  "rq5": {
+    "required": [
+      "model_calls",
+      "input_tokens",
+      "output_tokens",
+      "spatial_tool_calls",
+      "sql_calls",
+      "retries",
+      "human_escalation",
+      "evidence_completeness",
+      "provenance_completeness"
+    ],
+    "cost_policy": "Unique/shared-call ledger plus per-method allocated and standalone views; response/whole-pipeline/shadow latency separate; null missing telemetry",
+    "evidence_completeness": "Task-specific required evidence presence; not evidence truth or semantic correctness"
+  },
+  "freeze_is_not_execution_authority": true,
+  "production_coverage_not_promoted": true,
+  "human_approval": false,
+  "exposure_disclosure": "Author previously reviewed operational P1 responses. This contract uses only pre-existing request/independent-oracle contract, but is not claimed fully blinded. No new B0-B4/P0/H model output used.",
+  "holdout_used": false,
+  "old18_modified": false,
+  "actual_model_run_started": false,
+  "full_eight_runner_ready": false
+}

@@ -1,0 +1,32 @@
+{
+  "version": "rq1_appendix16_ai_gold.v1",
+  "case_count": 16,
+  "task_ids": [
+    "query"
+  ],
+  "files": {
+    "queries.jsonl": "e200345ad49efdc7a748b62812df60ba9436374358d0a444a255be2d906b3e4e",
+    "gold_atoms.jsonl": "91ee484530d78bb2959c436431f80dee8236dabf52d69d5f6bf68096909d181f",
+    "source_contracts.json": "e4963ce1ca91df0ea03d4802431c21ffdd102145cffbd0fa8e13a9ea52a6213f",
+    "schema.json": "3781f8a9767b15d08571540a4c744aaf52fb227761c74ab997f89aba85d553c6",
+    "measurement_policy.json": "81ddc6bedab917f79b4ced9fa80ac9abeab619343298f852c239e54d52c91091"
+  },
+  "sources": [
+    {
+      "path": "outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml",
+      "sha256": "2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc"
+    },
+    {
+      "path": "data/s101_smart_dictionary.json",
+      "sha256": "d34bf18c0849a56ba46ae24c3e25f508e5e9d0411033be91497b78d2269b6f12"
+    },
+    {
+      "path": "research/marine_geollm_scie/benchmark/new20_development_20261104_v1/appendix_rq1_16/source_contracts.json",
+      "sha256": "e4963ce1ca91df0ea03d4802431c21ffdd102145cffbd0fa8e13a9ea52a6213f"
+    }
+  ],
+  "human_approval": false,
+  "independent_human_review": false,
+  "actual_model_run_started": false,
+  "holdout_used": false
+}

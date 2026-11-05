@@ -1,0 +1,15 @@
+{
+  "version": "rq1_appendix16.v1",
+  "task_ids": [
+    "query"
+  ],
+  "kinds": [
+    "feature",
+    "operator",
+    "standard",
+    "evidence_binding"
+  ],
+  "human_approval": false,
+  "meaning_scope": "FC definition lookup only; no spatial or attribute-value inference",
+  "prediction_policy": "Future raw evidence witnesses only; no GOLD completion; same canonicalization as New20 where applicable"
+}

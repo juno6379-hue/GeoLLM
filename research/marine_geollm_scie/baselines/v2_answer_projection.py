@@ -4,6 +4,7 @@ Only observed tool receipts / validator blockers are projected. Candidate prose
 is retained separately and is never rewritten into a source quotation.
 """
 import math
+import re
 
 
 def render(plan, execution, *, coverage, validated_qecs=()):
@@ -13,7 +14,7 @@ def render(plan, execution, *, coverage, validated_qecs=()):
             'projection_errors':[]}
     calls=plan.get('tool_calls',[]) if isinstance(plan,dict) else []
     receipts=execution.get('receipts',[])
-    documents=[]
+    documents=[];selected_tasks=[]
     for index,(call,receipt) in enumerate(zip(calls,receipts)):
         if not isinstance(call,dict) or not isinstance(receipt,dict):
             result['projection_errors'].append({'call_index':index,'reason':'INVALID_CALL_OR_RECEIPT_TYPE'})
@@ -21,6 +22,49 @@ def render(plan, execution, *, coverage, validated_qecs=()):
         if call.get('tool_id')=='catalogue.search' and receipt.get('status')=='TOOL_RETURNED':
             doc=receipt.get('result',{}).get('document_answer')
             if doc:documents.append(doc)
+        if call.get('tool_id')=='features.lookup':
+            args=call.get('arguments');payload=receipt.get('result') or {}
+            if not isinstance(args,dict) or not isinstance(payload,dict):
+                result['projection_errors'].append({'call_index':index,'reason':'INVALID_SELECTED_LOOKUP_RECEIPT'});continue
+            task={'tool_id':'features.lookup','scope':'EXACT_ID_ATTRIBUTE_LOOKUP','spatial_predicate_execution':False,
+                'requested_id':args.get('feature_id'),'requested_feature':args.get('feature'),
+                'requested_attributes':args.get('attributes'),'status':'NOT_COMPLETED','semantic_correct':None}
+            if receipt.get('status')!='TOOL_RETURNED':
+                task['reason']=receipt.get('reason') or receipt.get('error_type');selected_tasks.append(task);continue
+            rows=payload.get('rows')
+            if (payload.get('spatial_predicate_execution') is not False or payload.get('execution_scope')!='EXACT_ID_ATTRIBUTE_LOOKUP'
+                    or str(payload.get('requested_id'))!=str(args.get('feature_id'))
+                    or payload.get('requested_feature')!=args.get('feature')
+                    or payload.get('requested_attributes')!=args.get('attributes') or not isinstance(rows,list) or len(rows)>1):
+                result['projection_errors'].append({'call_index':index,'reason':'SELECTED_LOOKUP_IDENTITY_MISMATCH'});continue
+            task['source_snapshot_sha256']=payload.get('source_sha256');task['source_relation']=payload.get('source_relation')
+            if not rows:
+                task.update(status='NOT_FOUND',attributes=[],answer_text='Selected object is absent from the bound source; no attribute value inferred.')
+            else:
+                row=rows[0];values=row.get('requested_attributes') if isinstance(row,dict) else None
+                if (not isinstance(row,dict) or str(row.get('source_id'))!=str(args.get('feature_id')) or row.get('label')!=args.get('feature')
+                        or not isinstance(values,list) or [v.get('requested_attribute') for v in values if isinstance(v,dict)]!=args.get('attributes')):
+                    result['projection_errors'].append({'call_index':index,'reason':'SELECTED_ATTRIBUTE_BINDING_MISMATCH'});continue
+                complete=True;sentences=[]
+                for value in values:
+                    name=value['requested_attribute'];actual=value.get('actual_evidence') or {};fc=value.get('fc_evidence') or {}
+                    matches=(str(actual.get('source_id'))==str(row['source_id']) and actual.get('dataset_id')==row.get('dataset_id')
+                        and row.get('dataset_id') is not None and actual.get('dataset_version_id')==row.get('dataset_version_id')
+                        and row.get('dataset_version_id') is not None and actual.get('relation')==payload.get('source_relation')
+                        and bool(re.fullmatch(r'[0-9a-f]{64}',str(payload.get('source_sha256',''))))
+                        and actual.get('attribute')==name and actual.get('source_snapshot_sha256')==payload.get('source_sha256')
+                        and value.get('attribute_substituted') is False)
+                    bound=(value.get('fc_binding_status')=='BOUND' and bool(value.get('fc_bindings'))
+                        and bool(re.fullmatch(r'[0-9a-f]{64}',str(fc.get('source_sha256','')))) and bool(fc.get('source_path'))
+                        and all(b.get('owner')==row['label'] and b.get('attribute')==name and b.get('owner_locator')
+                            and b.get('attribute_locator') and b.get('attribute_definition') for b in value.get('fc_bindings',[])))
+                    if not matches:result['projection_errors'].append({'call_index':index,'reason':'SELECTED_ACTUAL_PROVENANCE_MISMATCH'})
+                    complete=complete and matches and bound and value.get('actual_status')=='PRESENT'
+                    sentences.append(f"{name}: {value.get('actual_value')!s}" if value.get('actual_status')=='PRESENT' else f'{name}: absent in selected source object; no substitute attribute.')
+                    sentences.append(f"FC binding: {value.get('fc_binding_status')}; "+' '.join(b.get('attribute_definition') or '' for b in value.get('fc_bindings',[])))
+                task.update(status='OBSERVED_VALUE_AND_FC_LINK' if complete else 'PARTIAL_OR_UNAVAILABLE',attributes=values,
+                    dataset_id=row.get('dataset_id'),dataset_version_id=row.get('dataset_version_id'),answer_text=' '.join(sentences))
+            selected_tasks.append(task)
         if call.get('tool_id')!='spatial.query':continue
         args=call.get('arguments')
         if not isinstance(args,dict):
@@ -67,6 +111,11 @@ def render(plan, execution, *, coverage, validated_qecs=()):
     if documents:
         result['document_answers']=documents
         if len(documents)==1:result['document_answer']=documents[0]
+    if selected_tasks:
+        result['selected_instance_tasks']=selected_tasks
+        result['selected_instance_answer']='\n'.join(t.get('answer_text') or t.get('reason') or 'Lookup not completed.' for t in selected_tasks)
+        result['completion_scope']='OBSERVED_SELECTED_VALUE_AND_FC_RECEIPTS_NOT_FULL_QUERY_SEMANTIC_SUCCESS'
+        result['semantic_success']=None
     blockers=[b for q in validated_qecs for b in q.get('blockers',[])]
     if blockers:
         result['validator_blockers']=blockers
@@ -78,6 +127,7 @@ def render(plan, execution, *, coverage, validated_qecs=()):
         if 'MISSING_REFERENCE_GEOMETRY' in plan.get('missing_inputs',[]):result['blocker']='MISSING_REFERENCE_GEOMETRY'
     else:
         result['status']='COMPLETED' if receipts and all(isinstance(r,dict) and r.get('status')=='TOOL_RETURNED' for r in receipts) else 'PARTIAL'
+        if selected_tasks and any(t['status']!='OBSERVED_VALUE_AND_FC_LINK' for t in selected_tasks):result['status']='PARTIAL'
     if result['projection_errors']:
         result['status']='PARTIAL'
         result['error_code']='ANSWER_PROJECTION_INPUT_INVALID'

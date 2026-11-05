@@ -30,7 +30,7 @@ class ToolBlocked(ValueError):
 
 class ResearchDatabase:
     def __init__(self, database='scie_model_v3', container='marine-scie-pilot-db', timeout=45):
-        if (container, database) != ('marine-scie-pilot-db', 'scie_model_v3'):
+        if container != 'marine-scie-pilot-db' or database not in {'scie_model_v3','scie_new20_v1'}:
             raise ValueError('Only the fixed model-comparison research DB is allowed')
         self.database, self.container, self.timeout = database, container, timeout
 

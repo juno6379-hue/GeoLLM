@@ -1,0 +1,31 @@
+{
+  "version": "rq_complete_development_execution.v1",
+  "authorization": "2026-11-04 user requested all unmeasured and unexecuted research measurements",
+  "cohorts": {
+    "legacy18": {"queries":18,"methods":8,"observations":144,"gold":"preserved immutable GOLD v2"},
+    "new19": {"queries":19,"methods":8,"observations":152,"gold":"source-linked AI prereview, not new human approval"},
+    "rq1_expression_appendix": {"queries":16,"methods":["B1","B2"],"observations":32,"clusters":4},
+    "expanded_fault_recovery": {"inputs":69,"methods":["B4","P0","H"],"observations":207},
+    "silent_spatial_failure_diagnostics": {"independent_sql_cases":8},
+    "ablation_legacy18": {"profiles":6,"observations":108},
+    "ablation_new19": {"profiles":6,"observations":114}
+  },
+  "expected_method_observations":757,
+  "expected_sql_diagnostics":8,
+  "repeat":"K1 development; no K5 variance or holdout claim",
+  "holdout_read":false,
+  "old_observations_reused":false,
+  "databases":{"legacy18":"scie_model_v3","new19_and_appendix":"scie_new20_v1"},
+  "rules":[
+    "Freeze source, model digest, public inputs, budgets and measurement contracts before first model observation.",
+    "No original GOLD v2, old run, original Oracle, operational DB or holdout modifications.",
+    "B3 frozen plan shared with B4/P0/H; B4/H shared review; P0 lossless compilation.",
+    "Source-bound execution does not imply real-world completeness.",
+    "Invalid models, timeouts, unsupported operations, false blocks and missing observations stay in the declared cohort.",
+    "RQ1 predictions require new raw SHA and literal witnesses; AI judgments are not independent human judgments.",
+    "ESR and spatial correctness separate; zero successful executions gives null conditional CGE/SSFR.",
+    "Ablation identifies only explicitly instrumented hooks; zero hook hits cannot establish removal effect.",
+    "Human answer accuracy requires real human labels; do not fabricate to fill a table.",
+    "A code defect preserves failed originals and requires a new complete frozen run; gates are not relaxed."
+  ]
+}

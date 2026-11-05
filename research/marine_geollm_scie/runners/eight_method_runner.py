@@ -23,6 +23,7 @@ ROOT=Path(__file__).resolve().parents[3]
 METHODS=('B0','B1','B2','B3','B4','P0','H','P1')
 V2_PLAN_SCHEMA=copy.deepcopy(PLAN_SCHEMA)
 V2_PLAN_SCHEMA['properties']['spatial_relation']['enum'].append('covers')
+V2_PLAN_SCHEMA['properties']['spatial_relation']['enum'].append('touches')
 NO_SPATIAL={'observation_complete':True,'execution_attempted':False,'execution_started':False,
             'tool_called':False,'sql_executed':False,'execution_succeeded':False,
             'scope':'SPATIAL_EXECUTION_ONLY'}
@@ -113,14 +114,16 @@ def costs(calls,execution,elapsed,*,sql_events=None,telemetry_complete=False):
 
 
 def ensure_identity(profile,benchmark):
-    verify(benchmark,expected_manifest_sha256=profile['benchmark_sha256'])
+    from .study_identity import verify_benchmark, database_for_profile
+    verify_benchmark(profile,benchmark)
     if profile.get('contains_gold_answers') is not False:
         raise ValueError('Profile must exclude GOLD answers')
     snapshot=ROOT/profile['snapshot_manifest']['path']
     if digest(snapshot)!=profile['snapshot_manifest']['sha256']:
         raise ValueError('Snapshot manifest changed')
     data=json.loads(snapshot.read_text(encoding='utf-8'))
-    if data.get('status')!='LOADED_VERIFIED' or data.get('db_identity')!={'container':'marine-scie-pilot-db','database':'scie_model_v3'}:
+    database_for_profile(profile,data)
+    if data.get('status')!='LOADED_VERIFIED':
         raise ValueError('Research DB snapshot not verified')
     for file in data.get('files',[]):
         if digest(ROOT/file['path'])!=file['sha256']:
@@ -164,7 +167,9 @@ def verified_p1(path, profile, cases):
     """Import only a fresh graph run with matching actual inputs/source/model."""
     path=Path(path);manifest_path=path.parent/'model_graph_manifest.json'
     manifest=json.loads(manifest_path.read_text(encoding='utf-8'))
-    if (manifest.get('worker_exit_code')!=0 or manifest.get('observed_rows')!=18
+    from .study_identity import expected_case_count, validate_case_inputs
+    expected_count=expected_case_count(profile)
+    if (manifest.get('worker_exit_code')!=0 or manifest.get('observed_rows')!=expected_count
             or manifest.get('source_unchanged_after') is not True):
         raise ValueError('P1 graph completion/source gate failed')
     if manifest.get('benchmark_sha256')!=profile['execution_identity']['benchmark_inputs_sha256']:
@@ -186,8 +191,10 @@ def verified_p1(path, profile, cases):
             raise ValueError('P1 source differs from baseline freeze: '+name)
     rows=[json.loads(x) for x in path.read_text(encoding='utf-8').splitlines() if x.strip()]
     expected={c['case_id']:c['query'] for c in cases}
-    if len(rows)!=18 or {r['case_id'] for r in rows}!=set(expected) or any(r['query']!=expected[r['case_id']] for r in rows):
+    if len(rows)!=expected_count or {r['case_id'] for r in rows}!=set(expected) or any(r['query']!=expected[r['case_id']] for r in rows):
         raise ValueError('P1 observed case set differs')
+    if profile.get('study_contract') is not None:
+        validate_case_inputs(profile,[r.get('source_case') for r in rows])
     calls_path=path.parent/'model_calls.jsonl'
     if not calls_path.is_file():
         raise ValueError('P1 model call audit required')
@@ -249,19 +256,23 @@ def p1_costs(raw):
 
 
 def run(output,profile_path,benchmark,*,execute=False,inputs=None,p1_rows=None):
+    from .study_identity import validate_case_inputs, database_for_profile
     output,profile_path,benchmark=Path(output),Path(profile_path),Path(benchmark)
+    if 'holdout' in str(benchmark.resolve()).lower() or (inputs and 'holdout' in str(Path(inputs).resolve()).lower()):
+        raise ValueError('Development runner cannot read holdout inputs')
     profile=json.loads(profile_path.read_text(encoding='utf-8'))
     ensure_identity(profile,benchmark)
     input_path=Path(inputs) if inputs else ROOT/profile['benchmark_inputs_path'] if profile.get('benchmark_inputs_path') else benchmark/'queries.jsonl'
     if digest(input_path)!=profile['execution_identity']['benchmark_inputs_sha256']:
         raise ValueError('Benchmark inputs changed')
     cases=[json.loads(x) for x in input_path.read_text(encoding='utf-8').splitlines() if x.strip()]
-    originals=[json.loads(x) for x in (benchmark/'queries.jsonl').read_text(encoding='utf-8').splitlines() if x.strip()]
-    if len(cases)!=18 or [(x['case_id'],x['query']) for x in cases]!=[(x['case_id'],x['query']) for x in originals]:
-        raise ValueError('Original query identity changed')
+    originals=(None if profile.get('study_contract') is not None else
+        [json.loads(x) for x in (benchmark/'queries.jsonl').read_text(encoding='utf-8').splitlines() if x.strip()])
+    expected_count=validate_case_inputs(profile,cases,originals)
     imported,p1_provenance=verified_p1(p1_rows,profile,cases) if p1_rows else ([],None)
     output.mkdir(parents=True,exist_ok=False)
-    manifest={'status':'PREPARED','methods':list(METHODS),'expected_rows':144,'repeats':[0],'profile_sha256':digest(profile_path),
+    (output/'profile.json').write_bytes(profile_path.read_bytes())
+    manifest={'status':'PREPARED','methods':list(METHODS),'expected_rows':expected_count*8,'repeats':[0],'profile_sha256':digest(profile_path),
         'benchmark_sha256':profile['benchmark_sha256'],'execution_identity':profile['execution_identity'],
         'created_at':datetime.now(timezone.utc).isoformat(),'rows':0,'scientific_completion':False,
         'limits':['K1 diagnostic, independent GOLD review pending','B1 lexical text/B2 KG deterministic context',
@@ -274,7 +285,7 @@ def run(output,profile_path,benchmark,*,execute=False,inputs=None,p1_rows=None):
     state()
     if not execute:return manifest
     model_digest(profile)
-    executor=V2Executor(ObservedDatabase(),catalogue=ROOT/profile['catalogue']['path'],
+    executor=V2Executor(ObservedDatabase(database=database_for_profile(profile)),catalogue=ROOT/profile['catalogue']['path'],
         catalogue_sha256=profile['catalogue']['sha256'],anchors=profile.get('anchors',[]),
         coverage=profile.get('coverage',{}),reference_geometries=profile.get('reference_geometries',{}),
         snapshot_manifest=profile.get('snapshot_manifest'))
@@ -290,7 +301,7 @@ def run(output,profile_path,benchmark,*,execute=False,inputs=None,p1_rows=None):
         with (output/'observations.jsonl').open('a',encoding='utf-8') as stream:
             stream.write(json.dumps(row,ensure_ascii=False)+'\n')
         rows.append(row);manifest['rows']=len(rows);state()
-        print(f"{len(rows)}/144 {row['case_id']} {row['method']} {row.get('status')}",flush=True)
+        print(f"{len(rows)}/{expected_count*8} {row['case_id']} {row['method']} {row.get('status')}",flush=True)
     for case in cases:
         ensure_identity(profile,benchmark);model_digest(profile)
         validator=validator_for(executor,query=case['query'],spatial_context=case.get('spatial_context'))

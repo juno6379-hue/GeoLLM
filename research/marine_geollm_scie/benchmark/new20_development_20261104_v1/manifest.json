@@ -1,0 +1,41 @@
+{
+  "version": "new20_development_measurement_v1",
+  "status": "FROZEN_AI_DEVELOPMENT_CONTRACT_NOT_MODEL_RUN",
+  "case_count": 19,
+  "total_case_count": 20,
+  "fault_case_count": 1,
+  "task_ids": [
+    "comparison",
+    "document:DCEG",
+    "document:FC",
+    "query",
+    "spatial:AnchorageArea",
+    "spatial:RestrictedArea"
+  ],
+  "files": {
+    "queries.jsonl": "1d2514b85c09452e360d80bba8f54e3f790d770de1d1855a040f7d165e91980d",
+    "faults.jsonl": "03c1eed6b7c8270432f00ae0eeb7ced1680b57481affcd53d2e572ee5dab870b",
+    "gold_atoms.jsonl": "7e0bf3cf99bf02ee1a2bd89e060bcad456eef03220fb3cec9a6a3f735c70fdc3",
+    "measurement_contracts.jsonl": "367e6a6fa443238e630b558ba819ece59f882e88743b248e5a932e2d18c36e5c",
+    "schema.json": "0d8765d2ca1cdaf391e124df3a828f55f86f45cd3e27df91481865d8a782cc33",
+    "prediction_review_template.jsonl": "0d215058a56726c3fea84249f092d322fa8e99b8f5800af1c0bcfa8ac9fe0294",
+    "measurement_policy.json": "c0cad080e2e02c28ba7d9cc2b8662970048ca6ad8c8aa5d448f878b3191498c1"
+  },
+  "sources": [
+    {
+      "path": "outputs/new20_oracle_20261104_v1/review/candidate_contract.json",
+      "sha256": "cef51f650e682a57a2f08e67e9d83def1ad6319e10ff0f3eead762f01f72087f"
+    }
+  ],
+  "generator": {
+    "path": "research/marine_geollm_scie/benchmark/new20_development_20261104_v1/build_contract.py",
+    "sha256": "8ff66f315d92af18218574b06a7b5ee5358e7e714f1b813ed17486145ff66221"
+  },
+  "human_approval": false,
+  "independent_human_review": false,
+  "prediction_atoms_status": "NOT_OBSERVED",
+  "actual_execution_freeze_complete": false,
+  "execution_ready_is_separate_gate": true,
+  "runner_ready": false,
+  "holdout_used": false
+}

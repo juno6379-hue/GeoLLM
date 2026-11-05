@@ -1,0 +1,23 @@
+{
+  "version": "NEW20_ORDINARY19_INPUT_v1",
+  "scope": "AI_DEVELOPMENT_ONLY",
+  "methods": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "P0",
+    "H",
+    "P1"
+  ],
+  "case_count": 19,
+  "input_policy": "Query and supplied spatial_context only. No GOLD atoms, oracle objects/values, expected behavior, or per-case authority inserted.",
+  "human_approval": false,
+  "contains_gold_answers": false,
+  "treatment": "B3 frozen initial plan shared by B3/B4/P0/H; B4/H same review; P0 lossless; identical public context for all methods",
+  "missing_context": "Original explicit null preserved in immutable request; any runner state normalization to empty mapping recorded as transport normalization, never a selected geometry",
+  "final_ground_truth_loaded_by_generation": false,
+  "old18_modified": false,
+  "holdout_used": false
+}

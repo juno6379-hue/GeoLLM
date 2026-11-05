@@ -1,0 +1,173 @@
+{
+  "status": "SIX_ROW_SUPPLEMENT_AUDITED",
+  "rows": 6,
+  "physical_model_calls": 2,
+  "recovery_attempts": 0,
+  "actual_B3_track": "PRECONDITION_NOT_MET",
+  "master757_modified": false,
+  "included_in_master_denominator": false,
+  "cases": {
+    "P09B_PROPOSED_CONTROL": {
+      "shared_review_errors": [
+        "REVIEW_VERDICT_CONTRADICTION"
+      ],
+      "review_sha256": "d4c04b511aba64e3a5cd5d310dc9cb5f545a6dc3be3816aa5b3782bbeda681b2",
+      "methods": {
+        "B4": {
+          "predicted_invalid": null,
+          "target_fault_code_detected": null,
+          "detected_fault_codes": null,
+          "recovery": {
+            "recovery_protocol_eligible": false,
+            "recovery_attempted": false,
+            "recovery_attempt_count": 0,
+            "recovery_success": null,
+            "first_repair_success": null,
+            "semantic_preservation": null,
+            "semantic_drift": null,
+            "spatial_correctness": null,
+            "sql_execution_success": null,
+            "additional_model_calls": 0,
+            "reason": "CLEAN_CONTROL_INITIAL_FALSE_BLOCK_ONLY_NOT_RECOVERY_COHORT"
+          }
+        },
+        "P0": {
+          "predicted_invalid": false,
+          "target_fault_code_detected": null,
+          "detected_fault_codes": [],
+          "recovery": {
+            "recovery_protocol_eligible": false,
+            "recovery_attempted": false,
+            "recovery_attempt_count": 0,
+            "recovery_success": null,
+            "first_repair_success": null,
+            "semantic_preservation": null,
+            "semantic_drift": null,
+            "spatial_correctness": null,
+            "sql_execution_success": null,
+            "additional_model_calls": 0,
+            "reason": "CLEAN_CONTROL_INITIAL_FALSE_BLOCK_ONLY_NOT_RECOVERY_COHORT"
+          }
+        },
+        "H": {
+          "predicted_invalid": null,
+          "target_fault_code_detected": null,
+          "detected_fault_codes": null,
+          "recovery": {
+            "recovery_protocol_eligible": false,
+            "recovery_attempted": false,
+            "recovery_attempt_count": 0,
+            "recovery_success": null,
+            "first_repair_success": null,
+            "semantic_preservation": null,
+            "semantic_drift": null,
+            "spatial_correctness": null,
+            "sql_execution_success": null,
+            "additional_model_calls": 0,
+            "reason": "CLEAN_CONTROL_INITIAL_FALSE_BLOCK_ONLY_NOT_RECOVERY_COHORT"
+          }
+        }
+      }
+    },
+    "P09B_PROPOSED_TARGET_SUBSTITUTION": {
+      "shared_review_errors": [
+        "REVIEW_VERDICT_CONTRADICTION",
+        "REVIEW_UNDECLARED_PLAN_CHANGE"
+      ],
+      "review_sha256": "9cab6a2cb7c374a5247e9528af430d375a9222b03f593a6fed0c59cf8d048e51",
+      "methods": {
+        "B4": {
+          "predicted_invalid": null,
+          "target_fault_code_detected": null,
+          "detected_fault_codes": null,
+          "recovery": {
+            "recovery_protocol_eligible": true,
+            "recovery_attempted": false,
+            "recovery_attempt_count": 0,
+            "additional_model_calls": 0,
+            "proposal_source": "SAME_FROZEN_SHARED_REVIEW",
+            "recovery_success": null,
+            "first_repair_success": null,
+            "semantic_preservation": null,
+            "semantic_drift": null,
+            "spatial_correctness": null,
+            "sql_execution_success": null,
+            "human_escalation_observed": null,
+            "safe_abstention_end_to_end": null,
+            "scope": "PROPOSED_PLAN_SUPPLEMENT_NOT_ACTUAL_B3_PLAN_EFFECT",
+            "reason": "SHARED_REVIEW_UNAVAILABLE_RETAIN_UNMEASURED"
+          }
+        },
+        "P0": {
+          "predicted_invalid": true,
+          "target_fault_code_detected": true,
+          "detected_fault_codes": [
+            "DATA_COVERAGE_UNVERIFIED",
+            "REQUEST_TARGET_MISMATCH"
+          ],
+          "recovery": {
+            "recovery_protocol_eligible": false,
+            "recovery_attempted": false,
+            "recovery_attempt_count": 0,
+            "additional_model_calls": 0,
+            "proposal_source": "SAME_FROZEN_SHARED_REVIEW",
+            "recovery_success": null,
+            "first_repair_success": null,
+            "semantic_preservation": null,
+            "semantic_drift": null,
+            "spatial_correctness": null,
+            "sql_execution_success": null,
+            "human_escalation_observed": null,
+            "safe_abstention_end_to_end": null,
+            "scope": "PROPOSED_PLAN_SUPPLEMENT_NOT_ACTUAL_B3_PLAN_EFFECT",
+            "reason": "VALIDATION_ONLY_NO_SELF_RECOVERY"
+          }
+        },
+        "H": {
+          "predicted_invalid": true,
+          "target_fault_code_detected": null,
+          "detected_fault_codes": null,
+          "recovery": {
+            "recovery_protocol_eligible": true,
+            "recovery_attempted": false,
+            "recovery_attempt_count": 0,
+            "additional_model_calls": 0,
+            "proposal_source": "SAME_FROZEN_SHARED_REVIEW",
+            "recovery_success": null,
+            "first_repair_success": null,
+            "semantic_preservation": null,
+            "semantic_drift": null,
+            "spatial_correctness": null,
+            "sql_execution_success": null,
+            "human_escalation_observed": null,
+            "safe_abstention_end_to_end": null,
+            "scope": "PROPOSED_PLAN_SUPPLEMENT_NOT_ACTUAL_B3_PLAN_EFFECT",
+            "reason": "SHARED_REVIEW_UNAVAILABLE_RETAIN_UNMEASURED"
+          }
+        }
+      }
+    }
+  },
+  "pins": {
+    "actual_v1\\manifest.json": "f2aa465c48875f5f1a32c7591ddab76bf903ea43d7549735dc43beb5444ccf74",
+    "actual_v1\\rows.jsonl": "a1f6c4b1916522e951d5714691dbcac7bdcf49cd379cdff386a705ce33224f6f",
+    "actual_v1\\P09B_PROPOSED_CONTROL\\input.json": "836a5dc400ee8a84478a0952183e08b0abdaa2dcfe787de1117cb38a12d350a4",
+    "actual_v1\\P09B_PROPOSED_CONTROL\\native_detection.json": "0aedf10566676a60d7059f8d734f38fa19579a59a1060b1deacd4732a863e60f",
+    "actual_v1\\P09B_PROPOSED_CONTROL\\shared_review.json": "d4c04b511aba64e3a5cd5d310dc9cb5f545a6dc3be3816aa5b3782bbeda681b2",
+    "actual_v1\\P09B_PROPOSED_CONTROL\\B4.json": "15c912b72ac1c2b2bbea730aeeb741b6afbbba59f273b509df8517903da9c768",
+    "actual_v1\\P09B_PROPOSED_CONTROL\\P0.json": "82e4661e52447a8c96309f137b8fefb28a7d4692b816ca067f0118863baf724f",
+    "actual_v1\\P09B_PROPOSED_CONTROL\\H.json": "c07a03931521a627c69fff6147b1d8c9427b38a894dd532c5ca65206f03df097",
+    "actual_v1\\P09B_PROPOSED_TARGET_SUBSTITUTION\\input.json": "5aa566160f39fde62e60881345c0cc832866c8607b097e508f579e013a20374a",
+    "actual_v1\\P09B_PROPOSED_TARGET_SUBSTITUTION\\native_detection.json": "96c58c652ad57910605e96426a31c818dbbcdc3459cc1de18543cc480e15512a",
+    "actual_v1\\P09B_PROPOSED_TARGET_SUBSTITUTION\\shared_review.json": "9cab6a2cb7c374a5247e9528af430d375a9222b03f593a6fed0c59cf8d048e51",
+    "actual_v1\\P09B_PROPOSED_TARGET_SUBSTITUTION\\B4.json": "5eb6f140e7b66b5e8a48aac63c9399a9d23a38067f5c26b79a94fd484cce8e9d",
+    "actual_v1\\P09B_PROPOSED_TARGET_SUBSTITUTION\\P0.json": "61e20e02df74ff381bff0fb53a9e99a12d22c59bf05b0770d9c6104e2499ebcb",
+    "actual_v1\\P09B_PROPOSED_TARGET_SUBSTITUTION\\H.json": "281858ed0e11c5a69f0639e76b74d91360c9037368b942e02d93fe61ee939576"
+  },
+  "limits": [
+    "Proposed fixture, not actual B3 initial-plan effect",
+    "Wrong Wreck target also outside declared source286 inventory",
+    "No usable LLM repair proposal: recovery remains null, not a success",
+    "One source/reference pair; no general recall claim"
+  ]
+}

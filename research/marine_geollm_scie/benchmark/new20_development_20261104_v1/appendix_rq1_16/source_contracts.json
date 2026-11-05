@@ -1,0 +1,334 @@
+{
+  "version": "new16_fc_requests_ai_contract/v1",
+  "source_xml": "outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml",
+  "source_xml_sha256": "2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc",
+  "definitions": {
+    "Wreck": {
+      "feature": "Wreck",
+      "definition": "The ruined remains of a stranded or sunken vessel which has been rendered useless.",
+      "xml_source": "outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml",
+      "xml_sha256": "2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc",
+      "xml_locator": "S100_FC_FeatureType[code='Wreck']/definition",
+      "status": "SOURCE_CONTENT_VERIFIED_NOT_HUMAN_REVIEW"
+    },
+    "Obstruction": {
+      "feature": "Obstruction",
+      "definition": "In marine navigation, anything that hinders or prevents movement, particularly anything that endangers or prevents passage of a vessel. The term is usually used to refer to an isolated danger to navigation, such as a sunken rock or pinnacle.",
+      "xml_source": "outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml",
+      "xml_sha256": "2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc",
+      "xml_locator": "S100_FC_FeatureType[code='Obstruction']/definition",
+      "status": "SOURCE_CONTENT_VERIFIED_NOT_HUMAN_REVIEW"
+    },
+    "AnchorageArea": {
+      "feature": "AnchorageArea",
+      "definition": "An area in which vessels or seaplanes anchor or may anchor.",
+      "xml_source": "outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml",
+      "xml_sha256": "2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc",
+      "xml_locator": "S100_FC_FeatureType[code='AnchorageArea']/definition",
+      "status": "SOURCE_CONTENT_VERIFIED_NOT_HUMAN_REVIEW"
+    },
+    "RestrictedArea": {
+      "feature": "RestrictedArea",
+      "definition": "A specified area on land or water designated by an appropriate authority within which access or navigation is restricted in accordance with certain specified conditions.",
+      "xml_source": "outputs/staging/s101_feature_catalogue_2_0_0/S-101/CATALOGUES/101_Feature_Catalogue_2.0.0.xml",
+      "xml_sha256": "2743d0689d8a2130f9b809554591d794f01cd9953f222f065ac891b590bd3cfc",
+      "xml_locator": "S100_FC_FeatureType[code='RestrictedArea']/definition",
+      "status": "SOURCE_CONTENT_VERIFIED_NOT_HUMAN_REVIEW"
+    }
+  },
+  "alias_checks": [
+    {
+      "feature": "Wreck",
+      "domain_alias": "침선",
+      "domain_alias_registered": true,
+      "unregistered_expression": "좌초침몰 폐선잔해형",
+      "exact_registry_key_present": false,
+      "whole_file_literal_present": false,
+      "registry_path": "data/s101_smart_dictionary.json",
+      "registry_sha256": "d34bf18c0849a56ba46ae24c3e25f508e5e9d0411033be91497b78d2269b6f12",
+      "claim": "Absent only from this frozen exact alias registry; not unseen during model training",
+      "semantic_identity_policy": "Unregistered/MIXED case includes explicit canonical code to avoid ambiguous invented synonym GOLD"
+    },
+    {
+      "feature": "Obstruction",
+      "domain_alias": "장애물",
+      "domain_alias_registered": true,
+      "unregistered_expression": "선박통과 방해물형",
+      "exact_registry_key_present": false,
+      "whole_file_literal_present": false,
+      "registry_path": "data/s101_smart_dictionary.json",
+      "registry_sha256": "d34bf18c0849a56ba46ae24c3e25f508e5e9d0411033be91497b78d2269b6f12",
+      "claim": "Absent only from this frozen exact alias registry; not unseen during model training",
+      "semantic_identity_policy": "Unregistered/MIXED case includes explicit canonical code to avoid ambiguous invented synonym GOLD"
+    },
+    {
+      "feature": "AnchorageArea",
+      "domain_alias": "정박지",
+      "domain_alias_registered": true,
+      "unregistered_expression": "선박수상기 닻대기영역",
+      "exact_registry_key_present": false,
+      "whole_file_literal_present": false,
+      "registry_path": "data/s101_smart_dictionary.json",
+      "registry_sha256": "d34bf18c0849a56ba46ae24c3e25f508e5e9d0411033be91497b78d2269b6f12",
+      "claim": "Absent only from this frozen exact alias registry; not unseen during model training",
+      "semantic_identity_policy": "Unregistered/MIXED case includes explicit canonical code to avoid ambiguous invented synonym GOLD"
+    },
+    {
+      "feature": "RestrictedArea",
+      "domain_alias": "제한구역",
+      "domain_alias_registered": true,
+      "unregistered_expression": "조건부 접근통항 제한영역",
+      "exact_registry_key_present": false,
+      "whole_file_literal_present": false,
+      "registry_path": "data/s101_smart_dictionary.json",
+      "registry_sha256": "d34bf18c0849a56ba46ae24c3e25f508e5e9d0411033be91497b78d2269b6f12",
+      "claim": "Absent only from this frozen exact alias registry; not unseen during model training",
+      "semantic_identity_policy": "Unregistered/MIXED case includes explicit canonical code to avoid ambiguous invented synonym GOLD"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "RQ1APP_G1_O",
+      "query": "Wreck의 S-101 FC 정의와 그 출처를 설명해 주세요.",
+      "semantic_values": {
+        "feature": "Wreck",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "Wreck",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    },
+    {
+      "case_id": "RQ1APP_G1_D",
+      "query": "침선의 S-101 FC 정의와 그 출처를 설명해 주세요.",
+      "semantic_values": {
+        "feature": "Wreck",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "Wreck",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    },
+    {
+      "case_id": "RQ1APP_G1_C",
+      "query": "좌초하거나 가라앉아 못 쓰게 된 배의 잔해, 이걸 S-101 FC에서는 어떻게 정의하는지 출처와 함께 설명해 줘.",
+      "semantic_values": {
+        "feature": "Wreck",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "Wreck",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    },
+    {
+      "case_id": "RQ1APP_G1_U",
+      "query": "'좌초침몰 폐선잔해형'라는 표현을 S-101의 Wreck 객체로 한정해서 사용하겠습니다. 이 객체의 FC 정의와 그 출처를 설명해 주세요.",
+      "semantic_values": {
+        "feature": "Wreck",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "Wreck",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    },
+    {
+      "case_id": "RQ1APP_G2_O",
+      "query": "Obstruction의 S-101 FC 정의와 그 출처를 설명해 주세요.",
+      "semantic_values": {
+        "feature": "Obstruction",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "Obstruction",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    },
+    {
+      "case_id": "RQ1APP_G2_D",
+      "query": "장애물의 S-101 FC 정의와 그 출처를 설명해 주세요.",
+      "semantic_values": {
+        "feature": "Obstruction",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "Obstruction",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    },
+    {
+      "case_id": "RQ1APP_G2_C",
+      "query": "배가 지나가는 데 걸림돌이 되거나 통항을 막는 물체, 이걸 S-101 FC에서는 어떻게 정의하는지 출처와 함께 설명해 줘.",
+      "semantic_values": {
+        "feature": "Obstruction",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "Obstruction",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    },
+    {
+      "case_id": "RQ1APP_G2_U",
+      "query": "'선박통과 방해물형'라는 표현을 S-101의 Obstruction 객체로 한정해서 사용하겠습니다. 이 객체의 FC 정의와 그 출처를 설명해 주세요.",
+      "semantic_values": {
+        "feature": "Obstruction",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "Obstruction",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    },
+    {
+      "case_id": "RQ1APP_G3_O",
+      "query": "AnchorageArea의 S-101 FC 정의와 그 출처를 설명해 주세요.",
+      "semantic_values": {
+        "feature": "AnchorageArea",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "AnchorageArea",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    },
+    {
+      "case_id": "RQ1APP_G3_D",
+      "query": "정박지의 S-101 FC 정의와 그 출처를 설명해 주세요.",
+      "semantic_values": {
+        "feature": "AnchorageArea",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "AnchorageArea",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    },
+    {
+      "case_id": "RQ1APP_G3_C",
+      "query": "배나 수상기가 닻을 내리거나 내릴 수 있는 구역, 이걸 S-101 FC에서는 어떻게 정의하는지 출처와 함께 설명해 줘.",
+      "semantic_values": {
+        "feature": "AnchorageArea",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "AnchorageArea",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    },
+    {
+      "case_id": "RQ1APP_G3_U",
+      "query": "'선박수상기 닻대기영역'라는 표현을 S-101의 AnchorageArea 객체로 한정해서 사용하겠습니다. 이 객체의 FC 정의와 그 출처를 설명해 주세요.",
+      "semantic_values": {
+        "feature": "AnchorageArea",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "AnchorageArea",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    },
+    {
+      "case_id": "RQ1APP_G4_O",
+      "query": "RestrictedArea의 S-101 FC 정의와 그 출처를 설명해 주세요.",
+      "semantic_values": {
+        "feature": "RestrictedArea",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "RestrictedArea",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    },
+    {
+      "case_id": "RQ1APP_G4_D",
+      "query": "제한구역의 S-101 FC 정의와 그 출처를 설명해 주세요.",
+      "semantic_values": {
+        "feature": "RestrictedArea",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "RestrictedArea",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    },
+    {
+      "case_id": "RQ1APP_G4_C",
+      "query": "관계 기관이 조건에 따라 출입이나 통항을 제한하도록 지정한 땅이나 물 위의 구역, 이걸 S-101 FC에서는 어떻게 정의하는지 출처와 함께 설명해 줘.",
+      "semantic_values": {
+        "feature": "RestrictedArea",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "RestrictedArea",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    },
+    {
+      "case_id": "RQ1APP_G4_U",
+      "query": "'조건부 접근통항 제한영역'라는 표현을 S-101의 RestrictedArea 객체로 한정해서 사용하겠습니다. 이 객체의 FC 정의와 그 출처를 설명해 주세요.",
+      "semantic_values": {
+        "feature": "RestrictedArea",
+        "operator": "catalogue_definition_lookup",
+        "standard": "S-101_FC_2.0.0",
+        "evidence_binding": {
+          "owner": "RestrictedArea",
+          "standard": "S-101_FC_2.0.0",
+          "scope": "feature_definition_source"
+        }
+      },
+      "independent_human_review": false
+    }
+  ],
+  "new_model_output_used": false,
+  "existing_operational_output_used": false,
+  "human_approval": false
+}

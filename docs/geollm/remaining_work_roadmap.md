@@ -1,5 +1,77 @@
 # GeoLLM 현재 상태와 다음 작업
 
+## 2026-11-05 K1 v2 최종 Table9–14 연결 완료 — 최신 인계
+
+- 최신 final: `research/marine_geollm_scie/runs/20261105_rq_complete_k1_v2/report_final_v1/TABLE9_14_KR.md`, manifest `ROOT_BOUND_ACTUAL_REPORT`, pending=[]/scientific_completion=false. 757+SQL8 수집, fresh RQ1 106, 일반296·ablation222 AI원문판정,14초기화검산 완료. 원 master/status는 수집원본으로보존하여 COLLECTED_PENDING...가남지만 보고상태는 별도final manifest로확인한다.
+- ablation 최종 출력중24행 spatial_gold=null 반복 TypeError는 frozen graph_score가아닌 outputs전용 evidence_checks의결함. 원 ai222_v2/코드보존후 명시None만처리, ai222_v3 gate=true,198정상점수/원분모불변·24공간미측정null유지,독립45pass/1skip(부분검사합산금지). 실행·GOLD·운영소스변경없음.
+- 새296 AI판정활성: legacy labels_actual144_ai_v3(16dc6a85…), New19 labels_actual152_v2(bbde1ce0…)/envelope_v1. P1필수완료10/18·8/19, 의미11T4F3null·10T6F3null. AI사후진단이며인간정확도아님. ablation활성reviews_COMPLETE_v3(aff8dc9e…)/ai222_v3. parent는 changed_profile_docket_v3의24변경본문을검토했고 전체raw/소스/hook검산은별도agent감사다.
+- P09B별도보충6은2모델호출·정상P0허용/오류차단·LLM검토모순으로복구시도0/null, 실제B3전제실패와분리. 주757에합산금지. 새로운 인간296빈양식생성완료지만채점미완료. K5/최종holdout미실행; holdout본문금지유지.
+- 사용자질문에따라 B0/B1/B2실제9답변 비교를 [별도정리](b0_b1_b2_actual_answers_20261105.md). B1은FC별칭기반문서/속성검색이며전체Dataset벡터RAG아님; B2는KG별도근거,누적B1+KG아님. 공간도구는세방법모두비활성. '부산항2km침선' 문장은현재K1에없어실제결과로만들지않았다.
+- 다음: [현재측정·오류보고](rq_complete_k1_v2_status_20261105.md)의운영의미/계획/범위P0수리→새동결비교·K5. 새연구UI연결/브라우저검증은이번에하지않았으므로남겨둔다. 기존dirtyUI/feedback/운영작업보존. 이번원본·옛GOLD/홀드아웃불변. 관련소스/테스트/문서커밋후새명시요청없어push하지않는다.
+
+## 2026-11-05 K1 v2 수집757+SQL8 완료·RQ1 새106 주석 측정 완료 — 최신 인계
+
+- master `20261105_rq_complete_k1_v2`는 KST09:05에 10단계 exit0/`COLLECTED_PENDING_RAW_ANNOTATION_AND_REPORT`로 종료했다. 기존144·신규152·부록32·확장207·ablation222=757, 별도SQL8. 부모/연구 worker 종료 확인. 아래의 '실행 중' 기록보다 이 상태가 우선이다. master 과학적 완료/최종보고 완료는 아니다.
+- 부모 collection_integrity_actual_v1과 독립 independent_full_audit_v3 검사 PASS: raw/공유계획/검토/P0무손실/모델/6관계/source pins. 14개 graph 초기화 실제감사도 완료. 별도 감사 기대값은 legacy만 실행 전 봉인, New19·부록·ablation은 실행 후 캡처임을 공개한다.
+- 새 RQ1 106개 원문 AI주석·574atoms/686witness 독립 교차검토 PASS. 기존18 B1/B2 F1 37.31/35.43%, 신규19 46.34/50.42%, 부록16 20.13/28.97%; Strict 모두0. 앞 두 CI는0포함, 부록은4군집/K1 제한. New19는 owner=null 부정문 속성명3개 정정한 reviews_COMPLETE_v2/measurement_v2 사용, 이전본 보존. legacy frozen finalize 완료 `DEVELOPMENT_K1_MEASUREMENT_COMPLETE`; 새 인간 정확도는 아니다.
+- RQ2 P0 24/33 및 target-code24/33, 정상대조 FalseBlock0/30(고유0/9). 누락은 evidence_mismatch/semantic_ambiguity/wrong_valid_attribute 각각3. B4 TP1/FN12/unknown20, H25/3/5: 전체율null 유지. 확장69 review 중41실패는 verdict 모순/선언 없는 계획변경이며 단일 JSON오류로 설명하지 않는다.
+- P1 RQ3 기존 공간3/5·신규4/5 joint성공. 기존Q4 세표현 각11개. SQL8진단은8실행/2정답/6주입 silent실패이며 방법별성과와분리. RQ4 B4/H 적격24·시도7·joint0, 실행복구6/7·3/7이나 의미보존각1/7. 세부 [현재 상태·오류 보고](rq_complete_k1_v2_status_20261105.md).
+- 새296개 답변 원본전체/AAA·BBB·합의 빈양식을 `outputs/rq_complete_20261105_v2/human_answer_review_296_v1`에 생성. 실제P1 method timeout접미사 누락은 후처리 생성기만 수정하고16회귀검증, 인간채점완료로승격금지. 기존인간144라벨재사용금지.
+- 현재 후처리: coverage_reason=legacy144, harbour_source_guide=new152, selected_object=ablation222의 새원문 AI사후판정. root는 실제 P09B 전제검산·별도6행보충·보고연결. 실제B3 P09A는catalogue.search여서 P09B정식전제미충족, proposed-plan진단과분리. 보충run `outputs/rq_complete_20261105_v2/p09b_supplement_v1/actual_v1`은2실제모델호출/6행/exit0 및actual_audit_v1 PASS. P0정상허용·오류차단/목표코드확인, LLM검토모순으로복구시도0·복구율null. 주757에합산하지않음. `paper_report_v1/preview_actual_v1/TABLE9_14_KR.md`에새RQ1–RQ5연결했으나ablation후처리는아직PENDING.
+- 다음: 보충6검증→296/222 새주석·교차검증→최종Table9–14/report_final_v1→INDEX/인계/UI구분갱신·관련커밋. K5/새답변인간채점/최종holdout미완료, holdout본문사용금지. 이번연구수집중운영소스미변경/운영126완료주장금지. 새push승인없음.
+
+## 2026-11-05 새 RQ 전체 Development K1 v2 실행 중 — 최우선 인계
+
+- 실제 새 master `research/marine_geollm_scie/runs/20261105_rq_complete_k1_v2`를 UTC 2026-11-04 16:55:49에 시작했다. 부모 PID20840/session5573, legacy 실제 supervisor PID40464다. 현재 단계는 status/PID와 `outputs/rq_complete_20261105_v2/monitor.py`로 재확인한다. 목표757관측+별도SQL8이며 아직 완료가 아니다.
+- v1의625/757 중단 원본1492파일 hash 불변을 재확인했다. lock26996은 실제 연구 프로세스/worker/proxy 부재와 stopped 상태 확인 후 동일 바이트로 보존·해제했다(`outputs/rq_complete_20261105_v2/previous_master_lock.json`, `lock_release_receipt.json`). v1 관측과 주석을 v2에 재사용하지 않는다.
+- 원인과 수정은 구분한다. Data Discovery의 readonly 상태파일 쓰기는 연구용 파생2파일 격리와 원KG touch 명시적 no-op으로 수정했다. subprocess 결과·예외 생성자 오탐을 수정한 뒤에도 실제 SDK OS metadata의 uname-p 호출이 남았다. probe_v3의 실제 스택은 OpenAI 호환 SDK get_platform을 확인했다. 이를 원함수/원값 그대로 문항 전 초기화하고 비용·프로세스·이미지·의존성 SHA를 별도 기록했다. 질의 중 subprocess 재발은 계속 unknown/gate FAIL이다.
+- 전체 연구823 pass/1 skip(개별 회귀와 중복합산 금지), network-none Linux cold1/warm0·부정8·질의 내 재발 unknown 검증 통과. 마지막 actual18 `rq_repair_native_probe_20261105_v4`는 frozen ablation gate 및 독립 source/snapshot6관계·390소스/model/image/metadata 검사 PASS, Q4 각11 ID·거리 원CSV 검산, missing-area4false/SQL0도 확인했다. 앞선 probe_v2/v3 FAIL과 원본은 보존한다. 이 진단18을757에 합산하지 않는다.
+- 새 snapshot 저장소는 `C:/Marine_GeoLLM_ResearchSnapshots/20261105_rq_complete_v2/{legacy_v2,new19_v2}`. D FAT32 공간 제약 때문에 C를 사용하며 실제 Docker leaf mount를 검증했다. 측정 JSON 계약 SHA `9bfd9a68dd847c41ad8380c270ef59fe8e5e66d785dd46c827c18966a9609b7d`, GOLD/입력/모델/예산은 유지한다. 실행 중 frozen source 수정·추가 모델/API/DB 호출·중복 worker 금지, 홀드아웃 본문 사용 금지.
+- 후처리 준비는 `outputs/rq_complete_20261105_v2`: fresh RQ1 review, Table9–14 builder(PENDING), human296 빈양식 생성기(PENDING), root completion 및 별도 identity 감사다. 모델 결과 생성 후 새 raw 직접 주석·교차검토를 해야 한다. 새 인간 채점은 실제 기록이 없으므로 완료로 만들지 않는다. 최종757/222/14초기화 gate→새 주석/보고→INDEX/인계/관련커밋까지 계속하며, 새 push는 승인되지 않았다.
+
+## 2026-11-05 미측정·미실행 연구 재개 — v1 중단 보존, 새 실행 전 수정 진단
+
+- **최신 수정 진단**: probe_v2 18문항 실제 실행 완료/OSError0. Q4 3문항 각11객체의 ID·이름·거리를 원CSV에서 독립 검산했고, 영역누락은 4flags=false/공간SQL0이다. 다만 Q2_02에서 실제 Popen/fork_exec가 관측되어 frozen ablation 완료 gate는 FAIL 유지. 원본28파일 SHA는 outputs/rq_complete_failure_20261105_v1/probe_v2_preserved_hashes.json. LangChain/LangSmith metadata의 uname-p 호출을 network-none Linux에서 각각 재현했으나 실제 문항 caller로 아직 확정하지 않았다. 상위 stack만 추가한 probe_v3/session99445가 실행 중이며 동결 소스 수정 금지. 정식 master v2는 아직 시작하지 않았다.
+
+- **이하 진행 기록보다 우선 — 실제 중단 확인**: master v1은 without_native_validator의 PILOT_Q2_02가 GRAPH_ERROR/OSError 및 incomplete instrumentation으로 남아 ablation 완료 gate에서 `STOPPED_PRESERVED_REQUIRES_REVIEW`/exit1로 중단됐다. 실제 연구 worker/proxy PID 부재 확인, lock은 보존했다. 수집625/계획757 + 별도SQL8이며 남은132는 미실행이다. 전체1492파일 hash는 `outputs/rq_complete_failure_20261105_v1/preserved_run_hashes.json`에 보존했다. final 보고/757 완료로 승격 금지. 문제 행 제외·gate 완화 금지.
+- OSError의 정확한 메시지는 원 raw에 type만 있어, 별도 에이전트가 data_discovery의 읽기전용 연구 filesystem 쓰기 경로와 관측기의 SUBPROCESS 표시를 **서로 다른 원인 후보**로 재현 중이다. 아직 실제 외부 공간실행 또는 원본문체 누출을 확인한 것은 아니다. 추가로 Validator 제거가 FC 특수 binding 생성까지 함께 제거하는 coupling을 오프라인 AST·actual raw로 확인했으며 순수 검증판정 효과로 해석하지 않는다. 원인 재현/격리 경로 수정/회귀 후 새 동결 실행을 준비하고 원 v1을 재사용하지 않는다.
+
+- **자정 이후 최신 인계**: master `20261104_rq_complete_k1_v1` PID26996/session36522는 `ablation_legacy18` 실행 중이다. 기존18 비교144·확장오류207·SQL진단8, 신규19 비교152, 표현부록32는 수집과 원문 검증/주석/측정을 마쳤다. 실제 ablation은 첫3설정54건 검증 완료, QEC 계약 의미 제거 설정 수집 중이다. 전체757 완료로 표시하지 않는다. 최신 실제값은 `outputs/rq_complete_20261104_v1/monitor_v2.py`로 확인한다.
+- 신규19 RQ1 B1/B2 F1 47.15%/50.21%, 부록16 20.38%/26.76%이며 두 차이 CI는0을 포함한다. 원문AI주석38/32와 독립AI교차감사 완료. `surface_sensitivity_v1`은 별도 사후 표현 정규화 결과이며 원 primary/GOLD를 변경하지 않았다. 신규296답안의 의미·필수과업·근거·무근거주장 AI검토도 완료했고, 인간검수 최종 빈 양식은 `human_answer_review_296_v2`(888개 빈 판정행)다. v1의17개 P1출력필드 누락은 보존 후 수정했으며 인간채점 완료는 아니다.
+- 신규19 P1 공간 실행+객체정답은4/5, 최근접 P04B는 미지원이다. 영역누락6건이 문헌답변 완료로 흐르는 오류, 실제속성/FC 연결 누락, source-bound/전체영역 정책 차이의 조건부24행을 별도 분석했다. New19 P08B의 실제 실패는 dwithin0/영역없음 계획을 LLM이 정상 판정한 의미오류이며, 잠재 touches schema 불일치를 그 실제 실패 원인으로 단정하지 않는다.
+- ablation 새raw의 AI판정은 `ablation_outcome_ai_review_v1`, 독립교차검토는 `ablation_independent_audit_v1`, 실제 hook/소스 감사는 `ablation_actual_audit_v1`이다. 첫54건의 실제 scorer.validate_label 통합검증 PASS. 근거 배열 locator·행해시 줄바꿈 포함 오류는 output helper/export만 수정하고 이전본/원raw를 보존했다. submitted-plan 적격성, 정상 query 가용성, 하위도구 Ready, 전체과업 Ready를 분리한다. 온톨로지 보강 제거는17/18 경계 도달, bounded KG 제거는3/18만 도달하여 전체 모듈 효과로 일반화하지 않는다.
+- Table9–14 `paper_report_v1/preview_v19`는 실제 주 비교·RQ1·RQ2/4·RQ3/5와 독립 감사를 연결했지만 **최종본은 아직 아니다**. 최종 경로는 master run의 `report_final_v1`이다. ablation222·14 graph 초기화 비용·757+8 완료 gate·P09B 별도 보충6 검증 후 생성한다. P09B의 실제 B3 계획은 catalogue.search여서 정식 공간복구 전제가 미충족이며 proposed-plan 진단으로 대체했다고 주장하지 않는다.
+- 현재도 frozen source/GOLD/입력/모델/예산 변경, 중복 worker, 추가 모델·운영 API·DB 호출 금지다. 연구 후처리는 outputs 아래에서만 수행한다. 홀드아웃 본문은 사용하지 않았다(이전 manifest-byte SHA접근1건은 공개한 incident 기록 참조). 다음: 실제 ablation 종료→222 새판정/독립검산→master PID/lock 종료 확인→P09B v3 별도진단→최종보고/INDEX/UI 범위분리/관련커밋. 새 push는 승인되지 않았다.
+
+- **22시대 추가 갱신(진행 중)**: master PID26996/session36522의 New19 graph19는 완료, New19 8방법 비교는 진행 중이다(직전 확인77/152; 실제값은 status/monitor 재확인). 새 B1/B2 원문 주석·독립 AI 교차검토는24/38까지 완료했다. 표현부록32·ablation222 및 P09B 실제 보충 호출은 아직 미완료이며 전체757 완료로 표시하지 않는다.
+- 새 raw에서 P04B의 최근접 개수3→3m 반경 변환, Wreck518587→Obstruction 오연결, 공간SQL 없이 발견/실세계부재 주장, 영역누락6건 P1의 문헌검색 완료 오표시를 확인했다. P1의 QEC는 문헌 scope에 reference/relation=null·unresolved=[]였고, node별 before/after가 없어 최초 소실 함수까지 확정하지 않았다. `outputs/rq_complete_20261104_v1/VERIFIED_FAILURES_KR.md`와 `new19_outcome_ai_review_v1` 진단 참조. 동결 소스는 수정하지 않았다.
+- New19 P02B의 B4/H는 JSON/스키마 자체가 아니라 오류없음 판정 뒤 선언없는 계획 변경을 한 `REVIEW_UNDECLARED_PLAN_CHANGE` 실패다. 별도로 생성 schema는 top-level touches를 허용하나 검토 schema에는 없는 계약 차이가 확인됐다. tool arguments는 generic이므로 실제 술어 변경이 필연이라고 단정하지 않으며 P08B raw 영향 확인을 대기한다. 이 제약을 모델능력만의 문제로 해석하지 않는다.
+- P09B 보조helper v2는 디렉터리 identity와 파일SHA를 혼동해 **실제 호출 전 offline bind에서 실패**했다. 원 v2를 보존하고 `p09b_supplement_v3`에만 수정·33 offline 회귀·실제profile offline binding을 완료했다. prepared_v3 manifest SHA `5f1ddace391d37008ba84cbcb48de157c93fbfc04d204cdf5ab5d11f700773f8`, binding SHA `62e1aea4024fa741f255efa3a21e56447488d15d0d1ecc341fde89768545f546`. master 전체 모델작업 종료 및 실제 PID/lock 확인 뒤 root만 실행한다. 보충6행은 master757과 별도다.
+- RQ4의 비점2행은 동일 Polygon1153266의 반복 반환이었다. `recovery_polygon_distance_v1`과 독립 `recovery_polygon_crossreview_v1`에서 WGS84 경계 세분/포함 판정 및 별도 방위각 감김 검산을 통해 기준점이 내부(경계 여유5.671m)이므로 영역 거리0임을 확인했다. 원 ENC/EWKB 동일성은 여전히 별도 미검증이며 기존 RQ4 점수는 변경하지 않았다.
+- `paper_report_v1/preview_v7` 계열은 실제 Table9–14와 AI 사후보조표를 연결하는 **미리보기**다. 최종757·SQL8 및 새 주석/ablation 완료 gate 이후에만 final을 생성한다. 신규296답변의 빈 인간검수 양식 생성기 `prepare_new_answer_human_review.py`는 기존144 raw 검증/신규 미완료 거부를 확인했고, 실제296 완성 뒤 생성한다. 기존 인간라벨 재사용·AI판정 인간완료 승격 금지.
+
+- **21시대 갱신**: 동일 master PID26996가 `new19_graph`에 진입했다. legacy18은 144+207+SQL8·새RQ1주석36의 gate를 재검산하고 `legacy18/report_final_v1/comparison_KR.md`로 FINALIZED했다(종료 UTC 11:57:07). 전체 master757 관측은 아직 미완료다. 새 snapshot `outputs/scie_rq_complete_20261104_new20_v1` 및 New19/부록 profiles 생성 완료, 새 실행 소스 변경 금지.
+- expanded207 독립 실제 감사 PASS: P0 오류33 중24 및 목표코드24 검출, 정상30 paired/9 unique 오차단0. 놓친9개는 evidence_mismatch·semantic_ambiguity·wrong_valid_attribute 각각3개. B4 입증 이진1/33(판정13/unknown20), H25/33(판정28/unknown5); B4/H의 strict 전체율 null은 보존한다. H raw 하위검출코드가 있는15행도 상위 union은null인 관측성 한계가 있어 별도 positive-only 감사를 분리했다. `expanded_fault_audit_v1/actual207_v1/REVIEW_KR.md` 참조.
+- 실제 RQ4 B4/H 각각 eligible24·시도7·미시도17·joint성공0. 실행성공은6/7·3/7이나 의미보존1/7, 의미이탈6/7이다. 별도 파일감사에서 Oracle 소속 반환34행 GeoJSON/SQL거리 일치, 추가1객체 불일치, Point32행 독립거리 일치; 원ENC/EWKB 및 비점2행 독립거리 검증 완료로 확대하지 않는다.
+- 전체144 AI 결과검토의 최종 사용본은 `legacy_outcome_ai_review_v1/subject_correction_v2/judgments_all144.json` (SHA `133aa365a1c88238ea269acf4dacc5896917a867bf41cb03ef8523db4cf2dad3`)이다. Q1_02 P0의 하위 catalogue 도구 Ready를 전체계획 승인으로 오인한1행만null로 정정했고 기존v1/공간40/다른143행은 보존했다. 부모 재계산은 `legacy_rq5_ai_diagnostic_v2`다. P1 필수과업10/18은 AI 사후판정이며 인간 정확도가 아니다.
+- ablation 후처리 분류계약/29 offline tests, P09B 별도 proposed-plan 보충v2/27 offline tests 준비 완료. 둘 다 outputs 하위 별도 계약으로 보존하며 원 master757에 보충6행을 몰래 합산하지 않는다. P09B실제B3 전제가 충족되지 않으면 그 비교는 미수행으로 남기고 보충진단으로 대체하지 않는다. 보충실행은 master가 모든 모델작업을 끝낸 후 root가 수행한다.
+
+- **19:42 KST 갱신**: 같은 master PID26996의 legacy18 비교144/144 완료·공유계획/검토/raw hash gate 통과. 현재 expanded_faults 진행 중(15/207). New19/표현부록/ablation은 아직 실행 대기이며 전체757 완료가 아니다. 기존144의 SHA는 `58cd203eb4d241ea9c880b063c8ad6632f0118d245293791a727154fe74f3e22`다.
+- RQ1 원문주석36/177원자/304witness와 별도AI 교차검토 완료. `legacy_rq1_review_v1/reviews_COMPLETE_v1.jsonl` SHA `b15306436d6aaaa711aaeff007a819562e813520ff4561826205873921480a1f`. 동결 v2 실측 B1 F1 37.31%, B2 35.57%, 차이 −1.74%p, paired CI [−12.51,+13.64]%p. 형식실패12개 포함, Strict Match 양쪽0/18은 전체 자연어 정확도0%가 아니다. frozen lexical/alias 누락은 별도 posthoc sensitivity로 분리하며 primary 변경 금지.
+- 공간5×8 AI 결과검토40 완료(`legacy_outcome_ai_review_v1/judgments.json`), 나머지104는 추가 검토 중이다. 고정 평가기의 EVQSR null과 별도3값 conjunction 민감도(P1 3/5, 나머지0/5)를 혼합하지 않는다. 기계 ESR·joint는 P1 3/5이며 이는 독도 동일질의군의 세 표현으로 독립된3공간문제가 아니다. legacy 전체 finalizer는 expanded207 종료 및 master의 다음 단계 진입을 확인한 뒤 실행한다.
+
+- **실행 시작 후 현황(19:05 KST)**: `research/marine_geollm_scie/runs/20261104_rq_complete_k1_v1`, master PID26996, legacy supervisor PID7404, 호출 session36522. 실제6관계+384소스 동결/SQL진단8/P1 graph18 완료, baseline 비교 수집 중(66/144). 모니터 `outputs/rq_complete_20261104_v1/monitor.py`. 수정 금지 대상은 이미 동결되었고 후속 에이전트는 새 raw의 AI 주석·독립 읽기검토만 수행한다. root는 전체757관측+SQL8 수집·검증·최종보고까지 현 turn에서 관리한다. 새 run/worker 중복 실행 금지.
+- 부모 전체회귀 751pass/1fail은 새 보고단계 추가에 따른 mock 기대값 차이였고 동일3개 targeted 재검사 통과. 연구 source 변경 없이 실제 실행을 시작했다. actualSQL8은 모두 실행성공, 정상2/공간오답6으로 독립 CSV/GIS 재검산됐다. CGE=.25(성공조건부 정확도), SSFR=.75, gap=.75; 방법별 성능과 다르다. P1은 기계8/18, Q4 ID11×3·거리일치/실제SQL3/5; 모든 문제 해결이 아니다.
+- 새 주석 출력: `outputs/rq_complete_20261104_v1/legacy_rq1_review_v1`(B1/B2 v2 원문주석), `outputs/legacy_rq1_crossreview_v1`(독립AI 교차검토), `outputs/rq_complete_20261104_v1/legacy_outcome_ai_review_v1`(5공간×8방법 AI 결과검토; 사람 아님). query 실행가능성과 submitted plan 적격성을 분리하여 bad-plan의 올바른 거절을 Validator False Block으로 오채점하지 않는다. 원문에 없는 GOLD를 prediction에 채우지 않는다.
+- 감사 접근 이탈 기록: 독립 감사 중 홀드아웃 **manifest 바이트 SHA만** 계산한 일이 있어 `outputs/rq_complete_20261104_v1/legacy_p1_audit/holdout_manifest_hash_access_incident.json`에 공개했다. 문항/GOLD 본문 열람·생성/채점 사용·수정은 없었으며 이후 명시된 legacy 경로만 사용한다. `holdout_used=false`와 메타데이터 해시 접근을 구분한다.
+
+- 사용자 최신 지시 `미측정 및 미실행된 것을 다 수행해라`에 따라 새 연구 실행을 준비 중이다. 예전 K1 중단 원본을 이어 쓰거나 완료로 바꾸지 않는다. 기존 GOLD v2·New20 Oracle 원본·홀드아웃을 보존하며 홀드아웃 본문은 열람하지 않는다.
+- 운영 오류 수정 4파일: null 공간 문맥 HTTP422, 미등록 속성의 다른 값 대체, Obstruction 한글 조사 인식·중복 helper, 실세계 부재 단정 제한. 운영 실제 7건을 새로 수집했고 3km 3객체/1km 0객체 실제SQL, 선택 Wreck16.5/Obstruction6.3·FC 연결, 미등록속성 PARTIAL 미대체를 확인했다. `outputs/rq_complete_20261104_v1/operations/LIVE_REVIEW_KR.md` 참조. P05A는 HTTP422만 해결됐고 다각형 누락을 위치 미확정으로 설명하는 라우팅·계측 오류가 남는다. 모든 의미가 정상이라고 선언하지 않는다.
+- 연구 원천은 별도 DB `scie_new20_v1`에 원천286 Obstruction75+원DataCoverage1+선택조회 전용 Wreck518587 한 행을 적재했다. 기존 연구 DB/운영 DB는 변경하지 않았다. 원천 계보1행을 별도 적재하여 원 ENC/hash/DataCoverage와 native verifier의75행 대조 VERIFIED를 실제 확인했다. 선택 Wreck는 공간coverage로 승격하지 않는다.
+- 연구 전용 지원: finite 원천·DB identity·전체입력 일치, nearest k/touches/정확ID 속성도구, 신규 RQ1 표현16/주석계약, 6개 실제 graph ablation 구현·교차검증 중. 운영 실행지원과 연구 tool 능력을 구분한다. 부모 master `supervise_rq_complete.py`, 계약 `protocol/rq_complete_execution_20261104_v1.json`은 기존18×8=144, 신규19×8=152, RQ1 부록16×2=32, 통제오류/복구207, ablation6×(18+19)=222, SQL진단8을 예정한다. 모델관측757과 SQL8은 예정수이며 아직 수집 완료 아님.
+- 이전 PID9832/연구 자식/worker/proxy 부재 확인 후 옛 lock을 보존·해제했다(`lock_release_audit.json`, `paused_lock_preserved.json`). 별도 새 run만 사용한다. 모형1.5b/bge-m3 기존digest 일치. 실행 중 동결소스 변경·중복실행·추가 운영 모델질의 금지. K5·독립 인간 새 답변 채점·최종 holdout은 완료로 표기하지 않는다. 새 push 요청 없음.
+
+
 ## 2026-11-04 첨부 5.2–5.7절의 New20 RQ별 실측 산출
 
 - 사용자 첨부의표9–14를최신저장raw로대조하고 outputs/new20_rq_results_20261104_v1/논문_RQ1_RQ5_실측결과_KR.md 및metrics.json을작성했다. 새로운모델/API/DB실행·운영수정없음. 기존New20개발원본167파일SHA불변. 기존18점수/GOLDv2/홀드아웃미사용·미변경.
@@ -40,6 +112,18 @@
 - 산출물 outputs/new20_oracle_20261104_v1/review: 문항별Oracle·원문·ID·거리·해시, 인간A/B/합의Markdown3개, 계약/답변채점JSON6개. 인간판정·서명·날짜미작성/UNRESOLVED. 부모패키지검증20/원문해시/입력불변/양식연결통과, 최종독립834assertion통과(실험표본수가아님). [상세 보고](new20_oracle_review_20261104.md).
 - 다음: A/B독립검수→정책/보류geometry/원ENC해소→실제인간승인후새계약동결. 운영 실행receipt v3소스는별도에이전트회귀후동결상태이며 새배포·웹실검증·전체126재실행은아직미완료. 해당작업과연구K1중단원본을이검산완료로승격하지않는다. 새push요청없어원격push하지않음.
 
+
+## 2026-11-04 운영 네 결함 수정·126 전체 재검증 준비 — 진행 중
+
+- 승인 범위: 다대포항 원문 손상, 안내·사진 라우팅, 선택 객체 실제 속성/FC 연결, 부분 범위 차단 사유를 3개 에이전트와 분담 수리하고 원본126 전체를 새 실행으로 검증한다. 연구 K1/자동후속은 PAUSED, 홀드아웃 사용 없음.
+- 작업 원본: `outputs/operational_four_repairs_20261104_v1`. 이전 운영 원본1036파일 hash는 preservation.json에 보존. 기존 연구·UI·worker·feedback dirty 변경은 분리 보존한다.
+- 첫 통합 소스 오프라인35파일574passed/1skipped/23warnings, exit0. agent 부분검사와 중복합산하지 않는다. 원천286 Obstruction75행 hash VERIFIED, host/container 수정소스 hash 일치 후 배포.
+- 실제 예비검증 smoke_v1은18/18·shadow18완료·source불변, 독립 원문/공간/속성 감사를 마쳤다. smoke_v1_preserved_hashes.json에 원본보존. 이 문서 작성 시 전체126은 아직 시작 전이며 완료로 간주하지 않는다.
+- 문서 조회 성공 + 항만행 조회 실패의 HARBOUR_GUIDE_RECORD_NOT_FOUND 오표시는 원본 재현 보존 후 수정했다. 최종2차통합581passed/1skipped/23warnings, exit0(574와 중복합산금지). host/container v2 SHA·원천75행 일치 후 재배포했다. 126 입력은 full126_contract/cases.jsonl에 원본과 동일 SHA로 준비했다.
+- 실제 웹 후보선택→Obstruction3건→객체923647선택→실제6.3m/FC owner·enum·출처 연결 및shadow완료를 확인했다. 추가로 공간검색은 성공했으나 단계설명/agent상태/trace가 실행기록없음·0을 표시하는3소비자 receipt미연동을 발견했다. ui_v2의실제2task원본 및 ui_execution_trace_audit 재현을보존, execution_receipt_bridge_v3에서 별도agent가수정중이다. 현재전체126시작전이며이표시버그수리뒤최종동결한다.
+- 사용자 추가 우선순위/3.1~3.4는 [다중 원인 검증 정책](operational_defect_priority_20261104.md)에 기록했다. 미지원 nearest/복합 차단을 기능 완성으로 표시하지 않으며, 산출물/내용 정확성/인용 지지를 구분한다. 최근접 등대는 원본126에 없으므로 별도 실측 필요. source existence/coverage/completeness, available geometry/selected geometry, 경계거리/객체거리를 분리한다.
+- 증분평가계획은 [6단계 계획](incremental_gold_plan_20261104.md). 신규20질의10쌍AI초안과 A/B/합의 계약검수·답변채점 양식을 tests/operational/contract_expansion_20261104에 분리준비했다. sourcehash/schema검사 및부모28회귀통과지만 Oracle/인간검수미완료로freeze불가. 기존18/GOLD/manifest/Oracle/A·B/holdout은불변.
+- 다음: UI 실행receipt3소비자 연결 수정·회귀/실제검증 → 새 동결 동일126 전체 → 공간/trace/근거 독립 감사 → 원본 hash 대조/한글 보고/관련 커밋. 새 push 요청 없으므로 push하지 않는다.
 
 ## 2026-11-04 운영126 감사·수정·실제 재검증 — 연구 중단 유지
 
@@ -133,6 +217,15 @@
 - 남은P0: 미확정 지명·위치 실제원천연결, 해저지명 하위분류, DCEG/portrayal 별도근거, 일부복합/최근접항만/항로안전성 capability, 사진·잘리지않은원문 확보. Qwen 대기열포화/시간초과는 정상효과평가로 취급하지 않음. 과거 목포DB잠금은 이번미재현이며 인과원인 전체해결 주장금지.
 - 다음: 원문/사진 추가확보와 지명·좌표 연결 → 복합요청·별도표준근거 → Qwen 자원/지연 분리진단 → 운영안정 후 새연구동결 비교. 연구/GOLD/holdout 사용·변경 없음. Antigravity관리UI/PDF/기존무관dirty 보존. 관련로컬커밋만, 새push요청없어push안함.
 
+## 2026-11-03 PDF 2,215건 재임베딩 완료·운영 DB 적용
+
+- 임베딩 완료: checkpoint 2215/2215, embedded.json SHA256 23a198a67cf722e728945f0024d6b78d082708495207c99caf6f2f6e604cae34, 배치 source-fields-v3-97ad32353385dd59, bge-m3 digest 79076464…bab, 1024차원. 읽기 전용 검증 8항목 통과(tools/verify_pdf_embedded.py, 결과 pdf/embedded_verification_20261103.json). 대상은 coastal_pilot 1607 + dataset_source_text 608, PDF 43개.
+- 사용자 승인(위 SHA)으로 apply 실행. 영수증 outputs/pdf_revision_apply_20261103_v1/receipt.json. DB 검증(db_verification.txt): 전체 25,738행·임베딩 NULL 0, 신규 pdf_span_v1 2215 전부 ACTIVE, 구 청크 2215 SUPERSEDED, 아카이브 BEFORE 2215/AFTER 4430, 활성 청크 23,215(1:1 교체라 불변). 구 벡터·행은 삭제하지 않고 보존, 롤백은 rollback 모드와 영수증.
+- 실행 방법 주의: 호스트 localhost:5433은 도커 DB가 아니라 다른 Windows postgres 프로세스(PID 8220)가 점유해 gbhd_s101에 닿지 않는다(UnicodeDecodeError로 보임). apply는 backend 이미지(docker-backend)를 docker_default 네트워크의 일회용 컨테이너로 실행(scripts/Dataset ro 마운트). 포트 충돌은 해결하지 않았고 해당 프로세스는 건드리지 않음.
+- 아직 미검증: apply 후 실제 API에서 PDF 근거가 새 청크로 검색되는지, PDF 쪽·좌표/그림 보존 여부는 확인하지 않음. 의미/현실 정확성 완료가 아니다.
+- 남은 일: Dataset 244파일 중 임베딩/적재 누락 대조(2026-10-31 감사 기준 55파일 adapter 확인 필요, 84파일 본문 완전성 미검증), 항로서지 국문/영문, 그림·geometry 반영.
+
+
 ## 2026-11-02 RQ3 실제 SQL 성공·공간오답 반례와 Q4 재검증
 
 - [상세검증](rq3_wrong_executable_20261102.md). 기존v6 P1ESR0/5·joint0/5·rawS2측정3누락, CGE/SSFRnull유지. 성공0을SSFR0%로표현하지않음.
@@ -140,6 +233,15 @@
 - v1 Q4DBhashID vs GOLDCSV일련번호44–54 직접비교오류발견. v1 SQL/raw/manifest/runnerbytes보존→원본CSVhash·properties·provenance·ingestionID식 연결수정→새v2 DB재실행. Q4원본ID11/11 Etrue/Strue(객체집합기준;DMS대WKT좌표정밀도전체검증아님). v1거짓공간오류를UI에노출하지않음.
 - 산출물 outputs/rq3_wrong_executable_20261102_v2, 원본오류기록/당시runner복원/hash/부모검증 outputs/rq3_parent_20261102. 기존GOLD/v6 506파일·v1manifest파일hash불변. 연구/평가기21tests,UI15Python/23Node통과(중복합산금지). UI8001재기동·실HTTP개발카드/기존v6분리확인. 실행에이전트는capacity종료됐지만산출물완성후부모가오류발견·수정·새실행·검증을완료했다.
 - 모델/Recovery/새8방법/holdout실행없음. 다음: 연구scope권위연결·정상control오차단gate→다양한독립geometry/fault/정상대조로확장→실제method executor/postvalidation에주입·새동결전체비교. 직접SQL진단으로P0/P1탐지·복구성공을주장하지않음. 관련로컬커밋만,새push요청없음.
+
+## 2026-11-02 PDF 재임베딩 재개·stale lock 안전 복구 (운영 데이터 쪽, 논문/연구 코드는 Codex 담당)
+
+- Docker/백엔드(8000 health 200)/Ollama 정상. 죽은 워커의 worker.lock(계획 해시 일치, 실제 프로세스 없음)을 삭제하지 않고 worker.lock.stale-20261102T130627Z로 개명 보존. checkpoint 948개 유지, 모델 digest 계획과 일치.
+- scripts/repair_source_document_revisions.py: 잠금에 PID·시작시각 JSON 기록, recover-lock 모드 추가(계획 해시 불일치·PID 생존이면 거부). 테스트 3개 추가, 관련 14개 통과.
+- 재개 시 OLLAMA_BASE_URL=http://127.0.0.1:11434 필수(기본 host.docker.internal은 호스트에서 연결 실패. 첫 재개 1회 실패, lock은 정상 해제). 워커 1개가 .../pdf/embedded.json을 향해 진행 중, 22:09 기준 974/2215, 약 10건/분(예상 2시간 내외). embedded.json 생성 전에는 완료 아님. DB 적용 아님.
+- 완료 후 순서: 원문/hash/vector/차원 검증 → 사용자 검토 SHA로 apply(CAS·archive) → receipt 게시 → 실제 API 검증. apply 자동 실행 금지.
+- 정상 오차단: 저장 증거 outputs/coverage_review_live_20261102_s101_v4의 부산 정상 요청 SOURCE_BOUND_EXECUTABLE/COMPLETED를 재확인했으나 이번에 API를 새로 호출해 재검증하지는 않았다. 남은 일: 연구 ResearchBindingAdapter snapshot 범위 연결(연구 영역), Wreck 원문 geometry 전수 검증.
+- LLM 검토 오류(fault 8/8 정상 판정): 사용자 결정으로 보류. 공식 비교 결과로만 보고, 별도 후보 조건 미작성.
 
 ## 2026-11-02 RQ2 binary·목표 오류 코드 사후 대조 분리
 
@@ -257,6 +359,7 @@
 
 
 
+
 ## 2026-11-02 범위 사전 차단 수정·새 v6 전체 실행
 
 - 사용자 승인으로 운영 수정/연구 준비/독립 감사 3에이전트와 부모 검증을 분리했다. 운영85bdb15, 독립감사3822e51, 연구준비2d07bd1. [운영 수정·실제 검증](coverage_preflight_20261102.md), [독립 감사](coverage_preflight_audit_20261102.md), [v6 조건](../../research/marine_geollm_scie/protocol/eight_execution_v6_20261102_KR.md).
@@ -362,7 +465,6 @@
 - GOLD immutable manifest feb9ef9851553fe53c12b0733b1747d3c238fb64c7b6bffd2ae848a35e6b1c5c 불변. 연구 report gate는 구현/단위검증 완료지만 실제runner연결 미완료. **새8방법모델실험 미실행**. production 변경으로 새동결전체재실행 필수; 기존 K5를 새결과로 재사용금지. 독립GOLD미수령/shadow/QLoRA보류 유지.
 - 다음: 시간초과 SQL단계재현→권위coverage·정책계약/Validator gate→8방법adapter·fault/recovery동일조건연결→새frozen실행·RQ별분모/오류/지연보고. 운영UI/기존feedback변경보존. 이번 로컬커밋만 수행하며 push 요청 없음.
 
-
 ## 2026-11-01 GOLD v2 Oracle·동일 초기 계획·P0 무손실 컴파일
 
 - 사용자 승인: 독도 Q3-01/Q5-01/Q5-03은 OUT_OF_COVERAGE Safe Abstention, 공간 GOLD=null이며 0건 아님. Q3-03은 추가입력/미실행. 별도 부산권 보충 문항은 원래18개와 분리한다. [검증·설계·다음 실행](../../research/marine_geollm_scie/protocol/gold_v2_oracle_and_paired_design_20261101_KR.md).
@@ -405,7 +507,6 @@
 - 실제 lexical 근거API8건:6완료/양식장·수로2PARTIAL(공간OperationalError), 본문은 positive7개 각5건/negative0. 부산항입구 상위 사고사례집의 현재 안내 관련성 미검증. 원본 outputs/dataset_audit_20261031.
 - 일반SSE는 최종답변 생성 뒤 coastal_evidence를 추가하며 근거패널 검색을 본문 활용 완료로 보지 않는다. semantic도 ILIKE 필터/lexical 우선. K5 실행 중 추가모델호출/소스변경 없이 점검했으며 신규종단생성 검증은 대기.
 - 다음: K5완료→운영 SSE/semantic/Qwen 인용 및 본문 대조 별도run→공간오류격리재현→55개형식/중첩archive/OCR·canonical 의미 연결 검수. automation geollm-k5에 후속을 추가했으며 운영점검까지 마친 뒤 종료. 연구독립GOLD미수령·동결조건 유지.
-
 
 ## 2026-10-31 K5 v2 실제 재개 — 현재 실행 기준
 
@@ -725,6 +826,14 @@
 - 단위 검증: 110 passed 및 관련 그래프 회귀 134 passed; 정책 수정 후 최종 반경/통항/승인 회귀 93 passed. 중복 포함이므로 합산하지 않는다. 첫 실제 API 검증에서 30초 관측 타임아웃 3건이 발생했고 원본 v1을 보존했다. 180초 제한 재검증 v2는 **5/5 통과**: 지도 이동·정의·1km 검색은 COMPLETED와 validator 승인 기록, 반경 누락은 NEEDS_CLARIFICATION, 60km는 BLOCKED. UI 자산·검토 이력 API 응답도 확인했다. 원본 `outputs/web-intent-audit/20260928-execution-authority-v2.jsonl`.
 - 브라우저 자동화는 Windows sandbox helper 초기화 오류로 시작하지 못했다. 메뉴 클릭·스크롤의 실제 렌더링은 미검증이다. 관리자 메뉴는 별도 공유 작업의 변경을 보존한다.
 - 다음 실행 순서: Phase A의 일반 Standard RAG/보조 Agent registry 진입점 전체 QEC 감사와 legacy 재개 계약 → B 실제 원천/커버리지 → C KG/인용/lineage/공식 portrayal → D 사람 승인 자료·hard negative·대화/복합/실패 → E benchmark/CI/SLO/monitoring → F 학습 여부 판단. **모든 Agent QEC 완료로 선언하지 않는다.** Qwen/융합은 shadow, calibration UNFITTED, human gold 미승인, QLoRA DEFER다.
+
+## 2026-09-28 GeoLLM 관리자 메뉴 위치 및 질의창 스크롤 보완
+
+- 사용자 요청에 따라 관리자 메뉴를 GeoLLM 통합 대시보드 바로 다음에 배치했다. 작은 화면의 주요 메뉴에도 같은 순서를 적용한다. 관리자 화면에서 REST API 라이선스 관리 진입점과 연결 상태를 제공한다.
+- 최신 소스의 제한된 패널 높이, chatHistory 내부 스크롤, 입력 영역 고정을 확인하고 키보드 스크롤 접근성과 flex 최소 높이를 보완했다. 기존 Evidence 화면 및 진행 중 질의 처리를 보존한다.
+- 검증: localhost:8000 실제 HTML과 admin-workspace.js 제공 확인, 제공된 JS의 node --check 통과. 실제 브라우저 클릭/스크롤 렌더링은 미검증이다. 관리 서비스(3002)는 이 작업에서 시작하지 않았다.
+- 다음: 브라우저에서 긴 대화의 내부 스크롤 및 대시보드/관리자/Evidence 전환 확인. 별도 서비스 기동 후 관리자 인증·라이선스 발급 흐름 검증. 실행 권한 및 shadow 정책은 변경하지 않는다.
+- 다른 작업의 index.html/Evidence 변경과 같은 작업 트리를 공유하므로 이번 UI 변경은 미커밋 상태로 유지한다. 런타임 출력은 소스에 포함하지 않는다.
 
 ## 2026-09-28 웹 요청의 실제 규칙/Qwen/융합 비교와 지도 이동 허용
 
@@ -1051,3 +1160,10 @@ QLoRA는 즉시 적용하지 않고 다음 조건을 모두 만족할 때 진행
 - `estimated_accuracy`는 측정 전 null이다. registry exact match를 답변 정확도 100%라고 표현하지 않는다.
 - 고시 polygon이 `pending_geometry_ingest`이면 적용 공간을 확정했다고 표현하지 않는다.
 - 지도 문맥과 명시 항만명이 모두 없으면 특정 항만을 임의 선택하지 않는다.
+
+## 2026-11-03 대시보드 Antigravity 병행 수정 조정
+
+- 사용자 제공 review_A~D 판독 완료. 네 문서는 읽기 전용 판독이며 수정 파일/완료 선언은 아님. [공동 검증 인계](dashboard_joint_verification_20261103.md)에 Codex 수정 범위와 19질의 재검증 조건 기록.
+- 추가 소스 편집/운영 receipt 게시/backend 재시작 보류. 기존 10개 소스 사본+SHA는 outputs/api_probe_20261102_v1/codex_coordination_20261103. Antigravity 변경을 reset/덮어쓰기하지 않음.
+- 입구 위치 슬롯/UI 및 XLSX 근거 품질 수정은 최종 통합 API 검증 전. 기존 163/50 tests는 중복 및 후속 수정이 있어 합산/최종 완료 주장 금지. XLSX 품질35개 임시 게시 제외 검증만 완료, 운영 current 변경 없음(이번 조정 단계).
+- 다음: 파일별 수정 범위 조정→안정된 소스 영향 회귀→한 번 재시작→별도 19질의 raw 보존 및 정상/부정 API/UI 검증. 연구/GOLD/홀드아웃/새 모델비교와 분리.

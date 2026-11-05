@@ -1,0 +1,43 @@
+{
+  "schema_version": "new20_development_measurement/v1",
+  "version": "RQ1_APPENDIX16_INPUT_v1",
+  "files": [
+    {
+      "path": "queries.jsonl",
+      "sha256": "e200345ad49efdc7a748b62812df60ba9436374358d0a444a255be2d906b3e4e"
+    },
+    {
+      "path": "comparison_protocol.json",
+      "sha256": "2c99bf18d5f6be8fb1dedc9efa83465ede967a2b1a8a1701a5e8b40d7924af18"
+    }
+  ],
+  "case_count": 16,
+  "case_ids": [
+    "RQ1APP_G1_O",
+    "RQ1APP_G1_D",
+    "RQ1APP_G1_C",
+    "RQ1APP_G1_U",
+    "RQ1APP_G2_O",
+    "RQ1APP_G2_D",
+    "RQ1APP_G2_C",
+    "RQ1APP_G2_U",
+    "RQ1APP_G3_O",
+    "RQ1APP_G3_D",
+    "RQ1APP_G3_C",
+    "RQ1APP_G3_U",
+    "RQ1APP_G4_O",
+    "RQ1APP_G4_D",
+    "RQ1APP_G4_C",
+    "RQ1APP_G4_U"
+  ],
+  "queries_file": "queries.jsonl",
+  "protocol_file": "comparison_protocol.json",
+  "contains_gold_answers": false,
+  "methods": [
+    "B1",
+    "B2"
+  ],
+  "gold_location_disclosed_to_generation": false,
+  "human_approval": false,
+  "execution_ready_is_separate_gate": true
+}

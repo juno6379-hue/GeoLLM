@@ -1,0 +1,36 @@
+{
+  "version": "controlled_production_graph_ablation.v1",
+  "execution_kind": "MODULE_ABLATION",
+  "entry_point": "services.orchestrator.graph.build_orchestrator_graph",
+  "adapter": "research.marine_geollm_scie.runners.production_graph_ablation",
+  "runner": "research.marine_geollm_scie.runners.controlled_ablation",
+  "profiles": {
+    "full_p1": "Same production graph and behavior, observation wrappers only",
+    "without_ontology_enrichment": "Remove synonym/derived normalization, semantic slot enrichment and FeatureResolver alias mapping; retain native FC exact features and other rule-based parsers",
+    "without_bounded_kg": "Remove bounded BFS and path consistency validation; retain direct one-hop seed bindings and source documents",
+    "without_contract_semantics": "Remove merge-slot empty protection, revision increment, and explicit approval invalidation; retain typed QEC transport and downstream hash gates",
+    "without_native_validator": "Remove validate_execution_context; retain source/schema binding and independent research authorization floor; genuine remaining native place/agent decisions stay native",
+    "without_postvalidation": "Remove graph validate_node and output-obligation audit; no automatic recovery loop exists to ablate"
+  },
+  "profile_modules": ["ontology", "bounded_kg", "qec", "validator", "post_validation_recovery"],
+  "common_floor": [
+    "Fresh isolated Docker model worker",
+    "Snapshot db_identity must match S101_DB_URL and POSTGIS_URL",
+    "Research database prefix scie_; fixed host marine-scie-pilot-db",
+    "default_transaction_read_only=on",
+    "Proxy-only model endpoint and pinned base-profile model digest",
+    "Snapshot/source/input/model/budget/evaluation hashes frozen across all profiles",
+    "No production file mutation and no old raw-output reuse"
+  ],
+  "measurement": {
+    "events": ["ORIGINAL_DISPATCH", "BYPASS", "ORIGINAL_BODY_ENTERED"],
+    "zero_disabled_hook_hits": "NOT_REACHED / component effect not identifiable",
+    "disabled_original_body_entered": "LEAK / completion gate fails",
+    "instrumentation_missing": "UNMEASURED / completion gate fails",
+    "runtime_or_blocked_result": "Preserve raw failure; review component coupling, not automatic causal benefit",
+    "raw_failures_excluded": false,
+    "recovery_removal_measured": false,
+    "paired_evaluation": "rq5_explicit_observations.paired_ablation_delta with equal cases, repeats, equivalence groups, eligible denominators and all frozen identities"
+  },
+  "scope_limit": "These interventions do not establish complete removal of all ontology, QEC or safety code. A broad FullP1-versus-entire-module causal claim is not supported."
+}

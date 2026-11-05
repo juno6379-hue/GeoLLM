@@ -4,6 +4,7 @@ Only registry source authority is substituted with the same public frozen
 research corpus supplied to baselines. Routing, slots and Validator stay intact.
 """
 import copy
+import csv
 import hashlib
 import json
 import os
@@ -15,11 +16,54 @@ from ..baselines.v2_runtime import snapshot_identity_sql
 VERSION = 'p1_frozen_research_source_scope_v1'
 
 
+def finite_source_manifest(record, path):
+    """Prove finite CSV membership and its actual DataCoverage, not its bbox."""
+    scope=record.get('coverage') or {}
+    if scope.get('selection')!='FINITE_SOURCE_RECORDS':return None
+    from shapely import wkb, wkt
+    ids=scope.get('source_dataset_ids');targets=scope.get('target_features')
+    selected=scope.get('selected_only_ids')
+    if (record.get('relation')!='projection.s101_feature_current'
+            or not isinstance(ids,list) or len(ids)!=1 or type(ids[0]) is not int or ids[0]<=0
+            or not isinstance(targets,list) or not targets or len(set(targets))!=len(targets)
+            or not isinstance(selected,list) or len(set(selected))!=len(selected)
+            or scope.get('bbox_epsg4326') is not None
+            or scope.get('real_world_completeness') is True
+            or scope.get('real_world_complete') is True):
+        raise ValueError('FINITE_SOURCE_CONTRACT_INVALID')
+    raw=Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=record['sha256']:raise ValueError('FINITE_SOURCE_HASH_MISMATCH')
+    csv.field_size_limit(max(csv.field_size_limit(),10_000_000))
+    with Path(path).open(encoding='utf-8',newline='') as stream:rows=list(csv.DictReader(stream))
+    if len(rows)!=record['rows'] or len({r['feature_instance_id'] for r in rows})!=len(rows):
+        raise ValueError('FINITE_SOURCE_ROWS_INVALID')
+    source=[r for r in rows if r['dataset_id']==str(ids[0])]
+    other=[r for r in rows if r['dataset_id']!=str(ids[0])]
+    if sorted(r['feature_instance_id'] for r in other)!=sorted(selected):
+        raise ValueError('FINITE_SELECTED_ONLY_MEMBERSHIP_MISMATCH')
+    coverage=[r for r in source if r['feature_type_name']=='DataCoverage']
+    target_rows=[r for r in source if r['feature_type_name'] in targets]
+    if len(coverage)!=1 or len(target_rows)+1!=len(source) or {r['feature_type_name'] for r in target_rows}!=set(targets):
+        raise ValueError('FINITE_SOURCE_TARGET_MEMBERSHIP_MISMATCH')
+    row=coverage[0];binary=bytes.fromhex(row['geometry']);geometry=wkb.loads(binary)
+    declared=wkt.loads(scope['source_geometry_wkt'])
+    if (geometry.geom_type not in {'Polygon','MultiPolygon'} or geometry.is_empty or not geometry.is_valid
+            or not geometry.equals(declared)
+            or hashlib.sha256(binary).hexdigest()!=scope['source_geometry_ewkb_sha256']
+            or row['feature_instance_id']!=str(scope['source_geometry_feature_id'])):
+        raise ValueError('FINITE_SOURCE_ORIGINAL_COVERAGE_MISMATCH')
+    return {'source_dataset_ids':ids,'target_features':targets,'selected_only_ids':selected,
+            'source_geometry_wkt':geometry.wkt,'source_geometry_ewkb_sha256':scope['source_geometry_ewkb_sha256'],
+            'csv_sha256':record['sha256'],'row_count':len(rows),'target_row_count':len(target_rows),
+            'authority_scope':'RESEARCH_FINITE_SOURCE_ONLY','real_world_completeness':'UNKNOWN',
+            'selected_only_spatial_coverage_granted':False}
+
+
 def install(snapshot, folder):
     if os.environ.get('SCIE_MODEL_GRAPH') != '1' or not Path('/.dockerenv').exists():
         raise RuntimeError('Research worker only')
-    if snapshot.get('db_identity') != {'container':'marine-scie-pilot-db','database':'scie_model_v3'}:
-        raise ValueError('Fixed research identity required')
+    from .study_identity import validate_database_identity
+    research_database=validate_database_identity(snapshot.get('db_identity'))
     from services.orchestrator.schema_binding_adapter import SchemaBindingAdapter, schema_binding_adapter
     records={r['relation']:r for r in snapshot['relations'] if r['relation'] in {
         'projection.s101_feature_current','serving.marine_gazetteer_current'}}
@@ -30,11 +74,14 @@ def install(snapshot, folder):
     if hashlib.sha256(catalogue_bytes).hexdigest()!=expected:raise ValueError('Frozen FC catalogue required')
     target_features=[feature['code'] for feature in json.loads(catalogue_bytes)['features']]
     folder=Path(folder).resolve()
+    finite={}
     for r in records.values():
         p=(folder/r['csv_path']).resolve()
         if not p.is_relative_to(folder) or hashlib.sha256(p.read_bytes()).hexdigest()!=r['sha256']:
             raise ValueError('Frozen corpus missing or changed')
         snapshot_identity_sql(r)
+        manifest=finite_source_manifest(r,p)
+        if manifest is not None:finite[r['relation']]=manifest
     original_init=SchemaBindingAdapter.__init__
     original_verify=SchemaBindingAdapter.verify_corpus_identity
     original_build=SchemaBindingAdapter.build_bindings
@@ -45,6 +92,11 @@ def install(snapshot, folder):
             relation=layer.get('physical_table')
             if relation not in records:continue
             r=records[relation]
+            if relation in finite:
+                # Preserve native cell selection, SQL dataset filter, original
+                # ENC/inventory proof and executor-registry equality. A selected
+                # foreign-source row never grants that source spatial coverage.
+                continue
             previous=layer.get('corpus_contract') or {}
             kind='s101_exact_inventory_v1' if relation.startswith('projection.') else 'csv_exact_inventory_v1'
             layer['corpus_contract']={**previous,'kind':kind,'dataset_id':key,
@@ -64,16 +116,22 @@ def install(snapshot, folder):
     def build(adapter,*args,**kwargs):
         result=original_build(adapter,*args,**kwargs)
         for binding in result.data_bindings:
-            if binding.relation in records:binding.snapshot_version='sha256:'+records[binding.relation]['sha256']
+            if binding.relation in records and binding.relation not in finite:binding.snapshot_version='sha256:'+records[binding.relation]['sha256']
         return result
 
     def verify(adapter,binding,contract):
         r=records.get(binding.relation)
         if r is None:return original_verify(adapter,binding,contract)
-        if contract.get('authority_scope')!='RESEARCH_FROZEN_SOURCE_ONLY' or contract.get('source_sha256')!=r['sha256']:
+        finite_manifest=finite.get(binding.relation)
+        if finite_manifest is not None:
+            if (contract.get('kind')!='s101_cell_inventory_v3'
+                    or contract.get('source_dataset_ids')!=finite_manifest['source_dataset_ids']
+                    or set(contract.get('target_features') or [])!=set(finite_manifest['target_features'])):
+                return {'status':'UNVERIFIED','reason':'FINITE_SOURCE_NOT_A_SPATIAL_MEMBER'}
+        elif contract.get('authority_scope')!='RESEARCH_FROZEN_SOURCE_ONLY' or contract.get('source_sha256')!=r['sha256']:
             return {'status':'UNVERIFIED'}
         def check(connection):
-            if connection.get_dsn_parameters().get('dbname')!='scie_model_v3':
+            if connection.get_dsn_parameters().get('dbname')!=research_database:
                 raise ValueError('Database identity mismatch')
             from psycopg2.extensions import cursor as TupleCursor
             with connection.cursor(cursor_factory=TupleCursor) as cursor:
@@ -82,6 +140,22 @@ def install(snapshot, folder):
                 if tuple(cursor.fetchone())!=('on','repeatable read'):raise ValueError('Read-only stable snapshot required')
                 cursor.execute(snapshot_identity_sql(r));row=cursor.fetchone()
                 if tuple(row)!=(r['sha256'],r['rows'],True):return {'status':'UNVERIFIED'}
+            if finite_manifest is not None:
+                # Both source hash and native inventory are checked inside the
+                # same read-only repeatable-read execution transaction.
+                previous_connection=adapter.connection
+                try:
+                    adapter.connection=connection
+                    observed=original_verify(adapter,binding,contract)
+                finally:
+                    adapter.connection=previous_connection
+                if observed.get('status')!='VERIFIED':return observed
+                from shapely import wkt
+                if not wkt.loads(observed['source_scope']['geometry_wkt']).equals(wkt.loads(finite_manifest['source_geometry_wkt'])):
+                    return {'status':'UNVERIFIED','reason':'FINITE_NATIVE_COVERAGE_MISMATCH'}
+                return {**observed,'research_finite_source':copy.deepcopy(finite_manifest),
+                        'research_database':research_database,'absence_certified':False,
+                        'real_world_completeness':'UNKNOWN','operational_registry_modified':False}
             receipt={'status':'VERIFIED','dataset_id':binding.dataset_id,'relation':binding.relation,
                 'snapshot_version':'sha256:'+r['sha256'],'source_sha256':r['sha256'],
                 'source_asset':contract['source_asset'],'row_count':r['rows'],
@@ -113,4 +187,5 @@ def install(snapshot, folder):
     configure(schema_binding_adapter)
     return {'version':VERSION,'telemetry_version':TELEMETRY_VERSION,
             'relations':{k:v['sha256'] for k,v in records.items()},
+            'finite_sources':finite,
             'operational_registry_modified':False,'slots_modified':False,'gold_used':False}

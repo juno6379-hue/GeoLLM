@@ -16,6 +16,31 @@ def test_existing_snapshot_never_overwritten(tmp_path):
         module.freeze(tmp_path/'absent.json',tmp_path)
 
 
+def test_discovery_initial_state_bytes_are_part_of_frozen_sources(tmp_path):
+    consumer = tmp_path / 'services/data_discovery_agent/agent.py'
+    consumer.parent.mkdir(parents=True)
+    consumer.write_text('# consumer')
+    names = ('deferred_edges_status.jsonl', 'candidate_edges_from_discovery.jsonl',
+             'verified_edges_from_discovery.jsonl')
+    folder = tmp_path / 'outputs/graph'
+    folder.mkdir(parents=True)
+    for i, name in enumerate(names):
+        (folder / name).write_text(json.dumps({'source_state': i}) + '\n')
+    frozen = {p.relative_to(tmp_path).as_posix(): module.digest(p) for p in module.execution_files(tmp_path)}
+    for name in names:
+        assert 'outputs/graph/' + name in frozen
+    (folder / names[0]).write_text('changed')
+    assert module.digest(folder / names[0]) != frozen['outputs/graph/' + names[0]]
+
+
+def test_missing_discovery_initial_state_is_rejected(tmp_path):
+    consumer = tmp_path / 'services/data_discovery_agent/agent.py'
+    consumer.parent.mkdir(parents=True)
+    consumer.write_text('# consumer')
+    with pytest.raises(ValueError, match='discovery initial-state asset'):
+        module.execution_files(tmp_path)
+
+
 def test_review_and_measurement_contracts_are_frozen(tmp_path):
     expected = {'structured_review_v1.json', 'structured_review_v2.json',
                 'eight_execution_contract_v3.json', 'eight_execution_contract_v4.json',

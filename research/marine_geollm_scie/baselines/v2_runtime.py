@@ -15,7 +15,7 @@ from .execution_dsl import Executor, ResearchDatabase, SOURCES, ToolBlocked
 
 OPERATIONS = {'dwithin':'feature_search_by_radius', 'nearest':'nearest_feature',
               'within':'feature_within_area', 'covers':'feature_within_area',
-              'intersects':'feature_search_by_area'}
+              'intersects':'feature_search_by_area','touches':'feature_search_by_area'}
 
 
 def snapshot_identity_sql(record):
@@ -67,7 +67,7 @@ class ObservedDatabase(ResearchDatabase):
         self.source_guard=None
 
     def query(self, body, arguments):
-        if self.scope == 'spatial' and self.source_guard is None:
+        if self.scope in {'spatial','selected_instance_lookup'} and self.source_guard is None:
             raise ToolBlocked('RESEARCH_ATOMIC_SOURCE_GUARD_REQUIRED')
         event={'scope':self.scope,'sql_submission_attempted':True,'sql_executed':None,'succeeded':None}
         self.events.append(event)
@@ -100,15 +100,21 @@ class ObservedDatabase(ResearchDatabase):
             event['latency_ms']=(time.perf_counter()-start)*1000
 
 
-def spatial_statement(source, relation):
+def spatial_statement(source, relation, *, k=1, finite_source=False):
+    if type(k) is not int or not 1<=k<=100:
+        raise ToolBlocked('INVALID_NEAREST_K')
     table, identifier, label, filter_column=SOURCES[source]
     predicates={'dwithin':'ST_DWithin(p.geometry::geography,r.geom::geography,(i.args->>\'radius_m\')::float8)',
         'nearest':'TRUE','within':'ST_Within(p.geometry,r.geom)',
-        'covers':'ST_Covers(r.geom,p.geometry)','intersects':'ST_Intersects(p.geometry,r.geom)'}
+        'covers':'ST_Covers(r.geom,p.geometry)','intersects':'ST_Intersects(p.geometry,r.geom)',
+        'touches':'ST_Touches(p.geometry,r.geom)'}
     if relation not in predicates:
         raise ToolBlocked('UNSUPPORTED_SPATIAL_OPERATOR')
     filt=("AND p.feature_type_name IN (SELECT jsonb_array_elements_text(i.args->'feature_types'))"
           if filter_column else '')
+    if finite_source:
+        if source!='s101':raise ToolBlocked('FINITE_SOURCE_ONLY_S101')
+        filt+=" AND p.dataset_id IN (SELECT value::bigint FROM jsonb_array_elements_text(i.args->'source_dataset_ids'))"
     attributes=',p.attributes,p.dataset_id,p.dataset_version_id' if source=='s101' else ',p.properties,p.provenance'
     return f"""SELECT p.{identifier}::text source_id,p.{label} label,
       ST_AsGeoJSON(p.geometry)::jsonb geometry{attributes},
@@ -116,7 +122,30 @@ def spatial_statement(source, relation):
       FROM {table} p,input i CROSS JOIN LATERAL
       (SELECT ST_GeomFromText(i.args->>'reference_geometry',4326) geom) r
       WHERE p.geometry IS NOT NULL AND ST_IsValid(p.geometry) AND {predicates[relation]}
-      {filt} ORDER BY distance_m,p.{identifier} LIMIT {1 if relation=='nearest' else 1001}"""
+      {filt} ORDER BY distance_m,p.{identifier} LIMIT {k if relation=='nearest' else 1001}"""
+
+
+def finite_scope(record, declared):
+    """Finite source IDs and original polygon are pinned separately from geographic completeness."""
+    frozen=record.get('coverage') or {}
+    if frozen.get('selection')!='FINITE_SOURCE_RECORDS' or declared.get('scope_type')!='FINITE_SOURCE_RECORDS':
+        raise ToolBlocked('FINITE_SOURCE_SCOPE_MISMATCH')
+    for key in ('source_dataset_ids','target_features','source_geometry_wkt'):
+        if declared.get(key)!=frozen.get(key):raise ToolBlocked('FINITE_SOURCE_SCOPE_MISMATCH')
+    ids=declared.get('source_dataset_ids');targets=declared.get('target_features')
+    if not isinstance(ids,list) or not ids or any(type(x) is not int or x<=0 for x in ids) or len(ids)!=len(set(ids)):
+        raise ToolBlocked('FINITE_SOURCE_IDS_INVALID')
+    if not isinstance(targets,list) or not targets or any(not isinstance(x,str) or not x for x in targets):
+        raise ToolBlocked('FINITE_SOURCE_TARGETS_INVALID')
+    try:
+        geometry=wkt.loads(declared['source_geometry_wkt'])
+        if geometry.geom_type not in {'Polygon','MultiPolygon'} or geometry.is_empty or not geometry.is_valid:raise ValueError()
+        xmin,ymin,xmax,ymax=geometry.bounds
+        if not (-180<=xmin<=xmax<=180 and -90<=ymin<=ymax<=90):raise ValueError()
+    except Exception as exc:raise ToolBlocked('FINITE_SOURCE_ORIGINAL_GEOMETRY_INVALID') from exc
+    if declared.get('bbox_epsg4326') is not None or declared.get('real_world_complete') is True or declared.get('real_world_completeness') is True:
+        raise ToolBlocked('FINITE_SOURCE_NOT_WORLD_OR_BBOX_AUTHORITY')
+    return declared
 
 
 class V2Executor(Executor):
@@ -143,7 +172,7 @@ class V2Executor(Executor):
             raise ToolBlocked('RESEARCH_SNAPSHOT_MANIFEST_CHANGED')
         manifest = json.loads(raw)
         identity = {'container': getattr(self.db, 'container', None), 'database': getattr(self.db, 'database', None)}
-        if identity != {'container':'marine-scie-pilot-db','database':'scie_model_v3'} or manifest.get('db_identity') != identity or manifest.get('status') != 'LOADED_VERIFIED':
+        if (identity.get('container') != 'marine-scie-pilot-db' or identity.get('database') not in {'scie_model_v3','scie_new20_v1'}) or manifest.get('db_identity') != identity or manifest.get('status') != 'LOADED_VERIFIED':
             raise ToolBlocked('RESEARCH_SNAPSHOT_DATABASE_MISMATCH')
         records = [r for r in manifest.get('relations', []) if r['relation'] == SOURCES[source][0]]
         if len(records) != 1:
@@ -158,7 +187,13 @@ class V2Executor(Executor):
         frozen_scope = record.get('coverage') or {}
         # Shared executor floor: B3/B4 must not accept a profile that P0/H's
         # adapter rejects. Validate scope before any branch reaches spatial SQL.
-        if source == 's101' and (frozen_scope.get('selection') != 'BOUNDED_SUBSET'
+        if source=='s101' and frozen_scope.get('selection')=='FINITE_SOURCE_RECORDS':
+            finite_scope(record,declared)
+            # Same pure CSV/actual DataCoverage proof used by the isolated P1
+            # bridge; never call its install() or infer a polygon from a bbox.
+            from ..runners.graph_source_scope import finite_source_manifest
+            finite_source_manifest(record,asset)
+        elif source == 's101' and (frozen_scope.get('selection') != 'BOUNDED_SUBSET'
                 or declared.get('bbox_epsg4326') != frozen_scope.get('bbox_epsg4326')):
             raise ToolBlocked('RESEARCH_SUBSET_SCOPE_MISMATCH')
         if source == 'marine_places' and (frozen_scope.get('selection') != 'ALL_ROWS_IN_SOURCE_RELATION'
@@ -210,19 +245,29 @@ class V2Executor(Executor):
         # nearest deliberately has no arbitrary maximum search radius.
         if relation=='nearest' and radius is not None:
             raise ToolBlocked('NEAREST_RADIUS_NOT_SUPPORTED_BY_FIXED_CONTRACT')
+        k=args.get('k',1)
+        if type(k) is not int or not 1<=k<=100:raise ToolBlocked('INVALID_NEAREST_K')
+        if relation!='nearest' and 'k' in args:raise ToolBlocked('K_ONLY_FOR_NEAREST')
         features=args.get('feature_types',args.get('target_features'))
         allowed={f['code'] for f in self.catalogue['features']}
         if features is not None and (not isinstance(features,list) or any(not isinstance(x,str) for x in features)):
             raise ToolBlocked('FEATURE_TYPES_INVALID')
         if source=='s101' and (not features or any(x not in allowed for x in features)):
             raise ToolBlocked('FEATURE_CODE_NOT_VERIFIED')
-        return {'source':source,'relation':relation,'radius_m':radius,
+        return {'source':source,'relation':relation,'radius_m':radius,'k':k,
                 'feature_types':features or [],'reference_geometry':self.reference(args)}
 
     def coverage_check(self, args):
         coverage=self.coverage.get(args['source'],{})
         if coverage.get('scope_verified') is not True:
             raise ToolBlocked('SOURCE_COVERAGE_UNVERIFIED')
+        if coverage.get('scope_type')=='FINITE_SOURCE_RECORDS':
+            if not set(args['feature_types'])<=set(coverage.get('target_features') or []):
+                raise ToolBlocked('FINITE_SOURCE_TARGET_NOT_IN_SPATIAL_DOMAIN')
+            # The explicit source-only experiment may search a subset even beyond its cell.
+            # This is never a geographic/world completeness certificate.
+            args['source_dataset_ids']=copy.deepcopy(coverage['source_dataset_ids'])
+            return dict(coverage,query_scope='SOURCE_CORPUS',geographic_coverage='NOT_CERTIFIED',real_world_complete=False)
         bounds=coverage.get('bbox_epsg4326')
         if bounds:
             # Exact geography margin, not a degrees-to-metres approximation.
@@ -242,6 +287,7 @@ class V2Executor(Executor):
         return coverage
 
     def call(self,tool_id,args):
+        if tool_id=='features.lookup':return self.selected_lookup(args)
         if tool_id!='spatial.query':
             self.db.scope='document' if tool_id=='documents.search' else 'metadata'
             return super().call(tool_id,args)
@@ -260,15 +306,63 @@ class V2Executor(Executor):
         self.db.scope='spatial'
         self.db.source_guard = record
         try:
-            rows=self.db.query(spatial_statement(arguments['source'],arguments['relation']),arguments)
+            rows=self.db.query(spatial_statement(arguments['source'],arguments['relation'],k=arguments['k'],
+                finite_source=coverage.get('scope_type')=='FINITE_SOURCE_RECORDS'),arguments)
         finally:
             self.db.source_guard = None
         if len(rows)>1000:
             raise ToolBlocked('RESULT_LIMIT_EXCEEDED_INCOMPLETE_SET')
         return {'rows':rows,'source':arguments['source'],'source_scope':coverage,
                 'relation':arguments['relation'],'radius_m':arguments['radius_m'],
+                'k':arguments['k'] if arguments['relation']=='nearest' else None,
+                'source_dataset_ids':arguments.get('source_dataset_ids'),
                 'source_sha256':coverage.get('source_sha256'),
                 'postcondition':'SPATIAL_ROWS_RETURNED' if rows else 'SPATIAL_EMPTY_WITHIN_DECLARED_SOURCE_SCOPE'}
+
+    def selected_lookup(self,args):
+        if not isinstance(args,dict):raise ToolBlocked('ARGUMENTS_MUST_BE_OBJECT')
+        if args.get('source')!='s101':raise ToolBlocked('SELECTED_SOURCE_NOT_ALLOWLISTED')
+        feature_id=args.get('feature_id');feature=args.get('feature');attributes=args.get('attributes')
+        if type(feature_id) is int:feature_id=str(feature_id)
+        if not isinstance(feature_id,str) or not re.fullmatch(r'[1-9][0-9]*',feature_id):raise ToolBlocked('SELECTED_ID_INVALID')
+        if not isinstance(feature,str) or feature not in {f['code'] for f in self.catalogue['features']}:raise ToolBlocked('FEATURE_CODE_NOT_VERIFIED')
+        if not isinstance(attributes,list) or not attributes or any(not isinstance(a,str) or not a or len(a)>120 for a in attributes) or len(attributes)!=len(set(attributes)):
+            raise ToolBlocked('REQUESTED_ATTRIBUTES_INVALID')
+        record=None
+        if self.snapshot_manifest is not None:
+            record,_=self.snapshot_record('s101')
+            if not isinstance(self.db,ObservedDatabase):raise ToolBlocked('RESEARCH_ATOMIC_SOURCE_GUARD_UNAVAILABLE')
+        elif isinstance(self.db,ObservedDatabase):raise ToolBlocked('RESEARCH_SNAPSHOT_PIN_REQUIRED')
+        self.db.scope='selected_instance_lookup';self.db.source_guard=record
+        try:
+            rows=self.db.query("""SELECT p.feature_instance_id::text AS source_id,p.feature_type_name AS label,
+                p.dataset_id,p.dataset_version_id,p.attributes FROM projection.s101_feature_current p,input i
+                WHERE p.feature_instance_id::text=i.args->>'feature_id' ORDER BY p.feature_instance_id LIMIT 2""",{'feature_id':feature_id})
+        finally:self.db.source_guard=None
+        if len(rows)>1:raise ToolBlocked('SELECTED_ID_NOT_UNIQUE')
+        if rows and rows[0].get('label')!=feature:raise ToolBlocked('SELECTED_FEATURE_TYPE_MISMATCH')
+        if rows:
+            # Catalogue evidence is an existing public source read, not an answer/GOLD injection.
+            document=super().call('catalogue.search',{'term':feature}).get('document_answer') or {}
+            bindings=document.get('attribute_bindings',[])
+            row=rows[0];actual=row.get('attributes') or {};output=[]
+            for name in attributes:
+                bound=[b for b in bindings if b.get('owner')==feature and b.get('attribute')==name]
+                output.append({'requested_attribute':name,'actual_status':('NULL_IN_SOURCE' if actual[name] is None else 'PRESENT') if name in actual else 'ABSENT_IN_SOURCE',
+                    'actual_value':actual.get(name),'fc_binding_status':'BOUND' if bound else 'NOT_BOUND' if self.xml_source else 'UNVERIFIED',
+                    'fc_bindings':bound,'fc_evidence':document.get('evidence'),'attribute_substituted':False,
+                    'actual_evidence':{'relation':SOURCES['s101'][0],'source_id':row['source_id'],
+                        'dataset_id':row['dataset_id'],'dataset_version_id':row.get('dataset_version_id'),
+                        'attribute':name,'source_snapshot_sha256':record['sha256'] if record else self.coverage.get('s101',{}).get('source_sha256')}})
+            rows=[{'source_id':row['source_id'],'label':row['label'],'dataset_id':row['dataset_id'],
+                   'dataset_version_id':row.get('dataset_version_id'),'requested_attributes':output,
+                   'attributes':{name:actual[name] for name in attributes if name in actual}}]
+        return {'rows':rows,'source':'s101','source_sha256':record['sha256'] if record else self.coverage.get('s101',{}).get('source_sha256'),
+            'requested_id':feature_id,'requested_feature':feature,'requested_attributes':attributes,
+            'source_relation':SOURCES['s101'][0],
+            'execution_scope':'EXACT_ID_ATTRIBUTE_LOOKUP','spatial_predicate_execution':False,
+            'postcondition':'SELECTED_INSTANCE_OBSERVED_ATTRIBUTES_PRESERVED' if rows else 'SELECTED_INSTANCE_NOT_FOUND',
+            'semantic_success':None,'real_world_completeness':'UNKNOWN'}
 
     def execute(self,plan):
         start=len(self.db.events)
@@ -284,6 +378,10 @@ class V2Executor(Executor):
             'execution_started':sql_observed,'sql_executed':sql_observed,
             'execution_succeeded':all(x.get('succeeded') is True for x in spatial) if spatial and all(type(x.get('succeeded')) is bool for x in spatial) else False if not spatial else None,
             'scope':'SPATIAL_EXECUTION_ONLY; metadata and document SQL separately recorded','db_events':events})
+        selected=[x for x in events if x['scope']=='selected_instance_lookup']
+        result['selected_lookup_observation']={'scope':'EXACT_ID_ATTRIBUTE_LOOKUP','spatial_predicate_execution':False,
+            'sql_calls':len(selected),'sql_executed':all(x.get('sql_executed') is True or x.get('succeeded') is True for x in selected) if selected else False,
+            'events':selected}
         return result
 
 
@@ -314,11 +412,12 @@ class ResearchBindingAdapter:
                      'authority_scope':'RESEARCH_FROZEN_SOURCE_ONLY', 'real_world_completeness':'UNKNOWN',
                      'absence_certified':False}
             if source=='s101':
-                bounds=(record.get('coverage') or {}).get('bbox_epsg4326')
+                frozen=record.get('coverage') or {};bounds=frozen.get('bbox_epsg4326')
+                domain=frozen.get('source_geometry_wkt') if frozen.get('selection')=='FINITE_SOURCE_RECORDS' else box(*bounds).wkt
                 receipt.update(target_features=contract['target_features'], source_scope={
                     'kind':'RESEARCH_SNAPSHOT_DOMAIN','crs':'EPSG:4326',
-                    'source_locator':str(asset)+'#manifest.coverage.BOUNDED_SUBSET',
-                    'source_sha256':record['sha256'],'geometry_wkt':box(*bounds).wkt})
+                    'source_locator':str(asset)+'#manifest.coverage.'+str(frozen.get('selection')),
+                    'source_sha256':record['sha256'],'geometry_wkt':domain})
             return receipt
         except (OSError, ValueError, KeyError, TypeError, RuntimeError):
             return {'status':'UNVERIFIED'}
@@ -331,9 +430,11 @@ class ResearchBindingAdapter:
         kind = (record.get('coverage') or {}).get('selection')
         if source=='s101':
             bounds=(record.get('coverage') or {}).get('bbox_epsg4326')
-            if kind!='BOUNDED_SUBSET' or bounds != declared.get('bbox_epsg4326') or not isinstance(bounds,list) or len(bounds)!=4:
+            if kind=='FINITE_SOURCE_RECORDS':
+                finite_scope(record,declared)
+            elif kind!='BOUNDED_SUBSET' or bounds != declared.get('bbox_epsg4326') or not isinstance(bounds,list) or len(bounds)!=4:
                 raise ToolBlocked('RESEARCH_SUBSET_SCOPE_MISMATCH')
-            if any(type(v) not in (int,float) or not math.isfinite(v) for v in bounds) or not (-180<=bounds[0]<bounds[2]<=180 and -90<=bounds[1]<bounds[3]<=90):
+            elif any(type(v) not in (int,float) or not math.isfinite(v) for v in bounds) or not (-180<=bounds[0]<bounds[2]<=180 and -90<=bounds[1]<bounds[3]<=90):
                 raise ToolBlocked('RESEARCH_SUBSET_SCOPE_INVALID')
         elif source=='marine_places':
             if kind!='ALL_ROWS_IN_SOURCE_RELATION' or declared.get('scope_type')!='FULL_DECLARED_SOURCE':
@@ -346,7 +447,7 @@ class ResearchBindingAdapter:
                   'snapshot_version':'sha256:'+record['sha256'],
                   'allowed_operations':[op for op in OPERATIONS.values() if op!='nearest_feature'],
                   'default_inventory_listing':True,
-                  'target_features':[f['code'] for f in self.executor.catalogue['features']] if source=='s101' else [],
+                  'target_features':declared['target_features'] if kind=='FINITE_SOURCE_RECORDS' else [f['code'] for f in self.executor.catalogue['features']] if source=='s101' else [],
                   'authority_scope':'RESEARCH_FROZEN_SOURCE_ONLY'}
         self.layer_registry['layers'][source]={'physical_table':record['relation'],
                 'geometry_column':'geometry','corpus_contract':contract}

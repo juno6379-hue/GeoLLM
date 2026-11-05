@@ -1,0 +1,53 @@
+{
+  "version": "new20_grounding_annotation.v1",
+  "task_ids": [
+    "comparison",
+    "document:DCEG",
+    "document:FC",
+    "query",
+    "spatial:AnchorageArea",
+    "spatial:RestrictedArea"
+  ],
+  "kinds": [
+    "attribute_binding",
+    "claim_scope",
+    "comparison_criterion",
+    "distance_m",
+    "distance_metric",
+    "distance_unit",
+    "evidence_binding",
+    "feature",
+    "input_requirement",
+    "intersection_policy",
+    "k",
+    "maximum_search_radius_m",
+    "operator",
+    "reference",
+    "reference_crs",
+    "relation_arguments",
+    "relation_constraint",
+    "requested_object",
+    "source_binding",
+    "source_scope",
+    "standard",
+    "target_exclusivity",
+    "task_obligation"
+  ],
+  "canonicalization": {
+    "distance_m": "Explicit km*1000 exact integral metres; no default or rounding",
+    "reference": "Explicit POINT whitespace normalization only; no coordinate inference",
+    "attribute": "Preserve unknown literal exactly; owner and requested standard remain bound",
+    "relation": "Direction and boundary semantics retained; touches != intersects != within != covers",
+    "task_assignment": "Match explicitly asserted feature/subtask/standard owner; never synthesize missing task from GOLD"
+  },
+  "prediction_policy": "Future raw answers only; exact source SHA and substring/JSON pointer witness per atom. Never fill missing predictions from GOLD, oracle IDs, or defaults.",
+  "not_rq1": [
+    "Returned object IDs/distances not supplied in input",
+    "actual attribute values",
+    "SQL success",
+    "world completeness",
+    "human answer accuracy"
+  ],
+  "optional_atom_policy": "Excluded from mandatory score. Extra observed predictions remain FP unless separately justified by extraction contract; no silent removal.",
+  "human_approval": false
+}

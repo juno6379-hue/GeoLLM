@@ -24,6 +24,17 @@ def runtime_assets(root):
     root = root.resolve()
     assets = set()
 
+    # Research profiles isolate writes to these derived sidecars. Pin their
+    # initial bytes too, so every profile starts from the same state. This is
+    # reproducibility metadata, not an approval of their knowledge contents.
+    if (root / 'services/data_discovery_agent/agent.py').is_file():
+        for name in ('deferred_edges_status.jsonl', 'candidate_edges_from_discovery.jsonl',
+                     'verified_edges_from_discovery.jsonl'):
+            path = (root / 'outputs/graph' / name).resolve()
+            if not path.is_relative_to(root) or not path.is_file():
+                raise ValueError('Missing or external discovery initial-state asset: ' + name)
+            assets.add(path)
+
     def add(relative, expected, allowed_base=None):
         if not isinstance(expected, str) or not re.fullmatch(r'[0-9a-f]{64}', expected):
             raise ValueError('Runtime asset digest is required')
@@ -48,7 +59,7 @@ def runtime_assets(root):
                     if not contract.get(hash_key):
                         raise ValueError('Runtime asset digest is required')
                     asset = add(contract[path_key], contract[hash_key])
-                    if key == 'corpus_contract' and contract.get('kind') == 's101_target_inventory_v2':
+                    if key == 'corpus_contract' and contract.get('kind') in {'s101_target_inventory_v2','s101_cell_inventory_v3'}:
                         inventory = json.loads(asset.read_text(encoding='utf-8'))
                         proof = inventory['source_proof']
                         add(proof['source_asset'], proof['source_sha256'])
@@ -141,9 +152,13 @@ def execution_files(root=ROOT):
             files.add(path)
     # Development-only measurement assets. Never traverse holdout directories.
     for relative in ('benchmark/grounding_atoms_20261102_v1',
-                     'fixtures/rq2_rq4_expanded_20261103_v3'):
+                     'fixtures/rq2_rq4_expanded_20261103_v3',
+                     'benchmark/new20_development_20261104_v1'):
         folder=root/'research/marine_geollm_scie'/relative
         files.update(p for p in folder.rglob('*') if p.is_file() and p.suffix in {'.json','.jsonl','.md'})
+    for name in ('controlled_ablation_v1.json','rq_complete_execution_20261104_v1.json'):
+        path=root/'research/marine_geollm_scie/protocol'/name
+        if path.is_file():files.add(path)
     return sorted(files)
 
 

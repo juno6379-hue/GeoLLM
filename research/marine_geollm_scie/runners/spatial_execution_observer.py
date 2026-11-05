@@ -7,6 +7,7 @@ subprocess execution are not certified by this observer.
 from research.marine_geollm_scie.evaluation.execution_semantics import canonical_trace
 import hashlib
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -21,6 +22,27 @@ SPATIAL_CALLS = {
     ('services.orchestrator.s101_radius_execution', '_fetch_result'),
     ('services.orchestrator.s101_radius_execution', '_fetch_bounds_result'),
 }
+# Only process-launch entry points, never subprocess result/exception constructors.
+_POPEN_INIT_CODE = subprocess.Popen.__init__.__code__
+_OS_PROCESS_NAMES = frozenset({
+    'system', 'popen', 'fork', 'forkpty', 'posix_spawn', 'posix_spawnp',
+    'execl', 'execle', 'execlp', 'execlpe', 'execv', 'execve', 'execvp', 'execvpe',
+    'spawnl', 'spawnle', 'spawnlp', 'spawnlpe', 'spawnv', 'spawnve', 'spawnvp', 'spawnvpe',
+})
+_NATIVE_PROCESS_CALLS = frozenset({
+    ('_winapi', 'CreateProcess'), ('_posixsubprocess', 'fork_exec'),
+})
+_PROCESS_STACK_LIMIT = 16
+
+
+def _process_caller_stack(frame):
+    """Bounded symbol-only provenance; never serialize locals, args or filenames."""
+    entries=[]
+    while frame is not None and len(entries) < _PROCESS_STACK_LIMIT:
+        entries.append({'module':frame.f_globals.get('__name__',''),
+                        'function':frame.f_code.co_name,'line':frame.f_lineno})
+        frame=frame.f_back
+    return entries, frame is not None
 
 
 def classify_sql(statement, context=None):
@@ -115,14 +137,34 @@ class SpatialExecutionObserver:
         return self.original_connect(*args,connection_factory=self._connection_types[base],**kwargs)
 
     def profile(self,frame,action,arg):
-        if action != 'call':
-            return
-        module=frame.f_globals.get('__name__',''); name=frame.f_code.co_name
-        if (module,name) in SPATIAL_CALLS:
-            self.record('spatial_tool_called',module+'.'+name)
-        # A subprocess can hide GIS from this process; do not certify non-execution.
-        if module=='subprocess' and name=='__init__':
-            self.instrumentation_issues.append('SUBPROCESS_OUTSIDE_OBSERVATION')
+        process_entry = None
+        if action == 'call':
+            module=frame.f_globals.get('__name__',''); name=frame.f_code.co_name
+            if (module,name) in SPATIAL_CALLS:
+                self.record('spatial_tool_called',module+'.'+name)
+            if frame.f_code is _POPEN_INIT_CODE:
+                process_entry = 'subprocess.Popen.__init__'
+            elif module == 'asyncio.subprocess' and name in {'create_subprocess_exec', 'create_subprocess_shell'}:
+                process_entry = module+'.'+name
+            elif module == 'os' and name in _OS_PROCESS_NAMES:
+                process_entry = module+'.'+name
+        elif action == 'c_call':
+            module=getattr(arg,'__module__',''); name=getattr(arg,'__name__','')
+            if (module in {'os','posix','nt'} and name in _OS_PROCESS_NAMES) or (module,name) in _NATIVE_PROCESS_CALLS:
+                process_entry = module+'.'+name
+        if process_entry:
+            # Attempt, including rejected/failed spawn, remains outside SQL/GIS
+            # observation. No argv, environment or command contents are retained.
+            if 'SUBPROCESS_OUTSIDE_OBSERVATION' not in self.instrumentation_issues:
+                self.instrumentation_issues.append('SUBPROCESS_OUTSIDE_OBSERVATION')
+            caller = frame.f_back if action == 'call' else frame
+            caller_stack, stack_truncated = _process_caller_stack(caller)
+            self.record('process_launch_attempted',process_entry,
+                        observation='ATTEMPT_ONLY_NOT_PROOF_OF_SPAWN_OR_GIS',
+                        caller_module=caller.f_globals.get('__name__','') if caller else None,
+                        caller_function=caller.f_code.co_name if caller else None,
+                        caller_stack=caller_stack,caller_stack_truncated=stack_truncated,
+                        profile_event=action)
 
     def before_sql(self,conn,cursor,statement,parameters,context,executemany):
         if not getattr(cursor,'_research_spatial_observed',False):

@@ -1,0 +1,154 @@
+{
+  "created_at": "2026-11-05T01:38:24.622162+00:00",
+  "mode": "final",
+  "status": "ROOT_BOUND_ACTUAL_REPORT",
+  "run_id": "20261105_rq_complete_k1_v2",
+  "old_run_observations_reused": false,
+  "bindings_sha256": "bc9042c7905ff05b40d99dd4cc5413295171cf819149a7d2041a7d81b49ccde1",
+  "builder_sha256": "8e83458263bb105e0ff668be83ec5c93e84264101d6e8e302e6cbacac871dbc1",
+  "input_pins": {
+    "legacy18.manifest": {
+      "path": "D:\\An_GeoLLM\\research\\marine_geollm_scie\\runs\\20261105_rq_complete_k1_v2\\legacy18\\report_final_v1\\manifest.json",
+      "sha256": "9e4a7cb946037e5d049bdac43398339c0b66ed15786636963c7860dc731445bd",
+      "json_root_pointer": ""
+    },
+    "legacy18.rq1": {
+      "path": "D:\\An_GeoLLM\\research\\marine_geollm_scie\\runs\\20261105_rq_complete_k1_v2\\legacy18\\report_final_v1\\rq1\\condition_comparison.json",
+      "sha256": "58ae4f48a63004bd11a58e356e661fbd31a0f6d045475e38c3d5f0118bb540f6",
+      "json_root_pointer": ""
+    },
+    "legacy18.rq3": {
+      "path": "D:\\An_GeoLLM\\research\\marine_geollm_scie\\runs\\20261105_rq_complete_k1_v2\\legacy18\\report_final_v1\\rq3_methods\\rq3_methods.json",
+      "sha256": "3e1ffd3051cfa9923025012de7cf45f8ae007c7176efab69905579d7bcc7defa",
+      "json_root_pointer": ""
+    },
+    "legacy18.rq5": {
+      "path": "D:\\An_GeoLLM\\research\\marine_geollm_scie\\runs\\20261105_rq_complete_k1_v2\\legacy18\\report_final_v1\\rq5\\rq5_report.json",
+      "sha256": "a326bba2d702184ee541b1dabbe243973060107fac1e1914d345b7821f9a492a",
+      "json_root_pointer": ""
+    },
+    "faults": {
+      "path": "D:\\An_GeoLLM\\research\\marine_geollm_scie\\runs\\20261105_rq_complete_k1_v2\\legacy18\\report_final_v1\\fault_reverification\\summary.json",
+      "sha256": "94fb6bc02d97869616104a39c31e6e838ad907d2603f78d4c4ce26064238f555",
+      "json_root_pointer": ""
+    },
+    "new19.manifest": {
+      "path": "D:\\An_GeoLLM\\research\\marine_geollm_scie\\runs\\20261105_rq_complete_k1_v2\\new19\\machine_report\\manifest.json",
+      "sha256": "0fbf62da3b81f62fc9d23689285128ee58a7bcbdae04ed4d07b534010614c299",
+      "json_root_pointer": ""
+    },
+    "new19.rq1": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\new19_rq1_review_v1\\measurement_v2\\condition_comparison.json",
+      "sha256": "7f79d03fe5a2f9bab8ff4162f451522358d136e0540ab9ba5406b733679ce55c",
+      "json_root_pointer": ""
+    },
+    "new19.rq3": {
+      "path": "D:\\An_GeoLLM\\research\\marine_geollm_scie\\runs\\20261105_rq_complete_k1_v2\\new19\\machine_report\\summary.json",
+      "sha256": "b6352f3b0f70bc972ccabcbe1843c327f3c9f7e3335230a310462640608fbe78",
+      "json_root_pointer": ""
+    },
+    "new19.rq5": {
+      "path": "D:\\An_GeoLLM\\research\\marine_geollm_scie\\runs\\20261105_rq_complete_k1_v2\\new19\\machine_report\\summary.json",
+      "sha256": "b6352f3b0f70bc972ccabcbe1843c327f3c9f7e3335230a310462640608fbe78",
+      "json_root_pointer": "/rq5"
+    },
+    "appendix16.manifest": {
+      "path": "D:\\An_GeoLLM\\research\\marine_geollm_scie\\runs\\20261105_rq_complete_k1_v2\\rq1_appendix16\\comparison\\manifest.json",
+      "sha256": "2a351fea8a4a90a61aa3afe72858e40da4f264a7b6c2a6f53e623a21e35ccd0a",
+      "json_root_pointer": ""
+    },
+    "appendix16.rq1": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\appendix16_rq1_review_v1\\measurement_v1\\condition_comparison.json",
+      "sha256": "718dca2141e8ca358b4213600e4bcec75a803a9a7f77f9ec7b479f67bc2dbca3",
+      "json_root_pointer": ""
+    },
+    "ablation.manifest": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\ablation_measurement_v2\\ai222_v3\\manifest.json",
+      "sha256": "45b968b53ed2c280ba7f7ae0591509689c265ddb49d10a4aa8fac5bfbd2e70b3",
+      "json_root_pointer": ""
+    },
+    "ablation.summary": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\ablation_measurement_v2\\ai222_v3\\summary.json",
+      "sha256": "06c091fde7c176798c2149694d169e42ec0f177720b676809f33ce4f4c0304fc",
+      "json_root_pointer": ""
+    },
+    "initialization.summary": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\initialization_audit_v1\\actual14_v1\\summary.json",
+      "sha256": "832453fb4501daf237fe9e475494bc6561e2071ec040bb72d50e2ce4adfbcf93",
+      "json_root_pointer": ""
+    },
+    "completion": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\paper_report_v1\\completion_actual_v1.json",
+      "sha256": "6d77e46c546f03e86cb2278e11e16f32012dd7f080d01eec64af9ba98e597a0b",
+      "json_root_pointer": ""
+    },
+    "annotation.legacy18": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\paper_report_v1\\annotation_legacy18_actual_v1.json",
+      "sha256": "bacab66c8be074ea3bc079269e2702716228b60bec84b2577a587433b3c14975",
+      "json_root_pointer": ""
+    },
+    "annotation.new19": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\paper_report_v1\\annotation_new19_actual_v1.json",
+      "sha256": "a80157995918270a41192a3f7d45992914520f8b45345d7ecbe582f279a4f1ff",
+      "json_root_pointer": ""
+    },
+    "annotation.appendix16": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\paper_report_v1\\annotation_appendix16_actual_v1.json",
+      "sha256": "f3fbf3bbaf968c36e54ac69654825f5a5ab7ca02190175d24a2cedd4c11da0b3",
+      "json_root_pointer": ""
+    },
+    "new19.rq1_status": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\new19_rq1_review_v1\\measurement_v2\\status.json",
+      "sha256": "a1cf7f832c19b36cef434da296a61f711c262e39ab75dd5d928f5edf9dddf450",
+      "json_root_pointer": ""
+    },
+    "appendix16.rq1_status": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\appendix16_rq1_review_v1\\measurement_v1\\status.json",
+      "sha256": "941a4d8fbbefa3e934e42ff90f4bf7ed88f0276394e4ed40b8a7ab67ca85da0c",
+      "json_root_pointer": ""
+    },
+    "supplement.p09b_actual_B3_prerequisite": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\p09b_supplement_v1\\actual_B3_prerequisite_v1.json",
+      "sha256": "073fe1944a4e14f7572bcf28d9f34332033f04f40251c7eb13e9ffbb6ec61a3a",
+      "json_root_pointer": ""
+    },
+    "supplement.ai144_corrected_labels": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\paper_report_v1\\legacy144_labels_envelope_v1.json",
+      "sha256": "124edf3a08f0e4b614775d3954cfb0a0a795c2166565501f04d90c271263d951",
+      "json_root_pointer": ""
+    },
+    "supplement.new19_AI_labels": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\new19_outcome_ai_review_v1\\labels_envelope_v1.json",
+      "sha256": "9e70e11cbffb84289f7fb524d1a7b2e4788fad217534738737467ea5233c0db5",
+      "json_root_pointer": ""
+    },
+    "supplement.new19_AI_authority": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\new19_outcome_ai_review_v1\\authority_and_provenance.json",
+      "sha256": "4d71e3cf35f954c63fb9795ddff9fd104a4571c477b6085f2e540d3b0e1d5648",
+      "json_root_pointer": ""
+    },
+    "annotation_raw.legacy18": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\legacy_rq1_review_v1\\reviews_COMPLETE_v1.jsonl",
+      "sha256": "dd2dcede6e95d707306ea617939543d7c4f6a693bf4eb75ac5bb6e744417a3cc",
+      "json_root_pointer": ""
+    },
+    "annotation_raw.new19": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\new19_rq1_review_v1\\reviews_COMPLETE_v2.jsonl",
+      "sha256": "3ba89743b756f21b6cfa103c1f8ccccb95095d4b394267d88664f6d7c922b67a",
+      "json_root_pointer": ""
+    },
+    "annotation_raw.appendix16": {
+      "path": "D:\\An_GeoLLM\\outputs\\rq_complete_20261105_v2\\appendix16_rq1_review_v1\\reviews_COMPLETE_v1.jsonl",
+      "sha256": "bd9598fd651b115b0bc156f24a2098dc4da0a01cf00861b7f1701fcb28b74c68",
+      "json_root_pointer": ""
+    }
+  },
+  "pending_artifacts": [],
+  "cohorts_pooled": false,
+  "scientific_completion": false,
+  "outputs": {
+    "tables.json": "92645199ae01dc879f9d0ba86e8667c5a910cfa09dc4611cef25f6724c400697",
+    "field_sources.json": "c77c16430b7832e01c4332163c61ca31cbd681b79599a78d8c42246f514f79d5",
+    "TABLE9_14_KR.md": "6f8ded5e98734b3f5e6d44dedcf005183d8ce6426e2e97ed2620ee3b4e7d0077"
+  }
+}

@@ -85,7 +85,11 @@ def test_actual_runner_persists_equal_review_hashes_with_fake_external_adapters(
             return {'status':'NOT_EXECUTED','receipts':[],
                     'execution_observation':dict(runner.NO_SPATIAL)}
     monkeypatch.setattr(runner,'V2Executor',FakeExecutor)
-    monkeypatch.setattr(runner,'ObservedDatabase',lambda:None)
+    observed_database_arguments=[]
+    def fake_database(**kwargs):
+        observed_database_arguments.append(kwargs)
+        return None
+    monkeypatch.setattr(runner,'ObservedDatabase',fake_database)
     monkeypatch.setattr(runner,'validator_for',lambda *a,**k:lambda q:q)
     contexts=[]
     def model(query,context,candidate,**kwargs):
@@ -96,6 +100,7 @@ def test_actual_runner_persists_equal_review_hashes_with_fake_external_adapters(
     output=tmp_path/'run'
     result=runner.run(output,profile,benchmark,execute=True)
     assert result['rows']==126 and len(contexts)==18
+    assert observed_database_arguments==[{'database':'scie_model_v3'}]
     assert all(c['tool_contract']==runner.TOOL_INSTRUCTIONS for c in contexts)
     rows=[json.loads(x) for x in (output/'observations.jsonl').read_text().splitlines()]
     for case in cases:
