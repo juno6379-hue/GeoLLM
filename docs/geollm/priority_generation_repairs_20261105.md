@@ -31,8 +31,16 @@
 
 담당자별 오프라인 테스트와 독립 교차검증 후 주검증자가 전체 연구 회귀, native 선택 계약 정상/부정 회귀 및 실제 API, 새 동결 조건의 모델·SQL probe를 수행한다. 코드 수정이 끝나기 전에 새 모델 비교를 시작하지 않는다. 각 검사 수는 겹치므로 합산하지 않는다.
 
-현재 실제 Qwen 개선율·새 K1·K5 결과는 아직 없다. 운영 선택 계약은 별도 변경·배포·API 검증으로 기록한다. 연구 준비 파일과 운영 성공을 혼동하지 않는다.
+별도 실제 Qwen 개발 probe는 생성8/8·공유검토5/5의 형식 계약을 통과했다. Q4를 catalogue.search/navigation_aids로 잘못 보내고 검토에서 false/all-pass로 승인하는 의미 오류는 남았다. 이 결과는 이전 동결 후보의 개발 점검이며 새 K1 관측으로 재사용하지 않는다. 형식 성공을 정확도로 표현하지 않는다.
 
 운영 수정은 `4329b44`로 분리 커밋했고 [실제 운영 검증](selected_geometry_authority_20261105.md)에 7개 SSE 사례를 기록했다. 정상 선택1/반경3/Q4 11개, 선택누락2와 범위밖 차단은 확인됐다. 정의 요청은 PARTIAL로 남아 있다. 운영 관련 주검증 회귀107개 통과. 연구 전체1061개 통과·1개 건너뜀 후 추가 완료 gate를 수정했으므로 최종 전체 회귀를 다시 수행한다. 중간 테스트 수를 합산하지 않는다. 기존 K1 원본333파일SHA는 재검증에서도 모두 일치했다.
 
 새 저장공간은 `E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v2`, snapshot은 `E:/Marine_GeoLLM_ResearchSnapshots/20261105_priority_v2`를 사용한다. 새 K1 296개와 이후 K5 1,480개, 총 1,776개 답변의 실제 인간 채점 범위는 유지한다. 이전 답변의 인간 라벨을 복사하지 않는다.
+
+## 추가 검증 중 발견한 오류와 최종 진입
+
+첫 후보 freeze_v1/k1_v1 준비 중 실제 source 검증 SQL 실패가 다음 target의 트랜잭션을 오염시키는 결함을 발견했다. Oracle DB 재추출240초 timeout과 native legacy4/6 실패 원본은 보존했다. 최초 예외 유실, 후속25P02, schema의relation없음오진을 별개로 추적했다. [별도 수정 기록](source_verification_transaction_20261105.md) 참조.
+
+운영 수정 `e6d449c`, 연구 wrapper `7cbc66f` 이후 새 freeze_v2/k1_v2를 만들었다. 최종 연구1065통과/1skip, 실제PostgreSQL 오류격리4건, 두 독립Oracle 실제6관계 및 객체/거리검증, native각6건씩12건, SQL진단8건 모두 통과했다. 순차 실행으로 통과했지만 최초 지연 원인을 확정하거나 성능 향상을 주장하지 않는다. 운영SSE는선택영역1/Q4 11정상, 영역누락·범위밖차단, 복합Obstruction1완료/Wreck범위밖으로PARTIAL이었다.
+
+새 K1은 2026-11-05 15:57 KST에 `E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v2/k1_v2`에서 시작했다. 준비와 실제 실행은 구분한다. K5는 시작하지 않았고, 새 K1 원본에 연결한 별도 검토가 필요하다. [실행 상태](E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v2/k1_v2/status.json), [진입 검증](E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v2/preparation_v2/k1_admission.json)을 확인한다.

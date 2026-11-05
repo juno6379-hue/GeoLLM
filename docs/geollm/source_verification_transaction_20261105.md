@@ -23,3 +23,5 @@
 담당자 운영 회귀168개와 전용17개, 연구 관련39개가 통과했다(중복 합산 금지). 주검증자의 실제 PostgreSQL 시험은 4건 통과했다: division-by-zero 22012 및 statement timeout 57014 이후 다음 정상 SELECT 성공, 기존 INERROR 유지, autocommit 오류 후 정상 SELECT. 모두 읽기 전용이며 모델 호출/원천 쓰기는 없다.
 
 실제 DB 기록: `E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v2/preparation_v2/actual_transaction_probe.json`. 이후 전체 연구 회귀, 운영 SSE, 독립 Oracle와 순차 native source probe 결과를 확인한 뒤 새 K1에 진입한다. 원천 SQL 검증 비용 자체의 최적화나 최초 지연 원인 확정은 이번 오류 격리와 다른 과제다.
+
+최종 확인: 전체 연구1065통과/1skip, 독립Oracle2개PASS, native legacy/New19각6/6 PASS. 기존 legacy4/6 및timeout은보존했다. 운영SSE도선택영역1/Q4 11정상, 영역누락·범위밖차단을확인했다. 복합Obstruction1완료/Wreck범위밖은PARTIAL로남겼다. 새`priority_v2/k1_v2`를15:57KST시작했으며K5는새K1검토전미실행이다. raw경로는최신로드맵에기록했다.

@@ -1,5 +1,17 @@
 # GeoLLM 현재 상태와 다음 작업
 
+## 2026-11-05 생성/검토·선택권위·검증 트랜잭션 보완 및 새 K1 준비 — 최신
+
+- 사용자의 K1 원본 보존/병렬 오류 수정 지시에 따라 기존 `E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v1/k1_v1` 333파일 SHA 불변을 재확인했다. 기존 K5 controller/STOP sentinel은 유지하며 자동 K5 연결은 폐기했다. 원본 P1 18+baseline92는 부분 실행이다.
+- 운영 선택 권위 `4329b44`, 연구 생성/검토/public 입력/K5 review gate `2dd1e68`을 분리 커밋했다. 형식과 생성 완료를 분리하며 미완료 B3를 실행하지 않는다. invalid=false/plan=null은 정확한 원계획 참조이고 자동 의미 교정이 아니다.
+- 첫 새 후보 `20261105_priority_v2/freeze_v1` 및 `k1_v1` 준비는 보존: 본 K1 미실행, Oracle 객체 비교 결과는 불일치 없으나 6관계 재추출240초 timeout으로 admission 미통과. 별도 native legacy4/6·New19 6/6, 실제 모델 probe 생성8/8·검토5/5 형식 통과. B3의 catalogue.search 오선택 및 B4 false/all-pass 의미 오판은 남아 있으며 성공으로 보정하지 않는다.
+- 추가 실제 결함: source 검증 SQL 예외를 삼킨 뒤 shared transaction이 실패 상태로 남아 다음 composite target을 relation 없음으로 오진. 운영 guard/corpus/adapter/진단보존 `e6d449c`, 연구 wrapper `7cbc66f`로 분리 수정했다. 최초 원본 SQL 예외는 유실돼 당시 원인을 QueryCanceled로 단정하지 않는다. [진단·수정](source_verification_transaction_20261105.md), E: `priority_v2/preparation/source_probe_timeout_analysis_KR.md` 참조.
+- 최종 연구 전체1065통과/1skip, 운영 담당168 및 전용17통과(중복합산금지). 실제 PostgreSQL4건은22012/57014 후 다음 정상SELECT, 기존INERROR 유지, autocommit 복구 확인. 운영재기동후SSE 선택polygon1/Q4 11정상, 영역누락·범위밖4flagsfalse. 복합Obstruction1완료/Wreck DATA_OUT_OF_SCOPE는PARTIAL로유지. 실제원본 `priority_v2/preparation_v2/operating_api_v3`.
+- 최신 실제 run `E:/Marine_GeoLLM_ResearchRuns/20261105_priority_v2/k1_v2`, snapshot `E:/Marine_GeoLLM_ResearchSnapshots/20261105_priority_v2/freeze_v2`. 준비10단계 모두PASS, 두Oracle 객체/거리와실제6관계hash PASS, 새 sourcepin legacy418/New19426에공통helper/새계약 포함 확인. native 두cohort 각각6/6 PASS(원형helper600초/SQL30초 유지), SQL8 별도진단정상2 E=true/S=true·의도적오류6 E=true/S=false. 모델비교성과로집계하지않는다. `preparation_v2/k1_admission.json`의모든증거SHA/old333불변검증후진입했다.
+- **현재 실행**: 2026-11-05 15:57 KST 시작, launcher35240/실제supervisor32220/초기child38056. status RUNNING·stage legacy18_graph·current_case PILOT_Q1_01을실제PID/manifest와대조했다. `k1_v2/status.json`, `legacy18/graph/model_graph_manifest.json`, `current_case.json`, 단계log 및 study root `k1_v2.stderr.log` 확인. K5 autostart=false. 실행중 source/GOLD/model/예산변경·추가Ollama/운영API/DBprobe·중복worker금지. 무관UI/feedback보존.
+- 다음: 새 전체K1 757관측+SQL8 실제수집/원본gate → 새 원본/세오류군/공유계획·검토/미측정검토 → K5. source/model/GOLD/예산이 바뀌면 새 동결 전체run. 새K1의 hash-bound engineering review 전 K5 준비/실행 모두 거부한다. 통과한준비를새모델정확도나실험완료로표현하지않는다. 새RQ1주석/인간답변채점은원문수집뒤실제자료에연결한다.
+- 독립 인간 채점은 신규K1 296+K5 1,480=1,776개 실제 답변 대상으로 유지하며 아직미수령. 홀드아웃본문 열람/개발/실행금지. 기존dirty UI/원문worker/feedback 및 staged harbour receipt 보존. 이번턴push요청없으며자동push하지않음.
+
 ## 2026-11-05 14:32 K1 부분 원본 보존·K5 중지 및 생성/검토/공간계약 수정 — 최신
 
 - 최신 사용자 지시: 기존 K1을 보존하고 응답형식·LLM검토판정·공간도구선택 오류를 여러 에이전트로 수정/검증. 새 동결 K1을 확인한 뒤 K5 진행. 아래의 기존 자동 K5 연결 상태는 폐기되었다.
