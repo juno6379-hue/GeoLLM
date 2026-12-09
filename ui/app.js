@@ -1,10 +1,16 @@
 document.addEventListener('DOMContentLoaded', () => {
+    if (typeof Cesium === 'undefined') {
+        document.getElementById('cesiumContainer').textContent =
+            '3D 지도 구성 요소를 불러오지 못했습니다. LiDAR 등록 및 전처리는 오른쪽 화면에서 이용할 수 있습니다.';
+        return;
+    }
     // 1. Initialize CesiumJS Viewer
+    const baseImagery = new Cesium.UrlTemplateImageryProvider({
+        url: 'https://xdworld.vworld.kr/2d/Satellite/service/{z}/{x}/{y}.jpeg',
+        credit: 'VWorld'
+    });
     const viewer = new Cesium.Viewer('cesiumContainer', {
-        imageryProvider: new Cesium.UrlTemplateImageryProvider({
-            url: 'https://xdworld.vworld.kr/2d/Satellite/service/{z}/{x}/{y}.jpeg',
-            credit: 'VWorld'
-        }),
+        baseLayer: new Cesium.ImageryLayer(baseImagery),
         baseLayerPicker: false,
         animation: false,
         timeline: false,
@@ -13,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
         homeButton: true,
         sceneModePicker: false
     });
+    window.setupGoogleImagery?.(viewer, viewer.imageryLayers.get(0));
 
     // 전역 변수
     let currentOrthoLayer = null;
@@ -27,8 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     async function loadProjectData(projectData) {
         try {
             if (!projectData.ortho && !projectData.pointcloud && !projectData.dsm) {
-                alert('해당 폴더에서 드론 3D 데이터(terra_dom, terra_pnts, terra_dsm)를 찾을 수 없습니다.');
-                return;
+                throw new Error('해당 폴더에서 드론 3D 데이터(terra_dom, terra_pnts, terra_dsm)를 찾을 수 없습니다.');
             }
             
             // 초기화
@@ -93,13 +99,15 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         } catch (error) {
             console.error('Project loading error:', error);
-            alert('프로젝트 로드 중 오류가 발생했습니다: ' + error.message);
+            throw error;
         }
     }
 
     // --- React Iframe 메시지 수신 연동 ---
     window.addEventListener('message', (event) => {
-        if (event.data && event.data.type === 'LOAD_3D_DATA') {
+        const frame = document.getElementById('reactIframe');
+        if (event.origin === window.location.origin && event.source === frame.contentWindow &&
+            event.data?.type === 'LOAD_3D_DATA') {
             const projectData = event.data.payload;
             
             // 1. React UI를 숨기고 Cesium 뷰어로 전환
@@ -108,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             
             // 2. 3D 데이터 로드
-            loadProjectData(projectData);
+            loadProjectData(projectData).catch(error => alert('프로젝트 로드 실패: ' + error.message));
         }
     });
 
@@ -117,24 +125,33 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const folderPath = await pickFolderFromWeb();
             if (!folderPath) return;
-            const scanResponse = await fetch(`/api/v1/system/scan-project?folder=${encodeURIComponent(folderPath)}`);
-            const projectData = await scanResponse.json();
+            const projectData = await scanProject(folderPath);
             await loadProjectData(projectData);
             alert('프로젝트 통합 로딩이 완료되었으며, 고도가 자동으로 정합(Offset) 되었습니다!');
         } catch (error) {
             console.error('Project loading error:', error);
+            alert('프로젝트 로드 실패: ' + error.message);
         }
     }));
 
     // --- Web Folder Picker Logic ---
     let pickerResolve = null;
-    let currentPickerPath = 'D:/';
+    let currentPickerPath = null;
+    const pickerSelect = document.getElementById('btnSelectPickerFolder');
+
+    async function scanProject(path) {
+        const response = await fetch(`/api/v1/system/scan-project?folder=${encodeURIComponent(path)}`);
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || `HTTP ${response.status}`);
+        return data;
+    }
 
     async function loadPickerDir(path) {
+        pickerSelect.disabled = true;
         try {
             const res = await fetch(`/api/v1/system/list-dir?path=${encodeURIComponent(path)}`);
             const data = await res.json();
-            if (data.error) throw new Error(data.error);
+            if (!res.ok || data.error) throw new Error(data.detail || data.error || `HTTP ${res.status}`);
             
             currentPickerPath = data.path;
             document.getElementById('pickerCurrentPath').textContent = currentPickerPath;
@@ -155,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 item.style.cssText = 'padding:8px; cursor:pointer; border-bottom:1px solid #334155; display:flex; align-items:center; gap:10px; transition:background 0.2s;';
                 item.onmouseover = () => item.style.background = '#334155';
                 item.onmouseout = () => item.style.background = 'transparent';
-                item.innerHTML = `<i class="fa-solid fa-folder" style="color:#eab308;"></i> ${folder}`;
+                item.textContent = folder;
                 
                 let targetPath = currentPickerPath.endsWith('/') || currentPickerPath.endsWith('\\') 
                                  ? currentPickerPath + folder 
@@ -166,6 +183,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         } catch(e) {
             alert('폴더를 불러오는 중 오류가 발생했습니다: ' + e.message);
+        } finally {
+            pickerSelect.disabled = !currentPickerPath;
         }
     }
 
@@ -173,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return new Promise((resolve) => {
             pickerResolve = resolve;
             document.getElementById('folderPickerModal').style.display = 'flex';
-            loadPickerDir('D:/');
+            loadPickerDir(currentPickerPath || 'Dataset');
         });
     }
 
@@ -192,8 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             let folderPath = await pickFolderFromWeb();
             if (!folderPath) return;
-            const scanResponse = await fetch(`/api/v1/system/scan-project?folder=${encodeURIComponent(folderPath)}`);
-            const projectData = await scanResponse.json();
+            const projectData = await scanProject(folderPath);
             if (projectData.ortho) folderPath = projectData.ortho;
             
             const orthoUrl = `/api/v1/local_fs/${folderPath}/tile/{z}/{x}/{y}.png`;
@@ -221,8 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
             loadedTilesets.forEach(ts => viewer.scene.primitives.remove(ts));
             loadedTilesets = [];
 
-            const scanResponse = await fetch(`/api/v1/system/scan-project?folder=${encodeURIComponent(folderPath)}`);
-            const projectData = await scanResponse.json();
+            const projectData = await scanProject(folderPath);
             
             let filePath = folderPath.endsWith('tileset.json') ? folderPath : `${folderPath}/tileset.json`;
             if (projectData.pointcloud) filePath = projectData.pointcloud;
@@ -291,8 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const folderPath = await pickFolderFromWeb();
             if (!folderPath) return;
             
-            const scanResponse = await fetch(`/api/v1/system/scan-project?folder=${encodeURIComponent(folderPath)}`);
-            const projectData = await scanResponse.json();
+            const projectData = await scanProject(folderPath);
             
             let filePath = folderPath.endsWith('tileset.json') ? folderPath : `${folderPath}/tileset.json`;
             if (projectData.dsm) filePath = projectData.dsm;

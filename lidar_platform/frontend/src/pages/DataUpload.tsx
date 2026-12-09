@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FolderSearch, Database, CheckCircle, Search, Settings, MountainSnow, MapPin } from 'lucide-react';
 
 const KpiWidget = ({ icon: Icon, label, value, sub, color }: any) => (
@@ -16,7 +16,7 @@ const KpiWidget = ({ icon: Icon, label, value, sub, color }: any) => (
 
 export const DataUpload = () => {
   const [activeTab, setActiveTab] = useState<'upload' | 'preprocess' | 'classify'>('upload');
-  const [folderPath, setFolderPath] = useState('');
+  const [folderPath, setFolderPath] = useState('Dataset');
   const [scanStatus, setScanStatus] = useState<'IDLE' | 'SCANNING' | 'SUCCESS' | 'ERROR'>('IDLE');
   const [extractedMetadataList, setExtractedMetadataList] = useState<any[]>([]);
   const [processingError, setProcessingError] = useState('');
@@ -33,6 +33,16 @@ export const DataUpload = () => {
   const [classThresh, setClassThresh] = useState(0.5);
   const [classifyStatus, setClassifyStatus] = useState<'IDLE' | 'RUNNING' | 'SUCCESS' | 'ERROR'>('IDLE');
 
+  useEffect(() => {
+    function selectTab(event: MessageEvent) {
+      if (event.origin !== window.location.origin || event.source !== window.parent ||
+          event.data?.type !== 'SELECT_LIDAR_TAB') return;
+      if (event.data.page === 'upload' || event.data.page === 'preprocess') setActiveTab(event.data.page);
+    }
+    window.addEventListener('message', selectTab);
+    return () => window.removeEventListener('message', selectTab);
+  }, []);
+
   const handleScan = async () => {
     if (!folderPath) return;
     setScanStatus('SCANNING');
@@ -46,22 +56,31 @@ export const DataUpload = () => {
       const response = await fetch('/api/v1/lidar/register_folder', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ folder_path: folderPath, source: 'LOCAL_SCAN', project_name: '로컬 스캔 프로젝트' })
+        body: JSON.stringify({ folder_path: folderPath.trim(), source: 'LOCAL_SCAN', project_name: '로컬 스캔 프로젝트' })
       });
       if (response.ok) {
         const data = await response.json();
         setScanStatus(data.errors?.length ? 'ERROR' : 'SUCCESS');
         if (data.errors?.length) setProcessingError(`일부 파일 등록 실패: ${data.errors.map((item: any) => item.error).join('; ')}`);
         setExtractedMetadataList(data.datasets || []);
-        if (data.visualization && (data.visualization.pointcloud || data.visualization.ortho || data.visualization.dsm)) {
+        const hasVisualization = data.visualization &&
+          (data.visualization.pointcloud || data.visualization.ortho || data.visualization.dsm);
+        if (!data.errors?.length && !data.datasets?.length && !hasVisualization) {
+          setScanStatus('ERROR');
+          setProcessingError('이 서버 폴더에서 LAS/LAZ 파일 또는 DJI Terra 산출물을 찾지 못했습니다.');
+        }
+        if (hasVisualization) {
           setVisualizationData(data.visualization);
-          window.parent.postMessage({ type: 'LOAD_3D_DATA', payload: data.visualization }, '*');
+          window.parent.postMessage({ type: 'LOAD_3D_DATA', payload: data.visualization }, window.location.origin);
         }
       } else {
         setScanStatus('ERROR');
+        const body = await response.json().catch(() => ({}));
+        setProcessingError(typeof body.detail === 'string' ? body.detail : `폴더 등록 실패 (HTTP ${response.status})`);
       }
     } catch (error) {
       setScanStatus('ERROR');
+      setProcessingError(error instanceof Error ? error.message : '폴더 등록 요청에 실패했습니다.');
     }
   };
 
@@ -89,8 +108,9 @@ export const DataUpload = () => {
         setProcessingError((await response.json()).detail || '전처리에 실패했습니다.');
         setPreprocessStatus('ERROR');
       }
-    } catch {
+    } catch (error) {
       setPreprocessStatus('ERROR');
+      setProcessingError(error instanceof Error ? error.message : '전처리 요청에 실패했습니다.');
     }
   };
 
@@ -122,10 +142,10 @@ export const DataUpload = () => {
   const hasSuccess = scanStatus === 'SUCCESS';
 
   return (
-    <div className="flex flex-col h-full bg-slate-50 text-slate-800">
-      {processingError && <div role="alert" className="p-3 text-red-700 bg-red-50">{processingError}</div>}
+    <div className="flex flex-col min-w-0 bg-slate-50 text-slate-800">
+      {processingError && <div role="alert" className="p-3 text-red-700 bg-red-50 wrap-anywhere">{processingError}</div>}
       {/* Top Tab Bar */}
-      <div className="flex bg-white border-b border-slate-200 shrink-0 shadow-sm">
+      <div className="flex flex-wrap bg-white border-b border-slate-200 shrink-0 shadow-sm">
         <button onClick={() => setActiveTab('upload')} className={`flex items-center gap-2 px-6 py-3 font-bold text-sm border-b-2 transition-colors ${activeTab === 'upload' ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-500 hover:text-slate-700'}`}>
           <FolderSearch size={16} /> 1. 데이터 등록 & 메타데이터
         </button>
@@ -138,10 +158,10 @@ export const DataUpload = () => {
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 overflow-hidden p-3 flex gap-3">
+      <div className="flex flex-col gap-3 p-3 lg:flex-row">
 
         {/* Left Side: Global KPI & Target Dataset Info */}
-        <div className="w-48 flex flex-col gap-2 shrink-0 border-r border-slate-200 pr-3 overflow-y-auto">
+        <div className="flex flex-wrap gap-2 lg:w-48 lg:shrink-0 lg:flex-col lg:border-r lg:border-slate-200 lg:pr-3">
           <KpiWidget icon={FolderSearch} label="스캔 상태" value={isScanning ? "탐색중..." : hasSuccess ? "완료됨" : "대기"} color={isScanning ? "bg-amber-100 text-amber-600" : hasSuccess ? "bg-blue-100 text-blue-600" : "bg-slate-100 text-slate-600"} />
           <KpiWidget icon={Database} label="DB 등록" value={extractedMetadataList.length + ' 건'} color="bg-indigo-100 text-indigo-600" />
           <KpiWidget icon={CheckCircle} label="3D 뷰어 상태" value={visualizationData ? "연동 됨" : "대기"} color={visualizationData ? "bg-emerald-100 text-emerald-600" : "bg-slate-100 text-slate-500"} />
@@ -156,16 +176,16 @@ export const DataUpload = () => {
         </div>
 
         {/* Right Side: Tab Content */}
-        <div className="flex-1 overflow-y-auto bg-white rounded-lg border border-slate-200 shadow-sm p-4 relative">
+        <div className="flex-1 min-w-0 bg-white rounded-lg border border-slate-200 shadow-sm p-4 relative wrap-anywhere">
 
           {/* TAB 1: UPLOAD */}
           {activeTab === 'upload' && (
-            <div className="flex flex-col h-full">
-              <div className="flex gap-2 items-center mb-4">
+            <div className="flex flex-col">
+              <div className="flex flex-wrap gap-2 items-center mb-4">
                 <input
                   type="text" value={folderPath} onChange={e => setFolderPath(e.target.value)}
-                  placeholder="D:\로컬\데이터\경로\입력..."
-                  className="flex-1 border border-slate-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:border-blue-500"
+                  placeholder="서버에 마운트된 경로 (예: Dataset/프로젝트)"
+                  className="flex-1 basis-48 min-w-0 border border-slate-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:border-blue-500"
                 />
                 <button onClick={handleScan} disabled={!folderPath || isScanning} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-1.5 px-4 rounded flex items-center gap-2 text-sm disabled:bg-slate-300">
                   {isScanning ? <span className="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full"></span> : <Search size={16} />}
@@ -175,9 +195,9 @@ export const DataUpload = () => {
 
               {scanStatus === 'ERROR' && <div className="text-xs text-red-500 font-bold mb-3">스캔 실패. 경로를 다시 확인해주세요.</div>}
 
-              <div className="flex-1 overflow-y-auto">
+              <div>
                 {extractedMetadataList.length === 0 ? (
-                  <div className="h-full flex items-center justify-center text-slate-400 text-sm border border-slate-200 rounded">
+                  <div className="min-h-24 flex items-center justify-center text-slate-400 text-sm border border-slate-200 rounded">
                     데이터가 없습니다.
                   </div>
                 ) : (
@@ -247,11 +267,11 @@ export const DataUpload = () => {
 
           {/* TAB 2: PREPROCESS */}
           {activeTab === 'preprocess' && (
-            <div className="flex flex-col h-full">
+            <div className="flex flex-col">
               <h2 className="text-lg font-bold text-slate-800 mb-1">점군 전처리 (Statistical Outlier Removal)</h2>
               <p className="text-xs text-slate-500 mb-4">입력된 점군 데이터에서 노이즈(이상치)를 제거하고 정합을 준비합니다.</p>
 
-              <div className="grid grid-cols-2 gap-4 max-w-lg mb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mb-4">
                 <div className="flex flex-col gap-1">
                   <label className="text-xs font-bold text-slate-700">이웃 점의 개수 (Mean K)</label>
                   <input type="number" value={sorMeanK} onChange={e=>setSorMeanK(Number(e.target.value))} className="border border-slate-300 rounded px-3 py-1.5 text-sm" />
@@ -262,7 +282,7 @@ export const DataUpload = () => {
                 </div>
               </div>
 
-              <div className="flex gap-3 items-center mb-6">
+              <div className="flex flex-wrap gap-3 items-center mb-6">
                 <button onClick={handlePreprocess} disabled={preprocessStatus === 'RUNNING' || !extractedMetadataList.length} className="bg-slate-800 hover:bg-slate-900 text-white font-bold py-2 px-6 rounded flex items-center gap-2 text-sm disabled:bg-slate-400">
                   {preprocessStatus === 'RUNNING' ? <span className="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full"></span> : <Settings size={16} />}
                   노이즈 제거 실행
@@ -307,9 +327,9 @@ export const DataUpload = () => {
                 </div>
 
                 {/* Right: Steps */}
-                <div className="w-64 bg-slate-800 rounded-lg p-4 text-slate-300 flex flex-col h-full shadow-inner">
+                <div className="w-full lg:w-64 lg:shrink-0 bg-slate-800 rounded-lg p-4 text-slate-300 flex flex-col shadow-inner">
                   <h3 className="font-bold text-sm text-white mb-3">Processing Steps</h3>
-                  <div className="flex-1 overflow-y-auto pr-2 space-y-3">
+                  <div className="pr-2 space-y-3">
                     {preprocessStatus === 'SUCCESS' && preprocessResult ? (
                       preprocessResult.steps_completed.map((step: any, idx: number) => (
                         <div key={idx} className="flex flex-col gap-1">
@@ -333,11 +353,11 @@ export const DataUpload = () => {
 
           {/* TAB 3: CLASSIFY */}
           {activeTab === 'classify' && (
-            <div className="flex flex-col h-full">
+            <div className="flex flex-col">
               <h2 className="text-lg font-bold text-slate-800 mb-1">지상/비지상 분류 (CSF Algorithm) & DEM 생성</h2>
               <p className="text-xs text-slate-500 mb-4">분류 및 DEM 실행 엔진은 아직 연결되지 않았습니다. 현재 이 기능은 사용할 수 없습니다.</p>
 
-              <div className="grid grid-cols-2 gap-4 max-w-lg mb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mb-4">
                 <div className="flex flex-col gap-1">
                   <label className="text-xs font-bold text-slate-700">시뮬레이션 해상도 (Cloth Res)</label>
                   <input type="number" step="0.1" value={clothRes} onChange={e=>setClothRes(Number(e.target.value))} className="border border-slate-300 rounded px-3 py-1.5 text-sm" />

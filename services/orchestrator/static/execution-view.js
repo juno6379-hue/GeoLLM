@@ -3,12 +3,32 @@ window.ExecutionView = (() => {
     const ids = ['routing', 'discovery', 'spatial', 'ais', 'knowledge', 'reasoning', 'validation', 'report'];
     const names = {PLACE_LOOKUP:'지명 찾기',SPATIAL_ANALYSIS:'공간 검색·분석',ACCIDENT_ANALYSIS:'사고 조회·분석',STANDARD_RAG:'문서 근거 검색',DATASET_PROVENANCE:'자료 적재 근거',TRAFFIC_ANALYSIS:'통항량 분석'};
     let query = '', result = null, comparison = null, finished = false, observed = {}, coastal = null, coastalModel = null, generation = 0;
+    const stages = {
+        parse_intent: 'routing',
+        resolve_context: 'discovery',
+        data_discovery: 'discovery',
+        fast_dataset_evidence_answer: 'discovery',
+        instant_place_lookup: 'discovery',
+        fast_place_lookup: 'discovery',
+        fast_s101_hazard_radius_execute: 'spatial',
+        fast_s101_nearest_feature_execute: 'spatial',
+        fast_requested_spatial_layer_execute: 'spatial',
+        fast_dynamic_traffic_execute: 'ais',
+        fast_document_answer: 'knowledge',
+        fast_definition_answer: 'knowledge',
+        graph_rag: 'knowledge',
+        fast_accident_spatial_history_lookup: 'reasoning',
+        fast_accident_event_lookup: 'reasoning',
+        validate_results: 'validation',
+        map_report: 'report'
+    };
     function paint(id, status, detail) {
         const el = document.getElementById(`step-${id}`);
         if (!el) return;
-        el.classList.remove('active', 'done');
+        el.classList.remove('active', 'done', 'error');
         if (status === '진행 중') el.classList.add('active');
         if (['완료','승인','응답 완료'].includes(status)) el.classList.add('done');
+        if (['실행 오류','응답 오류'].includes(status)) el.classList.add('error');
         let label = el.querySelector('.execution-state');
         if (!label) {
             label = document.createElement('div'); label.className = 'execution-state';
@@ -163,56 +183,87 @@ window.ExecutionView = (() => {
         }
         refreshSummary();
     }
-    function begin(text) {
-        query = text; result = comparison = coastal = coastalModel = null; finished = false; observed = {};
-        const ticket = ++generation;
-        if (typeof fetch === 'function') fetch(`/api/v1/dataset-evidence?query=${encodeURIComponent(text)}`)
+    function loadSupplementalEvidence() {
+        const ticket = generation;
+        const signal = globalThis.AbortSignal?.timeout(30000);
+        fetch(`/api/v1/dataset-evidence?query=${encodeURIComponent(query)}`, {signal})
             .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-            .then(data => { if (ticket === generation) { coastal = data; explain(); } })
-            .catch(() => { if (ticket === generation) { coastal = {status:'UNAVAILABLE',documents:[]}; explain(); } });
+            .then(data => { if (ticket === generation && !result?.coastal_evidence) { coastal = data; explain(); } })
+            .catch(() => {
+                if (ticket === generation && !result?.coastal_evidence) {
+                    coastal = {status:'UNAVAILABLE',documents:[]}; explain();
+                }
+            });
+    }
+    function begin(text, {deferEvidence = false} = {}) {
+        query = text; result = comparison = coastal = coastalModel = null; finished = false; observed = {};
+        generation++;
+        if (!deferEvidence && typeof fetch === 'function') loadSupplementalEvidence();
         ids.forEach(id => paint(id, '대기', '현재 질의에서 아직 관측된 실행 기록이 없습니다.'));
         paint('routing', '진행 중'); explain();
     }
     function handle(event) {
         if (event.event === 'node_finished') {
-            if (/parse_intent|instant_place_lookup|fast_place_lookup/.test(event.node || '')) paint('routing','완료','의도 처리 노드 응답 확인');
-            const key = ({data_discovery:'discovery',graph_rag:'knowledge',fast_document_answer:'knowledge',validate_results:'validation',map_report:'report'})[event.node];
-            if (key) { observed[key] = `${event.node}: ${event.status || '상태 미기록'}`; paint(key, '처리 기록', observed[key]); }
+            const agent = event.agent_result?.agent_name || '';
+            const key = event.node === 'execute_agent' ? agentStage(agent) : stages[event.node];
+            if (key) {
+                const status = event.status === 'FAILED' ? '실행 오류'
+                    : event.status === 'NEEDS_CLARIFICATION' ? '입력 확인 필요'
+                    : key === 'routing' ? '완료' : '처리 기록';
+                observed[key] = {status, detail: `${event.node}: ${event.status || '상태 미기록'}`};
+                paint(key, status, observed[key].detail);
+            }
         }
         if (event.event === 'completed') {
             finished = true; result = event.final_result || {status:event.status,summary:event.error_message};
             if (result.coastal_evidence) coastal = result.coastal_evidence;
             // The final receipt overrides transient node messages, including fast paths.
             ids.forEach(id => paint(id,'미실행','이 전문 단계의 실행 완료 기록이 없습니다.'));
-            Object.entries(observed).forEach(([id, detail]) => paint(id, '처리 기록', detail));
-            paint('routing', '완료','질의 처리 응답을 받았습니다. 해석 정확도를 뜻하지 않습니다.');
+            Object.entries(observed).forEach(([id, entry]) => paint(id, entry.status, entry.detail));
+            if (!observed.routing) paint('routing', '응답 확인','최종 상태를 받았으며 별도 의도 노드가 기록되지 않았습니다.');
             const structured = result.structured_result || {};
             const steps = result.processing_steps || [];
             const approval = steps.find(s => s.step === '실행 승인');
             const sequenceVerified = structured.search_execution?.observation_version === 'target-sql-display/sequence-v1'
                 && structured.search_execution?.identity_verified === true
                 && structured.search_execution?.result_count_status === 'VERIFIED_SUBTASK_RESULT_SURFACES';
-            paint('validation', sequenceVerified && structured.search_execution?.execution_attempted === true ? '하위 과업 승인 확인' : approval?.status === 'APPROVED' ? '승인' : '미승인', approval?.detail || '실행 승인 기록 없음');
+            if (sequenceVerified && structured.search_execution?.execution_attempted === true) {
+                paint('validation', '하위 과업 승인 확인', approval?.detail);
+            } else if (approval?.status === 'APPROVED') {
+                paint('validation', '승인', approval.detail);
+            } else if (approval && !observed.validation) {
+                paint('validation', '미승인', approval.detail);
+            }
             const candidates = structured.location_candidates || [];
             const run = steps.find(s => s.step === '도구 실행');
-            const agent = result.agent_name || '';
-            const selected = structured.search_execution?.scope === 'selected_instance_lookup' ? 'spatial' : /Spatial/.test(agent) ? 'spatial' : /AIS|Tracking/.test(agent) ? 'ais' : /RAG|Knowledge/.test(agent) ? 'knowledge' : /Discovery/.test(agent) ? 'discovery' : /Accident|Risk|Reasoning/.test(agent) ? 'reasoning' : null;
+            const selected = structured.search_execution?.scope === 'selected_instance_lookup' ? 'spatial'
+                : agentStage(result.agent_name || '');
             const execution = structured.search_execution || {};
             const observedComplete = execution.status === 'COMPLETED' && (!execution.observation_version ||
                 (execution.identity_verified === true && ['execution_attempted','execution_started','tool_called','sql_executed'].every(k => execution[k] === true) && (execution.execution_succeeded === true || sequenceVerified)));
-            if (selected) paint(selected, candidates.length ? '후보 확인 대기' : run?.status === 'NOT_RUN' ? '미실행' : observedComplete ? execution.scope === 'selected_instance_lookup' ? '객체 ID 조회 완료' : '완료' : sequenceVerified && execution.status === 'PARTIAL' ? '일부 과업 완료' : execution.status === 'FAILED' ? '실행 오류' : '기록 확인 필요', run?.detail || result.summary);
+            if (selected && (candidates.length || run || execution.status || !observed[selected])) {
+                paint(selected, candidates.length ? '후보 확인 대기' : run?.status === 'NOT_RUN' ? '미실행' : observedComplete ? execution.scope === 'selected_instance_lookup' ? '객체 ID 조회 완료' : '완료' : sequenceVerified && execution.status === 'PARTIAL' ? '일부 과업 완료' : execution.status === 'FAILED' ? '실행 오류' : observed[selected]?.status || '기록 확인 필요', run?.detail || result.summary);
+            }
             if (candidates.length) paint('discovery','후보 발견',`${candidates.length}개 위치 후보 · 분석 원천 승인과 별개`);
-            paint('report','응답 완료','최종 응답 수신. 지도·보고서 도구 실행 성공을 뜻하지 않습니다.');
             explain();
         }
         if (event.event === 'error') {
-            finished = true; paint('report','응답 오류',event.message);
+            if (!finished && !observed.routing) paint('routing','응답 오류',event.message);
+            finished = true;
         }
+    }
+    function agentStage(agent) {
+        if (/Spatial/i.test(agent)) return 'spatial';
+        if (/AIS|Tracking|Traffic/i.test(agent)) return 'ais';
+        if (/RAG|Knowledge/i.test(agent)) return 'knowledge';
+        if (/Discovery/i.test(agent)) return 'discovery';
+        if (/Accident|Risk|Reasoning/i.test(agent)) return 'reasoning';
+        return null;
     }
     function acceptComparison(record) {
         if (record.query !== query) return;
         comparison = record; explain();
     }
     function end() { if (!finished) handle({event:'error',message:'최종 응답을 받기 전에 연결이 종료됐습니다.'}); }
-    return {begin, handle, acceptComparison, end, refreshSummary};
+    return {begin, handle, acceptComparison, end, refreshSummary, loadSupplementalEvidence};
 })();

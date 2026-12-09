@@ -865,7 +865,7 @@ def create_task(req: TaskCreateRequest, background_tasks: BackgroundTasks):
     return TaskResponse(task_id=task_id, status=AgentStatus.RECEIVED)
 
 @router.post("/tasks/stream")
-async def stream_task(req: TaskCreateRequest):
+async def stream_task(req: TaskCreateRequest, include_supplemental_evidence: bool = True):
     """실시간 SSE 스트리밍 엔드포인트"""
     task_id = req.task_id if req.task_id else str(uuid.uuid4())
     if req.task_id and req.task_id in TASK_STORE:
@@ -929,7 +929,8 @@ async def stream_task(req: TaskCreateRequest):
                 payload = await asyncio.to_thread(resolve_payload, req.query, req.spatial_context or {})
                 payload = allow_display_navigation(req.query, payload, req.spatial_context)
                 final_result = _instant_place_final(task_id, req.query, payload)
-                final_result['coastal_evidence'] = await _coastal_evidence_for_query(req.query)
+                if include_supplemental_evidence:
+                    final_result['coastal_evidence'] = await _coastal_evidence_for_query(req.query)
                 final_result["intent_comparison_id"] = comparison_id
                 observe_comparison(comparison_id, final_result)
                 from services.orchestrator.korean_query_analysis import analyze_query
@@ -1029,7 +1030,8 @@ async def stream_task(req: TaskCreateRequest):
             
             # --- Debug Trace 구성 ---
             state_vals = dict(state_snapshot.values)
-            if isinstance(state_vals.get('final_dict'), dict) and 'coastal_evidence' not in state_vals['final_dict']:
+            if (include_supplemental_evidence and isinstance(state_vals.get('final_dict'), dict)
+                    and 'coastal_evidence' not in state_vals['final_dict']):
                 state_vals['final_dict'] = {**state_vals['final_dict'],
                     'coastal_evidence': await _coastal_evidence_for_query(req.query)}
             debug_trace = build_debug_trace(state_vals)

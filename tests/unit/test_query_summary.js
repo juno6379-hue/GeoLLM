@@ -135,3 +135,7 @@ test("summary precedes query/map panels and loads before dependent renderer", ()
         assert.equal(html.split(`id="${id}"`).length - 1, 1);
     }
 });
+test('selected object title uses a user-facing Korean operation name',()=>{
+ const ui=setup();ui.summary.renderGeneric({status:'COMPLETED',summary:'실제 속성과 FC 정의',structured_result:{analysis_type:'selected_feature_lookup',count:1},orchestrator_v2:{route_plan:{analysis_type:'selected_feature_lookup'}}},'선택한 객체 속성',null);
+ assert.equal(ui.get('querySummaryTitle').textContent,'선택 객체의 실제 속성 조회 질의 결과');
+});

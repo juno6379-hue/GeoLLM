@@ -61,7 +61,8 @@
         
         /* Chat Panel */
         .chat-panel { width: 300px; flex-shrink: 0; min-height: 0; }
-        .preset-prompts { padding: 15px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+        .preset-list { display: grid; gap: 6px; padding: 10px 15px 0; flex-shrink: 0; }
+        .preset-prompts { padding: 10px 15px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
         .preset-prompts > * { flex-shrink: 0; }
         .preset-btn { text-align: left; background: #f0f9ff; border: 1px solid #bae6fd; color: #0369a1; padding: 10px; border-radius: 6px; font-size: 12px; cursor: pointer; transition: 0.2s; }
         .preset-btn:hover { background: #e0f2fe; }
@@ -276,15 +277,15 @@
             <button type="button" class="menu-item active workspace-menu" id="dashboardMenu" onclick="EvidenceWorkspace.show('dashboard')" aria-current="page">통합 대시보드</button>
             <button type="button" class="menu-item workspace-menu" id="evidenceMenu" onclick="EvidenceWorkspace.show('evidence')">Evidence 검토·승인</button>
             <!-- Domain navigation uses a real URL so direct visits and reloads work. -->
-            <a href="/uport/" style="text-decoration:none;"><div class="menu-item">U-Port Agent</div></a>
-            <div class="menu-item">전자해도/S-101</div>
-            <div class="menu-item">공간분석</div>
-            <div class="menu-item">AIS 분석</div>
-            <a href="/vision/index.html" style="text-decoration:none;"><div class="menu-item">드론 Lidar분석</div></a>
-            <div class="menu-item">시계열 분석</div>
-            <div class="menu-item">표준·RAG 검색</div>
-            <div class="menu-item">보고서 생성</div>
-            <div class="menu-item">검증·MLOps</div>
+            <a href="/uport/" class="menu-item" style="text-decoration:none;">U-Port Agent</a>
+            <a href="/#chart" class="menu-item" style="text-decoration:none;">전자해도/S-101</a>
+            <a href="/#spatial" class="menu-item" style="text-decoration:none;">공간분석</a>
+            <a href="/#ais" class="menu-item" style="text-decoration:none;">AIS 분석</a>
+            <a href="/vision/" class="menu-item" style="text-decoration:none;">드론 LiDAR 분석</a>
+            <a href="/#timeseries" class="menu-item" style="text-decoration:none;">시계열 분석</a>
+            <a href="/#knowledge" class="menu-item" style="text-decoration:none;">표준·RAG 검색</a>
+            <a href="/#report" class="menu-item" style="text-decoration:none;">보고서 생성</a>
+            <a href="/#validation" class="menu-item" style="text-decoration:none;">검증·MLOps</a>
         </div>
 
         <!-- Main Content -->
@@ -303,108 +304,14 @@
                 <!-- Chat Panel -->
                 <div class="panel chat-panel">
                     <div class="panel-header">💬 대화형 GeoLLM 질의창</div>
-                    <div class="preset-prompts" id="chatHistory">
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">해운대구로 이동</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">독도를 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항 입구로 이동</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">인천항으로 이동</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">울릉도 주변 지명을 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">독도 부근 지명을 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">독도 부근 해저지명을 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">독도구근해저지명</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">해양지명 gazetteer와 도서지명 gazetteer가 어떤 근거로 적재되었는지 설명해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">위험객체</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항 입구 3km 이내 위험객체를 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항입구3km위험객체</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항 입구 위험객체</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항 입구 1km 이내 침선을 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항 입구 5km 이내 암초와 간출암을 표시해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항 입구 3km 이내 부표와 위험표지를 같이 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">울산항 3km 이내 장애물을 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">목포항 주변 항로표지를 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">항로표지정보_20250623.csv 파싱/표준화/공간 적재 근거를 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">Dataset 폴더의 해양수산부 항로표지 CSV는 embedding 대상인지 확인해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">정박지는 S-101에서 어떤 Feature야?</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항 입구 주변 정박지와 항로표지를 같이 조회해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">정박지/일반항로/통항분리 레이어가 적재되어 있는지 확인해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">진입제한구역과 속도제한구역 레이어가 적재되어 있는지 확인해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">인천항 주변 통항분리구역을 표시해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항 주변 일반항로를 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">여수항 주변 정박지를 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">최근 1년간 AIS/V-PASS 통항량을 분석해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">AIS와 V-PASS 데이터는 어느 기간까지 적재되어 있어?</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">최근 1년 통항량이 가장 높은 격자와 월을 알려줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항 최근 12개월 AIS 통항량을 구역별로 요약해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">인천항 최근 12개월 V-PASS 통항량을 월별로 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">통항량 지도 셀을 클릭했을 때 보여줄 AIS/V-PASS 세부정보를 설명해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">독도 부근 사고 이력</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">독도 사고 이력</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">독도 주변 10km 이내 사고와 위험객체를 같이 비교해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">창원 정비불량 사건을 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">해양경찰청 해상조난사고 데이터는 임베딩되었나?</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산 앞바다 충돌 사고 이력을 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">포항 기관손상 사고 사례를 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">최근 사고 이력</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">사고 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">S-101 2.0 Obstruction 정의와 DCEG 근거를 알려줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">Wreck 정의와 S-101 근거를 알려줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">Obstruction 렌더링 규칙 설명해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">S-101 portrayal symbol과 장애물 아이콘 매칭 근거를 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">지도에서 빨간 폴리곤이 무엇인지 설명 가능한 정보로 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">위험객체 지도 클릭 시 feature 정보와 근거를 같이 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">제부도 바닷길 예측 정보를 알려줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">제부도바닷길예측정보</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">무창포 바다갈라짐 시간을 알려줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">진도 모도 바다갈라짐 예측을 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">바다갈라짐 알려줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">바다갈라짐 예측정보 데이터는 공간 적재되었나?</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">인천항 주변 선박안전교통관제구역을 표시해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">인천항VTS표시</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항 주변 선박안전교통관제구역을 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">선박안전교통관제구역 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항 주변 투기장을 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항 산업폐기물투기구역 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">산업폐기물투기구역찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">투기장 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">독도 주변 보호수역을 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">해운대구 주변 천연보호구역을 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">독도 부근 천연보호구역을 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">전자해도에 없으면 국가유산 보호구역 근거도 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">OSM에서 해운대구 지명과 주소 후보를 보완해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">보호수역 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">포항 주변 와류 위험구역을 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">울산 주변 와류 발생 위험을 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">와류 위험구역 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">신항만예정지역을 지도에 표시해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산 신항만예정지역을 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">Dataset 폴더 안의 공간 적재 완료 현황을 요약해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">Dataset 폴더 안의 embedding 완료 현황을 요약해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">해양수산부 바다갈라짐 ZIP은 어떤 방식으로 좌표를 보완했어?</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">공간 적재되지 않은 Dataset 항목이 남아 있는지 알려줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">법령/사고/표준 문서 embedding 산출물이 live knowledge.document_chunks에 병합되었는지 확인해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">capability_embeddings 테이블과 pgvector top-k가 동작하는지 확인해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">질의를 multi-label route로 분류한 근거를 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">Resolver Registry에서 사용 가능한 해양 resolver 목록을 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">Ontology/KG validator가 후보를 제거한 이유를 설명해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">ExecutionValidator가 이 질의를 실행 가능한지 판단한 근거를 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">위치 없이 부근 사고를 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부근 해저지명 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">3km 이내 위험객체를 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">해운대구 근처 사고와 보호구역을 같이 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">독도 주변 해저지명과 사고 이력을 같이 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항 주변 항로표지와 위험객체를 같이 보여줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">인천항 주변 VTS와 통항량을 같이 분석해줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">독도부근사고이력</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">해운대구로이동</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항입구위험객체</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">Dokdo nearby marine gazetteer</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">해운대 해수욕장을 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">부산항 obstruction 3km</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">내일 인천 앞바다 파고 예보를 알려줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">9월 인천 대조기 일정을 알려줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">없는항구 주변 위험객체를 찾아줘</div>
-                        <div class="preset-btn" onclick="document.getElementById('query').value=this.innerText">asdfasdf 위험객체</div>
+                    <div class="preset-list" aria-label="우선 추천 질의">
+                        <button class="preset-btn" type="button">부산항 침선을 찾아줘</button>
+                        <button class="preset-btn" type="button">부산항 입구 3km 이내 위험객체를 찾아줘</button>
+                        <button class="preset-btn" type="button">독도를 찾아줘</button>
+                        <button class="preset-btn" type="button">부산항 최근 12개월 AIS 통항량을 구역별로 요약해줘</button>
+                        <button class="preset-btn" type="button">S-101 2.0 Obstruction 정의와 DCEG 근거를 알려줘</button>
                     </div>
+                    <div class="preset-prompts" id="chatHistory" aria-label="질의 이력"></div>
                     <div class="chat-input-area">
                         <div class="chat-input-wrapper">
                             <input type="text" id="query" placeholder="자연어로 질문을 입력하세요..." onkeypress="if(event.key==='Enter') sendQuery()">
@@ -426,6 +333,7 @@
                         <div class="section-title">질의 응답</div>
                         <div class="answer-card">
                             <div class="answer-status" id="answerStatus">대기 중</div>
+                            <a href="#tracePanel" id="resultTraceLink" hidden>이 결과의 실행 추적 보기</a>
                             <div class="answer-text" id="answerText">자연어 질문을 실행하면 분석 결과가 여기에 표시됩니다.</div>
                             <section id="intentAnswer" aria-label="질의 해석과 실행 판단" hidden style="border-top:1px solid #cbd5e1;margin-top:12px;font-size:13px;overflow-wrap:anywhere"></section>
                         </div>
@@ -739,13 +647,18 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.0/proj4.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4leaflet/1.0.2/proj4leaflet.min.js"></script>
     <script src="/query-summary.js?v=20260918-router-trace"></script>
+    <script src="/selected-object-context.js?v=20261104"></script>
     <script src="/radius-results.js?v=20261006-portrayal"></script>
     <script src="/intent-comparison.js?v=20260928-evidence"></script>
     <script src="/processing-steps.js?v=20261001"></script>
     <script src="/harbour-evidence.js?v=20261103"></script>
-    <script src="/execution-view.js?v=20261103"></script>
+    <script src="/execution-view.js?v=20261209-sse"></script>
+    <!-- 통합 대시보드에서 조위 패널을 숨깁니다. 필요 시 스크립트 로딩을 복원합니다.
     <script src="/tide-observation.js?v=20261006"></script>
+    -->
     <script src="/evidence-workspace.js?v=20260928"></script>
+    <script src="/admin-workspace.js?v=20260928"></script>
+    <script src="/dashboard-navigation.js"></script>
     
     <script>
         // Init Map
@@ -952,7 +865,7 @@
             if (logArea.innerHTML.includes("대기 중")) logArea.innerHTML = "";
             const div = document.createElement("div");
             div.className = "log-entry";
-            div.innerHTML = `> ${text}`;
+            div.textContent = `> ${text}`;
             logArea.appendChild(div);
             logArea.scrollTop = logArea.scrollHeight;
         }
@@ -1047,7 +960,8 @@
             const count = actualFeatures.length;
             const summary = finalResult.answer_text || finalResult.summary || (count > 0
                 ? `요청 조건에 해당하는 공간 객체 ${count}건을 식별했습니다. 지도에서 위치와 분포를 확인할 수 있습니다.`
-                : "요청 조건에 해당하는 공간 객체를 찾지 못했습니다.");
+                : finalResult.status === 'SUCCESS_EMPTY' ? "조회가 완료됐으며 해당 조건의 결과는 0건입니다."
+                : "서버 응답에 표시할 결과 설명이 없습니다.");
 
             updateQualityCards(finalResult, geojsonData ? count : undefined);
             const provenance = finalResult.provenance || {};
@@ -1063,7 +977,7 @@
             citations.forEach(citation => evidenceItems.push(citation));
             if (evidenceBundle.spatial_layer_evidence && evidenceBundle.spatial_layer_evidence.length) evidenceItems.push(`공간 레이어 근거 ${evidenceBundle.spatial_layer_evidence.length}건`);
             if (evidenceBundle.regulatory_evidence && evidenceBundle.regulatory_evidence.length) evidenceItems.push(`법령/고시 근거 ${evidenceBundle.regulatory_evidence.length}건`);
-            evidenceItems.push(`공간분석: ${count}건 식별`);
+            if (geojsonData) evidenceItems.push(`지도 반환 객체: ${count}건`);
             if (data.task_plan && data.task_plan.intent) evidenceItems.push(`의도: ${data.task_plan.intent}`);
             if (spatialProv.query_template || spatialProv.executed_query) evidenceItems.push("공간 DB 조회 결과를 사용했습니다.");
             if (evidenceBundle.spatial_feature_evidence && evidenceBundle.spatial_feature_evidence.length) evidenceItems.push(`공간 근거 ${evidenceBundle.spatial_feature_evidence.length}건`);
@@ -1080,14 +994,10 @@
             }
         }
 
-        async function fetchTraceData(taskId) {
-            if (!taskId) return;
+        function renderTraceData(data) {
             try {
-                const res = await fetch(`/api/v1/tasks/${taskId}`);
-                if (res.ok) {
-                    const data = await res.json();
-                    
                     document.getElementById('tracePanel').style.display = 'grid';
+                    document.getElementById('col1-traceid').textContent = data.task_id || "N/A";
                     
                     // 1 & 2. Query
                     if (data.debug_trace) {
@@ -1103,7 +1013,7 @@
                             .map(row => row.candidate_id || row.id || row.label)
                             .filter(Boolean);
 
-                        document.getElementById('col1-query').textContent = dt.user_query || dt["1. 사용자 질의"] || "N/A";
+                        document.getElementById('col1-query').textContent = dt.user_query || dt["1. 사용자 질의"] || data.query || "N/A";
                         document.getElementById('col1-traceid').textContent = data.task_id || "N/A";
                         
                         let norm = dt["2. 질의 정규화"] || {};
@@ -1223,15 +1133,40 @@
                         
                         // 5. Execution
                         let execData = dt["5. 공간쿼리 실행"] || {};
+                        const executionObservation = execData.execution_observation || {};
+                        const nativeObservation = executionObservation.observation_version === 'target-sql-display/v1';
+                        const completedObservation = nativeObservation && executionObservation.status === 'COMPLETED' && executionObservation.identity_verified === true &&
+                            ['target_spatial_query','selected_instance_lookup'].includes(executionObservation.scope) && executionObservation.execution_succeeded === true &&
+                            executionObservation.query_execution_id && ['execution_attempted','execution_started','tool_called','sql_executed'].every(k => executionObservation[k] === true);
+                        const validObservedCount = value => Number.isInteger(value) && value >= 0;
                         let resultCount = "미확인";
-                        if (execData["쿼리 결과값"]) resultCount = execData["쿼리 결과값"]["count"] || 0;
-                        else if (data.final_result && data.final_result.features) resultCount = data.final_result.features.length || 0;
+                        if (nativeObservation) {
+                            if (completedObservation && ['VERIFIED_RESULT_SURFACES','VERIFIED_LOOKUP_ROWS'].includes(executionObservation.result_count_status) && validObservedCount(executionObservation.total_count)) resultCount = executionObservation.total_count;
+                        } else if (validObservedCount(execData["쿼리 결과값"]?.count)) resultCount = execData["쿼리 결과값"].count;
+                        else if (Array.isArray(data.final_result?.features)) resultCount = data.final_result.features.length;
+                        else if (data.final_result?.features?.type === 'FeatureCollection' && Array.isArray(data.final_result.features.features)) resultCount = data.final_result.features.features.length;
                         
                         let execTime = "-";
                         let spatialOp = "대기 중...";
                         let col5Debug = `<li>대기 중...</li>`;
                         
-                        if (execData["도구 호출"] && execData["도구 호출"].length > 0) {
+                        if (nativeObservation) {
+                            if (completedObservation) {
+                                spatialOp = executionObservation.scope === 'selected_instance_lookup' ? '선택 객체 ID 속성 조회' : executionObservation.operation === 'feature_search_by_area' ? '공간 영역 조회 실행' : '공간 반경 조회 실행';
+                                const elapsed = executionObservation.execution_time_ms;
+                                execTime = executionObservation.execution_time_scope === 'spatial_select_only' && Number.isFinite(elapsed) && elapsed >= 0 ? `${(elapsed / 1000).toFixed(3)}s (공간 SQL 단계)` : '시간 기록 없음';
+                                col5Debug = `<li>✓ 실제 SQL 실행 완료 관측</li><li>실행 ID: ${escapeHtml(executionObservation.query_execution_id)}</li>`;
+                                if (executionObservation.scope === 'selected_instance_lookup') col5Debug += '<li>객체 ID 조회 행수이며 반경·공간 술어 성공이나 속성 응답 완결성을 뜻하지 않습니다.</li>';
+                                if (!['VERIFIED_RESULT_SURFACES','VERIFIED_LOOKUP_ROWS'].includes(executionObservation.result_count_status)) col5Debug += '<li>결과 건수·반환 표면 일치 확인 필요</li>';
+                            } else if (executionObservation.status === 'NOT_RUN') {
+                                spatialOp = '미실행'; execTime = '미실행'; col5Debug = '<li>대상 공간 SQL 실행 전 중단 기록</li>';
+                            } else if (executionObservation.status === 'FAILED') {
+                                spatialOp = 'SQL 시도 오류'; execTime = '완료 시간 미확인'; col5Debug = '<li>SQL 시도 실패 또는 서버 실행 여부 미확정. 성공이나 전체 미실행으로 보지 않습니다.</li>';
+                            } else {
+                                spatialOp = executionObservation.status === 'OBSERVATION_MISMATCH' ? '실행 기록 불일치' : '실행 기록 확인 필요';
+                                execTime = '미확인'; col5Debug = '<li>요청·실행 범위·실행 ID 또는 실제 관측을 확인할 수 없습니다.</li>';
+                            }
+                        } else if (execData["도구 호출"] && execData["도구 호출"].length > 0) {
                             let tc = execData["도구 호출"][0];
                             spatialOp = tc.tool_name || "Buffer + Within";
                             execTime = tc.execution_time_ms ? (tc.execution_time_ms / 1000).toFixed(2) + "s" : "기록 없음";
@@ -1249,7 +1184,7 @@
                             let dtIntent = dt["3. 오케스트레이터 의도분석"] || {};
                             if (dtIntent["Intent"] === "drone_lidar_change_detection") {
                                 col5Debug += `<li style="margin-top: 10px;">
-                                    <a href="/vision/index.html" style="background: #0284c7; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; display: inline-block;">
+                                    <a href="/vision/" style="background: #0284c7; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; display: inline-block;">
                                         <i class="fa-solid fa-external-link-alt"></i> 드론 Lidar 분석 뷰어로 이동
                                     </a>
                                 </li>`;
@@ -1265,7 +1200,7 @@
                         }
                         
                         document.getElementById('col5-time').textContent = execTime;
-                        document.getElementById('col5-count').textContent = ['NEEDS_CLARIFICATION', 'BLOCKED', 'FAILED'].includes(data.status) ? '미확인' : resultCount;
+                        document.getElementById('col5-count').textContent = nativeObservation ? resultCount : ['NEEDS_CLARIFICATION', 'BLOCKED', 'FAILED'].includes(data.status) ? '미확인' : resultCount;
                         document.getElementById('col5-spatialop').textContent = spatialOp;
                         
                         if (execData["reference_point"]) {
@@ -1294,25 +1229,27 @@
                         document.getElementById('col5-debug-list').innerHTML = col5Debug;
 
                     }
-                }
             } catch (err) {
-                console.error("Failed to fetch trace data:", err);
+                console.error("Failed to render trace data:", err);
             }
         }
 
         async function sendQuery(submission = {}) {
             const queryInput = document.getElementById("query");
             const query = (submission.query || queryInput.value).trim();
-            if (!query) return;
+            const btn = document.getElementById("sendBtn");
+            if (!query || btn.disabled) return;
+            const resumeTaskId = submission.resume === true ? currentTaskId : null;
+            currentTaskId = null;
+            const selectedObjectContext = window.SelectedObjectContext?.forQuery(query) || {};
 
             document.getElementById('tracePanel').style.display = 'grid';
             document.getElementById('col1-query').textContent = query;
+            document.getElementById('resultTraceLink').hidden = true;
             
             
             
             document.getElementById('col4-plan').textContent = "Waiting for plan...";
-            
-            const btn = document.getElementById("sendBtn");
             
             // UI 초기화
             btn.disabled = true;
@@ -1364,9 +1301,11 @@
             queryInput.value = "";
             const comparisonGeneration = IntentComparison.begin();
             ProcessingSteps.reset();
-            ExecutionView.begin(query);
+            ExecutionView.begin(query, {deferEvidence: true});
             addLog(`[System] 질의 분석 시작: ${query}`);
 
+            let reader;
+            let taskPlan;
             try {
                 const b = map.getBounds();
                 const map_bounds = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
@@ -1374,27 +1313,28 @@
                     query: query, 
                     user_id: "admin", 
                     organization_id: "test",
-                    spatial_context: { map_bounds: map_bounds, ...(submission.spatialContext || {}) }
+                    spatial_context: { map_bounds: map_bounds, ...selectedObjectContext, ...(submission.spatialContext || {}) }
                 };
                 // Reuse a LangGraph checkpoint only for an explicit continuation.
                 // A normal query must always receive a new task ID.
-                if (currentTaskId && submission.resume === true) reqBody.task_id = currentTaskId;
+                if (resumeTaskId) reqBody.task_id = resumeTaskId;
 
-                const response = await fetch('/api/v1/tasks/stream', {
+                const response = await fetch('/api/v1/tasks/stream?include_supplemental_evidence=false', {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
-                    body: JSON.stringify(reqBody)
+                    body: JSON.stringify(reqBody),
+                    signal: AbortSignal.timeout(120000)
                 });
 
                 if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
-                const reader = response.body.getReader();
+                reader = response.body.getReader();
                 const decoder = new TextDecoder("utf-8");
                 let buffer = '';
 
-                while (true) {
+                stream: while (true) {
                     const { done, value } = await reader.read();
-                    if (done) { ExecutionView.end(); break; }
+                    if (done) throw new Error('최종 응답을 받기 전에 연결이 종료됐습니다.');
 
                     buffer += decoder.decode(value, { stream: true });
                     let boundary = buffer.indexOf('\n\n');
@@ -1406,30 +1346,43 @@
                         
                         if (line.startsWith('data: ')) {
                             const data = JSON.parse(line.substring(6));
+                            if (data.event === 'completed') {
+                                if (data.final_result?.task_id && data.final_result.task_id !== currentTaskId) {
+                                    throw new Error('최종 결과의 작업 ID가 현재 요청과 일치하지 않습니다.');
+                                }
+                                data.query = query;
+                                if (data.final_result) data.final_result.status ||= data.status;
+                                data.task_plan ||= taskPlan;
+                            }
                             ExecutionView.handle(data);
                             
                             if (data.event === 'started') {
                                 IntentComparison.watch(data.comparison_id, query, comparisonGeneration);
                                 currentTaskId = data.task_id;
-                                fetchTraceData(currentTaskId);
+                                document.getElementById('col1-traceid').textContent = currentTaskId || '-';
                             } else if (data.event === 'progress') {
                                 addLog(data.message || data.status);
                             } else if (data.event === 'node_finished') {
                                 // 랭그래프 실제 노드 완료 이벤트 매핑
-                                addLog(`[System] ${data.node} 처리 완료`);
-                                fetchTraceData(currentTaskId);
+                                addLog(`[System] ${data.node} · ${data.status || '상태 미기록'}`);
+                                if (data.task_plan) {
+                                    taskPlan = data.task_plan;
+                                    document.getElementById('col4-plan').textContent = JSON.stringify(data.task_plan, null, 2);
+                                }
                             } else if (data.event === 'completed') {
                                 ProcessingSteps.render(data.final_result);
-                                data.query = query;
-                                fetchTraceData(currentTaskId);
+                                renderTraceData({...data, task_id: currentTaskId});
+                                document.getElementById('resultTraceLink').hidden = false;
+                                if (data.final_result && !data.final_result.coastal_evidence &&
+                                    !['FAILED', 'BLOCKED'].includes(data.final_result.status)) {
+                                    ExecutionView.loadSupplementalEvidence();
+                                }
                                 if (RadiusResults.isRadius(data.final_result)) {
                                     RadiusResults.render(data.final_result, { map, activeLayers, originalQuery: query, submit: sendQuery });
                                     ExecutionView.refreshSummary();
                                     const completed = ['COMPLETED', 'SUCCESS', 'SUCCESS_EMPTY'].includes(data.final_result.status);
                                     addLog(completed ? '[System] 공간 조회 완료' : '[System] 공간 조회 조건 확인');
-                                    btn.disabled = false;
-                                    currentTaskId = null;
-                                    continue;
+                                    break stream;
                                 }
                                 if (data.status === 'FAILED' || (data.final_result && data.final_result.status === 'FAILED')) {
 
@@ -1439,9 +1392,7 @@
                                     document.getElementById("similarityScore").innerText = "에러";
                                     document.getElementById("accuracyScore").innerText = "에러";
                                     setAnalysisPanel("분석 실패", data.error_message || (data.final_result && data.final_result.summary) || "분석 실행 중 오류가 발생했습니다.", ["실패 상태가 반환되었습니다.", "오류 메시지와 trace의 공간쿼리 실행 단계를 확인하세요."]);
-                                    btn.disabled = false;
-                                    currentTaskId = null;
-                                    break;
+                                    break stream;
                                 } else if (data.status === 'NEEDS_CLARIFICATION') {
                                     let qText = data.clarification_questions && data.clarification_questions.length > 0 ? data.clarification_questions[0] : "추가 정보가 필요합니다.";
                                     addLog(`[System] ${qText}`);
@@ -1451,26 +1402,35 @@
                                     document.getElementById("similarityScore").innerText = "-";
                                     document.getElementById("accuracyScore").innerText = "-";
                                     setAnalysisPanel("추가 정보 필요", qText, ["질의가 실행 가능한 공간 조건으로 확정되지 않았습니다.", "아래 선택지 또는 입력창에서 기준 위치, 반경, 대상 객체를 더 구체화하세요."]);
-                                    btn.disabled = false;
-                                    currentTaskId = null;
                                     
                                     // Add bot bubble to chat history
                                     const hist = document.getElementById("chatHistory");
                                     const bBubble = document.createElement("div");
                                     bBubble.style.cssText = "background: #e0f2fe; border: 1px solid #bae6fd; padding: 10px; border-radius: 8px; font-size: 13px; align-self: flex-start; max-width: 90%; display: flex; flex-direction: column; gap: 8px;";
                                     
-                                    let htmlContent = `<div>${qText}</div>`;
+                                    const question = document.createElement("div");
+                                    question.textContent = qText;
+                                    bBubble.appendChild(question);
                                     if (data.clarification_options && data.clarification_options.length > 0) {
-                                        htmlContent += `<div style="display: flex; gap: 8px; flex-wrap: wrap;">`;
+                                        const choices = document.createElement("div");
+                                        choices.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
                                         data.clarification_options.forEach(opt => {
-                                            htmlContent += `<button style="padding: 6px 12px; background: white; border: 1px solid #bae6fd; color: #0369a1; border-radius: 4px; cursor: pointer; font-size: 12px;" onclick="document.getElementById('query').value='${opt.label}'; sendQuery();">${opt.label}</button>`;
+                                            if (!opt?.label) return;
+                                            const choice = document.createElement("button");
+                                            choice.type = "button";
+                                            choice.className = "preset-btn";
+                                            choice.textContent = opt.label;
+                                            choice.addEventListener("click", () => {
+                                                queryInput.value = opt.label;
+                                                queryInput.focus();
+                                            });
+                                            choices.appendChild(choice);
                                         });
-                                        htmlContent += `</div>`;
+                                        bBubble.appendChild(choices);
                                     }
-                                    bBubble.innerHTML = htmlContent;
                                     hist.appendChild(bBubble);
                                     hist.scrollTop = hist.scrollHeight;
-                                    break;
+                                    break stream;
                                 }
                                 
                                 const resultStatus = data.final_result?.status || data.status;
@@ -1501,6 +1461,9 @@
                                             geojsonData = data.final_result.map_layer.inline_geojson;
                                         } else if (data.final_result.features) {
                                             try { geojsonData = typeof data.final_result.features === 'string' ? JSON.parse(data.final_result.features) : data.final_result.features; } catch(e) {}
+                                        }
+                                        if (!geojsonData?.features?.length && Array.isArray(data.final_result.structured_result?.geojson?.features)) {
+                                            geojsonData = data.final_result.structured_result.geojson;
                                         }
                                     }
                                 }
@@ -1554,6 +1517,7 @@
                                             }
                                             
                                             // GB_ENC 스타일 상세 팝업 생성
+                                            if (layer.on) layer.on('click', () => window.SelectedObjectContext?.select(feature));
                                             let props = feature.properties || {};
                                             let nftc = props.nftc || 10;
                                             
@@ -1709,139 +1673,35 @@
                                 hist.appendChild(bBubble);
                                 hist.scrollTop = hist.scrollHeight;
                                 
-                                btn.disabled = false;
+                                break stream;
                             } else if (data.event === 'error') {
                                 addLog(`[Error] ${data.message}`);
                                 setAnalysisPanel("통신 오류", data.message || "서버 이벤트 처리 중 오류가 발생했습니다.", ["SSE error 이벤트가 반환되었습니다.", "백엔드 로그와 네트워크 상태를 확인하세요."]);
-                                btn.disabled = false;
+                                break stream;
                             }
                         }
                     }
                 }
             } catch (error) {
-                ExecutionView.handle({event: "error", message: error.message});
-                addLog(`[Error] 통신 오류: ${error.message}`);
-                setAnalysisPanel("통신 오류", "검색 결과를 받지 못했습니다. 연결 상태를 확인한 뒤 다시 요청해 주세요.");
+                const timedOut = error.name === 'TimeoutError';
+                const message = timedOut ? "120초 안에 최종 결과를 받지 못했습니다. 서버 작업 상태를 확인해 주세요."
+                    : error.message || "검색 결과를 받지 못했습니다.";
+                ExecutionView.handle({event: "error", message});
+                addLog(`[Error] ${message}`);
+                setAnalysisPanel(timedOut ? "응답 시간 초과" : "통신 오류", message);
+            } finally {
+                await reader?.cancel().catch(() => {});
                 btn.disabled = false;
             }
         }
-        function setupPresetPrompts() {
-            const prompts = [
-                "해운대구로 이동",
-                "독도를 찾아줘",
-                "부산항 입구로 이동",
-                "인천항으로 이동",
-                "울릉도 주변 지명을 찾아줘",
-                "독도 부근 지명을 찾아줘",
-                "독도 부근 해저지명을 찾아줘",
-                "독도구근해저지명",
-                "해양지명 gazetteer와 도서지명 gazetteer가 어떤 근거로 적재되었는지 설명해줘",
-                "위험객체",
-                "부산항 입구 3km 이내 위험객체를 찾아줘",
-                "부산항입구3km위험객체",
-                "부산항 입구 위험객체",
-                "부산항 입구 1km 이내 침선을 찾아줘",
-                "부산항 입구 5km 이내 암초와 간출암을 표시해줘",
-                "부산항 입구 3km 이내 부표와 위험표지를 같이 보여줘",
-                "울산항 3km 이내 장애물을 찾아줘",
-                "목포항 주변 항로표지를 보여줘",
-                "항로표지정보_20250623.csv 파싱/표준화/공간 적재 근거를 보여줘",
-                "Dataset 폴더의 해양수산부 항로표지 CSV는 embedding 대상인지 확인해줘",
-                "정박지는 S-101에서 어떤 Feature야?",
-                "부산항 입구 주변 정박지와 항로표지를 같이 조회해줘",
-                "정박지/일반항로/통항분리 레이어가 적재되어 있는지 확인해줘",
-                "진입제한구역과 속도제한구역 레이어가 적재되어 있는지 확인해줘",
-                "인천항 주변 통항분리구역을 표시해줘",
-                "부산항 주변 일반항로를 보여줘",
-                "여수항 주변 정박지를 보여줘",
-                "최근 1년간 AIS/V-PASS 통항량을 분석해줘",
-                "AIS와 V-PASS 데이터는 어느 기간까지 적재되어 있어?",
-                "최근 1년 통항량이 가장 높은 격자와 월을 알려줘",
-                "부산항 최근 12개월 AIS 통항량을 구역별로 요약해줘",
-                "인천항 최근 12개월 V-PASS 통항량을 월별로 보여줘",
-                "통항량 지도 셀을 클릭했을 때 보여줄 AIS/V-PASS 세부정보를 설명해줘",
-                "독도 부근 사고 이력",
-                "독도 사고 이력",
-                "독도 주변 10km 이내 사고와 위험객체를 같이 비교해줘",
-                "창원 정비불량 사건을 찾아줘",
-                "해양경찰청 해상조난사고 데이터는 임베딩되었나?",
-                "부산 앞바다 충돌 사고 이력을 찾아줘",
-                "포항 기관손상 사고 사례를 찾아줘",
-                "최근 사고 이력",
-                "사고 찾아줘",
-                "S-101 2.0 Obstruction 정의와 DCEG 근거를 알려줘",
-                "Wreck 정의와 S-101 근거를 알려줘",
-                "Obstruction 렌더링 규칙 설명해줘",
-                "S-101 portrayal symbol과 장애물 아이콘 매칭 근거를 보여줘",
-                "지도에서 빨간 폴리곤이 무엇인지 설명 가능한 정보로 보여줘",
-                "위험객체 지도 클릭 시 feature 정보와 근거를 같이 보여줘",
-                "제부도 바닷길 예측 정보를 알려줘",
-                "제부도바닷길예측정보",
-                "무창포 바다갈라짐 시간을 알려줘",
-                "진도 모도 바다갈라짐 예측을 보여줘",
-                "바다갈라짐 알려줘",
-                "바다갈라짐 예측정보 데이터는 공간 적재되었나?",
-                "인천항 주변 선박안전교통관제구역을 표시해줘",
-                "인천항VTS표시",
-                "부산항 주변 선박안전교통관제구역을 찾아줘",
-                "선박안전교통관제구역 보여줘",
-                "부산항 주변 투기장을 찾아줘",
-                "부산항 산업폐기물투기구역 찾아줘",
-                "산업폐기물투기구역찾아줘",
-                "투기장 보여줘",
-                "독도 주변 보호수역을 찾아줘",
-                "해운대구 주변 천연보호구역을 찾아줘",
-                "독도 부근 천연보호구역을 찾아줘",
-                "전자해도에 없으면 국가유산 보호구역 근거도 찾아줘",
-                "OSM에서 해운대구 지명과 주소 후보를 보완해줘",
-                "보호수역 찾아줘",
-                "포항 주변 와류 위험구역을 보여줘",
-                "울산 주변 와류 발생 위험을 찾아줘",
-                "와류 위험구역 보여줘",
-                "신항만예정지역을 지도에 표시해줘",
-                "부산 신항만예정지역을 찾아줘",
-                "Dataset 폴더 안의 공간 적재 완료 현황을 요약해줘",
-                "Dataset 폴더 안의 embedding 완료 현황을 요약해줘",
-                "해양수산부 바다갈라짐 ZIP은 어떤 방식으로 좌표를 보완했어?",
-                "공간 적재되지 않은 Dataset 항목이 남아 있는지 알려줘",
-                "법령/사고/표준 문서 embedding 산출물이 live knowledge.document_chunks에 병합되었는지 확인해줘",
-                "capability_embeddings 테이블과 pgvector top-k가 동작하는지 확인해줘",
-                "질의를 multi-label route로 분류한 근거를 보여줘",
-                "Resolver Registry에서 사용 가능한 해양 resolver 목록을 보여줘",
-                "Ontology/KG validator가 후보를 제거한 이유를 설명해줘",
-                "ExecutionValidator가 이 질의를 실행 가능한지 판단한 근거를 보여줘",
-                "위치 없이 부근 사고를 찾아줘",
-                "부근 해저지명 찾아줘",
-                "3km 이내 위험객체를 찾아줘",
-                "해운대구 근처 사고와 보호구역을 같이 찾아줘",
-                "독도 주변 해저지명과 사고 이력을 같이 보여줘",
-                "부산항 주변 항로표지와 위험객체를 같이 보여줘",
-                "인천항 주변 VTS와 통항량을 같이 분석해줘",
-                "독도부근사고이력",
-                "해운대구로이동",
-                "부산항입구위험객체",
-                "Dokdo nearby marine gazetteer",
-                "해운대 해수욕장을 찾아줘",
-                "부산항 obstruction 3km",
-                "내일 인천 앞바다 파고 예보를 알려줘",
-                "9월 인천 대조기 일정을 알려줘",
-                "없는항구 주변 위험객체를 찾아줘",
-                "asdfasdf 위험객체"
-];
-            const container = document.getElementById("chatHistory");
-            if (!container) return;
-            container.innerHTML = "";
-            prompts.forEach(prompt => {
-                const button = document.createElement("div");
-                button.className = "preset-btn";
-                button.textContent = prompt;
-                button.onclick = () => { document.getElementById("query").value = prompt; };
-                container.appendChild(button);
-            });
-        }
-
         window.addEventListener("DOMContentLoaded", () => {
-            setupPresetPrompts();
+            const input = document.getElementById("query");
+            document.querySelectorAll(".preset-list .preset-btn").forEach(button => {
+                button.addEventListener("click", () => {
+                    input.value = button.textContent.trim();
+                    input.focus();
+                });
+            });
             loadEvidenceCandidates();
         });
     </script>

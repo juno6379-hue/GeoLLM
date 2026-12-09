@@ -87,7 +87,8 @@
             : [];
         const count = structured.returned_count ?? structured.count ?? features.length;
         const q = quality(result);
-        const titleName = structured.location_text || route.slots?.location_text || route.slots?.target_term || route.analysis_type || result?.agent_name || "결과";
+        const operationLabel = (structured.analysis_type || route.analysis_type) === 'selected_feature_lookup' ? '선택 객체의 실제 속성 조회' : null;
+        const titleName = operationLabel || structured.location_text || route.slots?.location_text || route.slots?.target_term || route.analysis_type || result?.agent_name || "결과";
 
         show(status === "COMPLETED" ? "분석 완료" : status, summary || "질의 처리 결과를 확인했습니다.", query);
         node("querySummaryTitle").textContent = status === "COMPLETED"
